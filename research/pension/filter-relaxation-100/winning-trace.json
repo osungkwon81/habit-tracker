@@ -1,0 +1,33 @@
+[
+  {
+    "arm": 36,
+    "id": "rep-198",
+    "segment": "replicate",
+    "round": 198,
+    "slot": 5,
+    "number": "437803",
+    "ordinary_suffix": 6,
+    "official": "437803",
+    "group": 2,
+    "bonus_number": "620125",
+    "bonus_hit": false,
+    "raw_position": 166,
+    "short_position": 35,
+    "raw_hash": "c8a7f9d7180f925f5fdac10a00b964896ac92ea316555f94347cae5698604cda",
+    "short_hash": "57415f8187b8857550c8946f64690f552210675747b283b2c6d564d7a0a6d557",
+    "previous_filter_diagnostic": {
+      "round": 198,
+      "winning_number": "437803",
+      "past_winner_exclusion_pass": true,
+      "score_total": 129,
+      "winning_score_band": "111점 이상",
+      "required_score_band": "71~90점",
+      "score_band_pass": false,
+      "winning_duplicate": "2자리 1쌍",
+      "required_duplicate": "2자리 1쌍",
+      "pattern_admitted": false,
+      "duplicate_pass": true,
+      "all_three_pass": false
+    }
+  }
+]

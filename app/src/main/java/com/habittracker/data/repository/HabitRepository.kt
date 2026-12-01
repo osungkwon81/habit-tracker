@@ -67,6 +67,9 @@ import com.habittracker.data.lotto.pensionLotteryMatchingSuffixLength
 import com.habittracker.data.lotto.lotteryEvaluationDeadline
 import com.habittracker.data.lotto.lotteryEvaluationNow
 import com.habittracker.data.lotto.pensionGenerationInputHash
+import com.habittracker.ui.lotto.PensionLotteryGeneratedNumber
+import com.habittracker.ui.lotto.PensionLotteryGenerationSnapshot
+import com.habittracker.ui.lotto.PensionLotteryGenerationType
 import com.habittracker.data.security.AndroidKeystoreStringCipher
 import com.habittracker.data.stock.KisApiConfig
 import com.habittracker.data.stock.KisBalanceStock
@@ -180,6 +183,21 @@ class HabitRepository(
         }
         return id
     }
+
+    internal suspend fun nextPensionNumber(snapshot: PensionLotteryGenerationSnapshot,
+        type: PensionLotteryGenerationType, others: List<PensionLotteryGeneratedNumber>, excluded: Set<String>,
+        createStage: (Long, Set<String>) -> Map<String, Any?>,
+        select: (Map<String, Any?>, PensionLotteryGenerationSnapshot, Set<String>, Long, Boolean) -> PensionLotteryGeneratedNumber,
+    ): PensionLotteryGeneratedNumber = candidateArchive.nextPensionNumber(snapshot, type, others, excluded, inputIsCurrent = {
+        val draws = habitDao.getAllPensionLotteryDraws()
+        draws.firstOrNull()?.roundNo == snapshot.analysisThroughRound && pensionGenerationInputHash(draws) == snapshot.inputDataHash
+    }, create = { shown ->
+        val started = lotteryEvaluationNow()
+        val seed = kotlin.random.Random.nextLong()
+        val stage = withContext(Dispatchers.Default) { createStage(seed, shown) }
+        recordUserCandidates(LotteryProduct.PENSION_720, snapshot.analysisThroughRound, snapshot.inputDataHash,
+            snapshot.configJson, type.label, seed, started, listOf(stage))
+    }, select = select).also { requestLotteryRecordBackup() }
 
     internal suspend fun getPensionExperimentInput() = com.habittracker.data.lotto.PensionExperimentInput(
         habitDao.getAllPensionLotteryDraws(),
@@ -572,7 +590,8 @@ class HabitRepository(
                     require(!habitDao.hasPensionLotteryRecommendation(recommendations.single().winningNumber)) {
                         "${first.generationId} 번호는 이미 저장되어 있습니다. 다른 번호를 생성해 주세요."
                     }
-                    if (config.optString("candidatePipelineId") == com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE) {
+                    if (config.optString("candidatePipelineId") in setOf(
+                            com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE36_PIPELINE)) {
                         val suffix = recommendations.single().winningNumber.takeLast(2)
                         require(habitDao.getRecentPensionRecommendations(targetRound, replacesRecommendationId).none { it.endsWith(suffix) }) {
                             "${targetRound}회차 묶음에 같은 끝 두 자리가 있습니다. 번호를 다시 생성해 주세요."

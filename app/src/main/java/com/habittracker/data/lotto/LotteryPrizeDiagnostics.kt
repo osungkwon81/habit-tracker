@@ -113,8 +113,9 @@ internal fun prizeDiagnostics(
     val alternate = stage["alternateRanking"]?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::integer)?.toSet()
     val groups = stage["candidateGroups"]?.let(LottoDesignRecordJson::list)
     // 끝자리별 대표는 보호되므로 일반 후보가 경쟁한 마지막 비보호 후보를 기준으로 삼는다.
-    val protected = if (pension != null && order != null) order.distinctBy { pool[it].last() }.toSet() else emptySet()
-    val boundary = ranked.lastOrNull { it !in protected }
+    val uniform = stage["rankingBasis"] == LotteryCandidateArchive.PENSION_UNIFORM_SHUFFLE
+    val protected = if (!uniform && pension != null && order != null) order.distinctBy { pool[it].last() }.toSet() else emptySet()
+    val boundary = if (uniform) null else ranked.lastOrNull { it !in protected }
     fun contributions(index: Int): List<Double>? {
         val row = scores?.get(index)?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::decimal) ?: return null
         if (lotto == null) {
@@ -206,7 +207,7 @@ internal fun prizeDiagnostics(
     return buildMap {
         put("gradeStages", counts); put("losses", outcomes); put("boundaryIndex", boundary)
         put("deltaColumns", if (lotto != null) listOf("데이터", "패턴", "분산", "공동당첨 회피", "직전 중복", "반복 패턴", "점수 상하한")
-            else listOf("기본 순위 점수", "반복 패턴"))
+            else if (uniform) emptyList() else listOf("기본 순위 점수", "반복 패턴"))
         if (pension != null) {
             put("bonusKnown", pension.bonusNumber != null)
             put("rankingBasis", stage["rankingBasis"])
