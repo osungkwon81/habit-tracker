@@ -40,6 +40,8 @@ def main():
     paths = [
         "app/build.gradle.kts", "build.gradle.kts", "gradle/libs.versions.toml",
         "app/src/main/java/com/habittracker/data/lotto/LottoNumberGenerator.kt",
+        "app/src/main/java/com/habittracker/data/lotto/LottoHedgePool.kt",
+        "app/src/main/java/com/habittracker/data/lotto/LottoLaboratoryPool.kt",
         "app/src/main/java/com/habittracker/data/lotto/LottoPriorDesignComparison.kt",
         "app/src/main/java/com/habittracker/data/lotto/LottoDesignRunStore.kt",
         "app/src/main/java/com/habittracker/data/lotto/LottoDesignRecordJson.kt",

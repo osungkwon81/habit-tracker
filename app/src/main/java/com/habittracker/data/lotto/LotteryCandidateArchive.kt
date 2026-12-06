@@ -24,8 +24,181 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
     private val app = context.applicationContext
     private val root = File(app.filesDir.canonicalFile, "lottery-candidates")
     private val patterns = LotteryPatternEvolution(app)
+    private val adaptive = LotteryAdaptiveSettings(app)
+    private val upperPrizeBuild by lazy {
+        val sourceFiles = listOf("data/lotto/UpperPrizeComparison", "data/lotto/LotteryCandidateArchive",
+            "data/lotto/LotteryPrizeDiagnostics", "data/lotto/LottoNumberGenerator")
+        val sources = sourceFiles.associateWith { name ->
+            app.assets.open("lottery-experiment-source/app/src/main/java/com/habittracker/$name.kt").use {
+                LottoDesignRecordJson.hash(it.readBytes())
+            }
+        }
+        mapOf("apkHash" to LottoDesignRecordJson.hash(File(app.applicationInfo.sourceDir).readBytes()),
+            "sourceHashes" to sources)
+    }
+    private val historyIndexes = mutableMapOf<LotteryProduct, HistoryIndex>()
 
-    fun summary(product: LotteryProduct): String? {
+    internal class HistoryIndex(val sources: Map<Int, List<File>>, private val records: Map<Int, List<File>>,
+        val stamp: Triple<Long, Long, Long>? = null) {
+        val slotStudies = records.mapValues { (_, files) -> LastSlotStudy.entries.filter { study ->
+            files.any { it.name.endsWith(study.suffix) || it.name.endsWith(study.proofSuffix) }
+        } }.filterValues { it.isNotEmpty() }
+        val rounds = (sources.keys + slotStudies.keys).sortedDescending()
+        fun sourceKey(round: Int): String = records[round].orEmpty().joinToString("\n") {
+            "${it.parentFile?.name}/${it.name}:${it.length()}:${it.lastModified()}"
+        }
+    }
+
+    private enum class DrawStudy(stem: String, val label: String, val policy: String) {
+        LOTTO_FOUR("disjoint-five", "분산형 4방식", MiddleFrequencyGapComparison.DISJOINT_POLICY),
+        LOTTO_RANK_BANDS("lotto-four-rank-bands", "균형형 점수 구간별 압축", UpperPrizeComparison.LOTTO_POLICY);
+
+        val fileSuffix = ".$stem.gz"
+        val proofSuffix = ".$stem.confirmed.gz"
+        val upperPrize get() = this == LOTTO_RANK_BANDS
+    }
+
+    @Synchronized
+    fun historyIndex(product: LotteryProduct): HistoryIndex {
+        val directory = File(root, product.name)
+        if (!directory.exists()) {
+            historyIndexes.remove(product)
+            return HistoryIndex(emptyMap(), emptyMap())
+        }
+        require(directory.isDirectory && directory.canonicalFile == directory.absoluteFile)
+        val stamp = Triple(directory.lastModified(), userFolder(product).lastModified(), archiveWrites.get())
+        historyIndexes[product]?.takeIf { it.stamp == stamp }?.let { return it }
+        val automatic = requireNotNull(directory.listFiles()).asList()
+        val direct = userFiles(product)
+        val sources = buildSet<File> {
+            for (file in automatic) {
+                val name = file.name.removeSuffix(".started.gz")
+                if (name.removeSuffix(".json.gz").toIntOrNull() != null && name.endsWith(".json.gz")) add(File(directory, name))
+            }
+            for (file in direct) {
+                if (file.name.matches(USER_RECORD_NAME)) add(file)
+                else if (file.name.endsWith(".committed.gz")) {
+                    val name = file.name.removeSuffix(".committed.gz") + ".json.gz"
+                    if (name.matches(USER_RECORD_NAME)) add(File(file.parentFile, name))
+                }
+            }
+        }.groupBy { it.name.substringBefore('.').substringBefore('-').toInt() }
+        val records = (automatic + direct)
+            .filter { it.name.endsWith(".json.gz") || it.name.endsWith(".started.gz") ||
+                it.name.endsWith(".committed.gz") || it.name.endsWith(".evaluation.gz") ||
+                LastSlotStudy.entries.any { study -> it.name.endsWith(study.suffix) || it.name.endsWith(study.proofSuffix) } }
+            .sortedBy { it.path }.groupBy { it.name.substringBefore('.').substringBefore('-').toIntOrNull() }
+            .filterKeys { it != null }.mapKeys { requireNotNull(it.key) }
+        return HistoryIndex(sources, records, stamp).also { historyIndexes[product] = it }
+    }
+
+    suspend fun historyRound(input: LotteryResearchInput, round: Int, index: HistoryIndex, strict: Boolean = false): CandidateRoundResult {
+        val directory = File(root, input.product.name)
+        currentCoroutineContext().ensureActive()
+        var latestPool: CandidatePoolResult? = null
+        var latestCompletion: LocalDateTime? = null
+        val lottoPools = mutableMapOf<String, CandidatePoolResult>()
+        val lottoCompletions = mutableMapOf<String, LocalDateTime>()
+        val notes = linkedSetOf<String>()
+        var middleGapReport: String? = null
+        val lottoBatches = mutableListOf<LottoGapBatchComparison>()
+        val files = index.sources[round].orEmpty()
+        val isLotto = input.product == LotteryProduct.LOTTO_645
+        val lottoDraw = if (isLotto) input.lotto.firstOrNull { it.roundNo == round } else null
+        val bonus = if (input.product == LotteryProduct.PENSION_720)
+            input.pension.firstOrNull { it.roundNo == round }?.bonusNumber != null else true
+        if (files.isEmpty()) notes += "후보 기록 없음"
+        val hash = if (files.isNotEmpty() && (lottoDraw != null || input.pension.any { it.roundNo == round }))
+            LottoDesignRecordJson.hash(input.through(round).generationJson()) else null
+        for (source in files.sortedWith(compareBy<File> { it.parentFile == directory }.thenBy { it.name })) {
+            currentCoroutineContext().ensureActive()
+            val user = source.parentFile != directory
+            val hasDirect = !user && latestPool?.direct == true
+            val id = source.name.removeSuffix(".json.gz")
+            val committed = File(source.parentFile, "$id.committed.gz")
+            try {
+                if (!source.isFile || user && !committed.isFile) { notes += "생성 기록 미완료"; continue }
+                if (hash == null) {
+                    notes += CANDIDATE_DRAW_PENDING
+                    if (!isLotto && user) continue
+                }
+                val evaluation = if (hash == null) null else listOf(EVALUATION_SUFFIX, "-batch-v5.evaluation.gz")
+                    .map { File(source.parentFile, "$id-$hash$it") }.firstOrNull { it.isFile }
+                val assessment = evaluation?.takeIf { isLotto || !user }?.let(::read)?.also {
+                    require(it["targetDataHash"] == hash && LottoDesignRecordJson.integer(it["round"]) == round &&
+                        (!user || it["userRunId"] == id))
+                }
+                if (!user && assessment?.get("preDraw") == true) middleGapReport = listOfNotNull(middleGapDescription(assessment, input.product),
+                    UpperPrizeComparison.description(assessment))
+                    .takeIf { it.isNotEmpty() }?.joinToString("\n")
+                if (hasDirect && !isLotto) continue
+                // 연금 평가 파일의 등위 합계에는 묶음 간 중복을 판별할 6자리 번호가 없다.
+                val evaluated = isLotto && assessment != null
+                val record = if (evaluated) requireNotNull(assessment) else if (user) requireNotNull(readUserRecord(source)) else read(source)
+                if (record["preDraw"] != true) { notes += "추첨 후 기록 제외"; continue }
+                val completion = if (user) {
+                    val proof = if (evaluated) read(committed) else record
+                    require(proof["preDraw"] == true) { "${round}회 사전 생성 완료 기록이 일치하지 않습니다." }
+                    LocalDateTime.parse(LottoDesignRecordJson.string(proof.getValue("completedAt")))
+                } else null
+                if (!evaluated) {
+                    require(record["product"] == input.product.name && LottoDesignRecordJson.integer(record["target"]) == round)
+                    if (!generationInputMatches(record, input, round)) { notes += "생성 입력 정정 · 확인 보류"; continue }
+                }
+                if (isLotto) lottoBatches += lottoGapBatches(record, user, evaluated, lottoDraw)
+                if (!isLotto && (hash == null || hasDirect || completion != null && latestCompletion?.isAfter(completion) == true)) continue
+                if (isLotto && !user && lottoCompletions.keys.containsAll(lottoCandidateStrategyLabels.keys)) continue
+                val found = withContext(Dispatchers.Default) {
+                    candidatePoolResults(record, input, round, evaluated)
+                }
+                if (found.isEmpty()) notes += "해당 후보 규모의 기록 없음"
+                for (pool in found) {
+                    val strategy = pool.lottoStrategy
+                    if (strategy == null) {
+                        if (isLotto && hash == null) {
+                            notes += "후보 생성 방식 확인 불가"
+                            continue
+                        }
+                        if (latestCompletion != null && (completion == null || latestCompletion.isAfter(completion))) continue
+                        latestPool = pool
+                        latestCompletion = completion
+                    } else {
+                        val previous = lottoCompletions[strategy]
+                        if (previous != null && (completion == null || previous.isAfter(completion))) continue
+                        lottoPools[strategy] = pool
+                        if (completion != null) lottoCompletions[strategy] = completion
+                    }
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                android.util.Log.e("LotteryCandidates", "product=${input.product} round=$round run=$id phase=history", error)
+                if (strict) throw IllegalStateException("${round}회 후보 기록을 읽지 못했습니다.", error)
+                notes += CANDIDATE_RECORD_READ_ERROR
+            }
+        }
+        val directStrategies = lottoBatches.filter { it.generatedAt != null }.map { it.strategy }.toSet()
+        val slotStudies = buildMap {
+            for (study in index.slotStudies[round].orEmpty()) try {
+                lastSlotResult(study, input, round, notes)?.let { put(study, it) }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                android.util.Log.e("LotteryCandidates", "product=${input.product} round=$round study=$study phase=last-slot-history", error)
+                if (strict) throw IllegalStateException("${round}회 ${study.title} 기록을 읽지 못했습니다.", error)
+                notes += CANDIDATE_RECORD_READ_ERROR
+            }
+        }
+        return CandidateRoundResult(round, listOfNotNull(latestPool).roundTotals(), notes.toList(), bonus, middleGapReport,
+            lottoBatches.filter { it.generatedAt != null || it.strategy !in directStrategies }
+                .sortedWith(compareBy<LottoGapBatchComparison> { it.strategy }.thenBy { it.generatedAt }),
+            pensionRankedWinners = latestPool?.takeUnless { isLotto }?.pensionSets?.filter { it.ranked }
+                ?.flatMap { hit -> hit.grades.map { grade -> grade to hit.number } }
+                ?.groupBy({ it.first }, { it.second }), slotStudies = slotStudies,
+            lottoPools = lottoPools.mapValues { (_, pool) -> if (lottoDraw == null) null else listOf(pool).roundTotals() },
+            lottoRangeStudies = lottoPools.mapNotNull { (strategy, pool) -> pool.rangeStudy?.let { strategy to it } }.toMap(),
+            lottoFrequencyPools = lottoPools.mapNotNull { (strategy, pool) -> pool.frequencyPool?.let { strategy to it } }.toMap())
+    }
+
+    fun summary(product: LotteryProduct, input: LotteryResearchInput? = null): String? {
         val directory = File(root, product.name)
         if (!directory.exists()) return null
         val automatic = requireNotNull(directory.listFiles()).filter { it.name.endsWith(".evaluation.gz") }.maxByOrNull { it.lastModified() }
@@ -34,8 +207,52 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             folder.listFiles()?.filter { it.name.endsWith(".evaluation.gz") }?.maxByOrNull { it.lastModified() }
                 ?.let { summarize(read(it), product, "직접 생성 후보") }
         }
-        return listOfNotNull(automatic?.let { summarize(read(it), product, "자동 비교 후보") }, userSummary)
+        val batches = input?.takeIf { product == LotteryProduct.LOTTO_645 && it.product == product }?.let { batchSummary(directory, it) }
+        return listOfNotNull(batches, automatic?.let { summarize(read(it), product, "자동 비교 후보") }, userSummary)
             .takeIf { it.isNotEmpty() }?.joinToString("\n\n")
+    }
+
+    private fun batchSummary(directory: File, input: LotteryResearchInput): String? {
+        val studies = mapOf(DrawStudy.LOTTO_FOUR to "fourWayResult", DrawStudy.LOTTO_RANK_BANDS to "upperPrizeResult")
+        val files = requireNotNull(directory.listFiles())
+        val registered = studies.keys.associateWith { study -> files.mapNotNull {
+            if (it.name.endsWith(study.proofSuffix)) it.name.removeSuffix(study.proofSuffix).toIntOrNull() else null
+        }.toSortedSet() }
+        val drawn = input.rounds().toSet()
+        val studyHits = studies.keys.associateWith { mutableListOf<Map<String, Any?>>() }
+        for (round in registered.values.flatten().toSortedSet().filter { it in drawn }) {
+            val dataHash = LottoDesignRecordJson.hash(input.through(round).generationJson())
+            val file = File(directory, "$round-$dataHash$EVALUATION_SUFFIX")
+            if (!file.exists()) continue
+            val result = read(file)
+            for ((study, key) in studies) {
+                if (round !in registered.getValue(study)) continue
+                val comparison = result[key]?.let(LottoDesignRecordJson::objectValue) ?: continue
+                require(result["preDraw"] == true && result["targetDataHash"] == dataHash &&
+                    LottoDesignRecordJson.integer(result["round"]) == round && comparison["policy"] == study.policy &&
+                    comparison["registrationHash"] == read(File(directory, "$round${study.proofSuffix}"))["registrationHash"])
+                studyHits.getValue(study).add(LottoDesignRecordJson.objectValue(comparison.getValue("hits")))
+            }
+        }
+        return registered.filterValues { it.isNotEmpty() }.map { (study, rounds) ->
+            val hits = studyHits.getValue(study)
+            fun count(key: String) = hits.count { it.getValue(key) as Boolean }
+            val waiting = rounds.filter { it !in drawn }
+            val held = rounds.size - hits.size - waiting.size
+            buildString {
+                if (study.upperPrize) {
+                    val target = "최종 5게임 4등 이상"
+                    append("${study.label} · $target 적중 회차 / 비교 ${hits.size}회")
+                    if (hits.isNotEmpty()) append("\n" + UpperPrizeComparison.arms.entries.joinToString(" · ") { (key, label) -> "$label ${count(key)}회" })
+                } else {
+                    append("분산형 최종 5게임 · 5등 이상 적중 / 비교 ${hits.size}회")
+                    val arms = MiddleFrequencyGapComparison.comparisonArms
+                    if (hits.isNotEmpty()) append("\n" + arms.entries.joinToString(" · ") { (key, label) -> "$label ${count(key)}회" })
+                }
+                if (waiting.isNotEmpty()) append("\n${waiting.joinToString()}회 추첨 결과 대기")
+                if (held > 0) append("\n결과 확인·입력 정정으로 비교 대기 ${held}회")
+            }
+        }.takeIf { it.isNotEmpty() }?.joinToString("\n\n")
     }
 
     private fun summarize(result: Map<String, Any?>, product: LotteryProduct, label: String): String {
@@ -48,8 +265,11 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             counts.drop(if (product == LotteryProduct.LOTTO_645) 3 else 2).sum()
         }
         val diagnostics = stages.mapNotNull { it["diagnostics"]?.let(LottoDesignRecordJson::objectValue) }
-        val uniform = stages.singleOrNull()?.get("prizes")?.let(LottoDesignRecordJson::objectValue)
-            ?.get("rankingBasis") == PENSION_UNIFORM_SHUFFLE
+        val rankingBasis = stages.singleOrNull()?.get("prizes")?.let(LottoDesignRecordJson::objectValue)?.get("rankingBasis")
+        val compressionLabel = when (rankingBasis) {
+            PENSION_UNIFORM_SHUFFLE -> "균등 압축"
+            else -> "순위"
+        }
         val lost = diagnostics.sumOf { LottoDesignRecordJson.integer(it.getValue("rankingLostHits")) }
         val examples = diagnostics.flatMap { LottoDesignRecordJson.list(it.getValue("examples")) }
             .take(3).joinToString("\n") { raw ->
@@ -57,7 +277,10 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 val columns = diagnostics.firstNotNullOfOrNull { it["scoreColumns"] }?.let(LottoDesignRecordJson::list).orEmpty()
                 val scores = LottoDesignRecordJson.list(row.getValue("scores"))
                 val details = columns.zip(scores).joinToString { (name, score) -> "$name=$score" }
-                val position = if (uniform) "추첨 순번 ${row["rank"]}" else "${row["rank"]}위"
+                val position = when (rankingBasis) {
+                    PENSION_UNIFORM_SHUFFLE -> "추첨 순번 ${row["rank"]}"
+                    else -> "${row["rank"]}위"
+                }
                 val cutoff = row["cutoffScore"]?.let { " · 경계 $it" }.orEmpty()
                 "${row["number"]} · $position · ${row["reason"]} · $details$cutoff"
             }
@@ -71,14 +294,55 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             "\n" + String.format(java.util.Locale.KOREA, "%s 묶음 당첨 확률 · 기존 %.3f%% → 변경 %.3f%% (%+.3f%%p)",
                 basis, before * 100 / total, after * 100 / total, (after - before) * 100 / total)
         }.orEmpty()
-        val userDetails = if (result["observationSource"] == "user") "\n${result["source"]} · ${result["generatedAt"]} · 생성 번호 " +
-            stages.flatMap { LottoDesignRecordJson.list(it.getValue("selectedNumbers")) }.joinToString(" / ") else ""
-        return "${result["round"]}회 $label · $eligibility · 기준 이상 일치: 전체 ${hits("generated")} → 압축 ${hits("ranked")} → 최종 ${hits("selected")}개$userDetails$coverageText" +
-            if (diagnostics.isEmpty()) "\n과거 기록에는 항목별 탈락 점수가 없습니다." else "\n${if (uniform) "균등 압축" else "순위"} 탈락 ${lost}개\n$examples"
+        val portfolio = stages.singleOrNull()?.takeIf { it["portfolioPolicy"] == LottoBatchCoverage.PORTFOLIO_POLICY }
+        val userDetails = if (portfolio != null) "\n${result["source"]} · 회차별 사전 선택 20게임" else
+            if (result["observationSource"] == "user") "\n${result["source"]} · ${result["generatedAt"]} · 생성 번호 " +
+                stages.flatMap { LottoDesignRecordJson.list(it.getValue("selectedNumbers")) }.joinToString(" / ") else ""
+        val middleGapText = if (product == LotteryProduct.LOTTO_645)
+            listOfNotNull(middleGapDescription(result, product), UpperPrizeComparison.description(result))
+                .joinToString("") { "\n$it" } else ""
+        val four = portfolio?.get("firstFour")?.let(LottoDesignRecordJson::objectValue)?.let { study ->
+            fun arm(key: String): String {
+                val value = LottoDesignRecordJson.objectValue(study.getValue(key))
+                val wins = LottoDesignRecordJson.decimal(value.getValue("wins"))
+                val percent = 100 * wins / LottoDesignRecordJson.decimal(study.getValue("total"))
+                return String.format(java.util.Locale.KOREA, "%.2f%%", percent) +
+                    if (value["batchHit"] == true) " 적중" else " 미적중"
+            }
+            "\n사전 4게임 · 5등 이상 확률과 결과 · 추천 ${arm("recommended")} / 균등 무작위 ${arm("control")}"
+        }.orEmpty()
+        val stagesText = if (portfolio?.get("strategy") == "DIVERSIFIED")
+            "전체 ${hits("generated")}개 중 겹침 선택 ${hits("selected")}개 · 점수 상위 260개에는 ${hits("ranked")}개"
+            else "전체 ${hits("generated")} → 압축 ${hits("ranked")} → 최종 ${hits("selected")}개"
+        return "${result["round"]}회 $label · $eligibility · 기준 이상 일치 $stagesText$userDetails$four$coverageText$middleGapText" +
+            if (diagnostics.isEmpty()) "\n과거 기록에는 항목별 탈락 점수가 없습니다."
+            else "\n$compressionLabel 탈락 ${lost}개\n$examples"
+    }
+
+    private fun middleGapDescription(result: Map<String, Any?>, product: LotteryProduct): String? {
+        val study = result["middleGapResult"]?.let(LottoDesignRecordJson::objectValue) ?: return null
+        if (study["error"] != null) return "중간 빈도 가점 비교 보류 · ${study["error"]}"
+        val pairs = LottoDesignRecordJson.list(study.getValue("pairs")).map(LottoDesignRecordJson::objectValue)
+        fun counts(rows: List<Map<String, Any?>>) = listOf("before", "after").joinToString(" → ") { key ->
+            val total = rows.sumOf { LottoDesignRecordJson.integer(it.getValue(key)) }
+            if (rows.size == 1) "${total}개" else String.format(java.util.Locale.KOREA, "%.2f개", total.toDouble() / rows.size)
+        }
+        val details = if (product == LotteryProduct.PENSION_720) "50개 중 일반 6등 이상 · 4유형 평균 ${counts(pairs)}"
+            else "260개 중 5등 이상 · " + pairs.joinToString(" · ") { row ->
+                (if (row["group"] == "BALANCED") "균형형 " else "분산형 ") + counts(listOf(row))
+            }
+        val fourWay = result["fourWayResult"]?.let { raw ->
+            val hits = LottoDesignRecordJson.objectValue(LottoDesignRecordJson.objectValue(raw).getValue("hits"))
+            MiddleFrequencyGapComparison.comparisonArms.map { (key, label) ->
+                "$label ${if (hits.getValue(key) == true) "적중" else "미적중"}"
+            }.joinToString(" · ", prefix = "\n분산형 최종 5게임 · ")
+        }.orEmpty()
+        return "자동 비교 후보 · 기존 → 가점\n$details$fourWay"
     }
 
     suspend fun recordUserGeneration(input: LotteryResearchInput, generationInputHash: String, configJson: String,
-        source: String, seed: Long, startedAt: LocalDateTime, stages: List<Map<String, Any?>>, resultAlreadyKnown: Boolean): String =
+        source: String, seed: Long, startedAt: LocalDateTime, stages: List<Map<String, Any?>>, resultAlreadyKnown: Boolean,
+        portfolio: Map<String, Any?>? = null): String =
         withContext(Dispatchers.IO) {
             val coroutine = currentCoroutineContext()
             synchronized(userRecordsGate) {
@@ -87,7 +351,11 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 val recordedAt = now()
                 val pensionPool = input.product == LotteryProduct.PENSION_720 &&
                     org.json.JSONObject(configJson).optString("roundPool") == PENSION_ROUND_POOL
-                val id = if (pensionPool) pensionPoolId(target, source, generationInputHash) else "$target-${UUID.randomUUID()}"
+                val id = when {
+                    portfolio != null -> portfolioId(target, source, generationInputHash)
+                    pensionPool -> pensionPoolId(target, source, generationInputHash)
+                    else -> "$target-${UUID.randomUUID()}"
+                }
                 if (pensionPool) {
                     val stage = stages.single()
                     val uniform = stage["rankingBasis"] == PENSION_UNIFORM_SHUFFLE
@@ -107,21 +375,117 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                     }
                 }
                 val deadline = lotteryEvaluationDeadline(input.product, target)
+                val paired = input.product == LotteryProduct.LOTTO_645 &&
+                    org.json.JSONObject(configJson).optString("gapBatchPolicy") == MiddleFrequencyGapComparison.LOTTO_BATCH_POLICY
+                val preDraw = !resultAlreadyKnown && !recordedAt.isBefore(startedAt) &&
+                    startedAt.isBefore(deadline) && recordedAt.isBefore(deadline)
+                if (portfolio != null) {
+                    val stage = stages.single()
+                    val pool = LottoDesignRecordJson.list(stage.getValue("pool"))
+                    val games = LottoRoundPortfolio.numbers(portfolio)
+                    require(input.product == LotteryProduct.LOTTO_645 && portfolio["inputHash"] == generationInputHash &&
+                        portfolio["config"] == configJson && portfolio["source"] == source && portfolio["seed"] == seed.toString() &&
+                        stage["portfolioPolicy"] == LottoBatchCoverage.PORTFOLIO_POLICY && pool.size == LottoGenerationMode.PRECISE.candidatePoolSize &&
+                        games.size == LottoBatchCoverage.PORTFOLIO_SIZE && games.map { it.joinToString(",") } ==
+                        LottoDesignRecordJson.list(stage.getValue("selected")).map { pool[LottoDesignRecordJson.integer(it)] }) {
+                        "${target}회 $source 추천 순서가 원본 후보 기록과 다릅니다."
+                    }
+                    val config = org.json.JSONObject(configJson)
+                    if (source == LottoLaboratoryPool.SOURCE_LABEL) {
+                        val generation = LottoDesignRecordJson.objectValue(stage.getValue("rawPoolGeneration"))
+                        val sampling = config.getJSONObject("candidateSampling")
+                        val compression = LottoDesignRecordJson.objectValue(stage.getValue("laboratoryCompression"))
+                        fun indices(key: String) = LottoDesignRecordJson.list(compression.getValue(key)).map(LottoDesignRecordJson::integer)
+                        val first = indices("initial")
+                        val middle = indices("middle")
+                        val final = indices("final")
+                        val reserved = LottoDesignRecordJson.list(stage.getValue("reservedIndices")).map(LottoDesignRecordJson::integer).toSet()
+                        require(stage["strategy"] == "DIVERSIFIED" && sampling.getString("method") == LottoLaboratoryPool.POLICY &&
+                            sampling.getInt("case") == LottoLaboratoryPool.RAW_CASE && generation["policy"] == LottoLaboratoryPool.POLICY &&
+                            LottoDesignRecordJson.integer(generation.getValue("case")) == LottoLaboratoryPool.RAW_CASE &&
+                            generation["seed"] == seed.toString() && pool.toSet().size == pool.size &&
+                            LottoDesignRecordJson.integer(generation.getValue("retainedSize")) == LottoLaboratoryPool.RETAINED_SIZE &&
+                            LottoDesignRecordJson.integer(generation.getValue("donorSize")) == pool.size - LottoLaboratoryPool.RETAINED_SIZE &&
+                            sampling.getInt("compressionCase") == LottoLaboratoryPool.COMPRESSION_CASE &&
+                            LottoDesignRecordJson.integer(compression.getValue("case")) == LottoLaboratoryPool.COMPRESSION_CASE &&
+                            first.size == LottoLaboratoryPool.INITIAL_SIZE && first.toSet().size == first.size &&
+                            first.all { it in pool.indices && it !in reserved } &&
+                            middle.size == LottoLaboratoryPool.MIDDLE_SIZE && middle.toSet().size == middle.size && first.containsAll(middle) &&
+                            final.size == LottoLaboratoryPool.FINAL_SIZE && final.toSet().size == final.size && middle.containsAll(final) &&
+                            final == LottoDesignRecordJson.list(stage.getValue("selected")).take(final.size).map(LottoDesignRecordJson::integer)) {
+                            "${target}회 실험실 759번 원본 또는 1329번 압축 기록이 일치하지 않습니다."
+                        }
+                    }
+                    if (config.has("selectionRangeStudy")) {
+                        val study = LottoSelectionRangeStudy.from(stage.getValue("selectionRangeStudy"))
+                        fun indices(key: String) = LottoDesignRecordJson.list(stage.getValue(key)).map(LottoDesignRecordJson::integer)
+                        val ranked = indices("ranked").toSet()
+                        val reserved = indices("reservedIndices").toSet()
+                        val actual = if (stage["strategy"] == "BALANCED") study.top260 else study.fullPool
+                        require(config.getString("selectionRangeStudy") == LottoSelectionRangeStudy.POLICY &&
+                            study.matches == null && actual == indices("selected") && study.top260.all(ranked::contains) &&
+                            study.eligibleTop == ranked.count { it !in reserved } && (study.top260 + study.fullPool).none(reserved::contains)) {
+                            "${target}회 $source 선택 범위 비교가 추천 원본과 일치하지 않습니다."
+                        }
+                    }
+                    if (config.has("frequencyPoolStudy")) {
+                        val raw = LottoDesignRecordJson.objectValue(stage.getValue("frequencyPoolStudy"))
+                        val policy = config.getString("frequencyPoolStudy")
+                        require((policy == LottoFrequencyPoolStudy.POLICY || LottoFrequencyPoolStudy.comparesWithUniform(policy)) &&
+                            raw["policy"] == policy && raw["seed"] == seed.toString()) { "${target}회 $source 원본이 생성 설정과 일치하지 않습니다." }
+                        if (policy == LottoHedgePool.POLICY) {
+                            val generation = LottoDesignRecordJson.objectValue(raw.getValue("rawPoolGeneration"))
+                            require(generation["policy"] == policy && generation["seed"] == seed.toString() &&
+                                config.getJSONObject("candidateSampling").getString("method") == policy &&
+                                LottoDesignRecordJson.integer(generation.getValue("retainedSize")) == 4_800 &&
+                                pool.toSet().size == pool.size) { "${target}회 $source 핵심 번호 원본 생성 기록이 일치하지 않습니다." }
+                        }
+                        if (LottoFrequencyPoolStudy.comparesWithUniform(policy)) {
+                            val uniform = LottoDesignRecordJson.list(raw.getValue("masks")).map(LottoDesignRecordJson::longInteger).toSet()
+                            val first = LottoDesignRecordJson.list(raw.getValue("uniformFirstFive")).map(LottoDesignRecordJson::longInteger)
+                            val recommended = if (policy == LottoHedgePool.POLICY) "recommendedFirstFive" else "frequencyFirstFive"
+                            val actual = LottoDesignRecordJson.list(raw.getValue(recommended)).map(LottoDesignRecordJson::longInteger)
+                            require((policy != LottoFrequencyPoolStudy.DIVERSIFIED_TRIAL || source == "분산형") &&
+                                lottoCandidateStrategyLabels[stage["strategy"] as? String] == source && uniform.size == pool.size &&
+                                first.toSet().size == LottoRoundPortfolio.GAMES_PER_SET && first.size == LottoRoundPortfolio.GAMES_PER_SET &&
+                                first.all(uniform::contains) && actual == games.take(LottoRoundPortfolio.GAMES_PER_SET).map(LottoBatchCoverage::mask)) {
+                                "${target}회 $source 실제 추천과 원본 비교의 첫 세트가 일치하지 않습니다."
+                            }
+                        }
+                    }
+                }
+                if (paired) {
+                    require(preDraw) { "${target}회 추첨 전 등록 시간이 지나 가점 추천을 확정할 수 없습니다." }
+                    val stage = stages.single()
+                    val pool = LottoDesignRecordJson.list(stage.getValue("pool"))
+                    val batches = listOf(stage.getValue("gapBatch")) + stage["otherGapBatches"]?.let(LottoDesignRecordJson::list).orEmpty()
+                    fun games(key: String) = batches.flatMap {
+                        val batch = LottoDesignRecordJson.objectValue(it)
+                        LottoDesignRecordJson.list(LottoDesignRecordJson.objectValue(batch.getValue(key)).getValue("games"))
+                    }
+                    require(pool.size == 12_000 && games("before").all(pool::contains) &&
+                        games("after") == LottoDesignRecordJson.list(stage.getValue("selected")).map { pool[LottoDesignRecordJson.integer(it)] }) {
+                        "${target}회 가점 비교 묶음과 실제 추천의 후보 풀이 일치하지 않습니다."
+                    }
+                }
                 val body = mapOf("implementation" to IMPLEMENTATION, "userFormatVersion" to 1,
                     "product" to input.product.name, "target" to target, "userRunId" to id,
                     "source" to source, "seed" to seed.toString(), "startedAt" to startedAt.toString(),
                     "createdAt" to recordedAt.toString(), "generationInputHash" to generationInputHash,
-                    "preDraw" to (!resultAlreadyKnown && !recordedAt.isBefore(startedAt) && startedAt.isBefore(deadline) && recordedAt.isBefore(deadline)),
+                    "preDraw" to preDraw,
                     "input" to input.generationJson(), "inputHash" to LottoDesignRecordJson.hash(input.generationJson()),
                     "settings" to configJson, "historyPresenceGuaranteed" to false,
-                    "models" to mapOf("user" to mapOf("seed" to seed.toString(), "stages" to stages)))
+                    "models" to mapOf("user" to mapOf("seed" to seed.toString(), "stages" to stages))) +
+                    (portfolio?.let { mapOf("portfolio" to it) } ?: emptyMap())
                 coroutine.ensureActive()
                 write(File(userFolder(input.product), "$id.json.gz"), body)
                 coroutine.ensureActive()
                 val completedAt = now()
+                val committedPreDraw = preDraw && !completedAt.isBefore(recordedAt) && completedAt.isBefore(deadline)
                 write(File(userFolder(input.product), "$id.committed.gz"), mapOf("candidateHash" to LottoDesignRecordJson.hash(body),
                     "completedAt" to completedAt.toString(),
-                    "preDraw" to (body["preDraw"] == true && !completedAt.isBefore(recordedAt) && completedAt.isBefore(deadline))))
+                    "preDraw" to committedPreDraw) + (portfolio?.let { mapOf("portfolio" to it) } ?: emptyMap()))
+                require(!paired || committedPreDraw) { "${target}회 추첨 전에 기록을 마치지 못해 가점 추천을 확정하지 않았습니다." }
                 id
             }
         }
@@ -168,6 +532,129 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
     private fun pensionPoolId(round: Int, source: String, inputHash: String): String {
         val key = "$PENSION_ROUND_POOL|$round|$source|$inputHash"
         return "$round-${UUID.nameUUIDFromBytes(key.toByteArray(Charsets.UTF_8))}"
+    }
+
+    private data class LastSlotPool(val id: String, val hash: String, val body: Map<String, Any?>) {
+        val source = LottoDesignRecordJson.string(body.getValue("source"))
+        fun stage(): Map<String, Any?> = with(LottoDesignRecordJson) {
+            val user = objectValue(objectValue(body.getValue("models")).getValue("user"))
+            objectValue(list(user.getValue("stages")).single())
+        }
+    }
+
+    private fun lastSlotPool(product: LotteryProduct, round: Int, id: String): LastSlotPool? {
+        val folder = userFolder(product)
+        val proofFile = File(folder, "$id.committed.gz")
+        if (!proofFile.isFile) return null
+        val proof = read(proofFile)
+        if (proof["preDraw"] != true) return null
+        val body = read(File(folder, "$id.json.gz"))
+        val hash = LottoDesignRecordJson.string(proof.getValue("candidateHash"))
+        require(body["product"] == product.name && body["userRunId"] == id && body["preDraw"] == true &&
+            LottoDesignRecordJson.integer(body["target"]) == round && LottoDesignRecordJson.hash(body) == hash &&
+            LocalDateTime.parse(proof["completedAt"] as String).isBefore(lotteryEvaluationDeadline(product, round)))
+        return LastSlotPool(id, hash, body)
+    }
+
+    private fun lastSlotPlan(base: LastSlotPool, other: LastSlotPool?, prefix: List<String>, choices: List<String>,
+        receipt: Map<String, Any?>): Map<String, Any?> {
+        if (other != null) require(base.source != other.source && base.body.getValue("inputHash") == other.body.getValue("inputHash") &&
+            base.body.getValue("generationInputHash") == other.body.getValue("generationInputHash"))
+        val input = LottoDesignRecordJson.objectValue(base.body.getValue("input"))
+        val firstRound = LottoDesignRecordJson.list(input.getValue("draws")).minOf {
+            LottoDesignRecordJson.integer(LottoDesignRecordJson.objectValue(it).getValue("roundNo"))
+        }
+        val comparison = LastSlotComparison(base.source, other?.source ?: base.source, choices, null)
+        require(prefix.size == if (base.body["product"] == LotteryProduct.LOTTO_645.name) 4 else 3)
+        require(prefix.distinct().size == prefix.size && choices.none(prefix::contains))
+        return comparison.json() + mapOf("fixed" to prefix, "inputHash" to base.body.getValue("inputHash"),
+            "firstRound" to firstRound, "sources" to listOfNotNull(base, other).map { mapOf("id" to it.id, "hash" to it.hash,
+                "seed" to it.body.getValue("seed"), "settingsHash" to LottoDesignRecordJson.hash(it.body.getValue("settings"))) },
+            "receipt" to receipt)
+    }
+
+    private fun nextShortlistPlan(base: LastSlotPool, prefix: List<String>, existing: String, receipt: Map<String, Any?>,
+        eligible: (String) -> Boolean): Map<String, Any?>? = with(LottoDesignRecordJson) {
+        val stage = base.stage()
+        val numbers = list(stage.getValue("pool")).map(::string)
+        val order = list(stage.getValue("order")).map(::integer)
+        val ranked = list(stage.getValue("ranked")).map(::integer).toSet()
+        val lotto = base.body["product"] == LotteryProduct.LOTTO_645.name
+        require(numbers.size == (if (lotto) 12_000 else 250) && ranked.size == (if (lotto) 260 else 50) &&
+            order.size == numbers.size && order.toSet() == numbers.indices.toSet() && ranked.all { it in numbers.indices })
+        val first = order.filter(ranked::contains)
+        val next = order.asSequence().filterNot(ranked::contains).take(first.size).toList()
+        val reserved = stage["reservedIndices"]?.let { list(it).map(::integer).toSet() }.orEmpty()
+        fun pick(indices: List<Int>) = indices.asSequence().filterNot(reserved::contains).map(numbers::get)
+            .firstOrNull { it != existing && it !in prefix && eligible(it) }
+        val same = pick(first) ?: return@with null
+        val different = pick(next) ?: return@with null
+        lastSlotPlan(base, null, prefix, listOf(existing, same, different), receipt) +
+            ("shortlists" to listOf(first, next))
+    }
+
+    private suspend fun registerLastSlot(study: LastSlotStudy, product: LotteryProduct, round: Int, inputIsCurrent: suspend () -> Boolean,
+        proposal: suspend () -> Map<String, Any?>?) {
+        val folder = userFolder(product)
+        val file = File(folder, "$round${study.suffix}")
+        val proof = File(folder, "$round${study.proofSuffix}")
+        val deadline = lotteryEvaluationDeadline(product, round)
+        if (file.exists() || proof.exists() || !now().isBefore(deadline)) return
+        try {
+            val plan = proposal() ?: return
+            val record = plan + mapOf("policy" to study.policy, "product" to product.name,
+                "round" to round, "build" to upperPrizeBuild)
+            require(inputIsCurrent() && now().isBefore(deadline)) { "생성 입력 변경 또는 추첨 마감" }
+            write(file, record)
+            val hash = LottoDesignRecordJson.hash(record)
+            require(inputIsCurrent()) { "사전 등록 중 입력 변경" }
+            val completedAt = now()
+            require(completedAt.isBefore(deadline)) { "사전 등록 중 추첨 마감" }
+            write(proof, mapOf("round" to round, "registrationHash" to hash, "completedAt" to completedAt.toString()))
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (error: Exception) {
+            // 관찰 기록의 실패로 이미 발급한 운영 추천을 취소하지 않는다.
+            android.util.Log.e("LotteryCandidates", "product=$product round=$round study=$study phase=last-slot-registration", error)
+        }
+    }
+
+    private fun lastSlotResult(kind: LastSlotStudy, input: LotteryResearchInput, round: Int, notes: MutableSet<String>): LastSlotComparison? {
+        val folder = userFolder(input.product)
+        val proofFile = File(folder, "$round${kind.proofSuffix}")
+        if (!proofFile.isFile) {
+            notes += "${kind.title} 사전 등록 미완료"
+            return null
+        }
+        val proof = read(proofFile)
+        val study = read(File(folder, "$round${kind.suffix}"))
+        require(study["policy"] == kind.policy && study["product"] == input.product.name &&
+            LottoDesignRecordJson.integer(study["round"]) == round && LottoDesignRecordJson.integer(proof["round"]) == round &&
+            proof["registrationHash"] == LottoDesignRecordJson.hash(study) &&
+            LocalDateTime.parse(proof["completedAt"] as String).isBefore(lotteryEvaluationDeadline(input.product, round)))
+        val first = LottoDesignRecordJson.integer(study.getValue("firstRound"))
+        val before = input.through(round - 1)
+        val matchingInput = before.copy(lotto = before.lotto.filter { it.roundNo >= first }, pension = before.pension.filter { it.roundNo >= first })
+        if (LottoDesignRecordJson.hash(matchingInput.generationJson()) != study["inputHash"]) {
+            notes += "${kind.title} · 생성 입력 정정으로 평가 보류"
+            return null
+        }
+        val comparison = LastSlotComparison.from(study)
+        val lotto = input.product == LotteryProduct.LOTTO_645
+        val main = input.lotto.firstOrNull { it.roundNo == round }?.numbers()?.toSet()
+        val pension = input.pension.firstOrNull { it.roundNo == round }?.winningNumber
+        if (if (lotto) main == null else pension == null) return comparison
+        fun matches(number: String) = if (main != null) number.split(',').map(String::toInt).count(main::contains)
+            else pensionLotteryMatchingSuffixLength(number, pension)
+        val shortlistHits = if (kind == LastSlotStudy.NEXT_SHORTLIST) with(LottoDesignRecordJson) {
+            val source = objectValue(list(study.getValue("sources")).single())
+            val base = requireNotNull(lastSlotPool(input.product, round, string(source.getValue("id"))))
+            require(base.hash == source["hash"])
+            val pool = list(base.stage().getValue("pool")).map(::string)
+            list(study.getValue("shortlists")).map { indices ->
+                list(indices).count { matches(pool[integer(it)]) >= (if (lotto) 4 else 3) }
+            }
+        } else null
+        return comparison.copy(matches = comparison.choices.map(::matches), shortlistHits = shortlistHits)
     }
 
     suspend fun nextPensionNumber(snapshot: PensionLotteryGenerationSnapshot, type: PensionLotteryGenerationType,
@@ -221,6 +708,189 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
         }
     }
 
+    private fun portfolioId(round: Int, source: String, inputHash: String): String {
+        val key = "${LottoBatchCoverage.PORTFOLIO_POLICY}|$round|$source|$inputHash"
+        return "$round-${UUID.nameUUIDFromBytes(key.toByteArray(Charsets.UTF_8))}"
+    }
+
+    private fun portfolioFile(id: String, extension: String) = File(userFolder(LotteryProduct.LOTTO_645), "$id.$extension.gz")
+
+    private fun extensions(id: String): List<File> {
+        val folder = File(userFolder(LotteryProduct.LOTTO_645), id)
+        if (!folder.exists()) return emptyList()
+        return requireNotNull(folder.listFiles()).filter { it.name.endsWith(".block.gz") }.sortedBy {
+            it.name.substringBefore('.').toInt()
+        }
+    }
+
+    private fun reservedMasks(id: String): Set<Long> {
+        val first = listOf(portfolioFile(id, "committed"), portfolioFile(id, "json")).firstOrNull(File::exists)
+            ?: return emptySet()
+        return (listOf(first) + extensions(id)).flatMap { file ->
+            LottoRoundPortfolio.numbers(LottoDesignRecordJson.objectValue(read(file).getValue("portfolio"))).map(LottoBatchCoverage::mask)
+        }.toSet()
+    }
+
+    suspend fun accessLottoPortfolio(snapshot: LottoGenerationSnapshot, source: String, otherSources: Set<String>,
+        comparisonSource: String?, issuePage: Boolean,
+        inputIsCurrent: suspend () -> Boolean, savedMasks: suspend () -> Set<Long>,
+        create: suspend (Set<Long>) -> Unit): LottoPortfolioPage? = withContext(Dispatchers.IO) {
+        LotteryAutoImprovement.withRecordLock {
+            val round = snapshot.targetRoundNo
+            val id = portfolioId(round, source, snapshot.inputDataHash)
+            val otherIds = otherSources.map { portfolioId(round, it, snapshot.inputDataHash) }
+            suspend fun reservedForOtherSources() = otherIds.flatMap(::reservedMasks).toSet() + savedMasks()
+            val bodyFile = portfolioFile(id, "json")
+            val proofFile = portfolioFile(id, "committed")
+            if (!bodyFile.exists() && !proofFile.exists()) {
+                create(reservedForOtherSources())
+            }
+            require(bodyFile.isFile) { "${round}회 $source 후보 원본이 누락되었습니다." }
+            require(inputIsCurrent()) { "대상 회차 또는 당첨 이력이 바뀌었습니다. 다시 눌러 주세요." }
+            if (!proofFile.exists()) {
+                // 원본 저장 직후 프로세스가 중단된 경우 같은 20게임으로만 등록을 마친다.
+                val body = read(bodyFile)
+                val completed = now()
+                require(body["generationInputHash"] == snapshot.inputDataHash && body["source"] == source && body["userRunId"] == id)
+                val preDraw = body["preDraw"] == true && completed.isBefore(lotteryEvaluationDeadline(LotteryProduct.LOTTO_645, round)) &&
+                    !completed.isBefore(LocalDateTime.parse(LottoDesignRecordJson.string(body["createdAt"])))
+                write(proofFile, mapOf("candidateHash" to LottoDesignRecordJson.hash(body), "completedAt" to completed.toString(),
+                    "preDraw" to preDraw, "portfolio" to body.getValue("portfolio")))
+            }
+            val proof = read(proofFile)
+            val plan = LottoDesignRecordJson.objectValue(proof.getValue("portfolio"))
+            val frozen = LottoRoundPortfolio.snapshot(plan, snapshot, source)
+            require(proof["preDraw"] == true || frozen.middleGapNumbers == null) { "${round}회 추첨 전에 확정된 추천 묶음이 없습니다." }
+            if (!issuePage) {
+                val config = org.json.JSONObject(frozen.configJson)
+                val expectedPolicy = if (source == LottoLaboratoryPool.SOURCE_LABEL) {
+                    config.optJSONObject("candidateSampling")?.optString("method") == LottoLaboratoryPool.POLICY
+                } else config.optString("frequencyPoolStudy") == LottoHedgePool.POLICY
+                require(proof["preDraw"] == true && expectedPolicy) {
+                    "${round}회 $source 원본이 새 생성 방식으로 추첨 전에 확정되지 않았습니다."
+                }
+                return@withRecordLock null
+            }
+            val folder = File(requireNotNull(bodyFile.parentFile), id)
+            val hash = proof.getValue("candidateHash")
+            val last = if (!folder.exists()) null else requireNotNull(folder.listFiles())
+                .filter { it.name.endsWith(".shown.gz") }.maxByOrNull { it.name.substringBefore('.').toInt() }
+            val shown = last?.let {
+                val receipt = read(it)
+                require(receipt["candidateHash"] == hash)
+                LottoDesignRecordJson.integer(receipt.getValue("through")).also { n -> require(n == it.name.substringBefore('.').toInt()) }
+            } ?: 0
+            suspend fun blockAt(blockIndex: Int): Map<String, Any?> {
+                if (blockIndex == 0) return plan
+                val blockFile = File(folder, "$blockIndex.block.gz")
+                if (blockFile.exists()) {
+                    val block = read(blockFile)
+                    require(block["candidateHash"] == hash)
+                    return LottoDesignRecordJson.objectValue(block.getValue("portfolio"))
+                }
+                val body = read(bodyFile)
+                require(LottoDesignRecordJson.hash(body) == hash)
+                val models = LottoDesignRecordJson.objectValue(body.getValue("models"))
+                val model = LottoDesignRecordJson.objectValue(models.getValue("user"))
+                val stage = LottoDesignRecordJson.objectValue(LottoDesignRecordJson.list(model.getValue("stages")).single())
+                val prior = reservedMasks(id)
+                val reserved = reservedForOtherSources()
+                val tickets = withContext(Dispatchers.Default) {
+                    LottoNumberGenerator.extendRoundPortfolio(stage, frozen, LottoDesignRecordJson.string(plan["seed"]).toLong(), prior, reserved)
+                }
+                val extended = LottoRoundPortfolio.freeze(frozen, source, tickets)
+                require(inputIsCurrent()) { "후보를 고르는 동안 추첨 입력이 변경되었습니다." }
+                write(blockFile, mapOf("candidateHash" to hash, "portfolio" to extended, "createdAt" to now().toString()))
+                return extended
+            }
+            val size = LottoBatchCoverage.PORTFOLIO_SIZE
+            val tickets = mutableListOf<LottoGeneratedTicket>()
+            while (tickets.size < LottoRoundPortfolio.GAMES_PER_SET) {
+                val cursor = shown + tickets.size
+                val offset = cursor % size
+                val count = minOf(LottoRoundPortfolio.GAMES_PER_SET - tickets.size, size - offset)
+                tickets += LottoRoundPortfolio.tickets(blockAt(cursor / size), frozen, offset, count)
+            }
+            val page = LottoPortfolioPage(shown + tickets.size, tickets)
+            write(File(folder, "${page.lastOrdinal}.shown.gz"), mapOf("candidateHash" to hash, "through" to page.lastOrdinal,
+                "from" to shown + 1, "shownAt" to now().toString()))
+            if (comparisonSource == null) return@withRecordLock page
+            val other = portfolioId(round, comparisonSource, snapshot.inputDataHash)
+            val product = LotteryProduct.LOTTO_645
+            val currentPool by lazy { lastSlotPool(product, round, id) }
+            for (study in LastSlotStudy.entries) registerLastSlot(study, product, round, inputIsCurrent) {
+                val base = currentPool ?: return@registerLastSlot null
+                val actual = tickets.map { it.numbers.joinToString(",") }
+                val lastIndex = page.lastOrdinal - 1
+                val lastBlock = lastIndex / size
+                fun issuedBlock(i: Int): Map<String, Any?> {
+                    if (i == 0) return plan
+                    val saved = read(File(folder, "$i.block.gz"))
+                    require(saved["candidateHash"] == hash)
+                    return LottoDesignRecordJson.objectValue(saved.getValue("portfolio"))
+                }
+                val block = issuedBlock(lastBlock)
+                val ordered = LottoRoundPortfolio.numbers(block).map { it.joinToString(",") }
+                require(ordered[lastIndex % size] == actual.last())
+                val receipt = mapOf("through" to page.lastOrdinal, "blockHash" to LottoDesignRecordJson.hash(block))
+                if (study == LastSlotStudy.NEXT_SHORTLIST) {
+                    val unavailable = reservedForOtherSources().toMutableSet()
+                    for (i in 0..lastBlock) {
+                        val issued = if (i == lastBlock) LottoRoundPortfolio.numbers(block).take(lastIndex % size + 1)
+                            else LottoRoundPortfolio.numbers(issuedBlock(i))
+                        issued.mapTo(unavailable, LottoBatchCoverage::mask)
+                    }
+                    return@registerLastSlot nextShortlistPlan(base, actual.dropLast(1), actual.last(), receipt) {
+                        LottoBatchCoverage.mask(it.split(',').map(String::toInt)) !in unavailable
+                    }
+                }
+                val opposite = lastSlotPool(product, round, other) ?: return@registerLastSlot null
+                val same = ordered.drop(lastIndex % size + 1).firstOrNull { it !in actual } ?: return@registerLastSlot null
+                val otherPlan = LottoDesignRecordJson.objectValue(opposite.body.getValue("portfolio"))
+                val different = LottoRoundPortfolio.numbers(otherPlan).asSequence().map { it.joinToString(",") }
+                    .firstOrNull { it !in actual && it != same } ?: return@registerLastSlot null
+                lastSlotPlan(base, opposite, actual.dropLast(1), listOf(actual.last(), same, different), receipt)
+            }
+            page
+        }
+    }
+
+    fun isFrozenLottoPage(snapshot: LottoGenerationSnapshot, source: String, tickets: List<LottoGeneratedTicket>): Boolean {
+        val id = portfolioId(snapshot.targetRoundNo, source, snapshot.inputDataHash)
+        val proof = portfolioFile(id, "committed")
+        if (!proof.isFile) return false
+        val registration = read(proof)
+        val plan = LottoDesignRecordJson.objectValue(registration.getValue("portfolio"))
+        if (plan["config"] != snapshot.configJson || plan["version"] != snapshot.generationVersion ||
+            tickets.any { it.generationSeed.toString() != plan["seed"] }) return false
+        val numbers = tickets.map { it.numbers }
+        if (numbers.size !in listOf(1, 2, LottoRoundPortfolio.GAMES_PER_SET)) return false
+        val folder = File(requireNotNull(proof.parentFile), id)
+        val ordered = sequence {
+            yield(LottoRoundPortfolio.numbers(plan))
+            for (file in extensions(id)) {
+                val block = read(file)
+                require(block["candidateHash"] == registration["candidateHash"])
+                yield(LottoRoundPortfolio.numbers(LottoDesignRecordJson.objectValue(block.getValue("portfolio"))))
+            }
+        }.flatten().iterator()
+        var first = 0
+        do {
+            if (!ordered.hasNext()) return false
+            first++
+        } while (ordered.next() != numbers.first())
+        if (!numbers.drop(1).all { ordered.hasNext() && ordered.next() == it }) return false
+        val through = first + numbers.size - 1
+        val receipt = File(folder, "$through.shown.gz")
+        if (!receipt.isFile) return false
+        val shown = read(receipt)
+        if (shown["candidateHash"] != registration["candidateHash"] || LottoDesignRecordJson.integer(shown["through"]) != through) return false
+        val from = shown["from"]?.let(LottoDesignRecordJson::integer)
+        if (from != null) return from == first && numbers.size == LottoRoundPortfolio.GAMES_PER_SET
+        // 이전 앱에서 표시를 확정한 2게임 또는 1게임 묶음도 그대로 저장할 수 있다.
+        return "shownAt" in shown && (first == 1 && numbers.size == 2 || first > 2 && numbers.size == 1)
+    }
+
     private fun readUserRecord(file: File): Map<String, Any?>? {
         val id = file.name.removeSuffix(".json.gz")
         val committed = File(requireNotNull(file.parentFile), "$id.committed.gz")
@@ -264,6 +934,90 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
         return frozen["preDraw"] == true
     }
 
+    suspend fun registerDrawComparison(input: LotteryResearchInput, frozen: Map<String, Any?>, round: Int,
+        inputIsCurrent: suspend () -> Boolean): String? {
+        val product = input.product
+        require(frozen["product"] == product.name && frozen["preDraw"] == true &&
+            LottoDesignRecordJson.integer(frozen["target"]) == round)
+        if (product != LotteryProduct.LOTTO_645) return null
+        val studies = DrawStudy.entries
+        return studies.mapNotNull { registerStudy(it, input, frozen, round, inputIsCurrent) }
+            .takeIf { it.isNotEmpty() }?.joinToString("\n")
+    }
+
+    private suspend fun registerStudy(study: DrawStudy, input: LotteryResearchInput, frozen: Map<String, Any?>, round: Int,
+        inputIsCurrent: suspend () -> Boolean): String? {
+        val product = input.product
+        val directory = File(root, product.name)
+        val file = File(directory, "$round${study.fileSuffix}")
+        val confirmation = File(directory, "$round${study.proofSuffix}")
+        val deadline = lotteryEvaluationDeadline(product, round)
+        return try {
+            if (confirmation.exists()) {
+                confirmedComparison(study, product, round, frozen)
+                return null
+            }
+            require(now().isBefore(deadline)) { "추첨 전 등록 시간이 지났습니다." }
+            val registration = if (file.exists()) read(file) else {
+                val proposal = if (study == DrawStudy.LOTTO_FOUR) requireNotNull(MiddleFrequencyGapComparison.freezeFourBatches(frozen, round)) {
+                    "원본 후보에 분산형 가점 사용·미사용 사전 묶음이 없습니다."
+                } else {
+                    val gap = frozen["middleGapStudy"]?.let(LottoDesignRecordJson::objectValue)
+                    val role = gap?.get("referenceRole")?.let(LottoDesignRecordJson::string)
+                        ?: if (adaptive.value(product) == (if (product == LotteryProduct.LOTTO_645) 64.0 else 0.5)) "candidate" else "baseline"
+                    withContext(Dispatchers.Default) {
+                        val context = currentCoroutineContext()
+                        UpperPrizeComparison.freeze(frozen, input, round, role) { context.ensureActive() }
+                    }
+                }
+                val record = if (study.upperPrize) proposal + ("build" to withContext(Dispatchers.IO) { upperPrizeBuild }) else proposal
+                write(file, record)
+                record
+            }
+            require(inputIsCurrent()) { "생성 입력이 변경되었거나 결과가 이미 등록됐습니다." }
+            val completedAt = now()
+            require(completedAt.isBefore(deadline)) { "비교 목록 저장이 추첨 마감 전에 끝나지 않았습니다." }
+            checkRegistration(study, frozen, registration, round)
+            write(confirmation, mapOf("round" to round, "completedAt" to completedAt.toString(),
+                "registrationHash" to LottoDesignRecordJson.hash(registration)))
+            null
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (error: Exception) {
+            android.util.Log.e("LotteryCandidates", "product=$product round=$round study=$study phase=draw-comparison-freeze", error)
+            "${round}회 ${study.label} 비교 보류 · ${error.message ?: error.javaClass.simpleName}"
+        }
+    }
+
+    private fun checkRegistration(study: DrawStudy, frozen: Map<String, Any?>, registration: Map<String, Any?>, round: Int) {
+        require(LottoDesignRecordJson.integer(registration["round"]) == round && registration["inputHash"] == frozen["inputHash"] &&
+            registration["policy"] == study.policy)
+        if (study == DrawStudy.LOTTO_FOUR) {
+            val gap = LottoDesignRecordJson.objectValue(frozen.getValue("middleGapStudy"))
+            require(registration["pairedRegistrationHash"] == gap.getValue("batchRegistrationHash"))
+        } else if (study.upperPrize) {
+            val role = LottoDesignRecordJson.string(registration.getValue("referenceRole"))
+            require(registration["sourceHash"] == UpperPrizeComparison.sourceHash(frozen, role)) {
+                "${round}회 ${study.label}의 기준 또는 무작위 대조군이 사전 기록과 다릅니다."
+            }
+        }
+    }
+
+    private fun confirmedComparison(study: DrawStudy, product: LotteryProduct, round: Int, frozen: Map<String, Any?>): Map<String, Any?>? {
+        val directory = File(root, product.name)
+        val file = File(directory, "$round${study.proofSuffix}")
+        if (!file.exists()) {
+            require(study == DrawStudy.LOTTO_FOUR || !File(directory, "$round${study.fileSuffix}").exists()) { "${round}회 ${study.label} 비교의 추첨 전 저장 완료를 확인할 수 없습니다." }
+            return null
+        }
+        val proof = read(file)
+        val registration = read(File(directory, "$round${study.fileSuffix}"))
+        checkRegistration(study, frozen, registration, round)
+        require(LottoDesignRecordJson.integer(proof["round"]) == round &&
+            LocalDateTime.parse(LottoDesignRecordJson.string(proof["completedAt"])).isBefore(lotteryEvaluationDeadline(product, round)) &&
+            proof["registrationHash"] == LottoDesignRecordJson.hash(registration)) { "${round}회 비교 목록의 사전 등록이 일치하지 않습니다." }
+        return registration
+    }
+
     suspend fun freeze(input: LotteryResearchInput, target: Int, destination: File? = null): Map<String, Any?> {
         val future = destination == null
         val file = destination ?: File(File(root, input.product.name), "$target.json.gz")
@@ -294,7 +1048,7 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 val modelSeed = if (role == "control") -seed else seed
                 val patternModel = if (role.startsWith("pattern")) LotteryPatternModel.from(trial?.get(
                     if (role.endsWith("Candidate")) "after" else "before")) else operatingModel
-                val operatingValue = trial?.get("operatingValue")?.let(LottoDesignRecordJson::decimal)
+                val trialValue = trial?.get("operatingValue")?.let(LottoDesignRecordJson::decimal)
                 if (role == "control") {
                     val random = Random(modelSeed)
                     val pool = linkedSetOf<String>()
@@ -314,11 +1068,11 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                         patternModel = patternModel, recordStages = { stages += it })
                 } else if (input.product == LotteryProduct.LOTTO_645) {
                     LottoNumberGenerator.generateTracked(input.lotto.sortedByDescending { it.roundNo }.map { it.numbers() },
-                        modelSeed, target - 1, if (role.startsWith("pattern")) requireNotNull(operatingValue)
+                        modelSeed, target - 1, if (role.startsWith("pattern")) requireNotNull(trialValue)
                         else if (role == "baseline") 32.0 else 64.0, patternModel) { stages += it }
                 } else {
                     generateTrackedPension(input.pension.sortedByDescending { it.roundNo }, modelSeed,
-                        if (role.startsWith("pattern")) requireNotNull(operatingValue) else if (role == "baseline") 1.0 else 0.5,
+                        if (role.startsWith("pattern")) requireNotNull(trialValue) else if (role == "baseline") 1.0 else 0.5,
                         checkActive = { context.ensureActive() }, patternModel = patternModel) { stages += it }
                 }
                 mapOf("seed" to modelSeed.toString(), "stages" to stages)
@@ -333,6 +1087,51 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 sharedPools[hash] = pool
                 (stage - "pool") + ("poolRef" to hash)
             }) }
+        val middleGap = if (future && input.product == LotteryProduct.LOTTO_645) withContext(Dispatchers.Default) {
+            val lotto = input.product == LotteryProduct.LOTTO_645
+            val plan = mapOf("policy" to MiddleFrequencyGapComparison.POLICY, "recordOnly" to true,
+                "seed" to seed.toString())
+            try {
+                val setting = adaptive.value(input.product) ?: if (lotto) 32.0 else 1.0
+                val role = if (setting == (if (lotto) 64.0 else 0.5)) "candidate" else "baseline"
+                val study = MiddleFrequencyGapComparison.prepare(input)
+                val pairs = mutableListOf<Map<String, Any?>>()
+                fun capture(stage: Map<String, Any?>) {
+                    context.ensureActive()
+                    val pool = stage.getValue("pool")
+                    val hash = LottoDesignRecordJson.hash(pool)
+                    val pair = study.freezeStage(stage, hash)
+                    sharedPools.putIfAbsent(hash, pool)
+                    pairs += pair
+                }
+                fun captureRole(name: String) = LottoDesignRecordJson.list(models.getValue(name).getValue("stages"))
+                    .forEach { capture(LottoDesignRecordJson.objectValue(it)) }
+                captureRole(role)
+                if (lotto) {
+                    val reusable = listOf("patternDiversifiedBaseline" to "before", "patternDiversifiedCandidate" to "after")
+                        .firstOrNull { (name, side) -> name in models && LotteryPatternModel.from(trial?.get(side)) == operatingModel }
+                    if (reusable != null) captureRole(reusable.first) else LottoNumberGenerator.generateDiversified(
+                        input.lotto.sortedByDescending { it.roundNo }.map { it.numbers() }, mode = LottoGenerationMode.PRECISE,
+                        seed = seed, historyThroughRound = target - 1, patternModel = operatingModel, recordStages = ::capture)
+                }
+                val evidence = plan + mapOf("referenceRole" to role, "operatingValue" to setting,
+                    "eligible" to study.eligible.map { it.toList() }, "pairs" to pairs)
+                if (lotto) {
+                    // 전체 후보 압축·저장이 추첨 시각을 넘더라도 비교할 두 묶음은 먼저 확정돼 있어야 한다.
+                    val batches = pairs.map { it.filterKeys { key -> key in setOf("group", "poolRef", "gapBatch") } }
+                    val registration = mapOf("target" to target, "seed" to seed.toString(), "pairs" to batches,
+                        "inputHash" to LottoDesignRecordJson.hash(input.generationJson()))
+                    withContext(Dispatchers.IO) { write(File(file.parentFile, "$target.gap-batches.gz"), registration) }
+                    val completedAt = now()
+                    require(completedAt.isBefore(lotteryEvaluationDeadline(input.product, target))) { "${target}회 자동 비교 묶음의 추첨 전 저장 시간이 지났습니다." }
+                    evidence + mapOf("batchRegistrationHash" to LottoDesignRecordJson.hash(registration), "batchRegisteredAt" to completedAt.toString())
+                } else evidence
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                android.util.Log.e("LotteryCandidates", "product=${input.product} round=$target phase=middle-gap-freeze", error)
+                plan + ("error" to (error.message ?: error.javaClass.simpleName))
+            }
+        } else null
         val body = mapOf("implementation" to IMPLEMENTATION, "product" to input.product.name, "target" to target,
             "createdAt" to Instant.now().toString(), "preDraw" to future,
             "patternTrialId" to trial?.get("trialId"), "patternTrial" to trial, "operatingModel" to operatingModel.json(),
@@ -341,7 +1140,8 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             "splitApkHashes" to app.applicationInfo.splitSourceDirs.orEmpty().map { LottoDesignRecordJson.hash(File(it).readBytes()) },
             "settings" to listOf(if (input.product == LotteryProduct.LOTTO_645) 32.0 else 1.0,
                 if (input.product == LotteryProduct.LOTTO_645) 64.0 else 0.5).map { LotteryAdaptiveSettings.configurationFor(input.product, it) },
-            "historyPresenceGuaranteed" to false, "pools" to sharedPools, "models" to compactModels)
+            "historyPresenceGuaranteed" to false, "pools" to sharedPools, "models" to compactModels,
+            "middleGapStudy" to middleGap)
         context.ensureActive()
         if (future) require(lotteryEvaluationNow().isBefore(lotteryEvaluationDeadline(input.product, target))) { "후보 생성 중 추첨 시각이 지났습니다: $target" }
         write(file, body)
@@ -387,7 +1187,10 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                     require(ids.distinct().size == ids.size && ids.all { it in pool.indices }) { "후보 단계 참조 오류: $round" }
                 }
                 val ranked = ids("ranked"); val selected = ids("selected")
-                require(selected.all { it in ranked })
+                val portfolio = lotto && role == "user" && stage["portfolioPolicy"] == LottoBatchCoverage.PORTFOLIO_POLICY
+                val fullSelection = portfolio && stage["strategy"] == "DIVERSIFIED"
+                require(!portfolio || selected.size == LottoBatchCoverage.PORTFOLIO_SIZE)
+                require(fullSelection || selected.all { it in ranked })
                 fun metric(numbers: List<String>): Map<String, Any?> {
                     require(numbers.isNotEmpty())
                     val counts = numbers.map { matchCache.getValue(it) }
@@ -400,6 +1203,10 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 val positions = ordered?.withIndex()?.associate { it.value to it.index + 1 }.orEmpty()
                 val rankedSet = ranked.toSet()
                 val selectedSet = selected.toSet()
+                val reserved = stage["reservedIndices"]?.let { ids("reservedIndices").toSet() }.orEmpty()
+                fun lostAtRanking(index: Int) = !fullSelection && index !in rankedSet
+                val shortlist = if (portfolio && frozen["preDraw"] == true) LottoRoundPortfolio.assessShortlist(stage,
+                    LottoDesignRecordJson.objectValue(frozen.getValue("portfolio")), matchValues, rankedSet) else null
                 val lostHits = pool.indices.filter { matchValues[it] >= threshold && it !in selectedSet }
                 val patternGroups = pool.indices.flatMap { index ->
                     LotteryPatternModel.keys(pool[index], input.product == LotteryProduct.LOTTO_645).map { it to index }
@@ -407,20 +1214,23 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 val patternOutcomes = patternGroups.mapValues { (_, indices) ->
                     val hitIndices = indices.filter { matchValues[it] >= threshold }
                     mapOf("count" to indices.size, "hits" to hitIndices.size,
-                        "rankingLostHits" to hitIndices.count { it !in rankedSet },
-                        "selectionLostHits" to hitIndices.count { it in rankedSet && it !in selectedSet })
+                        "rankingLostHits" to hitIndices.count(::lostAtRanking),
+                        "selectionLostHits" to hitIndices.count { !lostAtRanking(it) && it !in selectedSet })
                 }
-                val uniform = stage["rankingBasis"] == PENSION_UNIFORM_SHUFFLE
-                val cutoff = if (uniform) null else ranked.lastOrNull()?.let { index -> allScores?.get(index)?.let(LottoDesignRecordJson::list)?.firstOrNull() }
+                val rankingBasis = stage["rankingBasis"]
+                val hasPensionCompressionOrder = isPensionCompressionOrder(rankingBasis)
+                val cutoff = if (hasPensionCompressionOrder) null else ranked.lastOrNull()?.let { index -> allScores?.get(index)?.let(LottoDesignRecordJson::list)?.firstOrNull() }
                 val diagnostics = if (allScores == null) null else mapOf(
                     "scoreColumns" to stage["scoreColumns"], "cutoffScore" to cutoff,
-                    "rankingLostHits" to lostHits.count { it !in rankedSet },
-                    "selectionLostHits" to lostHits.count { it in rankedSet },
+                    "rankingLostHits" to lostHits.count(::lostAtRanking),
+                    "selectionLostHits" to lostHits.count { !lostAtRanking(it) },
                     "randomWithinPool" to metric(pool.indices.shuffled(Random(round.toLong())).take(ranked.size).map { pool[it] }),
                     "examples" to lostHits.sortedByDescending { matchValues[it] }.take(10).map { index -> mapOf(
                         "number" to pool[index], "rank" to positions[index], "matches" to matchValues[index],
                         "scores" to allScores[index], "cutoffScore" to cutoff,
-                        "reason" to if (index !in rankedSet) stage["rankingReason"] ?: "종합 점수 상위 260개에서 제외" else when (reasons[index.toString()]) {
+                        "reason" to if (lostAtRanking(index)) stage["rankingReason"] ?: "종합 점수 상위 260개에서 제외"
+                            else if (index in reserved) "이미 확보한 추천과 같은 조합"
+                            else if (portfolio) "당첨 구간 겹침을 줄인 20게임에 들지 않음" else when (reasons[index.toString()]) {
                             "PAIR_OVERLAP" -> "최종 게임과 번호 중복 한도 초과"
                             "NUMBER_REUSE" -> "번호 재사용 한도 초과"
                             "DIVERSITY_ADJUSTED_SCORE" -> "분산 보정 후 선택 점수에서 밀림"
@@ -429,7 +1239,10 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                             "LAST_DIGIT_REUSE" -> "끝자리 재사용이 더 많음"
                             "LAST_DIGIT_WEIGHTED_DRAW" -> "끝자리 가중 추첨에서 제외"
                             "WITHIN_LAST_DIGIT_DRAW" -> "같은 끝자리 후보 내 추첨에서 제외"
+                            "WITHIN_LAST_DIGIT_SUFFIX_DRAW" -> "같은 끝자리 후보 중 최근 78회 끝 두 자리 빈도를 반영한 추첨에서 제외"
                             "UNIFORM_FINAL_DRAW" -> "최종 후보 간 균등 추첨에서 뽑히지 않음"
+                            "LAST_DIGIT_TREND_DRAW" -> "최근 26회와 앞선 52회의 빈도 차이를 반영한 끝자리 추첨에서 뽑히지 않음"
+                            "LAST_DIGIT_WAIT_DRAW" -> "마지막 출현 이후 경과 회차를 반영한 끝자리 추첨에서 뽑히지 않음"
                             else -> "과거 기록에 선택 사유 없음"
                         },
                         "patterns" to LotteryPatternModel.keys(pool[index], input.product == LotteryProduct.LOTTO_645)) },
@@ -451,7 +1264,30 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                     "diagnostics" to diagnostics,
                     "patternOutcomes" to patternOutcomes,
                     "selected" to metric(selected.map { pool[it] }), "selectedNumbers" to selected.map { pool[it] },
-                    "exactLoss" to when { target !in pool -> "NOT_IN_POOL"; target !in ranked.map { pool[it] } -> "RANKING"; target !in selected.map { pool[it] } -> "SELECTION"; else -> "RETAINED" })
+                    "exactLoss" to pool.indexOf(target).let { index -> when {
+                        index < 0 -> "NOT_IN_POOL"
+                        index in selectedSet -> "RETAINED"
+                        lostAtRanking(index) -> "RANKING"
+                        else -> "SELECTION"
+                    } }) + (shortlist?.let { mapOf("shortlistComparison" to it) } ?: emptyMap()) +
+                    (stage["frequencyPoolStudy"]?.takeIf { portfolio && frozen["preDraw"] == true }?.let {
+                        mapOf("frequencyPoolStudy" to LottoFrequencyPoolStudy.result(it, requireNotNull(lottoDraw)).json())
+                    } ?: emptyMap()) +
+                    (stage["selectionRangeStudy"]?.takeIf { portfolio && frozen["preDraw"] == true }?.let {
+                        val study = LottoSelectionRangeStudy.from(it)
+                        mapOf("selectionRangeStudy" to study.assess(requireNotNull(lottoDraw), pool::get).json())
+                    } ?: emptyMap()) +
+                    (stage["firstFour"]?.takeIf { portfolio && frozen["preDraw"] == true }?.let {
+                        mapOf("firstFour" to LottoRoundPortfolio.assessFirstFour(it, requireNotNull(lottoDraw)))
+                    } ?: emptyMap()) +
+                    (if (portfolio) mapOf("portfolioPolicy" to stage["portfolioPolicy"]) else emptyMap()) +
+                    (stage["gapBatch"]?.takeIf { frozen["preDraw"] == true }?.let {
+                        val draw = requireNotNull(lottoDraw)
+                        mapOf("gapBatch" to MiddleFrequencyGapComparison.assessBatch(it, draw)) +
+                            (stage["otherGapBatches"]?.let { others -> mapOf("otherGapBatches" to
+                                LottoDesignRecordJson.list(others).map { batch -> MiddleFrequencyGapComparison.assessBatch(batch, draw) }) }
+                                ?: emptyMap())
+                    } ?: emptyMap())
             }
             val final = pools.map { LottoDesignRecordJson.objectValue(it.getValue("selected")) }
             val total = final.sumOf { LottoDesignRecordJson.integer(it.getValue("count")) }
@@ -468,10 +1304,66 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             "candidateImplementation" to frozen["implementation"], "operatingModel" to frozen["operatingModel"],
             "candidateHash" to LottoDesignRecordJson.hash(frozen), "target" to target,
             "targetDataHash" to LottoDesignRecordJson.hash(input.through(round).generationJson()), "models" to metrics)
+        frozen["middleGapStudy"]?.let { raw ->
+            val study = LottoDesignRecordJson.objectValue(raw)
+            val evidence = study - "pairs"
+            result["middleGapResult"] = try {
+                require(study["policy"] == MiddleFrequencyGapComparison.POLICY && study["recordOnly"] == true && frozen["preDraw"] == true)
+                if (study["error"] != null) evidence else {
+                    val pools = LottoDesignRecordJson.objectValue(frozen.getValue("pools"))
+                    val pairs = LottoDesignRecordJson.list(study.getValue("pairs")).map { value ->
+                        val pair = LottoDesignRecordJson.objectValue(value)
+                        val ref = LottoDesignRecordJson.string(pair.getValue("poolRef"))
+                        val pool = LottoDesignRecordJson.list(pools.getValue(ref))
+                        require(LottoDesignRecordJson.hash(pool) == ref) { "${round}회 가점 비교의 후보 풀 참조 오류" }
+                        MiddleFrequencyGapComparison.outcome(pair, pool, input, round)
+                    }
+                    val groups = if (lotto) listOf("BALANCED", "DIVERSIFIED")
+                        else listOf("APPEARED", "APPEARED_SECOND", "COLD_MIX", "COLD_MIX_SECOND")
+                    require(pairs.map { it["group"] } == groups) { "${round}회 중간 빈도 가점 시험의 전략 또는 유형 누락" }
+                    evidence + ("pairs" to pairs)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                android.util.Log.e("LotteryCandidates", "product=${input.product} round=$round phase=middle-gap-evaluation", error)
+                evidence + ("error" to (error.message ?: error.javaClass.simpleName))
+            }
+        }
         metrics.forEach { (role, metric) ->
             result[role + "Rate"] = metric.getValue("rate")
             result[role + "Secondary"] = metric.getValue("secondary")
             result[role + "BatchHit"] = metric.getValue("batchHit")
+        }
+        if (lottoDraw != null && frozen["preDraw"] == true && "control" in metrics && "userRunId" !in frozen) {
+            try {
+                confirmedComparison(DrawStudy.LOTTO_FOUR, input.product, round, frozen)?.let { registration ->
+                    val hits = MiddleFrequencyGapComparison.fourBatchHits(registration, lottoDraw)
+                    val control = metrics.getValue("control")
+                    val stage = LottoDesignRecordJson.objectValue(LottoDesignRecordJson.list(control.getValue("stages")).single())
+                    require(LottoDesignRecordJson.objectValue(registration.getValue("games"))["control"] == stage["selectedNumbers"] &&
+                        (if (hits.getValue("control")) 1 else 0) == control["batchHit"]) {
+                        "${round}회 비교 묶음이 사전 등록한 기존 무작위 5게임과 일치하지 않습니다."
+                    }
+                    result["fourWayResult"] = mapOf("policy" to MiddleFrequencyGapComparison.DISJOINT_POLICY,
+                        "registrationHash" to LottoDesignRecordJson.hash(registration), "hits" to hits)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                android.util.Log.e("LotteryCandidates", "round=$round phase=four-way-evaluation", error)
+                result["fourWayError"] = error.message ?: error.javaClass.simpleName
+            }
+        }
+        if (lotto && frozen["preDraw"] == true && "control" in metrics && "userRunId" !in frozen) {
+            val study = DrawStudy.LOTTO_RANK_BANDS
+            try {
+                confirmedComparison(study, input.product, round, frozen)?.let { registration ->
+                    result["upperPrizeResult"] = UpperPrizeComparison.assess(registration, frozen, ::matches)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (error: Exception) {
+                android.util.Log.e("LotteryCandidates", "product=${input.product} round=$round phase=upper-prize-evaluation", error)
+                result["upperPrizeError"] = error.message ?: error.javaClass.simpleName
+            }
         }
         return result
     }
@@ -527,7 +1419,11 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
         val bytes = ByteArrayOutputStream().use { buffer ->
             GZIPOutputStream(buffer).use { it.write(LottoDesignRecordJson.encode(record).toByteArray(Charsets.UTF_8)) }; buffer.toByteArray()
         }
-        LottoDesignRunStore.writeImmutable(file, bytes)
+        try {
+            LottoDesignRunStore.writeImmutable(file, bytes)
+        } finally {
+            archiveWrites.incrementAndGet()
+        }
     }
 
     private fun read(file: File): Map<String, Any?> {
@@ -540,6 +1436,8 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
     companion object {
         const val PENSION_ROUND_POOL = "pension-round-pool-v1"
         const val PENSION_UNIFORM_SHUFFLE = "UNIFORM_SHUFFLE"
+        internal fun isPensionCompressionOrder(basis: Any?): Boolean = basis == PENSION_UNIFORM_SHUFFLE
+        private val archiveWrites = java.util.concurrent.atomic.AtomicLong()
         const val IMPLEMENTATION = "exact-batch-coverage-v6"
         private const val PREVIOUS_IMPLEMENTATION = "prize-stage-batch-selection-v5"
         private const val LEGACY_IMPLEMENTATION = "final-selection-pattern-diagnostics-v4"

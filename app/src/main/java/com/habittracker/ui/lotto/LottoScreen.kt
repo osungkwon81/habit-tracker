@@ -57,7 +57,7 @@ import com.habittracker.data.local.entity.LottoWinningEntity
 import com.habittracker.data.local.model.LottoPeriodStatRow
 import com.habittracker.data.lotto.LottoControlComparison
 import com.habittracker.data.lotto.LottoGeneratedTicket
-import com.habittracker.data.lotto.LottoGenerationMode
+import com.habittracker.data.lotto.LottoLaboratoryPool
 import com.habittracker.data.lotto.LottoNumberGenerator
 import com.habittracker.data.lotto.LottoScoreCorrelation
 import com.habittracker.data.lotto.LottoScorePerformance
@@ -91,6 +91,7 @@ private val GeminiAccent = Color(0xFFD6DDDA)
 fun LottoScreen(
     viewModel: LottoViewModel,
     onBackToLotteryHome: () -> Unit,
+    onOpenDestination: (AppDestination) -> Unit,
     initialTab: LottoTab? = null,
 ) {
     androidx.compose.runtime.LaunchedEffect(viewModel, initialTab) {
@@ -141,7 +142,7 @@ fun LottoScreen(
                 nextRoundNo = uiState.nextRoundNo,
             )
         }
-        item { LottoNavigation(uiState.selectedTab, viewModel) }
+        item { LottoNavigation(uiState.selectedTab, viewModel, onOpenDestination) }
         when (uiState.selectedTab) {
             LottoTab.EXPERIMENT -> {
                 item {
@@ -176,46 +177,22 @@ fun LottoScreen(
                         isSaving = isSavingGenerated,
                         onGenerateChatGpt = viewModel::generateChatGpt,
                         onGenerateGemini = viewModel::generateGemini,
+                        onGenerateLaboratory = viewModel::generateLaboratory,
                     )
                 }
-                if (uiState.lastGeneratedSource == "분산형") {
-                    item {
+                val results = listOf(
+                    "균형형" to uiState.chatGptResults,
+                    "분산형" to uiState.geminiResults,
+                    LottoLaboratoryPool.SOURCE_LABEL to uiState.laboratoryResults,
+                ).sortedByDescending { (source, _) -> source == uiState.lastGeneratedSource }
+                for ((source, tickets) in results) {
+                    if (tickets.isEmpty()) continue
+                    item(key = "lotto-generation-$source") {
                         GeneratedTicketSection(
-                            title = "분산형 추천 번호",
-                            sourceLabel = "분산형",
-                            tickets = uiState.geminiResults,
-                            isLatest = true,
-                            canSave = !uiState.isGenerating && !isSavingGenerated,
-                            onSaveBatch = viewModel::saveGeneratedBatch,
-                        )
-                    }
-                    item {
-                        GeneratedTicketSection(
-                            title = "균형형 추천 번호",
-                            sourceLabel = "균형형",
-                            tickets = uiState.chatGptResults,
-                            isLatest = false,
-                            canSave = !uiState.isGenerating && !isSavingGenerated,
-                            onSaveBatch = viewModel::saveGeneratedBatch,
-                        )
-                    }
-                } else {
-                    item {
-                        GeneratedTicketSection(
-                            title = "균형형 추천 번호",
-                            sourceLabel = "균형형",
-                            tickets = uiState.chatGptResults,
-                            isLatest = uiState.lastGeneratedSource == "균형형",
-                            canSave = !uiState.isGenerating && !isSavingGenerated,
-                            onSaveBatch = viewModel::saveGeneratedBatch,
-                        )
-                    }
-                    item {
-                        GeneratedTicketSection(
-                            title = "분산형 추천 번호",
-                            sourceLabel = "분산형",
-                            tickets = uiState.geminiResults,
-                            isLatest = false,
+                            title = if (source == LottoLaboratoryPool.SOURCE_LABEL) "실험실 추천 번호" else "$source 추천 번호",
+                            sourceLabel = source,
+                            tickets = tickets,
+                            isLatest = source == uiState.lastGeneratedSource,
                             canSave = !uiState.isGenerating && !isSavingGenerated,
                             onSaveBatch = viewModel::saveGeneratedBatch,
                         )
@@ -369,7 +346,7 @@ fun LottoScreen(
 }
 
 @Composable
-private fun LottoNavigation(selected: LottoTab, viewModel: LottoViewModel) {
+private fun LottoNavigation(selected: LottoTab, viewModel: LottoViewModel, onOpenDestination: (AppDestination) -> Unit) {
     fun select(tab: LottoTab) = when (tab) {
         LottoTab.GENERATOR -> viewModel.selectGeneratorTab()
         LottoTab.SAVED -> viewModel.selectSavedTab()
@@ -395,7 +372,10 @@ private fun LottoNavigation(selected: LottoTab, viewModel: LottoViewModel) {
     LotterySectionNavigation(
         lottery = AppDestination.LOTTO_645,
         selected = destinations.getValue(selected),
-        onSelect = { destination -> select(destinations.entries.first { it.value == destination }.key) },
+        onSelect = { destination ->
+            val tab = destinations.entries.firstOrNull { it.value == destination }?.key
+            if (tab != null) select(tab) else onOpenDestination(destination)
+        },
     )
 }
 
@@ -406,12 +386,13 @@ private fun GeneratorSection(
     isSaving: Boolean,
     onGenerateChatGpt: () -> Unit,
     onGenerateGemini: () -> Unit,
+    onGenerateLaboratory: () -> Unit,
 ) {
     AppSectionCard {
         Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(text = "번호 생성", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
-                text = "12,000개 후보에서 점수와 번호 분산을 고려해 선택합니다.",
+                text = "한 번에 5게임을 추천합니다. 같은 버튼을 다시 누르면 다음 5게임을 보여줍니다.",
                 color = LottoTextMutedColor,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -433,6 +414,14 @@ private fun GeneratorSection(
                     modifier = Modifier.weight(1f),
                 )
             }
+            LottoSourceButton(
+                text = LottoLaboratoryPool.SOURCE_LABEL,
+                selected = lastGeneratedSource == LottoLaboratoryPool.SOURCE_LABEL,
+                color = MaterialTheme.colorScheme.primaryContainer,
+                enabled = !isGenerating && !isSaving,
+                onClick = onGenerateLaboratory,
+                modifier = Modifier.fillMaxWidth(),
+            )
             if (isGenerating) {
                 AppLoadingCard("추천 번호를 계산하고 있습니다.")
             } else if (isSaving) {
@@ -482,7 +471,11 @@ private fun GeneratedTicketSection(
 ) {
     if (tickets.isEmpty()) return
     var showExplanation by rememberSaveable(sourceLabel) { mutableStateOf(false) }
-    val accentColor = if (sourceLabel == "분산형") GeminiAccent else ChatGptAccent
+    val accentColor = when (sourceLabel) {
+        "분산형" -> GeminiAccent
+        LottoLaboratoryPool.SOURCE_LABEL -> MaterialTheme.colorScheme.primary
+        else -> ChatGptAccent
+    }
     Card(
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = LottoCardColor),
@@ -506,9 +499,9 @@ private fun GeneratedTicketSection(
             if (tickets.isEmpty()) {
                 Text(text = "아직 생성된 번호가 없습니다.", color = LottoTextMutedColor)
             } else {
-                AppSaveButton(text = "상위 5게임 저장", onClick = { onSaveBatch(sourceLabel, tickets.take(5)) }, enabled = canSave, modifier = Modifier.fillMaxWidth())
+                AppSaveButton(text = "${tickets.size}게임 저장", onClick = { onSaveBatch(sourceLabel, tickets) }, enabled = canSave, modifier = Modifier.fillMaxWidth())
                 AppSecondaryButton(text = if (showExplanation) "번호 해설 접기" else "번호 해설 보기", onClick = { showExplanation = !showExplanation })
-                tickets.take(5).forEachIndexed { index, ticket ->
+                tickets.forEachIndexed { index, ticket ->
                     Card(colors = CardDefaults.cardColors(containerColor = accentColor.copy(alpha = 0.08f))) {
                         Column(modifier = Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(text = "${index + 1}번 조합", fontWeight = FontWeight.SemiBold, color = LottoTextStrongColor)
@@ -671,7 +664,7 @@ private fun SavedNumbersSection(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         AppSectionCard {
             AppSectionHeader(title = if (currentRoundNo != null) "${currentRoundNo}회차 저장 번호" else "이번 회차 저장 번호")
-            Text(text = "기본으로 이번 회차 저장 번호를 최대 3세트까지 바로 보여줍니다. 세트당 5게임입니다.", color = LottoTextMutedColor)
+            Text(text = "저장한 추천은 ‘구매’를 눌러야 구매 내역에 반영됩니다.", color = LottoTextMutedColor)
             if (currentRoundTickets.isEmpty()) {
                 AppEmptyCard("이번 회차에 저장된 생성 번호가 없습니다.")
             } else {
@@ -1371,7 +1364,11 @@ private fun WinningStyleRateSummary(winningTypeStats: List<LottoWinningTypeStat>
 
 @Composable
 private fun WinningTypeTable(winningTypeStats: List<LottoWinningTypeStat>) {
-    if (winningTypeStats.isEmpty()) return
+    val rows: MutableList<Pair<String, LottoWinningTypeStat?>> =
+        winningTypeStats.map { it.sourceLabel to it }.toMutableList()
+    if (rows.none { (source, _) -> source == LottoLaboratoryPool.SOURCE_LABEL }) {
+        rows += LottoLaboratoryPool.SOURCE_LABEL to null
+    }
 
     val ranks = listOf("5등", "4등", "3등", "2등", "1등")
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1382,13 +1379,14 @@ private fun WinningTypeTable(winningTypeStats: List<LottoWinningTypeStat>) {
                 Text(text = rank, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             }
         }
-        winningTypeStats.forEach { stat ->
+        rows.forEach { (source, stat) ->
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(modifier = Modifier.weight(1.2f)) {
-                    Text(text = stat.sourceLabel, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
+                    Text(text = source, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
                 }
                 ranks.forEach { rank ->
-                    Text(text = "${stat.counts[rank] ?: 0}", modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+                    Text(text = stat?.let { (it.counts[rank] ?: 0).toString() } ?: "–",
+                        modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
                 }
             }
         }

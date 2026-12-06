@@ -20,7 +20,7 @@ android {
         minSdk = 28
         targetSdk = 35
         // Android Auto Backup이 더 새로운 DB 스키마를 구버전 APK에 복원하지 않도록 DB 버전과 함께 증가시킨다.
-        versionCode = 35
+        versionCode = 37
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -72,10 +72,10 @@ val lotteryEvidencePaths = listOf(
     "app/src/main/java/com/habittracker/data/repository/HabitRepository.kt",
     "app/src/main/java/com/habittracker/ui/components/DesignSystem.kt",
 ) + listOf(
-    "LottoNumberGenerator", "LottoPriorDesignComparison", "LottoDesignRunStore", "LottoDesignRecordJson",
+    "LottoNumberGenerator", "LottoHedgePool", "LottoLaboratoryPool", "LottoPriorDesignComparison", "LottoDesignRunStore", "LottoDesignRecordJson",
     "LottoExperimentStore", "LottoExperimentPolicy", "PensionExperimentStore", "PensionExperimentComparison",
     "LotteryAutoImprovement", "LotteryAutoImprovementWorker", "LotteryHistoryAudit", "LotteryDrawSyncModels",
-    "LotteryAutomaticRegistration",
+    "LotteryAutomaticRegistration", "LotteryCandidateArchive", "LotteryPrizeDiagnostics", "UpperPrizeComparison",
 ).map { "app/src/main/java/com/habittracker/data/lotto/$it.kt" } + listOf(
     "LottoViewModel", "LottoScreen", "LottoExperimentSection", "PensionLotteryGeneratorViewModel",
     "PensionLotteryGeneratorScreen", "PensionLotteryPerformanceAnalyzer", "PensionLotteryPerformanceSection",

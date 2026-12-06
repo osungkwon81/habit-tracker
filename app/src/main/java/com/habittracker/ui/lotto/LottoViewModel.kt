@@ -10,6 +10,7 @@ import com.habittracker.data.local.entity.LottoWinningStatEntity
 import com.habittracker.data.local.model.LottoPeriodStatRow
 import com.habittracker.data.lotto.LottoGeneratedTicket
 import com.habittracker.data.lotto.LottoGenerationMode
+import com.habittracker.data.lotto.LottoLaboratoryPool
 import com.habittracker.data.lotto.LottoNumberGenerator
 import com.habittracker.data.lotto.LottoControlComparison
 import com.habittracker.data.lotto.LottoQrParser
@@ -115,8 +116,7 @@ private data class LottoGenerationState(
     val bonusNumberInput: String,
     val generationMode: LottoGenerationMode,
     val isGenerating: Boolean,
-    val chatGptResults: List<LottoGeneratedTicket>,
-    val geminiResults: List<LottoGeneratedTicket>,
+    val results: Map<String, List<LottoGeneratedTicket>>,
 )
 
 private data class LottoFeedbackState(
@@ -241,8 +241,7 @@ class LottoViewModel(
     val isSavingGenerated: StateFlow<Boolean> = _isSavingGenerated
     private val isHistoryLoading = MutableStateFlow(false)
     private val statusMessage = MutableStateFlow<String?>(null)
-    private val generatedChatGpt = MutableStateFlow<List<LottoGeneratedTicket>>(emptyList())
-    private val generatedGemini = MutableStateFlow<List<LottoGeneratedTicket>>(emptyList())
+    private val generatedTickets = MutableStateFlow<Map<String, List<LottoGeneratedTicket>>>(emptyMap())
     private val latestRoundNo = MutableStateFlow<Int?>(null)
     private val pendingDelete = MutableStateFlow<PendingLottoDelete?>(null)
     private val lastGeneratedSource = MutableStateFlow<String?>(null)
@@ -431,10 +430,9 @@ class LottoViewModel(
         bonusNumberInput,
         generationMode,
         isGenerating,
-        generatedChatGpt,
-        generatedGemini,
-    ) { bonusNumber, mode, generating, chatGpt, gemini ->
-        LottoGenerationState(bonusNumber, mode, generating, chatGpt, gemini)
+        generatedTickets,
+    ) { bonusNumber, mode, generating, results ->
+        LottoGenerationState(bonusNumber, mode, generating, results)
     }
 
     private val feedbackState = combine(
@@ -475,8 +473,9 @@ class LottoViewModel(
             isGenerating = generation.isGenerating,
             isHistoryLoading = feedback.isHistoryLoading,
             statusMessage = feedback.statusMessage,
-            chatGptResults = generation.chatGptResults,
-            geminiResults = generation.geminiResults,
+            chatGptResults = generation.results[sourceChatGpt].orEmpty(),
+            geminiResults = generation.results[sourceGemini].orEmpty(),
+            laboratoryResults = generation.results[LottoLaboratoryPool.SOURCE_LABEL].orEmpty(),
             savedDraws = history.savedDraws,
             allDraws = history.allDraws,
             savedTickets = history.savedTickets,
@@ -614,7 +613,7 @@ class LottoViewModel(
             statusMessage.value = "저장할 생성 번호가 없습니다."
             return
         }
-        val targetRoundNo = roundInput.value.toIntOrNull() ?: latestRoundNo.value?.plus(1)
+        val targetRoundNo = tickets.first().generationSnapshot?.targetRoundNo
         if (targetRoundNo == null || targetRoundNo <= 0) {
             statusMessage.value = "저장할 회차를 먼저 확인해 주세요."
             return
@@ -622,11 +621,6 @@ class LottoViewModel(
         _isSavingGenerated.value = true
         viewModelScope.launch {
             try {
-                if (repository.getSavedLottoBatchCount(roundNo = targetRoundNo, sourceLabel = sourceLabel) >= 3) {
-                    android.util.Log.i("LottoGeneration", "round=$targetRoundNo source=$sourceLabel phase=save reason=set_limit")
-                    statusMessage.value = "${targetRoundNo}회차 ${sourceLabel} 번호는 이미 3세트 저장되어 있습니다. 1세트를 숨긴 뒤 다른 번호를 저장해 주세요."
-                    return@launch
-                }
                 saveGeneratedBatchInternal(roundNo = targetRoundNo, sourceLabel = sourceLabel, tickets = tickets)
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -672,75 +666,29 @@ class LottoViewModel(
         }
     }
 
-    fun generateChatGpt() {
-        if (isGenerating.value || _isSavingGenerated.value) return
-        isGenerating.value = true
-        lastGeneratedSource.value = sourceChatGpt
-        viewModelScope.launch {
-            val mode = generationMode.value
-            try {
-                delay(16)
-                runCatching {
-                    val snapshot = repository.getLottoGenerationSnapshot(forBalancedGeneration = true, mode = mode)
-                    withContext(Dispatchers.Default) {
-                        val startedAt = com.habittracker.data.lotto.lotteryEvaluationNow()
-                        val stages = mutableListOf<Map<String, Any?>>()
-                        val tickets = LottoNumberGenerator.generateBalanced(
-                            snapshot.history, mode = mode, historyThroughRound = snapshot.historyThroughRound,
-                            recentPriorDraws = snapshot.balancedRecentPriorDraws,
-                            patternModel = snapshot.patternModel,
-                            recordStages = { stages += it },
-                        ).map { it.copy(generationSnapshot = snapshot) }
-                        repository.recordUserCandidates(LotteryProduct.LOTTO_645, snapshot.historyThroughRound,
-                            snapshot.inputDataHash, snapshot.configJson, sourceChatGpt, requireNotNull(tickets.first().generationSeed),
-                            startedAt, stages, lottoHistorySize = snapshot.history.size)
-                        tickets
-                    }
-                }.onSuccess { tickets ->
-                    generatedChatGpt.value = tickets
-                    statusMessage.value = "균형형 번호를 생성했습니다."
-                }.onFailure { error ->
-                    if (error is CancellationException) throw error
-                    android.util.Log.e("LottoGeneration", "source=$sourceChatGpt mode=$mode phase=generate failed", error)
-                    statusMessage.value = error.message ?: "균형형 번호 생성에 실패했습니다."
-                }
-            } finally {
-                isGenerating.value = false
-            }
-        }
-    }
+    fun generateChatGpt() = showNextLottoPage(sourceChatGpt)
 
-    fun generateGemini() {
+    fun generateGemini() = showNextLottoPage(sourceGemini)
+
+    fun generateLaboratory() = showNextLottoPage(LottoLaboratoryPool.SOURCE_LABEL)
+
+    private fun showNextLottoPage(source: String) {
         if (isGenerating.value || _isSavingGenerated.value) return
         isGenerating.value = true
-        lastGeneratedSource.value = sourceGemini
+        lastGeneratedSource.value = source
         viewModelScope.launch {
-            val mode = generationMode.value
             try {
-                delay(16)
-                runCatching {
-                    val snapshot = repository.getLottoGenerationSnapshot(mode = mode)
-                    withContext(Dispatchers.Default) {
-                        val startedAt = com.habittracker.data.lotto.lotteryEvaluationNow()
-                        val stages = mutableListOf<Map<String, Any?>>()
-                        val tickets = LottoNumberGenerator.generateDiversified(
-                            snapshot.history, mode = mode, historyThroughRound = snapshot.historyThroughRound,
-                            patternModel = snapshot.patternModel,
-                            recordStages = { stages += it },
-                        ).map { it.copy(generationSnapshot = snapshot) }
-                        repository.recordUserCandidates(LotteryProduct.LOTTO_645, snapshot.historyThroughRound,
-                            snapshot.inputDataHash, snapshot.configJson, sourceGemini, requireNotNull(tickets.first().generationSeed),
-                            startedAt, stages, lottoHistorySize = snapshot.history.size)
-                        tickets
-                    }
-                }.onSuccess { tickets ->
-                    generatedGemini.value = tickets
-                    statusMessage.value = "분산형 번호를 생성했습니다."
-                }.onFailure { error ->
-                    if (error is CancellationException) throw error
-                    android.util.Log.e("LottoGeneration", "source=$sourceGemini mode=$mode phase=generate failed", error)
-                    statusMessage.value = error.message ?: "분산형 번호 생성에 실패했습니다."
-                }
+                val page = repository.nextLottoPortfolioPage(source)
+                generatedTickets.value = generatedTickets.value + (source to page.tickets)
+                val round = requireNotNull(page.tickets.first().generationSnapshot).targetRoundNo
+                val position = "${page.lastOrdinal - page.tickets.size + 1}~${page.lastOrdinal}번째"
+                statusMessage.value = "${round}회 $source · ${position} 추천" +
+                    (if (page.tickets.first().generationSnapshot?.middleGapNumbers == null) " · 이력 부족으로 가점 비교 보류" else "")
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                android.util.Log.e("LottoGeneration", "source=$source phase=round-portfolio failed", error)
+                statusMessage.value = error.message ?: "$source 추천 묶음을 불러오지 못했습니다."
             } finally {
                 isGenerating.value = false
             }
@@ -838,10 +786,7 @@ class LottoViewModel(
             sourceLabel = sourceLabel,
             tickets = tickets,
         )
-        when (sourceLabel) {
-            sourceChatGpt -> generatedChatGpt.value = emptyList()
-            sourceGemini -> generatedGemini.value = emptyList()
-        }
+        generatedTickets.value = generatedTickets.value - sourceLabel
         if (lastGeneratedSource.value == sourceLabel) {
             lastGeneratedSource.value = null
         }
@@ -973,6 +918,7 @@ data class LottoUiState(
     val statusMessage: String? = null,
     val chatGptResults: List<LottoGeneratedTicket> = emptyList(),
     val geminiResults: List<LottoGeneratedTicket> = emptyList(),
+    val laboratoryResults: List<LottoGeneratedTicket> = emptyList(),
     val savedDraws: List<LottoDrawEntity> = emptyList(),
     val allDraws: List<LottoDrawEntity> = emptyList(),
     val savedTickets: List<LottoTicketEntity> = emptyList(),

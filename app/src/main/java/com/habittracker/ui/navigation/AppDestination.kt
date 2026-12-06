@@ -33,6 +33,7 @@ enum class AppDestination(
     LOTTO_WINNING("lotto/645/winnings", "당첨 이력"),
     LOTTO_DRAW("lotto/645/draws", "추첨 결과"),
     LOTTO_STATS("lotto/645/stats", "손익·성과"),
+    LOTTO_CANDIDATE_HISTORY("lotto/645/candidate-history", "후보 당첨표"),
     LOTTO_IMPROVEMENT("lotto/645/improvement", "자동 개선"),
     PENSION_LOTTO("lotto/pension", "연금복권 720+"),
     PENSION_LOTTO_GENERATOR("lotto/pension/generator", "번호 생성"),
@@ -76,7 +77,7 @@ enum class AppDestination(
             CARD_CHARTS -> CARD
             LOTTO_645, PENSION_LOTTO -> LOTTO
             LOTTO_GENERATOR, LOTTO_SAVED, LOTTO_QR, LOTTO_PURCHASE, LOTTO_WINNING,
-            LOTTO_DRAW, LOTTO_STATS, LOTTO_IMPROVEMENT -> LOTTO_645
+            LOTTO_DRAW, LOTTO_STATS, LOTTO_CANDIDATE_HISTORY, LOTTO_IMPROVEMENT -> LOTTO_645
             PENSION_LOTTO_GENERATOR, PENSION_LOTTO_SAVED, PENSION_LOTTO_PURCHASE,
             PENSION_LOTTO_WINNING, PENSION_LOTTO_DRAW, PENSION_LOTTO_MATCH,
             PENSION_LOTTO_PATTERN, PENSION_LOTTO_STATS, PENSION_LOTTO_IMPROVEMENT -> PENSION_LOTTO
@@ -92,7 +93,7 @@ enum class AppDestination(
             LOTTO_645 -> listOf(
                 "번호" to listOf(LOTTO_GENERATOR, LOTTO_SAVED),
                 "내 복권" to listOf(LOTTO_PURCHASE, LOTTO_WINNING, LOTTO_QR),
-                "결과·분석" to listOf(LOTTO_DRAW, LOTTO_STATS, LOTTO_IMPROVEMENT),
+                "결과·분석" to listOf(LOTTO_DRAW, LOTTO_CANDIDATE_HISTORY, LOTTO_STATS, LOTTO_IMPROVEMENT),
             )
             PENSION_LOTTO -> listOf(
                 "번호" to listOf(PENSION_LOTTO_GENERATOR, PENSION_LOTTO_SAVED),

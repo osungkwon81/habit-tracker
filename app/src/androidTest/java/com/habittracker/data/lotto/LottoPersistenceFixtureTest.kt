@@ -13,6 +13,7 @@ import com.habittracker.data.repository.HabitRepository
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -46,6 +47,58 @@ class LottoPersistenceFixtureTest {
     fun releaseOwnedDatabase() {
         if (::protector.isInitialized) protector.shutdown()
         if (::database.isInitialized) database.close()
+    }
+
+    @Test
+    fun shortlistComparisonCountsBothGainedAndLostWinningGames() {
+        val weights = listOf(0.45, 0.35, 0.20, 0.03)
+        val variant = mapOf("weights" to weights, "entered" to listOf(3, 4), "removed" to listOf(1, 2))
+        val stage = mapOf("rankingWeights" to weights, "shortlistVariants" to mapOf("data" to variant))
+        val plan = mapOf("prior" to 32.0, "patternModel" to LotteryPatternModel().json())
+        val result = requireNotNull(LottoRoundPortfolio.assessShortlist(stage, plan, listOf(1, 3, 2, 4, 3, 0), setOf(0, 1, 2)))
+        val data = LottoDesignRecordJson.objectValue(LottoDesignRecordJson.objectValue(result["variants"])["data"])
+        assertEquals(1, result["rankedHits"])
+        assertEquals(2, data["gainedHits"])
+        assertEquals(1, data["lostHits"])
+        assertEquals(2, data["retainedHits"])
+        assertEquals(1.5, LottoDesignRecordJson.decimal(result["expectedRandomHits"]), 0.0)
+    }
+
+    @Test
+    fun roundPortfolioContinuesPastTwentyAndOnlyConfirmedGamesBecomePurchases() = runBlocking {
+        val dao = database.habitDao()
+        dao.insertLottoDraws(listOf(LottoDrawEntity.from(9998, (1..6).toList(), 7)))
+        val source = "균형형"
+        val first = repository.nextLottoPortfolioPage(source)
+        assertEquals(5, first.lastOrdinal)
+        assertEquals(5, first.tickets.size)
+        assertEquals(0L, count("lotto_purchase"))
+        try {
+            repository.saveLottoBatch(9999, source, first.tickets.take(2))
+            fail("5게임으로 표시한 세트의 일부만 저장되었습니다.")
+        } catch (error: IllegalArgumentException) {
+            assertTrue(error.message.orEmpty().contains("확정한 추천 번호"))
+        }
+        repository.saveLottoBatch(9999, source, first.tickets)
+        val seen = first.tickets.map { it.numbers }.toMutableSet()
+        for (ordinal in 10..25 step 5) {
+            val next = repository.nextLottoPortfolioPage(source)
+            assertEquals(ordinal, next.lastOrdinal)
+            assertEquals(5, next.tickets.size)
+            for (game in next.tickets) {
+                assertEquals(first.tickets.first().generationSeed, game.generationSeed)
+                assertTrue(seen.add(game.numbers))
+            }
+            if (ordinal == 10 || ordinal == 25) repository.saveLottoBatch(9999, source, next.tickets)
+        }
+        val saved = dao.getLottoTicketsBySourceAndRound(source, 9999)
+        assertEquals(15, saved.size)
+        assertTrue(saved.groupBy { it.setNo }.values.all { it.size == 5 })
+        assertTrue(saved.none { it.isPurchased })
+        assertEquals(0L, dao.observeTotalLottoPurchaseAmount("로또").first())
+        repository.markLottoSetPurchased(source, requireNotNull(saved.first { it.setNo == 1 }.note))
+        assertEquals(5_000L, dao.observeTotalLottoPurchaseAmount("로또").first())
+        assertEquals(5, dao.getLottoTicketsBySourceAndRound(source, 9999).count { it.isPurchased })
     }
 
     @Test

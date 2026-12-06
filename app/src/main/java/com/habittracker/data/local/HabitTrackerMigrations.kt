@@ -1067,6 +1067,59 @@ object HabitTrackerMigrations {
         }
     }
 
+    // 과거 당첨번호 정정은 이후 회차의 생성 입력 해시에도 영향을 준다.
+    private fun createLottoCandidateSummaryTriggers(db: SupportSQLiteDatabase) {
+        val sameNumbers = listOf("number1", "number2", "number3", "number4", "number5", "number6", "bonus_number")
+            .joinToString(" AND ") { "$it IS NEW.$it" }
+        db.execSQL("""CREATE TRIGGER lotto_candidate_draw_insert BEFORE INSERT ON lotto_draw
+            WHEN NOT EXISTS (SELECT 1 FROM lotto_draw WHERE round_no = NEW.round_no AND $sameNumbers)
+            BEGIN DELETE FROM lotto_candidate_round_summary WHERE round_no >= NEW.round_no; END""")
+        db.execSQL("""CREATE TRIGGER lotto_candidate_draw_update AFTER UPDATE OF round_no, number1, number2, number3, number4, number5, number6, bonus_number ON lotto_draw
+            BEGIN DELETE FROM lotto_candidate_round_summary WHERE round_no >= MIN(OLD.round_no, NEW.round_no); END""")
+        db.execSQL("""CREATE TRIGGER lotto_candidate_draw_delete AFTER DELETE ON lotto_draw
+            BEGIN DELETE FROM lotto_candidate_round_summary WHERE round_no >= OLD.round_no; END""")
+    }
+
+    private val MIGRATION_47_48 = object : Migration(47, 48) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""CREATE TABLE lotto_candidate_round_summary (
+                round_no INTEGER NOT NULL PRIMARY KEY, source_key TEXT NOT NULL, summary_json TEXT NOT NULL)""")
+            createLottoCandidateSummaryTriggers(db)
+        }
+    }
+
+    fun createLotteryCandidateSummaryTriggers(db: SupportSQLiteDatabase) {
+        fun install(drawTable: String, product: String, columns: List<String>) {
+            val sameNumbers = columns.joinToString(" AND ") { "$it IS NEW.$it" }
+            val changedNumbers = (listOf("round_no") + columns).joinToString(" OR ") { "OLD.$it IS NOT NEW.$it" }
+            val invalidate = "DELETE FROM lottery_candidate_round_summary WHERE product = '$product' AND round_no >= "
+            db.execSQL("""CREATE TRIGGER ${drawTable}_summary_insert BEFORE INSERT ON $drawTable
+                WHEN NOT EXISTS (SELECT 1 FROM $drawTable WHERE round_no = NEW.round_no AND $sameNumbers)
+                BEGIN ${invalidate}NEW.round_no; END""")
+            db.execSQL("""CREATE TRIGGER ${drawTable}_summary_update AFTER UPDATE ON $drawTable WHEN $changedNumbers
+                BEGIN ${invalidate}MIN(OLD.round_no, NEW.round_no); END""")
+            db.execSQL("""CREATE TRIGGER ${drawTable}_summary_delete AFTER DELETE ON $drawTable
+                BEGIN ${invalidate}OLD.round_no; END""")
+        }
+        install("lotto_draw", "LOTTO_645", listOf("number1", "number2", "number3", "number4", "number5", "number6", "bonus_number"))
+        install("pension_lottery_draw", "PENSION_720", listOf("group_no", "winning_number", "bonus_number"))
+    }
+
+    private val MIGRATION_48_49 = object : Migration(48, 49) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""CREATE TABLE lottery_candidate_round_summary (
+                product TEXT NOT NULL, round_no INTEGER NOT NULL, source_key TEXT NOT NULL, summary_json TEXT NOT NULL,
+                PRIMARY KEY(product, round_no))""")
+            db.execSQL("""INSERT INTO lottery_candidate_round_summary (product, round_no, source_key, summary_json)
+                SELECT 'LOTTO_645', round_no, source_key, summary_json FROM lotto_candidate_round_summary""")
+            db.execSQL("DROP TRIGGER IF EXISTS lotto_candidate_draw_insert")
+            db.execSQL("DROP TRIGGER IF EXISTS lotto_candidate_draw_update")
+            db.execSQL("DROP TRIGGER IF EXISTS lotto_candidate_draw_delete")
+            db.execSQL("DROP TABLE lotto_candidate_round_summary")
+            createLotteryCandidateSummaryTriggers(db)
+        }
+    }
+
     val all = arrayOf(
         MIGRATION_2_3,
         MIGRATION_3_5,
@@ -1110,6 +1163,8 @@ object HabitTrackerMigrations {
         MIGRATION_44_45,
         MIGRATION_45_46,
         MIGRATION_46_47,
+        MIGRATION_47_48,
+        MIGRATION_48_49,
     )
 }
 

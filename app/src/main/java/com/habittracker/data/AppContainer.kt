@@ -50,6 +50,11 @@ class AppContainer(context: Context) {
                 reminderRepository = ReminderRepository(applicationContext, database, databaseProtector, database.habitDao())
                 exchangeRepository = ExchangeRepository(database, databaseProtector, database.habitDao(), applicationContext)
                 _readiness.value = Result.success(Unit)
+                scope.launch(Dispatchers.IO) {
+                    try { habitRepository.migrateCandidateHistory() }
+                    catch (cancelled: CancellationException) { throw cancelled }
+                    catch (error: Exception) { Log.e("LotteryCandidates", "회차별 마지막 후보 묶음 집계 갱신 실패", error) }
+                }
                 try {
                     habitRepository.householdPrices.tracking.restore()
                 } catch (cancelled: CancellationException) { throw cancelled }

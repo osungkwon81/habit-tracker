@@ -86,6 +86,8 @@ import com.habittracker.ui.lotto.LottoTab
 import com.habittracker.ui.lotto.PensionLotteryTab
 import com.habittracker.ui.lotto.LottoViewModel
 import com.habittracker.ui.lotto.LotteryHomeScreen
+import com.habittracker.ui.lotto.LotteryCandidateHistoryScreen
+import com.habittracker.ui.lotto.LotteryCandidateHistoryViewModel
 import com.habittracker.ui.lotto.PensionLotteryScreen
 import com.habittracker.ui.lotto.PensionLotteryViewModel
 import com.habittracker.ui.lotto.PensionLotteryGeneratorScreen
@@ -358,8 +360,17 @@ private fun HabitTrackerApp(notificationAccount: String? = null, householdProduc
                     LottoScreen(
                         viewModel = viewModel,
                         onBackToLotteryHome = { navController.popBackStack() },
+                        onOpenDestination = { target -> navController.navigate(target.route) { launchSingleTop = true } },
                         initialTab = initialTab,
                     )
+                }
+            }
+            listOf(AppDestination.LOTTO_CANDIDATE_HISTORY).forEach { destination ->
+                composable(destination.route) {
+                    val history: LotteryCandidateHistoryViewModel = viewModel(factory = viewModelFactory)
+                    LotteryCandidateHistoryScreen(destination, history) { target ->
+                        navController.navigate(target.route) { launchSingleTop = true }
+                    }
                 }
             }
             listOf(

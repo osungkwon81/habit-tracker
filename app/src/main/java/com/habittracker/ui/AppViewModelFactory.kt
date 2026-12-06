@@ -11,6 +11,7 @@ import com.habittracker.ui.diary.DiaryViewModel
 import com.habittracker.ui.entry.DailyEntryViewModel
 import com.habittracker.ui.home.HomeViewModel
 import com.habittracker.ui.lotto.LottoViewModel
+import com.habittracker.ui.lotto.LotteryCandidateHistoryViewModel
 import com.habittracker.ui.lotto.PensionLotteryViewModel
 import com.habittracker.ui.lotto.PensionLotteryGeneratorViewModel
 import com.habittracker.ui.memo.MemoViewModel
@@ -40,6 +41,7 @@ class AppViewModelFactory : ViewModelProvider.Factory {
             modelClass.isAssignableFrom(AdminViewModel::class.java) -> AdminViewModel(repository) as T
             modelClass.isAssignableFrom(DiaryViewModel::class.java) -> DiaryViewModel(repository) as T
             modelClass.isAssignableFrom(LottoViewModel::class.java) -> LottoViewModel(repository) as T
+            modelClass.isAssignableFrom(LotteryCandidateHistoryViewModel::class.java) -> LotteryCandidateHistoryViewModel(repository) as T
             modelClass.isAssignableFrom(PensionLotteryViewModel::class.java) -> PensionLotteryViewModel(repository) as T
             modelClass.isAssignableFrom(PensionLotteryGeneratorViewModel::class.java) -> PensionLotteryGeneratorViewModel(repository, extras.createSavedStateHandle()) as T
             modelClass.isAssignableFrom(CardHistoryViewModel::class.java) -> CardHistoryViewModel(repository) as T

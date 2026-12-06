@@ -52,6 +52,7 @@ import com.habittracker.data.local.entity.VocabularyWordEntity
         DailyRecordItemAttachmentEntity::class,
         DailyDiaryEntity::class,
         LottoDrawEntity::class,
+        com.habittracker.data.local.entity.LotteryCandidateRoundSummaryEntity::class,
         LottoGenerationConfigEntity::class,
         LottoTicketEntity::class,
         LottoPurchaseEntity::class,
@@ -78,7 +79,7 @@ import com.habittracker.data.local.entity.VocabularyWordEntity
         ExchangeRateEntity::class,
         ExchangeExpenseEntity::class,
     ],
-    version = 47,
+    version = 49,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -88,7 +89,7 @@ abstract class HabitTrackerDatabase : RoomDatabase() {
 
     companion object {
         const val DB_NAME = "habit-tracker.db"
-        const val DB_VERSION = 47
+        const val DB_VERSION = 49
 
         // builder와 create를 나누면 암호화/복구 계층이 필요에 따라 빌더 설정을 재사용할 수 있다.
         fun builder(context: Context) =
@@ -100,6 +101,7 @@ abstract class HabitTrackerDatabase : RoomDatabase() {
                 .addCallback(
                     object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
+                            HabitTrackerMigrations.createLotteryCandidateSummaryTriggers(db)
                             PensionLotterySeedData.insertInto(db)
                         }
                     },

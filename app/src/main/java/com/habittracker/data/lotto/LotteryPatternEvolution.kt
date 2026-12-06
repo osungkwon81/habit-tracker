@@ -188,6 +188,16 @@ internal class LotteryPatternEvolution(context: Context,
             .groupBy({ it.first }, { it.second }).mapValues { it.value.distinct().size }
         val performance = linkedMapOf<String, MutableList<Double>>()
         val trainingEvaluations = evaluations.filter { it["preDraw"] == true }
+            .filterNot { evaluation ->
+                if (!lotto || evaluation["observationSource"] != "user") return@filterNot false
+                if (evaluation["source"] == LottoLaboratoryPool.SOURCE_LABEL) return@filterNot true
+                val models = LottoDesignRecordJson.objectValue(evaluation.getValue("models"))
+                val user = LottoDesignRecordJson.objectValue(models.getValue("user"))
+                LottoDesignRecordJson.list(user.getValue("stages")).any { raw ->
+                    val study = LottoDesignRecordJson.objectValue(raw)["frequencyPoolStudy"] as? Map<*, *>
+                    LottoFrequencyPoolStudy.comparesWithUniform(study?.get("policy") as? String)
+                }
+            }
             .distinctBy { it["candidateHash"] ?: LottoDesignRecordJson.hash(it) }
         for ((_, roundEvaluations) in trainingEvaluations.groupBy { LottoDesignRecordJson.integer(it.getValue("round")) }) {
             val roundSignals = linkedMapOf<String, MutableList<Double>>()
@@ -220,7 +230,8 @@ internal class LotteryPatternEvolution(context: Context,
         val previousScoreTrial = log.lastOrNull { it["scoreStrategy"] != null }
         val evidenceAfter = previousScoreTrial?.get("checkedThrough")?.let(LottoDesignRecordJson::integer) ?: 0
         val scoreEvidence = trainingEvaluations.filter { LottoDesignRecordJson.integer(it.getValue("round")) > evidenceAfter }
-        val change = chooseScoreChange(scoreEvidence, before, lotto, operatingValue)
+        val shortlist = if (lotto) shortlistEvidence(scoreEvidence, before, operatingValue) else emptyMap()
+        val change = chooseScoreChange(scoreEvidence, before, lotto, operatingValue, shortlist)
         val proposal = when {
             change == null -> before.copy(weights = weights, throughRound = through)
             change.second == "finalDiversity" -> before.copy(throughRound = through, reducedFinalDiversity = before.reducedFinalDiversity + change.first)
@@ -241,12 +252,42 @@ internal class LotteryPatternEvolution(context: Context,
             "operatingValue" to operatingValue,
             "trialId" to LottoDesignRecordJson.hash(mapOf("before" to before.json(), "model" to proposal.json(),
                 "input" to latestHash, "policy" to LotteryAdaptiveSettings.POLICY, "pipeline" to LotteryCandidateArchive.IMPLEMENTATION,
-                "operatingValue" to operatingValue))), emptyMap())
+                "operatingValue" to operatingValue))), change?.let { shortlist[it] }?.let { rounds ->
+                    mapOf("shortlistNetHitsByRound" to rounds.mapKeys { it.key.toString() })
+                }.orEmpty())
+    }
+
+    private fun shortlistEvidence(evaluations: List<Map<String, Any?>>, current: LotteryPatternModel, operatingValue: Double):
+        Map<Pair<String, String>, Map<Int, Double>> {
+        val signals = mutableMapOf<Pair<String, String>, MutableMap<Int, MutableList<Double>>>()
+        val modelHash = LottoDesignRecordJson.hash(current.json())
+        for (evaluation in evaluations) {
+            val user = LottoDesignRecordJson.objectValue(evaluation.getValue("models"))["user"] ?: continue
+            val round = LottoDesignRecordJson.integer(evaluation.getValue("round"))
+            for (raw in LottoDesignRecordJson.list(LottoDesignRecordJson.objectValue(user).getValue("stages"))) {
+                val stage = LottoDesignRecordJson.objectValue(raw)
+                val study = stage["shortlistComparison"]?.let(LottoDesignRecordJson::objectValue) ?: continue
+                val strategy = LottoDesignRecordJson.string(stage.getValue("strategy"))
+                if (study["policy"] != LottoRoundPortfolio.SHORTLIST_POLICY || study["modelHash"] != modelHash ||
+                    (strategy == "BALANCED" && LottoDesignRecordJson.decimal(study.getValue("prior")) != operatingValue)) continue
+                val weights = LottoDesignRecordJson.list(study.getValue("weights")).map(LottoDesignRecordJson::decimal)
+                if (weights != LottoNumberGenerator.rankingWeights(strategy, current)) continue
+                for ((key, value) in LottoDesignRecordJson.objectValue(study.getValue("variants"))) {
+                    val arm = LottoDesignRecordJson.objectValue(value)
+                    val alternative = current.copy(reducedScoreComponents = current.reducedScoreComponents + (strategy to key))
+                    if (key !in LotteryPatternModel.scoreComponents || LottoDesignRecordJson.list(arm.getValue("weights"))
+                            .map(LottoDesignRecordJson::decimal) != LottoNumberGenerator.rankingWeights(strategy, alternative)) continue
+                    val net = LottoDesignRecordJson.decimal(arm.getValue("gainedHits")) - LottoDesignRecordJson.decimal(arm.getValue("lostHits"))
+                    signals.getOrPut(strategy to key) { mutableMapOf() }.getOrPut(round) { mutableListOf() }.add(net)
+                }
+            }
+        }
+        return signals.mapValues { (_, byRound) -> byRound.mapValues { it.value.average() } }
     }
 
     /** 직접 생성 횟수나 전략별 게임 수에 비례해 한 추첨 결과를 여러 번 세지 않는다. */
     private fun chooseScoreChange(evaluations: List<Map<String, Any?>>, current: LotteryPatternModel,
-        lotto: Boolean, operatingValue: Double): Pair<String, String>? {
+        lotto: Boolean, operatingValue: Double, shortlist: Map<Pair<String, String>, Map<Int, Double>>): Pair<String, String>? {
         val byRound = evaluations.groupBy { LottoDesignRecordJson.integer(it.getValue("round")) }
         val samples = linkedMapOf<Pair<String, String>, MutableList<Double>>()
         for (records in byRound.values) {
@@ -289,10 +330,11 @@ internal class LotteryPatternEvolution(context: Context,
             }
             for ((key, values) in signals) samples.getOrPut(key) { mutableListOf() }.add(values.average())
         }
-        return samples.entries.filter { (key, rounds) ->
+        fun strongest(observations: Map<Pair<String, String>, Collection<Double>>) = observations.entries.filter { (key, rounds) ->
             rounds.count { it > 0.0 } >= 2 && rounds.average() > 0.0 && current.reducedScoreComponents[key.first] != key.second
-        }.sortedWith(compareByDescending<Map.Entry<Pair<String, String>, MutableList<Double>>> { it.value.average() }
+        }.sortedWith(compareByDescending<Map.Entry<Pair<String, String>, Collection<Double>>> { it.value.average() }
             .thenBy { it.key.first }.thenBy { it.key.second }).firstOrNull()?.key
+        return strongest(shortlist.mapValues { it.value.values }) ?: strongest(samples.filterKeys { it !in shortlist })
     }
 
     suspend fun summary(product: LotteryProduct): String = locked {

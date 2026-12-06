@@ -122,7 +122,7 @@ internal class LotteryAutomaticRegistration(context: Context, private val reposi
         private const val MAX_TRIALS = 4
         private val LOTTO_SOURCES = (listOf("app/build.gradle.kts", "build.gradle.kts", "gradle/libs.versions.toml",
             "app/src/main/java/com/habittracker/data/repository/HabitRepository.kt") +
-            listOf("LottoNumberGenerator", "LottoPriorDesignComparison", "LottoDesignRunStore", "LottoDesignRecordJson", "LottoExperimentStore", "LottoExperimentPolicy")
+            listOf("LottoNumberGenerator", "LottoHedgePool", "LottoLaboratoryPool", "LottoPriorDesignComparison", "LottoDesignRunStore", "LottoDesignRecordJson", "LottoExperimentStore", "LottoExperimentPolicy")
                 .map { "app/src/main/java/com/habittracker/data/lotto/$it.kt" } +
             listOf("LottoViewModel", "LottoScreen", "LottoExperimentSection").map { "app/src/main/java/com/habittracker/ui/lotto/$it.kt" } +
             LotteryAutoImprovement.SOURCE_FILES).distinct().sorted()

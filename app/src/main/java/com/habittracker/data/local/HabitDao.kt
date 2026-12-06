@@ -15,12 +15,15 @@ import com.habittracker.data.local.entity.DailyRecordEntity
 import com.habittracker.data.local.entity.DailyRecordItemEntity
 import com.habittracker.data.local.entity.CardHistoryEntity
 import com.habittracker.data.local.entity.LottoDrawEntity
+import com.habittracker.data.local.entity.LotteryCandidateRoundSummaryEntity
 import com.habittracker.data.local.entity.LottoGenerationConfigEntity
 import com.habittracker.data.local.entity.LottoPurchaseEntity
 import com.habittracker.data.local.entity.LottoTicketEntity
 import com.habittracker.data.local.entity.LottoWinningEntity
 import com.habittracker.data.local.entity.LottoWinningStatEntity
 import com.habittracker.data.local.entity.LottoWinningStatRoundEntity
+import com.habittracker.data.lotto.LOTTO_LABORATORY_HISTORY_KEY
+import com.habittracker.data.lotto.LottoLaboratoryPool
 import com.habittracker.data.local.entity.KisApiConfigEntity
 import com.habittracker.data.local.entity.MemoNoteEntity
 import com.habittracker.data.local.entity.NotificationAssistantItemEntity
@@ -48,6 +51,17 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.time.LocalDateTime
+
+data class LottoRecommendationGameRow(
+    val roundNo: Int, val number1: Int, val number2: Int, val number3: Int,
+    val number4: Int, val number5: Int, val number6: Int, val strategy: String,
+) {
+    fun numbers() = listOf(number1, number2, number3, number4, number5, number6)
+}
+
+data class PensionNumberDrawRow(
+    val roundNo: Int, val number: String?, val winningNumber: String?, val bonusNumber: String?, val hiddenOnly: Boolean,
+)
 
 /**
  * Room이 구현체를 자동 생성하는 데이터 접근 인터페이스다.
@@ -312,6 +326,19 @@ interface HabitDao {
     )
     suspend fun getPensionLotteryPurchasesByRound(roundNo: Int): List<LottoPurchaseEntity>
 
+    @Query("""SELECT g.target_round_no AS roundNo, g.winning_number AS number,
+            d.winning_number AS winningNumber, d.bonus_number AS bonusNumber, MIN(g.is_hidden) AS hiddenOnly
+        FROM pension_lottery_generated_number g LEFT JOIN pension_lottery_draw d ON d.round_no = g.target_round_no
+        WHERE g.is_evaluation_target = 1 AND g.is_control = 0 AND g.target_round_no IN (:rounds)
+        GROUP BY g.target_round_no, g.winning_number, d.winning_number, d.bonus_number""")
+    suspend fun getSavedPensionRecommendationRows(rounds: List<Int>): List<PensionNumberDrawRow>
+
+    @Query("""SELECT p.round_no AS roundNo, p.pension_number AS number, d.winning_number AS winningNumber,
+            d.bonus_number AS bonusNumber, 0 AS hiddenOnly
+        FROM lotto_purchase p LEFT JOIN pension_lottery_draw d ON d.round_no = p.round_no
+        WHERE p.lotto_type = '연금' AND p.pension_number IS NOT NULL AND p.round_no IN (:rounds)""")
+    suspend fun getNumberedPensionPurchases(rounds: List<Int>): List<PensionNumberDrawRow>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertLottoPurchase(purchase: LottoPurchaseEntity): Long
 
@@ -518,6 +545,30 @@ interface HabitDao {
     @Query("SELECT * FROM lotto_draw ORDER BY round_no DESC")
     suspend fun getAllLottoDrawsDesc(): List<LottoDrawEntity>
 
+    @Query("""SELECT round_no FROM lotto_draw WHERE :product = 'LOTTO_645' AND round_no >= :first AND round_no < :before
+        UNION SELECT round_no FROM pension_lottery_draw WHERE :product = 'PENSION_720' AND round_no >= :first AND round_no < :before
+        UNION SELECT round_no FROM lottery_candidate_round_summary WHERE product = :product AND round_no >= :first AND round_no < :before
+        ORDER BY round_no DESC LIMIT :limit""")
+    suspend fun getCandidatePageRounds(product: String, first: Int, before: Long, limit: Int): List<Int>
+
+    @Query("SELECT MIN(round_no) FROM lottery_candidate_round_summary WHERE product = :product")
+    suspend fun getFirstCandidateSummaryRound(product: String): Int?
+
+    @Query("SELECT * FROM lotto_draw WHERE round_no <= :round ORDER BY round_no DESC")
+    suspend fun getLottoDrawsThrough(round: Int): List<LottoDrawEntity>
+
+    @Query("SELECT * FROM pension_lottery_draw WHERE round_no <= :round ORDER BY round_no DESC")
+    suspend fun getPensionDrawsThrough(round: Int): List<PensionLotteryDrawEntity>
+
+    @Query("SELECT * FROM lottery_candidate_round_summary WHERE product = :product AND round_no IN (:rounds)")
+    suspend fun getCandidateSummaries(product: String, rounds: List<Int>): List<LotteryCandidateRoundSummaryEntity>
+
+    @Query("SELECT round_no FROM lottery_candidate_round_summary WHERE product = :product AND instr(summary_json, :policyField) > 0")
+    suspend fun getMigratedCandidateRounds(product: String, policyField: String): List<Int>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun saveCandidateSummaries(rows: List<LotteryCandidateRoundSummaryEntity>)
+
     @Query("SELECT * FROM lotto_draw WHERE round_no = :roundNo LIMIT 1")
     suspend fun getLottoDrawByRoundNo(roundNo: Int): LottoDrawEntity?
 
@@ -577,6 +628,15 @@ interface HabitDao {
         """,
     )
     suspend fun getPurchasedLottoTicketsByRound(roundNo: Int): List<LottoTicketEntity>
+
+    @Query("""SELECT DISTINCT round_no AS roundNo, number1, number2, number3, number4, number5, number6,
+        CASE WHEN source_label = '${LottoLaboratoryPool.SOURCE_LABEL}' THEN '$LOTTO_LABORATORY_HISTORY_KEY'
+             WHEN source_label LIKE '%분산형%' OR lower(source_label) LIKE '%gemini%' OR source_label LIKE '%제미나이%'
+             THEN 'DIVERSIFIED' ELSE 'BALANCED' END AS strategy
+        FROM lotto_ticket WHERE is_evaluation_target = 1 AND round_no IN (:rounds)
+        AND (source_label = '${LottoLaboratoryPool.SOURCE_LABEL}' OR source_label LIKE '%균형형%' OR source_label LIKE '%분산형%' OR lower(source_label) LIKE '%gpt%'
+             OR lower(source_label) LIKE '%gemini%' OR source_label LIKE '%제미나이%')""")
+    suspend fun getSavedLottoRecommendationGames(rounds: List<Int>): List<LottoRecommendationGameRow>
 
     @Query("UPDATE lotto_ticket SET is_hidden = 1 WHERE id = :ticketId")
     suspend fun deleteLottoTicketById(ticketId: Long)

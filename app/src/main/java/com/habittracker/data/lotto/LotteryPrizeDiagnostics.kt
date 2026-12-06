@@ -18,6 +18,44 @@ internal object LottoBatchCoverage {
         return numbers.fold(0L) { bits, n -> bits or (1L shl (n - 1)) }.also { require(it.countOneBits() == 6) }
     }
 
+    const val PORTFOLIO_POLICY = "twenty-pairwise-prize-overlap-v1"
+    const val PORTFOLIO_SIZE = 20
+
+    // 공통 번호 수별로 두 게임이 모두 본번호 3개 이상 맞히는 추첨 결과 수를 센다.
+    private val commonPrizeOutcomes = IntArray(7) { shared ->
+        var total = 0
+        for (common in 0..shared) for (left in 0..(6 - shared)) for (right in 0..(6 - shared)) {
+            val outside = 6 - common - left - right
+            if (outside >= 0 && common + left >= 3 && common + right >= 3) {
+                total += combinations[shared][common] * combinations[6 - shared][left] *
+                    combinations[6 - shared][right] * combinations[33 + shared][outside]
+            }
+        }
+        total
+    }
+
+    fun selectByOverlap(scoreOrdered: List<Long>, count: Int, reserved: Set<Long>, prior: Collection<Long> = emptyList()): List<Int> {
+        val cost = LongArray(scoreOrdered.size) { i ->
+            val game = scoreOrdered[i]
+            if (game in reserved) Long.MAX_VALUE else prior.sumOf { commonPrizeOutcomes[(it and game).countOneBits()].toLong() }
+        }
+        return List(count) {
+            var next = -1
+            var lowest = Long.MAX_VALUE
+            for (i in cost.indices) if (cost[i] < lowest) {
+                next = i
+                lowest = cost[i]
+            }
+            require(next >= 0) { "이번 회차 후보에서 추가로 고를 수 있는 조합이 없습니다." }
+            cost[next] = Long.MAX_VALUE
+            val picked = scoreOrdered[next]
+            for (i in cost.indices) if (cost[i] != Long.MAX_VALUE) {
+                cost[i] += commonPrizeOutcomes[(picked and scoreOrdered[i]).countOneBits()]
+            }
+            next
+        }
+    }
+
     // 공유 번호의 추첨 여부를 고정하면 각 게임의 전용 번호와 나머지 번호는 서로소다.
     // 모든 게임에서 2개 이하로 맞는 추첨 수를 센 뒤 전체에서 뺀다.
     fun wins(games: List<Long>): Int {
@@ -92,6 +130,33 @@ internal object LottoBatchCoverage {
     }
 }
 
+internal fun lottoCandidateGrade(count: Int, bonusHit: Boolean?): String? = when (count) {
+    6 -> "1"
+    5 -> when (bonusHit) {
+        true -> "2"
+        false -> "3"
+        null -> "2_OR_3"
+    }
+    4 -> "4"
+    3 -> "5"
+    else -> null
+}
+
+internal fun regularCandidateGrades(count: Int, number: String, lotto: LottoDrawEntity?, pension: PensionLotteryDrawEntity?,
+    allGroups: Boolean, group: Int?): List<String> {
+    if (lotto != null) {
+        val bonusHit = if (count == 5) lotto.bonusNumber?.let { it.toString() in number.split(',') } else null
+        return listOfNotNull(lottoCandidateGrade(count, bonusHit))
+    }
+    return when {
+        count == 6 && allGroups -> listOf("1", "2")
+        count == 6 && group == null -> listOf("1_OR_2")
+        count == 6 -> listOf(if (group == requireNotNull(pension).groupNo) "1" else "2")
+        count > 0 -> listOf((8 - count).toString())
+        else -> emptyList()
+    }
+}
+
 /** 후보 번호는 원본 풀의 인덱스로 참조한다. 점수 차이는 후보에서 실제 경계 후보를 뺀 값이다. */
 internal fun prizeDiagnostics(
     pool: List<String>, matches: List<Int>, ranked: List<Int>, selected: Set<Int>,
@@ -102,6 +167,9 @@ internal fun prizeDiagnostics(
     val order = stage["order"]?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::integer)
     val scores = stage["allScores"]?.let(LottoDesignRecordJson::list)
     val strategy = stage["strategy"] as? String
+    val fullSelection = lotto != null && role == "user" && strategy == "DIVERSIFIED" &&
+        stage["portfolioPolicy"] == LottoBatchCoverage.PORTFOLIO_POLICY
+    val reserved = stage["reservedIndices"]?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::integer)?.toSet().orEmpty()
     val weights = stage["rankingWeights"]?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::decimal)
         ?: if (legacy && strategy != null && scores != null) LottoNumberGenerator.rankingWeights(strategy) else null
     val reasons = stage["selectionReasons"]?.let(LottoDesignRecordJson::objectValue).orEmpty()
@@ -113,19 +181,20 @@ internal fun prizeDiagnostics(
     val alternate = stage["alternateRanking"]?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::integer)?.toSet()
     val groups = stage["candidateGroups"]?.let(LottoDesignRecordJson::list)
     // 끝자리별 대표는 보호되므로 일반 후보가 경쟁한 마지막 비보호 후보를 기준으로 삼는다.
-    val uniform = stage["rankingBasis"] == LotteryCandidateArchive.PENSION_UNIFORM_SHUFFLE
-    val protected = if (!uniform && pension != null && order != null) order.distinctBy { pool[it].last() }.toSet() else emptySet()
-    val boundary = if (uniform) null else ranked.lastOrNull { it !in protected }
+    val hasPensionCompressionOrder = LotteryCandidateArchive.isPensionCompressionOrder(stage["rankingBasis"])
+    val protected = if (!hasPensionCompressionOrder && pension != null && order != null) order.distinctBy { pool[it].last() }.toSet() else emptySet()
+    val boundary = if (hasPensionCompressionOrder) null else ranked.lastOrNull { it !in protected }
     fun contributions(index: Int): List<Double>? {
         val row = scores?.get(index)?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::decimal) ?: return null
         if (lotto == null) {
             if (row.size != 4) return null
             return listOf(row[0] - row[2], row[2])
         }
-        if (weights == null || row.size != 7) return null
+        if (weights == null || row.size !in 7..8) return null
         val values = listOf(row[1] * weights[0], row[2] * weights[1], row[3] * weights[2],
             (row[4] - 50.0) * weights[3], -row[5], row[6])
-        return values + (row[0] - values.sum())
+        val weighted = if (row.size == 8) values + row[7] else values
+        return weighted + (row[0] - weighted.sum())
     }
     val reference = boundary?.let(::contributions)
     val rankLossSum = DoubleArray(3)
@@ -133,37 +202,23 @@ internal fun prizeDiagnostics(
     var finalDiversityDeficit = 0.0
     var finalScoreLosses = 0
     val counts = linkedMapOf<String, MutableMap<String, Int>>()
+    val rankedGradeCounts = mutableMapOf<String, Int>()
     val outcomes = mutableListOf<Map<String, Any?>>()
     for ((index, count) in matches.withIndex()) {
         val number = pool[index]
         val bonusHit = pension?.bonusNumber?.let { number == it }
         if (count < (if (lotto != null) 3 else 1) && bonusHit != true) continue
-        val grades = if (lotto != null) listOf(when (count) {
-            6 -> "1"
-            5 -> when (lotto.bonusNumber?.let { it.toString() in number.split(',') }) {
-                true -> "2"
-                false -> "3"
-                null -> "2_OR_3"
-            }
-            4 -> "4"
-            else -> "5"
-        }) else buildList {
-            if (count == 6) {
-                when {
-                    stage["allGroups"] == true || legacyAllGroups -> { add("1"); add("2") }
-                    groups != null -> add(if (LottoDesignRecordJson.integer(groups[index]) == requireNotNull(pension).groupNo) "1" else "2")
-                    else -> add("1_OR_2")
-                }
-            } else if (count > 0) add((8 - count).toString())
-        }
+        val grades = regularCandidateGrades(count, number, lotto, pension, stage["allGroups"] == true || legacyAllGroups,
+            if (count == 6) groups?.get(index)?.let(LottoDesignRecordJson::integer) else null)
         val phase = when (index) {
             in selected -> "SELECTED"
             in retained -> "FINAL_SELECTION"
-            else -> "RANKING"
+            else -> if (fullSelection) "FINAL_SELECTION" else "RANKING"
         }
         for (grade in grades + if (bonusHit == true) listOf("BONUS") else emptyList()) {
             val byStage = counts.getOrPut(grade) { linkedMapOf() }
             byStage[phase] = (byStage[phase] ?: 0) + 1
+            if (fullSelection && index in retained) rankedGradeCounts[grade] = (rankedGradeCounts[grade] ?: 0) + 1
         }
         if (phase == "SELECTED") continue
         val delta = if (phase == "RANKING" && reference != null) contributions(index)?.mapIndexed { k, v -> v - reference[k] } else null
@@ -184,6 +239,8 @@ internal fun prizeDiagnostics(
             if (delta != null) put("scoreDelta", delta)
             put("reason", when {
                 role == "control" -> "RANDOM_SELECTION"
+                phase == "FINAL_SELECTION" && index in reserved -> "EXISTING_RECOMMENDATION"
+                fullSelection -> "PORTFOLIO_OVERLAP"
                 phase == "FINAL_SELECTION" -> reasons[index.toString()]
                 else -> stage["rankingReason"] ?: if (lotto != null && scores != null) "TOTAL_SCORE" else null
             })
@@ -205,9 +262,11 @@ internal fun prizeDiagnostics(
         }
     }
     return buildMap {
+        if (fullSelection) put("rankedGradeCounts", rankedGradeCounts)
         put("gradeStages", counts); put("losses", outcomes); put("boundaryIndex", boundary)
-        put("deltaColumns", if (lotto != null) listOf("데이터", "패턴", "분산", "공동당첨 회피", "직전 중복", "반복 패턴", "점수 상하한")
-            else if (uniform) emptyList() else listOf("기본 순위 점수", "반복 패턴"))
+        put("deltaColumns", if (lotto != null) listOfNotNull("데이터", "패턴", "분산", "공동당첨 회피", "직전 중복", "반복 패턴",
+            stage["gapBatch"]?.let { "중간 빈도 가점" }, "점수 상하한")
+            else if (hasPensionCompressionOrder) emptyList() else listOf("기본 순위 점수", "반복 패턴"))
         if (pension != null) {
             put("bonusKnown", pension.bonusNumber != null)
             put("rankingBasis", stage["rankingBasis"])

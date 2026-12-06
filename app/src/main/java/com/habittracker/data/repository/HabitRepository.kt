@@ -43,8 +43,16 @@ import com.habittracker.data.local.model.MonthlyStatRow
 import com.habittracker.data.local.model.RecordDetailRow
 import com.habittracker.data.local.model.RecordSummaryRow
 import com.habittracker.data.lotto.LottoSeedData
+import com.habittracker.data.lotto.LotteryCandidateRoundStore
 import com.habittracker.data.lotto.LottoQrImportResult
 import com.habittracker.data.lotto.LottoGeneratedTicket
+import com.habittracker.data.lotto.LottoBatchCoverage
+import com.habittracker.data.lotto.LottoGenerationMode
+import com.habittracker.data.lotto.LottoPortfolioPage
+import com.habittracker.data.lotto.LottoRoundPortfolio
+import com.habittracker.data.lotto.LottoSelectionRangeStudy
+import com.habittracker.data.lotto.LottoHedgePool
+import com.habittracker.data.lotto.LottoLaboratoryPool
 import com.habittracker.data.lotto.LottoGenerationSnapshot
 import com.habittracker.data.lotto.LottoControlComparison
 import com.habittracker.data.lotto.LottoNumberGenerator
@@ -100,6 +108,7 @@ import com.habittracker.data.stock.StockRealtimeTickResult
 import com.habittracker.data.stock.StockRuleAction
 import com.habittracker.data.stock.STOCK_CRASH_GUARD_BLOCK_PREFIX
 import com.habittracker.data.stock.isCrashGuardOrderBlock
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -143,7 +152,17 @@ class HabitRepository(
     internal val adaptiveSettings = com.habittracker.data.lotto.LotteryAdaptiveSettings(lotteryContext)
     internal val patternEvolution = com.habittracker.data.lotto.LotteryPatternEvolution(lotteryContext)
     private val candidateArchive = com.habittracker.data.lotto.LotteryCandidateArchive(lotteryContext)
+    private val candidateRoundStores = listOf(LotteryProduct.LOTTO_645).associateWith { product ->
+        LotteryCandidateRoundStore(product, database, candidateArchive, ::requestLotteryRecordBackup)
+    }
     internal val autoImprovement = com.habittracker.data.lotto.LotteryAutoImprovement(lotteryContext, this)
+
+    internal suspend fun getCandidateHistoryPage(product: LotteryProduct, beforeRound: Int?) =
+        candidateRoundStores.getValue(product).page(beforeRound)
+
+    internal suspend fun migrateCandidateHistory() {
+        for (store in candidateRoundStores.values) store.migrateLatestPools()
+    }
 
     internal suspend fun getLotteryResearchInput(product: LotteryProduct) = when (product) {
         LotteryProduct.LOTTO_645 -> com.habittracker.data.lotto.LotteryResearchInput(product, lotto = habitDao.getAllLottoDrawsDesc())
@@ -159,7 +178,7 @@ class HabitRepository(
 
     internal suspend fun recordUserCandidates(product: LotteryProduct, throughRound: Int, inputHash: String,
         configJson: String, source: String, seed: Long, startedAt: LocalDateTime,
-        stages: List<Map<String, Any?>>, lottoHistorySize: Int? = null): String {
+        stages: List<Map<String, Any?>>, lottoHistorySize: Int? = null, portfolio: Map<String, Any?>? = null): String {
         val current = getLotteryResearchInput(product)
         val through = current.through(throughRound)
         val input = if (product == LotteryProduct.LOTTO_645 && lottoHistorySize != null)
@@ -175,7 +194,7 @@ class HabitRepository(
             "${throughRound + 1}회차 후보 생성 중 분석 입력이 변경되었습니다. 다시 생성해 주세요."
         }
         val id = candidateArchive.recordUserGeneration(input, inputHash, configJson, source, seed, startedAt, stages,
-            resultAlreadyKnown = current.rounds().any { it > throughRound })
+            resultAlreadyKnown = current.rounds().any { it > throughRound }, portfolio = portfolio)
         requestLotteryRecordBackup()
         if (current.rounds().any { it > throughRound }) {
             try { com.habittracker.data.lotto.LotteryAutoImprovementWorker.enqueueUserEvaluation(lotteryContext, product) }
@@ -199,6 +218,74 @@ class HabitRepository(
             snapshot.configJson, type.label, seed, started, listOf(stage))
     }, select = select).also { requestLotteryRecordBackup() }
 
+    internal suspend fun nextLottoPortfolioPage(source: String): LottoPortfolioPage =
+        requireNotNull(accessLottoPortfolio(source, prepareRound = null))
+
+    internal suspend fun prepareLottoPortfolioPlan(source: String, targetRoundNo: Int) {
+        accessLottoPortfolio(source, prepareRound = targetRoundNo)
+    }
+
+    private suspend fun accessLottoPortfolio(source: String, prepareRound: Int?): LottoPortfolioPage? = withContext(Dispatchers.IO) {
+        require(source in generatedLottoSources)
+        val balanced = source == "균형형"
+        val laboratory = source == LottoLaboratoryPool.SOURCE_LABEL
+        val initial = getLottoGenerationSnapshot(balanced, LottoGenerationMode.PRECISE)
+        if (prepareRound != null) require(initial.targetRoundNo == prepareRound &&
+            lotteryEvaluationNow().isBefore(lotteryEvaluationDeadline(LotteryProduct.LOTTO_645, prepareRound))) {
+            "${prepareRound}회 추첨 전 후보를 준비할 수 없습니다. 현재 대상은 ${initial.targetRoundNo}회입니다."
+        }
+        val snapshot = initial.copy(configJson = JSONObject(initial.configJson)
+            .put("fiveGameSelection", LottoBatchCoverage.PORTFOLIO_POLICY)
+            .put("selectionPoolSize", if (balanced) 260 else 12_000)
+            .put("portfolioSize", LottoBatchCoverage.PORTFOLIO_SIZE)
+            .put("shortlistStudy", LottoRoundPortfolio.SHORTLIST_POLICY)
+            .put("selectionRangeStudy", LottoSelectionRangeStudy.POLICY)
+            .apply {
+                if (laboratory) {
+                    put("candidateSampling", JSONObject().put("method", LottoLaboratoryPool.POLICY)
+                        .put("case", LottoLaboratoryPool.RAW_CASE).put("historyWindow", 312)
+                        .put("primaryParent", 230).put("retainedSize", LottoLaboratoryPool.RETAINED_SIZE)
+                        .put("compressionCase", LottoLaboratoryPool.COMPRESSION_CASE)
+                        .put("firstPosition", LottoLaboratoryPool.INITIAL_START + 1)
+                        .put("initialSize", LottoLaboratoryPool.INITIAL_SIZE)
+                        .put("middleSize", LottoLaboratoryPool.MIDDLE_SIZE)
+                        .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
+                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_CASE_759")
+                } else {
+                    put("frequencyPoolStudy", LottoHedgePool.POLICY)
+                    put("candidateSampling", JSONObject().put("method", LottoHedgePool.POLICY)
+                        .put("historyWindow", 156).put("focusSize", 15).put("parentFocusCounts", org.json.JSONArray(listOf(2, 5)))
+                        .put("retainedSize", 4_800).put("donorSize", 7_200)
+                        .apply { if (!balanced) put("numberScoreAtRanking", 50.0) })
+                    getJSONObject("baseFilter").put("statisticalPatterns", "FOCUS_STRATA_AT_SAMPLING")
+                }
+            }
+            .put("displayPolicy", "five-per-set").toString())
+        val comparisonSource = when {
+            laboratory -> null
+            balanced -> "분산형"
+            else -> "균형형"
+        }
+        candidateArchive.accessLottoPortfolio(snapshot, source, generatedLottoSources - source, comparisonSource,
+            issuePage = prepareRound == null, inputIsCurrent = {
+            val current = getLottoGenerationSnapshot(balanced, LottoGenerationMode.PRECISE)
+            current.targetRoundNo == snapshot.targetRoundNo && current.inputDataHash == snapshot.inputDataHash
+        }, savedMasks = {
+            habitDao.getLottoTicketsByRoundIncludingHidden(snapshot.targetRoundNo)
+                .filter { normalizeWinningSource(it.sourceLabel) in generatedLottoSources }
+                .map { LottoBatchCoverage.mask(it.numbers()) }.toSet()
+        }) { reserved ->
+            val started = lotteryEvaluationNow()
+            val seed = kotlin.random.Random.nextLong()
+            val stages = mutableListOf<Map<String, Any?>>()
+            val tickets = withContext(Dispatchers.Default) {
+                LottoNumberGenerator.generateRoundPortfolio(snapshot, balanced, seed, reserved) { stages += it }
+            }
+            recordUserCandidates(LotteryProduct.LOTTO_645, snapshot.historyThroughRound, snapshot.inputDataHash, snapshot.configJson,
+                source, seed, started, stages, snapshot.history.size, LottoRoundPortfolio.freeze(snapshot, source, tickets))
+        }
+    }
+
     internal suspend fun getPensionExperimentInput() = com.habittracker.data.lotto.PensionExperimentInput(
         habitDao.getAllPensionLotteryDraws(),
         habitDao.observePensionLotteryGeneratedNumbers().first(),
@@ -216,7 +303,6 @@ class HabitRepository(
         const val lottoDrawSourceOfficial = "OFFICIAL"
         const val lottoQrSource = "QR 등록"
         const val lottoQrStatsSource = "QR 코드"
-        const val maxSavedLottoSetCount = 3
         const val taskColorPrefsName = "task-color-prefs"
         const val cardPrefsName = "card-prefs"
         const val lottoPrefsName = "lotto-prefs"
@@ -239,7 +325,7 @@ class HabitRepository(
         const val stockMarketOrderCode = "01"
         const val kisBalanceCacheTtlNanos = 2_000_000_000L
         val pensionLotteryFirstDrawDate: LocalDate = LocalDate.of(2020, 5, 7)
-        val generatedLottoSources = setOf("균형형", "분산형")
+        val generatedLottoSources = setOf("균형형", "분산형", LottoLaboratoryPool.SOURCE_LABEL)
     }
 
     private data class KisBalanceCacheEntry(
@@ -317,10 +403,22 @@ class HabitRepository(
         product: LotteryProduct,
         expectedDrawDate: LocalDate = LotteryDrawSyncScheduler.expectedDrawDate(product),
     ): LotteryOfficialSyncResult = lotterySyncMutex.withLock {
-        when (product) {
+        val result = when (product) {
             LotteryProduct.LOTTO_645 -> syncOfficialLottoDraws(expectedDrawDate)
             LotteryProduct.PENSION_720 -> syncOfficialPensionLotteryDraws(expectedDrawDate)
-        }.also { enqueueLotteryImprovement(product) }
+        }
+        candidateRoundStores[product]?.let { candidates ->
+            try {
+                candidates.prepareForNotification(result.latestOfficialRound)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.e("LotteryCandidates", "product=$product round=${result.latestOfficialRound} phase=before-result-notification", error)
+                throw IllegalStateException("${result.latestOfficialRound}회 당첨번호를 받았지만 후보 당첨표를 준비하지 못했습니다.", error)
+            }
+        }
+        enqueueLotteryImprovement(product)
+        result
     }
 
     suspend fun savePensionLotteryDraw(roundNo: Int, groupNo: Int, winningNumber: String) {
@@ -2718,8 +2816,11 @@ class HabitRepository(
         } ?: LottoNumberGenerator.configurationSnapshot()
         val patternModel = if (mode == com.habittracker.data.lotto.LottoGenerationMode.PRECISE)
             patternEvolution.model(LotteryProduct.LOTTO_645) else com.habittracker.data.lotto.LotteryPatternModel()
+        val history = analysisDraws.map(LottoDrawEntity::numbers)
+        val middleGapNumbers = if (mode == com.habittracker.data.lotto.LottoGenerationMode.PRECISE)
+            com.habittracker.data.lotto.MiddleFrequencyGapComparison.lottoNumbers(history, analysisDraws.first().roundNo) else null
         return LottoGenerationSnapshot(
-            history = analysisDraws.map(LottoDrawEntity::numbers),
+            history = history,
             historyThroughRound = analysisDraws.first().roundNo,
             inputDataHash = MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))
                 .joinToString("") { byte -> "%02x".format(byte) },
@@ -2727,10 +2828,18 @@ class HabitRepository(
                 JSONObject(config).put("patternModel", JSONObject(patternModel.json()))
                     .put("candidatePipelineId", com.habittracker.data.lotto.LotteryCandidateArchive.IMPLEMENTATION)
                     .put("fiveGameSelection", com.habittracker.data.lotto.LottoBatchCoverage.POLICY)
+                    .apply {
+                        if (middleGapNumbers != null) {
+                            put("gapBatchPolicy", com.habittracker.data.lotto.MiddleFrequencyGapComparison.LOTTO_BATCH_POLICY)
+                            put("middleGapScoring", com.habittracker.data.lotto.MiddleFrequencyGapComparison.POLICY)
+                            put("middleGapNumbers", org.json.JSONArray(middleGapNumbers.toList()))
+                        }
+                    }
                     .put("effectiveRankingWeights", org.json.JSONArray(LottoNumberGenerator.rankingWeights(
                         if (forBalancedGeneration) "BALANCED" else "DIVERSIFIED", patternModel))).toString() else config,
             balancedRecentPriorDraws = adaptive ?: approved?.priorDraws ?: 32.0,
             patternModel = patternModel,
+            middleGapNumbers = middleGapNumbers,
         )
     }
 
@@ -3240,19 +3349,31 @@ class HabitRepository(
     suspend fun saveLottoBatch(roundNo: Int, sourceLabel: String, tickets: List<LottoGeneratedTicket>): Int {
         require(roundNo > 0) { "저장할 회차를 확인해 주세요." }
         require(sourceLabel in generatedLottoSources) { "지원하지 않는 번호 생성 방식입니다." }
-        require(tickets.size >= 5) { "저장할 생성 번호 5게임이 필요합니다." }
-
-        val limitedTickets = tickets.take(5)
-        require(limitedTickets.map { it.numbers.sorted() }.distinct().size == limitedTickets.size) {
-            "${roundNo}회차 저장 배치에 같은 로또 번호가 중복되어 있습니다."
-        }
-        val snapshot = requireNotNull(limitedTickets.first().generationSnapshot) {
+        require(tickets.isNotEmpty()) { "저장할 추천 번호가 없습니다." }
+        val snapshot = requireNotNull(tickets.first().generationSnapshot) {
             "생성 당시 입력 정보가 없습니다. 번호를 다시 생성해 주세요."
         }
-        require(limitedTickets.all { it.generationSnapshot == snapshot } && roundNo == snapshot.targetRoundNo) {
+        val config = JSONObject(snapshot.configJson)
+        val frozenPortfolio = config.optString("fiveGameSelection") == LottoBatchCoverage.PORTFOLIO_POLICY
+        val laboratory = config.optJSONObject("candidateSampling")?.optString("method") in
+            setOf(LottoLaboratoryPool.POLICY, LottoLaboratoryPool.LEGACY_POLICY)
+        require((sourceLabel == LottoLaboratoryPool.SOURCE_LABEL) == laboratory && (!laboratory || frozenPortfolio)) {
+            "실험실 추천은 실험실에서 발급한 번호만 저장할 수 있습니다."
+        }
+        val batch = if (frozenPortfolio) tickets else {
+            require(tickets.size >= 5) { "기존 방식의 추천은 저장할 5게임이 필요합니다." }
+            tickets.take(5)
+        }
+        require(batch.map { it.numbers.sorted() }.distinct().size == batch.size) {
+            "${roundNo}회차 저장 배치에 같은 로또 번호가 중복되어 있습니다."
+        }
+        require(batch.all { it.generationSnapshot == snapshot } && roundNo == snapshot.targetRoundNo) {
             "생성 당시 대상 회차(${snapshot.targetRoundNo}회차)와 저장할 회차가 다릅니다. 번호를 다시 생성해 주세요."
         }
 
+        if (frozenPortfolio) require(withContext(Dispatchers.IO) { candidateArchive.isFrozenLottoPage(snapshot, sourceLabel, batch) }) {
+            "${roundNo}회차에 확정한 추천 번호와 저장할 번호가 다릅니다."
+        }
         return persistChange {
             database.withTransaction {
                 val latestRoundNo = habitDao.getLatestLottoRoundNo()
@@ -3262,14 +3383,15 @@ class HabitRepository(
                 require(habitDao.getLottoDrawByRoundNo(roundNo) == null) {
                     "이미 추첨 결과가 저장된 회차에는 생성 번호를 저장할 수 없습니다."
                 }
-                val mode = limitedTickets.map { it.generationMode }.distinct().singleOrNull()
+                val mode = batch.map { it.generationMode }.distinct().singleOrNull()
                 val usesAdaptive = sourceLabel == "균형형" && mode in listOf("BASIC", "PRECISE")
                 val currentSnapshot = getLottoGenerationSnapshot(forBalancedGeneration = usesAdaptive,
                     mode = mode?.let { com.habittracker.data.lotto.LottoGenerationMode.valueOf(it) } ?: com.habittracker.data.lotto.LottoGenerationMode.BASIC)
                 require(currentSnapshot.inputDataHash == snapshot.inputDataHash) {
                     "${roundNo}회차 생성 이후 분석 입력이 변경되었습니다. 번호를 다시 생성해 주세요."
                 }
-                require((!usesAdaptive || currentSnapshot.configJson == snapshot.configJson) && currentSnapshot.patternModel == snapshot.patternModel) { "생성 이후 가중치가 변경되었습니다. 번호를 다시 생성해 주세요." }
+                require(frozenPortfolio || ((!usesAdaptive && mode != "PRECISE" || currentSnapshot.configJson == snapshot.configJson) &&
+                    currentSnapshot.patternModel == snapshot.patternModel)) { "생성 이후 가중치가 변경되었습니다. 번호를 다시 생성해 주세요." }
                 val savedAt = lotteryEvaluationNow()
                 val isEvaluationTarget = savedAt.isBefore(
                     lotteryEvaluationDeadline(LotteryProduct.LOTTO_645, roundNo),
@@ -3281,7 +3403,7 @@ class HabitRepository(
                 val savedCombinations = roundTickets
                     .filter { normalizeWinningSource(it.sourceLabel) in generatedLottoSources }
                     .map { it.numbers().sorted() }.toSet()
-                val duplicateRanks = limitedTickets.mapIndexedNotNull { index, ticket ->
+                val duplicateRanks = batch.mapIndexedNotNull { index, ticket ->
                     (index + 1).takeIf { ticket.numbers.sorted() in savedCombinations }
                 }
                 if (duplicateRanks.isNotEmpty()) {
@@ -3291,14 +3413,10 @@ class HabitRepository(
                     "${roundNo}회차 ${duplicateRanks.joinToString(", ")}번 게임이 숨긴 기록을 포함한 추천 이력과 같습니다. 기존 기록은 보존됩니다. 번호를 다시 생성해 주세요."
                 }
                 val generationConfigHash = saveCurrentLottoGenerationConfig(snapshot.configJson, snapshot.generationVersion)
-                val existingTickets = roundTickets.filter { it.sourceLabel == sourceLabel }
-                val groupedNotes = existingTickets.filterNot(LottoTicketEntity::isHidden).mapNotNull(LottoTicketEntity::note).distinct()
-                require(groupedNotes.size < maxSavedLottoSetCount) {
-                    "${roundNo}회차 ${sourceLabel} 번호는 이미 ${maxSavedLottoSetCount}세트 저장되어 있습니다. 1세트를 숨긴 뒤 다른 번호를 저장해 주세요."
-                }
+                val existingTickets = roundTickets.filter { normalizeWinningSource(it.sourceLabel) == sourceLabel }
                 val nextSetIndex = nextLottoSetIndex(existingTickets.mapNotNull(LottoTicketEntity::note).distinct())
                 val setNote = buildLottoSetNote(roundNo, nextSetIndex)
-                limitedTickets.forEachIndexed { index, ticket ->
+                batch.forEachIndexed { index, ticket ->
                     habitDao.insertLottoTicket(
                         LottoTicketEntity.from(
                             sourceLabel = sourceLabel,
@@ -3330,7 +3448,7 @@ class HabitRepository(
                 }
                 if (isEvaluationTarget) ensureRandomControlSet(roundNo, snapshot, generationConfigHash)
             }
-            limitedTickets.size
+            batch.size
         }
     }
 
@@ -4024,7 +4142,7 @@ class HabitRepository(
 
     private fun evaluateTicketStyle(sourceLabel: String, numbers: List<Int>): TicketStyleEvaluation = when (sourceLabel) {
         "균형형" -> evaluateBalancedTicket(numbers)
-        "분산형" -> evaluateDiversifiedTicket(numbers)
+        "분산형", LottoLaboratoryPool.SOURCE_LABEL -> evaluateDiversifiedTicket(numbers)
         else -> TicketStyleEvaluation(score = 0, passed = false)
     }
 
@@ -4107,10 +4225,10 @@ class HabitRepository(
     )
 
     private fun nextLottoSetIndex(notes: List<String>): Int {
-        val usedIndexes = notes.map { note ->
+        val highest = notes.maxOfOrNull { note ->
             note.substringAfter(lottoSetNoteSeparator, missingDelimiterValue = "1").toIntOrNull() ?: 1
-        }.toSet()
-        return (1..maxSavedLottoSetCount).firstOrNull { it !in usedIndexes } ?: (usedIndexes.maxOrNull() ?: 0) + 1
+        } ?: 0
+        return highest + 1
     }
 }
 

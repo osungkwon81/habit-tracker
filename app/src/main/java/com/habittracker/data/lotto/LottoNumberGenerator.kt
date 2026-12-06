@@ -24,6 +24,7 @@ data class LottoGenerationSnapshot(
     val generationVersion: String = LottoNumberGenerator.CURRENT_GENERATION_VERSION,
     val balancedRecentPriorDraws: Double = 32.0,
     val patternModel: LotteryPatternModel = LotteryPatternModel(),
+    val middleGapNumbers: Set<Int>? = null,
 ) {
     val targetRoundNo: Int get() = historyThroughRound + 1
 }
@@ -36,6 +37,11 @@ data class LottoAnalysisScore(
     val avoidanceScore: Double,
     val validationScore: Double?,
 )
+
+internal data class LottoPortfolioPage(val lastOrdinal: Int, val tickets: List<LottoGeneratedTicket>)
+
+internal data class LottoReplaySelection(val top260: List<Long>, val fromTop: List<Long>, val fromFull: List<Long>)
+internal data class LottoReplayPool(val masks: List<Long>, val selections: Map<String, LottoReplaySelection>)
 
 enum class LottoGenerationMode(
     val label: String,
@@ -81,6 +87,12 @@ object LottoNumberGenerator {
     private const val previousDrawFourPlusMatchPenalty = 6.0
     private val random = Random.Default
 
+    fun generateBalanced(history: List<List<Int>>, gameCount: Int = defaultGameCount, mode: LottoGenerationMode = LottoGenerationMode.BASIC,
+        seed: Long = random.nextLong(), historyThroughRound: Int = history.size, recentPriorDraws: Double = 32.0,
+        patternModel: LotteryPatternModel = LotteryPatternModel(), recordStages: ((Map<String, Any?>) -> Unit)? = null) =
+        generateBalancedWithPrior(history, gameCount, mode, seed, historyThroughRound, recentPriorDraws,
+            recordStages = recordStages, patternModel = patternModel)
+
     fun generateBalanced(
         history: List<List<Int>>,
         gameCount: Int = defaultGameCount,
@@ -89,10 +101,11 @@ object LottoNumberGenerator {
         historyThroughRound: Int = history.size,
         recentPriorDraws: Double = 32.0,
         patternModel: LotteryPatternModel = LotteryPatternModel(),
+        middleGapNumbers: Set<Int>?,
         recordStages: ((Map<String, Any?>) -> Unit)? = null,
     ): List<LottoGeneratedTicket> = generateBalancedWithPrior(
         history, gameCount, mode, seed, historyThroughRound, recentPriorDraws = recentPriorDraws, patternModel = patternModel,
-        recordStages = recordStages,
+        recordStages = recordStages, middleGapNumbers = middleGapNumbers,
     )
 
     internal fun generateTracked(history: List<List<Int>>, seed: Long, through: Int, prior: Double,
@@ -125,6 +138,9 @@ object LottoNumberGenerator {
         requireFullCandidatePool: Boolean = false,
         recordStages: ((Map<String, Any?>) -> Unit)? = null,
         patternModel: LotteryPatternModel = LotteryPatternModel(),
+        middleGapNumbers: Set<Int>? = null,
+        portfolioReserved: Set<Long>? = null,
+        hedgePool: LottoHedgePool.Result? = null,
     ): List<LottoGeneratedTicket> {
         require(recentPriorDraws == 32.0 || recentPriorDraws == 64.0) { "지원하지 않는 로또 운영 priorDraws입니다." }
         if (history.isEmpty()) return emptyList()
@@ -168,8 +184,17 @@ object LottoNumberGenerator {
             recordStages = recordStages,
             narrowingStrength = if (mode == LottoGenerationMode.PRECISE && recentPriorDraws == 64.0) 0.5 else 1.0,
             patternModel = patternModel,
+            middleGapNumbers = middleGapNumbers,
+            portfolioReserved = portfolioReserved,
+            poolFrequencyRates = trendProfile.numberRates,
+            hedgePool = hedgePool,
         )
     }
+
+    fun generateDiversified(history: List<List<Int>>, gameCount: Int = defaultGameCount, mode: LottoGenerationMode = LottoGenerationMode.BASIC,
+        seed: Long = random.nextLong(), historyThroughRound: Int = history.size, patternModel: LotteryPatternModel = LotteryPatternModel(),
+        recordStages: ((Map<String, Any?>) -> Unit)? = null) =
+        generateDiversified(history, gameCount, mode, seed, historyThroughRound, patternModel, null, recordStages)
 
     fun generateDiversified(
         history: List<List<Int>>,
@@ -178,8 +203,114 @@ object LottoNumberGenerator {
         seed: Long = random.nextLong(),
         historyThroughRound: Int = history.size,
         patternModel: LotteryPatternModel = LotteryPatternModel(),
+        middleGapNumbers: Set<Int>?,
         recordStages: ((Map<String, Any?>) -> Unit)? = null,
-    ): List<LottoGeneratedTicket> {
+    ): List<LottoGeneratedTicket> = diversified(history, gameCount, mode, seed, historyThroughRound, patternModel,
+        middleGapNumbers, recordStages, null)
+
+    internal fun generateRoundPortfolio(snapshot: LottoGenerationSnapshot, balanced: Boolean, seed: Long,
+        reserved: Set<Long>, record: (Map<String, Any?>) -> Unit): List<LottoGeneratedTicket> {
+        val count = LottoBatchCoverage.PORTFOLIO_SIZE
+        val config = org.json.JSONObject(snapshot.configJson)
+        val poolPolicy = config.optString("frequencyPoolStudy")
+        val laboratory = if (config.optJSONObject("candidateSampling")?.optString("method") == LottoLaboratoryPool.POLICY)
+            LottoLaboratoryPool.generate(snapshot.history, seed) else null
+        val hedgePool = laboratory?.raw ?: if (poolPolicy == LottoHedgePool.POLICY)
+            LottoHedgePool.generate(snapshot.history, seed) else null
+        return if (balanced) generateBalancedWithPrior(snapshot.history, count, LottoGenerationMode.PRECISE, seed,
+            snapshot.historyThroughRound, snapshot.balancedRecentPriorDraws, true, record, snapshot.patternModel,
+            snapshot.middleGapNumbers, reserved, hedgePool)
+        else diversified(snapshot.history, count, LottoGenerationMode.PRECISE, seed, snapshot.historyThroughRound,
+            snapshot.patternModel, snapshot.middleGapNumbers, record, reserved,
+            frequencyTrial = poolPolicy == LottoFrequencyPoolStudy.DIVERSIFIED_TRIAL, hedgePool = hedgePool,
+            laboratoryOrder = laboratory?.order)
+    }
+
+    internal fun extendRoundPortfolio(stage: Map<String, Any?>, snapshot: LottoGenerationSnapshot, seed: Long,
+        prior: Set<Long>, reserved: Set<Long>): List<LottoGeneratedTicket> {
+        val mode = LottoGenerationMode.PRECISE
+        val strategy = CoverageStrategy.valueOf(LottoDesignRecordJson.string(stage.getValue("strategy")))
+        val pool = LottoDesignRecordJson.list(stage.getValue("pool")).map { LottoDesignRecordJson.string(it).split(',').map(String::toInt) }
+        val masks = pool.map(LottoBatchCoverage::mask)
+        val unavailable = prior + reserved
+        val order = LottoDesignRecordJson.list(stage.getValue("order")).map(LottoDesignRecordJson::integer)
+        val picks = mutableListOf<Int>()
+        val bands = if (strategy == CoverageStrategy.BALANCED) order.chunked(mode.finalistPoolSize) else listOf(order)
+        for (band in bands) {
+            val eligible = band.filter { masks[it] !in unavailable }
+            val count = minOf(eligible.size, LottoBatchCoverage.PORTFOLIO_SIZE - picks.size)
+            if (count == 0) continue
+            val previous = prior + picks.map(masks::get)
+            picks += LottoBatchCoverage.selectByOverlap(eligible.map(masks::get), count, emptySet(), previous).map(eligible::get)
+            if (picks.size == LottoBatchCoverage.PORTFOLIO_SIZE) break
+        }
+        require(picks.isNotEmpty()) { "이번 회차의 원본 후보에서 추천할 수 있는 서로 다른 조합을 모두 확인했습니다." }
+        val scores = LottoDesignRecordJson.list(stage.getValue("allScores"))
+        val strength = LottoDesignRecordJson.decimal(stage.getValue("narrowingStrength"))
+        val history = snapshot.history.map { it.sorted() }
+        val profile = buildTrendProfile(history, backtestStrategy = strategy, historyThroughRound = snapshot.historyThroughRound,
+            recentPriorDraws = if (strategy == CoverageStrategy.BALANCED) snapshot.balancedRecentPriorDraws else 32.0,
+            scoreModel = snapshot.patternModel).let {
+            val config = org.json.JSONObject(snapshot.configJson)
+            if (strategy == CoverageStrategy.DIVERSIFIED && (LottoFrequencyPoolStudy.comparesWithUniform(config.optString("frequencyPoolStudy")) ||
+                    config.optJSONObject("candidateSampling")?.optString("method") in
+                        setOf(LottoLaboratoryPool.POLICY, LottoLaboratoryPool.LEGACY_POLICY)))
+                it.withNeutralNumberEvidence() else it
+        }
+        return picks.map { index ->
+            val row = LottoDesignRecordJson.list(scores[index]).map(LottoDesignRecordJson::decimal)
+            val numbers = pool[index]
+            val base = scoreCandidate(numbers, profile, history.first(), strategy)
+            val score = LottoAnalysisScore(row[0], row[1], row[2], row[3], row[4], base.validationScore)
+            LottoGeneratedTicket(numbers, "정밀 모드 · 적합 ${formatScore(row[0])} · 데이터 ${formatScore(row[1])} · " +
+                "패턴 ${formatScore(row[2])} · 분산 ${formatScore(row[3])} · 공동당첨회피 ${formatScore(row[4])}",
+                score, mode.name, seed, selectionFeatures(base.featureSnapshotJson, numbers, row[0], strategy,
+                    snapshot.patternModel, snapshot.middleGapNumbers, strength))
+        }
+    }
+
+    /** 설계 재생은 직전 회차까지의 이력만 받는다. 당첨 등위 대조는 모든 묶음을 고른 뒤 호출부에서 수행한다. */
+    internal fun historicalPools(history: List<List<Int>>, throughRound: Int, seed: Long): Map<String, LottoReplayPool> {
+        require(history.isNotEmpty() && history.size == throughRound)
+        val mode = LottoGenerationMode.PRECISE
+        val profile = buildTrendProfile(history, backtestStrategy = CoverageStrategy.BALANCED, historyThroughRound = throughRound)
+        val neutralEvidence = profile.numberEvidence.mapValues { 50.0 }
+        val gap = MiddleFrequencyGapComparison.lottoNumbers(history, throughRound)
+        val random = Random(seed)
+        val uniform = linkedSetOf<Long>()
+        while (uniform.size < mode.candidatePoolSize) uniform += LottoBatchCoverage.mask(generateRandomCombination(random))
+        val frequency = LottoFrequencyPoolStudy.freeze(profile.numberRates, seed)
+        val weighted = LottoDesignRecordJson.list(frequency.getValue("masks")).map(LottoDesignRecordJson::longInteger)
+        require(weighted.size == mode.candidatePoolSize) { "${throughRound + 1}회 빈도 반영 원본이 불완전합니다." }
+
+        return listOf("uniform" to uniform.toList(), "frequency" to weighted).associate { (source, masks) ->
+            val games = masks.map { mask -> (1..maxNumber).filter { n -> (mask and (1L shl (n - 1))) != 0L } }
+            val selections = mutableMapOf<String, LottoReplaySelection>()
+            for (strategy in CoverageStrategy.entries) {
+                val base = profile.copy(scoreWeights = baseScoreWeights(strategy))
+                fun select(model: TrendProfile): LottoReplaySelection {
+                    val scores = games.map { game ->
+                        val score = scoreCandidate(game, model, history.first(), strategy, captureFeatureSnapshot = false).totalScore
+                        if (gap == null) score else MiddleFrequencyGapComparison.lottoScore(score, game, gap)
+                    }
+                    val ordered = games.indices.sortedByDescending { scores[it] }.map(masks::get)
+                    val top = ordered.take(mode.finalistPoolSize)
+                    fun firstTwenty(pool: List<Long>) =
+                        LottoBatchCoverage.selectByOverlap(pool, LottoBatchCoverage.PORTFOLIO_SIZE, emptySet()).map(pool::get)
+                    return LottoReplaySelection(top, firstTwenty(top), firstTwenty(ordered))
+                }
+                // 원본 추출 효과는 같은 순위식으로 비교하고, 운영 기본 점수는 별도 참조로 남긴다.
+                selections["${strategy.name}.neutral"] = select(base.copy(numberEvidence = neutralEvidence))
+                if (source == "uniform") selections["${strategy.name}.standard"] = select(base)
+            }
+            source to LottoReplayPool(masks, selections)
+        }
+    }
+
+    private fun diversified(history: List<List<Int>>, gameCount: Int, mode: LottoGenerationMode, seed: Long,
+        historyThroughRound: Int, patternModel: LotteryPatternModel, middleGapNumbers: Set<Int>?,
+        recordStages: ((Map<String, Any?>) -> Unit)?, portfolioReserved: Set<Long>?, frequencyTrial: Boolean = false,
+        hedgePool: LottoHedgePool.Result? = null, laboratoryOrder: List<Long>? = null): List<LottoGeneratedTicket> {
         if (history.isEmpty()) return emptyList()
 
         val randomSource = Random(seed)
@@ -190,7 +321,7 @@ object LottoNumberGenerator {
             historyThroughRound = historyThroughRound,
             includeBacktest = false,
             scoreModel = patternModel,
-        )
+        ).let { if (frequencyTrial || hedgePool != null) it.withNeutralNumberEvidence() else it }
         val lastDraw = normalizedHistory.first()
 
         return generateRankedTickets(
@@ -220,6 +351,12 @@ object LottoNumberGenerator {
             patternModel = patternModel,
             recordStages = recordStages,
             requireFullCandidatePool = recordStages != null,
+            middleGapNumbers = middleGapNumbers,
+            portfolioReserved = portfolioReserved,
+            poolFrequencyRates = trendProfile.numberRates,
+            frequencyTrial = frequencyTrial,
+            hedgePool = hedgePool,
+            laboratoryOrder = laboratoryOrder,
         )
     }
 
@@ -457,6 +594,7 @@ object LottoNumberGenerator {
             BacktestProfile()
         }
 
+        val numberRates = buildNumberRates(history, recentPriorDraws)
         return TrendProfile(
             recentSumAverage = blendRecentTrend(
                 recentWindow.map(List<Int>::sum).average(),
@@ -474,7 +612,8 @@ object LottoNumberGenerator {
                 recentWindow.map(::decadeBucketCount).average(),
                 historyAnalysis.bucketAverage,
             ),
-            numberEvidence = buildNumberEvidence(history, recentPriorDraws),
+            numberRates = numberRates,
+            numberEvidence = numberRates.mapValues { (_, rate) -> (50.0 + (rate / baseAppearanceRate - 1.0) * 120.0).coerceIn(0.0, 100.0) },
             pairEvidence = buildPairEvidence(history, longFrequency, longPairFrequency),
             currentGaps = lastSeenGap,
             gapEvidence = buildGapEvidence(lastSeenGap, gapValidationProfile),
@@ -503,6 +642,8 @@ object LottoNumberGenerator {
             numbers.distinct().size == pickCount &&
             numbers.all { it in 1..maxNumber }
 
+    private fun TrendProfile.withNeutralNumberEvidence() = copy(numberEvidence = numberEvidence.mapValues { 50.0 })
+
     private fun generateRankedTickets(
         gameCount: Int,
         generator: () -> List<Int>,
@@ -517,12 +658,22 @@ object LottoNumberGenerator {
         recordStages: ((Map<String, Any?>) -> Unit)? = null,
         narrowingStrength: Double = 1.0,
         patternModel: LotteryPatternModel = LotteryPatternModel(),
+        middleGapNumbers: Set<Int>? = null,
+        portfolioReserved: Set<Long>? = null,
+        poolFrequencyRates: Map<Int, Double>? = null,
+        frequencyTrial: Boolean = false,
+        hedgePool: LottoHedgePool.Result? = null,
+        laboratoryOrder: List<Long>? = null,
     ): List<LottoGeneratedTicket> {
+        val portfolio = portfolioReserved != null
+        val laboratory = laboratoryOrder != null
+        require(!portfolio || gameCount == LottoBatchCoverage.PORTFOLIO_SIZE)
+        require(middleGapNumbers == null || (mode == LottoGenerationMode.PRECISE && (gameCount == 5 || portfolio) && recordStages != null))
         val candidates = linkedSetOf<List<Int>>()
         val maxAttempts = mode.candidatePoolSize * 20
         var attempt = 0
 
-        while (candidates.size < mode.candidatePoolSize && attempt < maxAttempts) {
+        while (!laboratory && candidates.size < mode.candidatePoolSize && attempt < maxAttempts) {
             val candidate = generator().sorted()
             if (validator(candidate)) {
                 candidates += candidate
@@ -530,13 +681,32 @@ object LottoNumberGenerator {
             attempt++
         }
 
-        require(!requireFullCandidatePool || candidates.size == mode.candidatePoolSize) {
+        require(laboratory || (!requireFullCandidatePool && middleGapNumbers == null) || candidates.size == mode.candidatePoolSize) {
             "설계용 후보 생성 실패: 시드=$generationSeed, 후보 수=${candidates.size}, 필요=${mode.candidatePoolSize}"
         }
-        val allScored = candidates.map { numbers ->
+        val frequencyPool = if (portfolio && recordStages != null && hedgePool == null)
+            LottoFrequencyPoolStudy.freeze(requireNotNull(poolFrequencyRates), generationSeed) else null
+        val pool = if (hedgePool != null) {
+            require(portfolio && hedgePool.masks.size == mode.candidatePoolSize)
+            hedgePool.masks.map { mask -> (1..maxNumber).filter { n -> (mask and (1L shl (n - 1))) != 0L } }
+        } else if (frequencyTrial) {
+            require(strategy == CoverageStrategy.DIVERSIFIED && portfolio && mode == LottoGenerationMode.PRECISE)
+            val masks = LottoDesignRecordJson.list(requireNotNull(frequencyPool).getValue("masks"))
+            require(masks.size == mode.candidatePoolSize) { "분산형 빈도 반영 후보 부족: 시드=$generationSeed, 후보 수=${masks.size}" }
+            masks.map { raw ->
+                val mask = LottoDesignRecordJson.longInteger(raw)
+                (1..maxNumber).filter { n -> (mask and (1L shl (n - 1))) != 0L }
+            }
+        } else candidates.toList()
+        fun baselineScore(numbers: List<Int>): ScoredCandidate {
             val base = scorer(numbers)
-            ScoredCandidate(numbers, base.copy(totalScore = (base.totalScore +
+            return ScoredCandidate(numbers, base.copy(totalScore = (base.totalScore +
                 patternModel.adjustment(numbers.joinToString(","), lotto = true)).coerceIn(0.0, 100.0)))
+        }
+        val baselineScores = pool.map(::baselineScore)
+        val allScored = if (middleGapNumbers.isNullOrEmpty()) baselineScores else baselineScores.map { candidate ->
+            val adjusted = MiddleFrequencyGapComparison.lottoScore(candidate.score.totalScore, candidate.numbers, middleGapNumbers)
+            if (adjusted == candidate.score.totalScore) candidate else candidate.copy(score = candidate.score.copy(totalScore = adjusted))
         }
         val ordered = allScored.sortedByDescending { it.score.totalScore }
         val scored = ordered.take(mode.finalistPoolSize)
@@ -544,16 +714,69 @@ object LottoNumberGenerator {
         val selectionTrace = recordStages?.let { mutableMapOf<List<Int>, Map<String, Any?>>() }
         val effectiveStrength = if (strategy.name in patternModel.reducedFinalDiversity)
             narrowingStrength * (1.0 - maximumBacktestWeightAdjustment) else narrowingStrength
-        val previous = pickDiverseTopGames(scored, gameCount, strategy, effectiveStrength, selectionTrace)
-        val coverage = if (mode == LottoGenerationMode.PRECISE && gameCount == 5 && previous.size == 5)
-            LottoBatchCoverage.select(scored.map { LottoBatchCoverage.mask(it.numbers) }, previous.map(scored::indexOf),
-                strategy.maximumPairwiseOverlap ?: pickCount) else null
-        val selected = coverage?.indices?.map(scored::get) ?: previous
+        fun selectPortfolio(ranking: List<ScoredCandidate>, restrictToTop: Boolean = strategy == CoverageStrategy.BALANCED): List<ScoredCandidate> {
+            val eligible = if (restrictToTop) ranking.take(mode.finalistPoolSize) else ranking
+            return LottoBatchCoverage.selectByOverlap(eligible.map { LottoBatchCoverage.mask(it.numbers) },
+                gameCount, requireNotNull(portfolioReserved)).map(eligible::get)
+        }
+        val compression = laboratoryOrder?.let { order ->
+            LottoLaboratoryPool.compress(order, generationSeed, requireNotNull(portfolioReserved))
+        }
+        val (previous, coverage, selected) = when {
+            compression != null -> {
+                val rankedByMask = ordered.associateBy { LottoBatchCoverage.mask(it.numbers) }
+                val first = compression.final.map(rankedByMask::getValue)
+                val other = ordered.filterNot { LottoBatchCoverage.mask(it.numbers) in compression.final }
+                val rest = LottoBatchCoverage.selectByOverlap(other.map { LottoBatchCoverage.mask(it.numbers) },
+                    gameCount - first.size, requireNotNull(portfolioReserved), compression.final).map(other::get)
+                BatchSelection(emptyList(), null, first + rest)
+            }
+            portfolio -> BatchSelection(emptyList(), null, selectPortfolio(ordered))
+            else -> selectBatch(scored, gameCount, mode, strategy, effectiveStrength, selectionTrace)
+        }
         val changed = coverage != null && coverage.selectedWins > coverage.previousWins
         require(recordStages == null || selected.size == gameCount) { "단계 평가의 전체 게임 수를 확보하지 못했습니다." }
         if (recordStages != null) {
-            val pool = candidates.toList()
             val ids = pool.withIndex().associate { it.value to it.index }
+            val rawComparison = if (laboratory) null else if (frequencyTrial || hedgePool != null) {
+                val rankedUniform = candidates.map { numbers ->
+                    val base = baselineScore(numbers).score.totalScore
+                    val total = middleGapNumbers?.let { MiddleFrequencyGapComparison.lottoScore(base, numbers, it) } ?: base
+                    LottoBatchCoverage.mask(numbers) to total
+                }
+                val orderedMasks = rankedUniform.sortedByDescending { it.second }.map { it.first }
+                val eligible = if (strategy == CoverageStrategy.BALANCED) orderedMasks.take(mode.finalistPoolSize) else orderedMasks
+                val firstFive = LottoBatchCoverage.selectByOverlap(eligible, LottoRoundPortfolio.GAMES_PER_SET,
+                    requireNotNull(portfolioReserved)).map(eligible::get)
+                val recipe = hedgePool?.let { mapOf("policy" to LottoHedgePool.POLICY, "seed" to generationSeed.toString(),
+                    "rawPoolGeneration" to it.metadata) } ?: (requireNotNull(frequencyPool) + ("policy" to LottoFrequencyPoolStudy.DIVERSIFIED_TRIAL))
+                recipe + mapOf(
+                    "masks" to rankedUniform.map { it.first }, "attempts" to attempt,
+                    "uniformFirstFive" to firstFive,
+                    (if (hedgePool != null) "recommendedFirstFive" else "frequencyFirstFive") to
+                        selected.take(LottoRoundPortfolio.GAMES_PER_SET).map { LottoBatchCoverage.mask(it.numbers) })
+            } else frequencyPool
+            val rangeStudy = if (portfolioReserved != null) {
+                val eligibleTop = scored.count { LottoBatchCoverage.mask(it.numbers) !in portfolioReserved }
+                val balanced = strategy == CoverageStrategy.BALANCED
+                val top = when {
+                    balanced -> selected
+                    eligibleTop < gameCount -> emptyList()
+                    else -> selectPortfolio(ordered, restrictToTop = true)
+                }
+                val full = if (balanced) selectPortfolio(ordered, restrictToTop = false) else selected
+                LottoSelectionRangeStudy(top.map { ids.getValue(it.numbers) }, full.map { ids.getValue(it.numbers) }, eligibleTop)
+            } else null
+            val gapBatches = middleGapNumbers?.let {
+                val baseline = if (allScored === baselineScores) selected else {
+                    val ranking = baselineScores.sortedByDescending { candidate -> candidate.score.totalScore }
+                    if (portfolio) selectPortfolio(ranking) else selectBatch(ranking.take(mode.finalistPoolSize),
+                        gameCount, mode, strategy, effectiveStrength).selected
+                }
+                baseline.chunked(5).zip(selected.chunked(5)) { before, after ->
+                    MiddleFrequencyGapComparison.freezeBatch(before.map { it.numbers }, after.map { it.numbers })
+                }
+            }
             recordStages(mapOf("pool" to pool.map { it.joinToString(",") },
                 "mode" to mode.name, "strategy" to strategy.name, "narrowingStrength" to effectiveStrength,
                 "rankingWeights" to effectiveScoreWeights(strategy, patternModel).let {
@@ -564,18 +787,40 @@ object LottoNumberGenerator {
                     "previousSelected" to previous.map { game -> ids.getValue(game.numbers) }) },
                 "selectionTrace" to if (changed) emptyMap<String, Any?>() else selectionTrace.orEmpty().mapKeys { ids.getValue(it.key).toString() },
                 "ranked" to scored.map { ids.getValue(it.numbers) }, "scores" to scored.map { it.score.totalScore },
-                "allScores" to allScored.map { candidate -> candidate.score.let { score ->
+                "allScores" to allScored.mapIndexed { index, candidate -> candidate.score.let { score ->
                     listOf(score.totalScore, score.dataScore, score.patternScore, score.distributionScore,
                         score.avoidanceScore, score.previousDrawOverlapPenalty,
-                        patternModel.adjustment(candidate.numbers.joinToString(","), lotto = true)) } },
-                "scoreColumns" to listOf("종합", "데이터", "패턴", "분산", "공동당첨 회피", "직전 중복 감점", "반복 패턴 보정"),
+                        patternModel.adjustment(candidate.numbers.joinToString(","), lotto = true)).let {
+                            if (middleGapNumbers == null) it else it + (score.totalScore - baselineScores[index].score.totalScore)
+                        } } },
+                "scoreColumns" to listOfNotNull("종합", "데이터", "패턴", "분산", "공동당첨 회피", "직전 중복 감점", "반복 패턴 보정",
+                    middleGapNumbers?.let { "중간 빈도 가점" }),
                 "order" to ordered.map { ids.getValue(it.numbers) },
                 "selectionReasons" to scored.associate { candidate ->
                     ids.getValue(candidate.numbers).toString() to if (candidate in selected) "SELECTED"
+                    else if (portfolio) "PORTFOLIO_OVERLAP"
                     else if (changed) "EXACT_BATCH_COVERAGE"
                     else requireNotNull(selectionTrace?.get(candidate.numbers)).getValue("reason")
                 },
-                "selected" to selected.map { ids.getValue(it.numbers) }, "attempts" to attempt))
+                "selected" to selected.map { ids.getValue(it.numbers) },
+                "attempts" to (hedgePool?.metadata?.getValue("attempts")
+                    ?: if (frequencyTrial) requireNotNull(frequencyPool).getValue("attempts") else attempt)) +
+                (gapBatches?.let { mapOf("gapBatch" to it.first()) } ?: emptyMap()) +
+                (rawComparison?.let { mapOf("frequencyPoolStudy" to it) } ?: emptyMap()) +
+                (compression?.let {
+                    val byMask = pool.mapIndexed { index, numbers -> LottoBatchCoverage.mask(numbers) to index }.toMap()
+                    mapOf("rawPoolGeneration" to requireNotNull(hedgePool).metadata,
+                        "laboratoryCompression" to mapOf("case" to LottoLaboratoryPool.COMPRESSION_CASE,
+                            "initial" to it.initial.map(byMask::getValue), "middle" to it.middle.map(byMask::getValue),
+                            "final" to it.final.map(byMask::getValue)))
+                } ?: emptyMap()) +
+                (if (portfolio) mapOf("portfolioPolicy" to LottoBatchCoverage.PORTFOLIO_POLICY,
+                    "selectionRangeStudy" to requireNotNull(rangeStudy).json(),
+                    "firstFour" to LottoRoundPortfolio.firstFour(selected.map { it.numbers }, generationSeed),
+                    "shortlistVariants" to shortlistVariants(allScored, scored.map { ids.getValue(it.numbers) }.toSet(),
+                        strategy, patternModel, middleGapNumbers),
+                    "reservedIndices" to pool.indices.filter { LottoBatchCoverage.mask(pool[it]) in portfolioReserved.orEmpty() },
+                    "otherGapBatches" to gapBatches.orEmpty().drop(1)) else emptyMap()))
         }
         return selected.map { candidate ->
             LottoGeneratedTicket(
@@ -584,21 +829,83 @@ object LottoNumberGenerator {
                 score = candidate.score.toAnalysisScore(),
                 generationMode = mode.name,
                 generationSeed = generationSeed,
-                featureSnapshotJson = (candidate.score.featureSnapshotJson ?: featureBuilder(candidate.numbers)).let { original ->
-                    if (patternModel.throughRound == 0) original else org.json.JSONObject(original ?: "{}")
-                        .apply {
-                            if (strategy.name in patternModel.reducedScoreComponents) {
-                                optJSONObject("scoreCalibration")?.put("operatingWeightPolicy", LotteryPatternModel.SCORE_POLICY)
-                                    ?.put("learnedWeightsApplied", true)
-                            }
-                        }
-                        .put("patternModel", org.json.JSONObject(patternModel.json()))
-                        .put("selectionDiversityStrength", effectiveStrength)
-                        .put("patternAdjustment", patternModel.adjustment(candidate.numbers.joinToString(","), lotto = true))
-                        .put("adjustedTotalScore", candidate.score.totalScore).toString()
-                },
+                featureSnapshotJson = selectionFeatures(candidate.score.featureSnapshotJson ?: featureBuilder(candidate.numbers),
+                    candidate.numbers, candidate.score.totalScore, strategy, patternModel, middleGapNumbers, effectiveStrength),
             )
         }
+    }
+
+    // 후보 번호를 다시 저장하지 않고 같은 풀의 상위 260개에서 교체된 인덱스만 고정한다.
+    private fun shortlistVariants(pool: List<ScoredCandidate>, ranked: Set<Int>, strategy: CoverageStrategy,
+        model: LotteryPatternModel, gap: Set<Int>?): Map<String, Any?> {
+        val adjustment = pool.map { model.adjustment(it.numbers.joinToString(","), lotto = true) }
+        val gapPoints = pool.map { candidate -> gap?.let { candidate.numbers.count(it::contains) } ?: 0 }
+        return LotteryPatternModel.scoreComponents.filter { it != model.reducedScoreComponents[strategy.name] }.associateWith { key ->
+            val weights = effectiveScoreWeights(strategy, model.copy(reducedScoreComponents = model.reducedScoreComponents + (strategy.name to key)))
+            val totals = DoubleArray(pool.size) { i ->
+                val score = pool[i].score
+                val base = weightedTotal(score.dataScore, score.patternScore, score.distributionScore, score.avoidanceScore,
+                    score.previousDrawOverlapPenalty, strategy, weights)
+                ((base + adjustment[i]).coerceIn(0.0, 100.0) + gapPoints[i]).coerceAtMost(100.0)
+            }
+            val alternative = pool.indices.sortedByDescending { totals[it] }.take(ranked.size).toSet()
+            mapOf("weights" to listOf(weights.data, weights.pattern, weights.distribution, strategy.avoidanceScoreWeight),
+                "entered" to (alternative - ranked).toList(), "removed" to (ranked - alternative).toList())
+        }
+    }
+
+    private fun selectionFeatures(original: String?, numbers: List<Int>, total: Double, strategy: CoverageStrategy,
+        model: LotteryPatternModel, gap: Set<Int>?, strength: Double): String? {
+        if (model.throughRound == 0 && gap == null) return original
+        return org.json.JSONObject(original ?: "{}").apply {
+            if (strategy.name in model.reducedScoreComponents) {
+                optJSONObject("scoreCalibration")?.put("operatingWeightPolicy", LotteryPatternModel.SCORE_POLICY)
+                    ?.put("learnedWeightsApplied", true)
+            }
+            put("patternModel", org.json.JSONObject(model.json()))
+            put("selectionDiversityStrength", strength)
+            put("patternAdjustment", model.adjustment(numbers.joinToString(","), lotto = true))
+            gap?.let {
+                put("gapBatchPolicy", MiddleFrequencyGapComparison.LOTTO_BATCH_POLICY)
+                put("middleGapMatches", numbers.count(it::contains))
+            }
+            put("adjustedTotalScore", total)
+        }.toString()
+    }
+
+    private data class BatchSelection(val previous: List<ScoredCandidate>, val coverage: LottoBatchCoverage.Selection?,
+        val selected: List<ScoredCandidate>)
+
+    private fun selectBatch(ranked: List<ScoredCandidate>, gameCount: Int, mode: LottoGenerationMode,
+        strategy: CoverageStrategy, strength: Double, trace: MutableMap<List<Int>, Map<String, Any?>>? = null): BatchSelection {
+        val previous = pickDiverseTopGames(ranked, gameCount, strategy, strength, trace)
+        val coverage = if (mode == LottoGenerationMode.PRECISE && gameCount == 5 && previous.size == 5)
+            LottoBatchCoverage.select(ranked.map { LottoBatchCoverage.mask(it.numbers) }, previous.map(ranked::indexOf),
+                strategy.maximumPairwiseOverlap ?: pickCount) else null
+        return BatchSelection(previous, coverage, coverage?.indices?.map(ranked::get) ?: previous)
+    }
+
+    internal fun freezeGapBatchFromStage(stage: Map<String, Any?>, pool: List<String>, rows: List<List<Any?>>,
+        afterIndices: List<Int>, scores: DoubleArray): Map<String, Any?> {
+        val selected = selectTrackedFinalists(stage, pool, rows, afterIndices, scores)
+        val before = LottoDesignRecordJson.list(stage.getValue("selected")).map {
+            pool[LottoDesignRecordJson.integer(it)].split(',').map(String::toInt)
+        }
+        return MiddleFrequencyGapComparison.freezeBatch(before, selected.map { pool[it].split(',').map(String::toInt) })
+    }
+
+    internal fun selectTrackedFinalists(stage: Map<String, Any?>, pool: List<String>, rows: List<List<Any?>>,
+        indices: List<Int>, scores: DoubleArray): List<Int> {
+        val ranked = indices.map { index ->
+            val row = rows[index].map(LottoDesignRecordJson::decimal)
+            ScoredCandidate(pool[index].split(',').map(String::toInt),
+                CandidateScore(scores[index], row[1], row[2], row[3], row[4], row[5], null, null))
+        }
+        val strategy = CoverageStrategy.valueOf(LottoDesignRecordJson.string(stage.getValue("strategy")))
+        val strength = LottoDesignRecordJson.decimal(stage.getValue("narrowingStrength"))
+        val selected = selectBatch(ranked, 5, LottoGenerationMode.PRECISE, strategy, strength).selected
+        require(selected.size == 5) { "로또 비교 최종 5게임을 확보하지 못했습니다." }
+        return selected.map { indices[ranked.indexOf(it)] }
     }
 
     private fun pickDiverseTopGames(
@@ -712,14 +1019,8 @@ object LottoNumberGenerator {
         val distributionScore = scoreDistribution(numbers, trendProfile, strategy)
         val avoidanceScore = (50.0 + publicPickAvoidanceScore(numbers) * 5.0).coerceIn(0.0, 100.0)
         val previousDrawOverlapPenalty = previousDrawOverlapPenalty(numbers.count(lastDraw::contains))
-        val weights = trendProfile.scoreWeights
-        val totalScore = (
-            dataScore * weights.data +
-                patternScore * weights.pattern +
-                distributionScore * weights.distribution -
-                previousDrawOverlapPenalty +
-                (avoidanceScore - 50.0) * strategy.avoidanceScoreWeight
-            ).coerceIn(0.0, 100.0)
+        val totalScore = weightedTotal(dataScore, patternScore, distributionScore, avoidanceScore,
+            previousDrawOverlapPenalty, strategy, trendProfile.scoreWeights)
         val featureSnapshotJson = if (captureFeatureSnapshot) {
             buildFeatureSnapshotJson(
                 numbers = numbers,
@@ -748,6 +1049,11 @@ object LottoNumberGenerator {
             featureSnapshotJson = featureSnapshotJson,
         )
     }
+
+    private fun weightedTotal(data: Double, pattern: Double, distribution: Double, avoidance: Double, penalty: Double,
+        strategy: CoverageStrategy, weights: ScoreWeights): Double =
+        (data * weights.data + pattern * weights.pattern + distribution * weights.distribution - penalty +
+            (avoidance - 50.0) * strategy.avoidanceScoreWeight).coerceIn(0.0, 100.0)
 
     private fun previousDrawOverlapPenalty(overlapCount: Int): Double = when {
         overlapCount >= 4 -> previousDrawFourPlusMatchPenalty
@@ -936,7 +1242,7 @@ object LottoNumberGenerator {
         return frequency
     }
 
-    private fun buildNumberEvidence(
+    private fun buildNumberRates(
         history: List<List<Int>>,
         recentPriorDraws: Double = 32.0,
     ): Map<Int, Double> {
@@ -948,7 +1254,7 @@ object LottoNumberGenerator {
         )
 
         return (1..maxNumber).associateWith { number ->
-            val estimatedRate = windows.sumOf { window ->
+            windows.sumOf { window ->
                 val draws = history.take(minOf(window.size, history.size))
                 val occurrenceCount = draws.count { number in it }
                 val smoothedRate =
@@ -956,7 +1262,6 @@ object LottoNumberGenerator {
                         (draws.size + window.priorDraws)
                 smoothedRate * window.weight
             }
-            (50.0 + (estimatedRate / baseAppearanceRate - 1.0) * 120.0).coerceIn(0.0, 100.0)
         }
     }
 
@@ -1627,6 +1932,7 @@ object LottoNumberGenerator {
         val recentOddAverage: Double,
         val recentLowAverage: Double,
         val recentBucketAverage: Double,
+        val numberRates: Map<Int, Double>,
         val numberEvidence: Map<Int, Double>,
         val pairEvidence: Map<Pair<Int, Int>, Double>,
         val currentGaps: Map<Int, Int>,

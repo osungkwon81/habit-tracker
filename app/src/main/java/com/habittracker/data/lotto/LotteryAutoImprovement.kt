@@ -102,7 +102,7 @@ internal class LotteryAutoImprovement(context: Context, private val repository: 
         val input = repository.getLotteryResearchInput(product)
         if (candidates.evaluateUserPending(input)) repository.requestLotteryRecordBackup()
         val state = states.getValue(product)
-        state.value = state.value.copy(candidateReport = listOfNotNull(candidates.summary(product),
+        state.value = state.value.copy(candidateReport = listOfNotNull(candidates.summary(product, input),
             repository.patternEvolution.summary(product)).joinToString("\n"))
     }
 
@@ -120,7 +120,7 @@ internal class LotteryAutoImprovement(context: Context, private val repository: 
                 targetCount = preview.targets.size, candidateWorkCount = preview.workCount,
                 result = if (old.running) old.result else summary,
                 evaluationStatus = adaptiveStatus(product), canRollback = canRollback(product),
-                candidateReport = listOfNotNull(candidates.summary(product), repository.patternEvolution.summary(product)).joinToString("\n"),
+                candidateReport = listOfNotNull(candidates.summary(product, input), repository.patternEvolution.summary(product)).joinToString("\n"),
                 issue = if (old.running) old.issue else preview.issue,
             )
         } catch (cancelled: CancellationException) { throw cancelled }
@@ -217,13 +217,21 @@ internal class LotteryAutoImprovement(context: Context, private val repository: 
                     repository.adaptiveSettings.value(product) ?: if (product == LotteryProduct.LOTTO_645) 32.0 else 1.0,
                     canRegister = candidates.canRegisterTrial(product, next),
                     inputIsCurrent = { repository.getLotteryResearchInput(product).generationJson() == input.generationJson() })
-                state.value = state.value.copy(candidateReport = listOfNotNull(candidates.summary(product),
-                    repository.patternEvolution.summary(product)).joinToString("\n"), canRollback = canRollback(product),
-                    issue = held.takeIf { it.isNotEmpty() }?.let { "입력·구현 변경으로 ${it.joinToString()}회 평가 보류 · 이후 회차는 계속 수집합니다." })
+                val issues = mutableListOf<String>()
+                if (held.isNotEmpty()) issues += "입력·구현 변경으로 ${held.joinToString()}회 평가 보류 · 이후 회차는 계속 수집합니다."
                 if (lotteryEvaluationNow().isBefore(lotteryEvaluationDeadline(product, next))) {
-                    if (candidates.canFreeze(input, next)) candidates.freeze(input, next)
-                    else state.value = state.value.copy(issue = "$next 회 후보는 중단·입력 변경으로 보류합니다. 다음 회차부터 새로 수집합니다.")
+                    if (candidates.canFreeze(input, next)) {
+                        val frozen = candidates.freeze(input, next)
+                        candidates.registerDrawComparison(input, frozen, next) {
+                            val current = repository.getLotteryResearchInput(product)
+                            current.rounds().maxOrNull() == next - 1 &&
+                                LottoDesignRecordJson.hash(current.generationJson()) == frozen["inputHash"]
+                        }?.let(issues::add)
+                    } else issues += "$next 회 후보는 중단·입력 변경으로 보류합니다. 다음 회차부터 새로 수집합니다."
                 }
+                state.value = state.value.copy(candidateReport = listOfNotNull(candidates.summary(product, input),
+                    repository.patternEvolution.summary(product)).joinToString("\n"), canRollback = canRollback(product),
+                    issue = issues.takeIf { it.isNotEmpty() }?.joinToString("\n"))
             }
             if (automatic) {
                 val active = repository.adaptiveSettings.active(product)
