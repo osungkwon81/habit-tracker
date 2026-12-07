@@ -8,15 +8,19 @@ internal object LottoLaboratoryPool {
     private const val allCombinations = 8_145_060.0
     private const val fairFifth = 182_780.0 / allCombinations
 
-    const val RAW_CASE = 759
-    const val COMPRESSION_CASE = 1329
-    const val INITIAL_START = 1040
-    const val INITIAL_SIZE = 88
-    const val MIDDLE_SIZE = 24
+    const val RAW_CASE = 10
+    const val PRIMARY_PARENT = 1218
+    const val COMPRESSION_CASE = 95998
+    const val INITIAL_RANGE = 3_600
+    const val INITIAL_SIZE = 160
+    const val MIDDLE_SIZE = 48
     const val FINAL_SIZE = 10
-    const val RETAINED_SIZE = 10_800
-    const val POLICY = "lotto-laboratory-case759-compression1329-v1"
-    const val LEGACY_POLICY = "lotto-laboratory-case405-v1"
+    const val RETAINED_SIZE = 11_400
+    const val POLICY = "lotto-laboratory-case10-compression95998-v1"
+    private const val previousPolicy = "lotto-laboratory-case759-compression1329-v1"
+    private const val legacyPolicy = "lotto-laboratory-case405-v1"
+
+    fun isPolicy(policy: String?) = policy == POLICY || policy == previousPolicy || policy == legacyPolicy
 
     data class Result(val raw: LottoHedgePool.Result, val order: List<Long>)
     data class Compression(val initial: List<Long>, val middle: List<Long>, val final: List<Long>)
@@ -93,7 +97,7 @@ internal object LottoLaboratoryPool {
         val bank759 = rank(strata) { mask ->
             noise(mask, scoreSeed xor 0xBAC1A2L) + .45 * (reference[mask] ?: 0) + .18 * historyIndex.hits(mask).middle
         }
-        val raw = fillFromBank(rank(case230, score = stableScore).take(RETAINED_SIZE), bank759)
+        val case759 = fillFromBank(rank(case230, score = stableScore).take(10_800), bank759)
         val case988 = fillFromBank(rank(case230) { mask ->
             val h = historyIndex.hits(mask)
             noise(mask, scoreSeed xor 0x2BD0B1L) - .35 * (h.recent - h.middle - h.long * .02)
@@ -105,33 +109,116 @@ internal object LottoLaboratoryPool {
             val h = historyIndex.hits(mask)
             noise(mask, scoreSeed xor 0x25B7CEL) + .58 * (.43 * h.recent + .33 * h.middle + .24 * h.long)
         })
-        val support = supportCounts(listOf(raw, case405, case230, case988, case1218, app, case749, case248, case242, case880))
-        val order = rank(raw, breakTiesByMask = false) { mask ->
-            noise(mask, seed xor 0x91AC1DE2L xor 0xB95307L) + .45 * support.getValue(mask) + .23 * historyIndex.hits(mask).middle
+        val rawSeed = seed xor 0x845956EFL xor (2 * 0xBC01DECL)
+        fun rawEvidence(h: HistoryIndex.Hits): Double =
+            .58 * (.48 * h.recent + .31 * h.middle + .21 * h.long) - .12 * kotlin.math.abs(h.recent - h.middle)
+        val retained = rank(case1218) { mask -> noise(mask, rawSeed) + rawEvidence(historyIndex.hits(mask)) }
+            .take(RETAINED_SIZE)
+        val rawDonors = rank((case759 + case230 + case880).distinct()) { mask ->
+            val hits = historyIndex.hits(mask)
+            noise(mask, rawSeed xor 0xA46CB5L) + .77 * rawEvidence(hits) + .13 * hits.stable
+        }
+        val raw = fillFromBank(retained, rawDonors)
+        val rankingSeed = seed xor 0x5911D7BB3L xor (3 * 0xA8A45D3FL)
+        val order = rank(raw) { mask ->
+            val hits = historyIndex.hits(mask)
+            noise(mask, rankingSeed) + .43 * hits.recent - .18 * hits.middle + .12 * hits.long
         }
         return Result(LottoHedgePool.Result(raw, mapOf(
             "policy" to POLICY, "case" to RAW_CASE, "seed" to seed.toString(), "random" to "kotlin.random.Random",
-            "historyCount" to 312, "primaryParent" to 230, "retainedSize" to RETAINED_SIZE,
+            "historyCount" to 312, "primaryParent" to PRIMARY_PARENT, "retainedSize" to RETAINED_SIZE,
+            "donorParents" to listOf(759, 230, 880),
             "donorSize" to poolSize - RETAINED_SIZE, "attempts" to sampler.attempts, "focusNumbers" to focusNumbers(focus),
             "narrowFocusNumbers" to focusNumbers(narrow),
         )), order)
     }
 
     fun compress(order: List<Long>, seed: Long, reserved: Set<Long>): Compression {
-        val initial = order.asSequence().drop(INITIAL_START).filterNot(reserved::contains).take(INITIAL_SIZE).toList()
-        check(initial.size == INITIAL_SIZE) { "실험실 1329번 압축 후보가 부족합니다." }
-        val salt = seed xor 0x91AC1DE2L xor (3 * 0xE0573C9L) xor 0xAFF76B33L xor (5 * 0xBC981A55L)
-        val middleSeed = salt xor (5 * 0x41E79C33L)
-        val frequencies = IntArray(45)
-        for (mask in initial) forEachNumber(mask) { frequencies[it]++ }
-        val points = initial.mapIndexed { index, mask ->
-            var concentration = 0
-            forEachNumber(mask) { concentration += frequencies[it] }
-            .018 * concentration + .32 * noise(mask, middleSeed) - .008 * index
+        val eligible = order.asSequence().filterNot(reserved::contains).take(INITIAL_RANGE).toList()
+        check(eligible.size >= INITIAL_SIZE) { "실험실 ${COMPRESSION_CASE}번 압축 후보가 부족합니다." }
+        val firstSeed = seed xor (3 * 0xDBF662AL) xor (10 * 0x1D2BA63L) xor (10 * 0x6216DBF3L)
+        val initial = List(INITIAL_SIZE) { i ->
+            val start = i * eligible.size / INITIAL_SIZE
+            val end = (i + 1) * eligible.size / INITIAL_SIZE
+            val offset = (mix(firstSeed xor i.toLong()).toULong() % (end - start).toULong()).toInt()
+            eligible[start + offset]
         }
-        val middle = initial.indices.sortedWith(compareByDescending<Int> { points[it] }.thenBy { initial[it] })
-            .take(MIDDLE_SIZE).map(initial::get)
-        return Compression(initial, middle, middle.shuffled(Random(salt)).take(FINAL_SIZE))
+        val middleSeed = firstSeed xor (8 * 0x41037BAL)
+        val middle = selectBySum(initial, middleSeed)
+        return Compression(initial, middle, selectByExposure(middle, middleSeed xor (38 * 0x74FB9263L)))
+    }
+
+    private fun selectBySum(initial: List<Long>, seed: Long): List<Long> {
+        val bins = Array(10) { mutableListOf<Long>() }
+        for (mask in initial) {
+            var sum = 0
+            forEachNumber(mask) { sum += it + 1 }
+            bins[((sum - 52) / 17).coerceIn(0, bins.lastIndex)] += mask
+        }
+        val offsets = IntArray(bins.size)
+        val strides = IntArray(bins.size)
+        for ((i, bin) in bins.withIndex()) {
+            if (bin.isEmpty()) continue
+            offsets[i] = (mix(seed xor ((i + 1) * 0xC556BD39L)).ushr(13) % bin.size).toInt()
+            var stride = 15 + 3 * i
+            while (gcd(stride, bin.size) != 1) stride++
+            strides[i] = stride
+        }
+        val middle = ArrayList<Long>(MIDDLE_SIZE)
+        for (pass in initial.indices) for (slot in bins.indices) {
+            val i = (slot + 7) % bins.size
+            val bin = bins[i]
+            if (pass < bin.size) middle += bin[(offsets[i] + pass * strides[i]) % bin.size]
+            if (middle.size == MIDDLE_SIZE) return middle
+        }
+        error("실험실 ${COMPRESSION_CASE}번 중간 압축 후보가 부족합니다.")
+    }
+
+    private tailrec fun gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)
+
+    private val sharedPrizeExposure = IntArray(7) { shared ->
+        val unique = 6 - shared
+        var total = 0
+        for (common in 0..shared) for (left in 0..unique) for (right in 0..unique) {
+            if (common + left >= 3 && common + right >= 3) {
+                total += LottoHedgePool.choose(shared, common) * LottoHedgePool.choose(unique, left) *
+                    LottoHedgePool.choose(unique, right) * LottoHedgePool.choose(33 + shared, 6 - common - left - right)
+            }
+        }
+        total / 32
+    }
+
+    private fun selectByExposure(middle: List<Long>, seed: Long): List<Long> {
+        val exposure = Array(middle.size) { i -> IntArray(middle.size) { j ->
+            if (i == j) 0 else sharedPrizeExposure[(middle[i] and middle[j]).countOneBits()]
+        } }
+        val used = BooleanArray(middle.size)
+        val total = IntArray(middle.size)
+        val maximum = IntArray(middle.size)
+        val jitter = IntArray(middle.size) { (mix(seed xor middle[it]).toULong() % 83UL).toInt() }
+        val picks = IntArray(FINAL_SIZE) { slot ->
+            val next = if (slot == 0) middle.size / 2 else middle.indices.asSequence().filterNot { used[it] }
+                .minBy { 2 * maximum[it] + total[it] / 2 + jitter[it] }
+            used[next] = true
+            for (i in middle.indices) {
+                total[i] += exposure[next][i]
+                maximum[i] = maxOf(maximum[i], exposure[next][i])
+            }
+            next
+        }
+        var bestDelta = 0
+        var swapSlot = -1
+        var replacement = -1
+        for ((slot, old) in picks.withIndex()) for (i in middle.indices) if (!used[i]) {
+            val delta = total[i] - exposure[i][old] - total[old]
+            if (delta < bestDelta) {
+                bestDelta = delta
+                swapSlot = slot
+                replacement = i
+            }
+        }
+        if (swapSlot >= 0) picks[swapSlot] = replacement
+        return picks.map(middle::get)
     }
 
     private fun merge(sampler: BankSampler, a: List<Long>, b: List<Long>, sharedRate: Int, leftRate: Int, rightRate: Int, seed: Long,
@@ -380,11 +467,13 @@ internal object LottoLaboratoryPool {
         return selected
     }
 
-    private fun noise(mask: Long, seed: Long): Double {
-        var value = mask xor seed
+    private fun noise(mask: Long, seed: Long): Double = mix(mask xor seed).ushr(11).toDouble() / 9_007_199_254_740_992.0
+
+    private fun mix(input: Long): Long {
+        var value = input
         value = (value xor (value ushr 30)) * 0xBF58476D1CE4E5B9UL.toLong()
         value = (value xor (value ushr 27)) * 0x94D049BB133111EBUL.toLong()
-        return (value xor (value ushr 31)).ushr(11).toDouble() / 9_007_199_254_740_992.0
+        return value xor (value ushr 31)
     }
 
     private class Panel(val focus: Long) {

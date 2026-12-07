@@ -30,7 +30,6 @@ import com.habittracker.data.lotto.CandidateRoundResult
 import com.habittracker.data.lotto.CandidateRoundTotals
 import com.habittracker.data.lotto.CandidateTicketResult
 import com.habittracker.data.lotto.candidateGradeLabel
-import com.habittracker.data.lotto.LOTTO_LABORATORY_HISTORY_KEY
 import com.habittracker.data.lotto.lottoCandidateHistoryLabels
 import com.habittracker.data.lotto.LotteryProduct
 import com.habittracker.data.lotto.LastSlotStudy
@@ -103,7 +102,7 @@ internal fun LotteryCandidateHistoryScreen(destination: AppDestination, viewMode
         if (state.rows.isNotEmpty()) {
             item { AppSectionHeader(title = "회차별 후보와 추천 결과",
                 subtitle = if (pension) "저장 추천과 번호를 등록한 구매는 회차 전체 기록입니다. 후보는 추첨 전 마지막 한 묶음입니다."
-                else "전체 후보는 방식별 12,000게임입니다. 분산형과 실험실은 전체에서 추천을 고릅니다.") }
+                else "균형형과 실험실의 전체 후보는 각각 12,000게임입니다. 분산형은 기록이 있는 회차에 표시합니다.") }
             item { AppTableRow(headers, header = true) }
             items(state.rows, key = { it.round }) { row ->
                 val totals = row.totals
@@ -295,7 +294,8 @@ private fun LottoStudyResults(row: CandidateRoundResult, frequency: Boolean) {
 @Composable
 private fun LottoStrategyRows(row: CandidateRoundResult) {
     for ((strategy, label) in lottoCandidateHistoryLabels) {
-        if (strategy == LOTTO_LABORATORY_HISTORY_KEY && strategy !in row.lottoPools && strategy !in row.lottoRecommendations) continue
+        if (strategy == "DIVERSIFIED" && strategy !in row.lottoPools && strategy !in row.lottoRecommendations &&
+            row.lottoBatches.none { it.strategy == strategy } && CANDIDATE_RECORD_READ_ERROR !in row.notes) continue
         val pool = row.lottoPools[strategy]
         val missing = when {
             strategy in row.lottoPools -> "추첨 대기"

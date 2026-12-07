@@ -39,7 +39,6 @@ import kotlinx.coroutines.withContext
 private const val balancedSource = "균형형"
 private const val dispersedSource = "분산형"
 private const val sourceChatGpt = "균형형"
-private const val sourceGemini = "분산형"
 private const val physicalQrSource = "QR 등록"
 private const val physicalQrStatsSource = "QR 코드"
 private const val savedDrawHistoryLimit = 120
@@ -474,7 +473,6 @@ class LottoViewModel(
             isHistoryLoading = feedback.isHistoryLoading,
             statusMessage = feedback.statusMessage,
             chatGptResults = generation.results[sourceChatGpt].orEmpty(),
-            geminiResults = generation.results[sourceGemini].orEmpty(),
             laboratoryResults = generation.results[LottoLaboratoryPool.SOURCE_LABEL].orEmpty(),
             savedDraws = history.savedDraws,
             allDraws = history.allDraws,
@@ -667,8 +665,6 @@ class LottoViewModel(
     }
 
     fun generateChatGpt() = showNextLottoPage(sourceChatGpt)
-
-    fun generateGemini() = showNextLottoPage(sourceGemini)
 
     fun generateLaboratory() = showNextLottoPage(LottoLaboratoryPool.SOURCE_LABEL)
 
@@ -917,7 +913,6 @@ data class LottoUiState(
     val isHistoryLoading: Boolean = false,
     val statusMessage: String? = null,
     val chatGptResults: List<LottoGeneratedTicket> = emptyList(),
-    val geminiResults: List<LottoGeneratedTicket> = emptyList(),
     val laboratoryResults: List<LottoGeneratedTicket> = emptyList(),
     val savedDraws: List<LottoDrawEntity> = emptyList(),
     val allDraws: List<LottoDrawEntity> = emptyList(),

@@ -253,8 +253,7 @@ object LottoNumberGenerator {
             scoreModel = snapshot.patternModel).let {
             val config = org.json.JSONObject(snapshot.configJson)
             if (strategy == CoverageStrategy.DIVERSIFIED && (LottoFrequencyPoolStudy.comparesWithUniform(config.optString("frequencyPoolStudy")) ||
-                    config.optJSONObject("candidateSampling")?.optString("method") in
-                        setOf(LottoLaboratoryPool.POLICY, LottoLaboratoryPool.LEGACY_POLICY)))
+                    LottoLaboratoryPool.isPolicy(config.optJSONObject("candidateSampling")?.optString("method"))))
                 it.withNeutralNumberEvidence() else it
         }
         return picks.map { index ->

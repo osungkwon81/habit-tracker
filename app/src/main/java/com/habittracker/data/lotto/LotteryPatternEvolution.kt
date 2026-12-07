@@ -9,6 +9,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.Instant
 
+internal const val BALANCED_TRIAL_SCOPE = "lotto-balanced-only-v1"
+
 /** 회차별 관찰에서 만든 보조 점수. 같은 회차의 여러 게임은 지지 회차를 늘리지 않는다. */
 data class LotteryPatternModel(
     val weights: Map<String, Double> = emptyMap(),
@@ -91,8 +93,14 @@ internal class LotteryPatternEvolution(context: Context,
     suspend fun model(product: LotteryProduct): LotteryPatternModel = locked { current(records(product)) }
 
     suspend fun trial(product: LotteryProduct): Map<String, Any?>? = locked {
-        records(product).lastOrNull()?.takeIf { it["action"] in listOf("PROPOSE", "APPLY", "MONITOR") }
+        records(product).lastOrNull()?.takeIf {
+            it["action"] in listOf("PROPOSE", "APPLY", "MONITOR") && !requiresRetiredStrategy(product, it)
+        }
     }
+
+    private fun requiresRetiredStrategy(product: LotteryProduct, trial: Map<String, Any?>): Boolean =
+        product == LotteryProduct.LOTTO_645 && trial["scoreStrategy"] != "BALANCED" &&
+            trial["lottoStrategyScope"] != BALANCED_TRIAL_SCOPE
 
     suspend fun canRollback(product: LotteryProduct): Boolean = locked {
         records(product).lastOrNull()?.get("action") in listOf("PROPOSE", "APPLY", "MONITOR", "COMMIT")
@@ -111,6 +119,10 @@ internal class LotteryPatternEvolution(context: Context,
         val last = log.lastOrNull()
         val through = requireNotNull(input.rounds().maxOrNull())
         val latestHash = LottoDesignRecordJson.hash(input.generationJson())
+        if (last != null && last["action"] in listOf("PROPOSE", "APPLY", "MONITOR") && requiresRetiredStrategy(input.product, last)) {
+            append(input.product, "ROLLBACK", last, mapOf("reason" to "분산형 신규 생성이 종료되어 분산형 평가가 필요한 기존 시험을 종료했습니다."))
+            return@locked
+        }
         if (last != null && last["action"] == "PROPOSE" &&
             (last["trialPipeline"] != LotteryCandidateArchive.IMPLEMENTATION || last["trialPolicy"] != LotteryAdaptiveSettings.POLICY)) {
             append(input.product, "ROLLBACK", last, mapOf("reason" to "최종 묶음 선택 방식이 변경되어 이전 시험을 종료했습니다."))
@@ -151,22 +163,14 @@ internal class LotteryPatternEvolution(context: Context,
                     if (key == "batchHit") require(score == 0.0 || score == 1.0) { "최종 묶음 당첨 회차 지표 오류: $role" }
                 }
             }
-            val prefixes = when {
-                last["scoreStrategy"] == "BALANCED" -> listOf("pattern")
-                last["scoreStrategy"] == "DIVERSIFIED" -> listOf("patternDiversified")
-                input.product == LotteryProduct.LOTTO_645 -> listOf("pattern", "patternDiversified")
-                else -> listOf("pattern")
-            }
-            val accepted = prefixes.all { prefix ->
-                val base = values("${prefix}Baseline", metric)
-                val next = values("${prefix}Candidate", metric)
-                val baseSecondary = values("${prefix}Baseline", "secondary")
-                val nextSecondary = values("${prefix}Candidate", "secondary")
-                if (last["action"] == "PROPOSE") LotteryAdaptiveSettings.acceptsTrial(base, next,
-                    values("control", metric), baseSecondary, nextSecondary, values("control", "secondary"))
-                else next.average() + 1e-9 >= base.average() && nextSecondary.average() - baseSecondary.average() > -0.10
-            }
-            val winningRounds = if (metric == "batchHit") (prefixes.flatMap { listOf("${it}Baseline", "${it}Candidate") } + "control")
+            val base = values("patternBaseline", metric)
+            val next = values("patternCandidate", metric)
+            val baseSecondary = values("patternBaseline", "secondary")
+            val nextSecondary = values("patternCandidate", "secondary")
+            val accepted = if (last["action"] == "PROPOSE") LotteryAdaptiveSettings.acceptsTrial(base, next,
+                values("control", metric), baseSecondary, nextSecondary, values("control", "secondary"))
+            else next.average() + 1e-9 >= base.average() && nextSecondary.average() - baseSecondary.average() > -0.10
+            val winningRounds = if (metric == "batchHit") listOf("patternBaseline", "patternCandidate", "control")
                 .associateWith { role -> values(role, metric).sumOf { it.toInt() } } else emptyMap()
             val action = if (last["action"] == "PROPOSE") { if (accepted) "APPLY" else "HOLD" }
                 else if (accepted) "COMMIT" else "ROLLBACK"
@@ -194,8 +198,9 @@ internal class LotteryPatternEvolution(context: Context,
                 val models = LottoDesignRecordJson.objectValue(evaluation.getValue("models"))
                 val user = LottoDesignRecordJson.objectValue(models.getValue("user"))
                 LottoDesignRecordJson.list(user.getValue("stages")).any { raw ->
-                    val study = LottoDesignRecordJson.objectValue(raw)["frequencyPoolStudy"] as? Map<*, *>
-                    LottoFrequencyPoolStudy.comparesWithUniform(study?.get("policy") as? String)
+                    val stage = LottoDesignRecordJson.objectValue(raw)
+                    val study = stage["frequencyPoolStudy"] as? Map<*, *>
+                    stage["strategy"] == "DIVERSIFIED" || LottoFrequencyPoolStudy.comparesWithUniform(study?.get("policy") as? String)
                 }
             }
             .distinctBy { it["candidateHash"] ?: LottoDesignRecordJson.hash(it) }
@@ -239,8 +244,9 @@ internal class LotteryPatternEvolution(context: Context,
             else -> before.copy(throughRound = through, pensionAlternateRanking = !before.pensionAlternateRanking)
         }
         if (change == null && proposal.weights == before.weights) return@locked
+        val scope = if (lotto) mapOf("lottoStrategyScope" to BALANCED_TRIAL_SCOPE) else emptyMap()
         require(inputIsCurrent()) { "${input.product} $through 회차의 가중치 제안 중 추첨 입력이 변경되었습니다." }
-        append(input.product, "PROPOSE", mapOf("before" to before.json(), "after" to proposal.json(),
+        append(input.product, "PROPOSE", scope + mapOf("before" to before.json(), "after" to proposal.json(),
             "trialPolicy" to LotteryAdaptiveSettings.POLICY, "trialPipeline" to LotteryCandidateArchive.IMPLEMENTATION, "scoreStrategy" to change?.first,
             "scoreComponent" to change?.second, "scoreEvidenceAfter" to evidenceAfter,
             "trainedThrough" to through, "checkedThrough" to through, "observedThrough" to through,
@@ -250,7 +256,7 @@ internal class LotteryPatternEvolution(context: Context,
             "userObservationRounds" to trainingEvaluations.filter { it["observationSource"] == "user" }
                 .map { LottoDesignRecordJson.integer(it.getValue("round")) }.distinct().sorted(),
             "operatingValue" to operatingValue,
-            "trialId" to LottoDesignRecordJson.hash(mapOf("before" to before.json(), "model" to proposal.json(),
+            "trialId" to LottoDesignRecordJson.hash(scope + mapOf("before" to before.json(), "model" to proposal.json(),
                 "input" to latestHash, "policy" to LotteryAdaptiveSettings.POLICY, "pipeline" to LotteryCandidateArchive.IMPLEMENTATION,
                 "operatingValue" to operatingValue))), change?.let { shortlist[it] }?.let { rounds ->
                     mapOf("shortlistNetHitsByRound" to rounds.mapKeys { it.key.toString() })
@@ -268,8 +274,8 @@ internal class LotteryPatternEvolution(context: Context,
                 val stage = LottoDesignRecordJson.objectValue(raw)
                 val study = stage["shortlistComparison"]?.let(LottoDesignRecordJson::objectValue) ?: continue
                 val strategy = LottoDesignRecordJson.string(stage.getValue("strategy"))
-                if (study["policy"] != LottoRoundPortfolio.SHORTLIST_POLICY || study["modelHash"] != modelHash ||
-                    (strategy == "BALANCED" && LottoDesignRecordJson.decimal(study.getValue("prior")) != operatingValue)) continue
+                if (strategy != "BALANCED" || study["policy"] != LottoRoundPortfolio.SHORTLIST_POLICY || study["modelHash"] != modelHash ||
+                    LottoDesignRecordJson.decimal(study.getValue("prior")) != operatingValue) continue
                 val weights = LottoDesignRecordJson.list(study.getValue("weights")).map(LottoDesignRecordJson::decimal)
                 if (weights != LottoNumberGenerator.rankingWeights(strategy, current)) continue
                 for ((key, value) in LottoDesignRecordJson.objectValue(study.getValue("variants"))) {
@@ -295,36 +301,30 @@ internal class LotteryPatternEvolution(context: Context,
             for (record in records) {
                 val models = LottoDesignRecordJson.objectValue(record.getValue("models"))
                 val operatingRole = if (operatingValue == (if (lotto) 64.0 else 0.5)) "candidate" else "baseline"
-                val roles = when {
-                    "user" in models -> listOf("user")
-                    "patternBaseline" in models || "patternDiversifiedBaseline" in models -> listOf("patternBaseline", "patternDiversifiedBaseline")
-                    else -> listOf(operatingRole)
-                }
-                for (role in roles) {
-                    val model = models[role]?.let(LottoDesignRecordJson::objectValue) ?: continue
-                    for (raw in LottoDesignRecordJson.list(model.getValue("stages"))) {
-                        val stage = LottoDesignRecordJson.objectValue(raw)
-                        val prizes = stage["prizes"]?.let(LottoDesignRecordJson::objectValue) ?: continue
-                        if (lotto) {
-                            if (stage["mode"] != LottoGenerationMode.PRECISE.name) continue
-                            val strategy = stage["strategy"] as? String ?: continue
-                            if (strategy !in current.reducedFinalDiversity) {
-                                prizes["meanFinalDiversityDeficit"]?.let { gap ->
-                                    signals.getOrPut(strategy to "finalDiversity") { mutableListOf() }.add(LottoDesignRecordJson.decimal(gap))
-                                }
+                val rawModel = models["user"] ?: models["patternBaseline"] ?: models[operatingRole] ?: continue
+                val model = LottoDesignRecordJson.objectValue(rawModel)
+                for (raw in LottoDesignRecordJson.list(model.getValue("stages"))) {
+                    val stage = LottoDesignRecordJson.objectValue(raw)
+                    val prizes = stage["prizes"]?.let(LottoDesignRecordJson::objectValue) ?: continue
+                    if (lotto) {
+                        val strategy = stage["strategy"] as? String ?: continue
+                        if (strategy != "BALANCED" || stage["mode"] != LottoGenerationMode.PRECISE.name) continue
+                        if (strategy !in current.reducedFinalDiversity) {
+                            prizes["meanFinalDiversityDeficit"]?.let { gap ->
+                                signals.getOrPut(strategy to "finalDiversity") { mutableListOf() }.add(LottoDesignRecordJson.decimal(gap))
                             }
-                            val deficits = prizes["excessComponentDeficit"]?.let(LottoDesignRecordJson::list) ?: continue
-                            val weights = LottoDesignRecordJson.list(prizes.getValue("rankingWeights")).map(LottoDesignRecordJson::decimal)
-                            if (weights != LottoNumberGenerator.rankingWeights(strategy, current)) continue
-                            for ((i, key) in LotteryPatternModel.scoreComponents.withIndex()) {
-                                signals.getOrPut(strategy to key) { mutableListOf() }.add(LottoDesignRecordJson.decimal(deficits[i]))
-                            }
-                        } else {
-                            val gain = prizes["alternateShortlistGain"]?.let(LottoDesignRecordJson::decimal) ?: continue
-                            val total = (operatingValue == 0.5) != current.pensionAlternateRanking
-                            if (prizes["rankingBasis"] != (if (total) "HISTORICAL_TOTAL" else "LAST_DIGIT")) continue
-                            signals.getOrPut("PENSION" to "ALTERNATE_SHORTLIST") { mutableListOf() }.add(gain)
                         }
+                        val deficits = prizes["excessComponentDeficit"]?.let(LottoDesignRecordJson::list) ?: continue
+                        val weights = LottoDesignRecordJson.list(prizes.getValue("rankingWeights")).map(LottoDesignRecordJson::decimal)
+                        if (weights != LottoNumberGenerator.rankingWeights(strategy, current)) continue
+                        for ((i, key) in LotteryPatternModel.scoreComponents.withIndex()) {
+                            signals.getOrPut(strategy to key) { mutableListOf() }.add(LottoDesignRecordJson.decimal(deficits[i]))
+                        }
+                    } else {
+                        val gain = prizes["alternateShortlistGain"]?.let(LottoDesignRecordJson::decimal) ?: continue
+                        val total = (operatingValue == 0.5) != current.pensionAlternateRanking
+                        if (prizes["rankingBasis"] != (if (total) "HISTORICAL_TOTAL" else "LAST_DIGIT")) continue
+                        signals.getOrPut("PENSION" to "ALTERNATE_SHORTLIST") { mutableListOf() }.add(gain)
                     }
                 }
             }

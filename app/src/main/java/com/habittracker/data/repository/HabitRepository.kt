@@ -226,7 +226,7 @@ class HabitRepository(
     }
 
     private suspend fun accessLottoPortfolio(source: String, prepareRound: Int?): LottoPortfolioPage? = withContext(Dispatchers.IO) {
-        require(source in generatedLottoSources)
+        require(source in activeLottoSources) { "지원하지 않는 번호 생성 방식입니다." }
         val balanced = source == "균형형"
         val laboratory = source == LottoLaboratoryPool.SOURCE_LABEL
         val initial = getLottoGenerationSnapshot(balanced, LottoGenerationMode.PRECISE)
@@ -244,29 +244,23 @@ class HabitRepository(
                 if (laboratory) {
                     put("candidateSampling", JSONObject().put("method", LottoLaboratoryPool.POLICY)
                         .put("case", LottoLaboratoryPool.RAW_CASE).put("historyWindow", 312)
-                        .put("primaryParent", 230).put("retainedSize", LottoLaboratoryPool.RETAINED_SIZE)
+                        .put("primaryParent", LottoLaboratoryPool.PRIMARY_PARENT).put("retainedSize", LottoLaboratoryPool.RETAINED_SIZE)
                         .put("compressionCase", LottoLaboratoryPool.COMPRESSION_CASE)
-                        .put("firstPosition", LottoLaboratoryPool.INITIAL_START + 1)
+                        .put("initialRange", LottoLaboratoryPool.INITIAL_RANGE)
                         .put("initialSize", LottoLaboratoryPool.INITIAL_SIZE)
                         .put("middleSize", LottoLaboratoryPool.MIDDLE_SIZE)
                         .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
-                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_CASE_759")
+                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_CASE_${LottoLaboratoryPool.RAW_CASE}")
                 } else {
                     put("frequencyPoolStudy", LottoHedgePool.POLICY)
                     put("candidateSampling", JSONObject().put("method", LottoHedgePool.POLICY)
                         .put("historyWindow", 156).put("focusSize", 15).put("parentFocusCounts", org.json.JSONArray(listOf(2, 5)))
-                        .put("retainedSize", 4_800).put("donorSize", 7_200)
-                        .apply { if (!balanced) put("numberScoreAtRanking", 50.0) })
+                        .put("retainedSize", 4_800).put("donorSize", 7_200))
                     getJSONObject("baseFilter").put("statisticalPatterns", "FOCUS_STRATA_AT_SAMPLING")
                 }
             }
             .put("displayPolicy", "five-per-set").toString())
-        val comparisonSource = when {
-            laboratory -> null
-            balanced -> "분산형"
-            else -> "균형형"
-        }
-        candidateArchive.accessLottoPortfolio(snapshot, source, generatedLottoSources - source, comparisonSource,
+        candidateArchive.accessLottoPortfolio(snapshot, source, generatedLottoSources - source,
             issuePage = prepareRound == null, inputIsCurrent = {
             val current = getLottoGenerationSnapshot(balanced, LottoGenerationMode.PRECISE)
             current.targetRoundNo == snapshot.targetRoundNo && current.inputDataHash == snapshot.inputDataHash
@@ -325,7 +319,8 @@ class HabitRepository(
         const val stockMarketOrderCode = "01"
         const val kisBalanceCacheTtlNanos = 2_000_000_000L
         val pensionLotteryFirstDrawDate: LocalDate = LocalDate.of(2020, 5, 7)
-        val generatedLottoSources = setOf("균형형", "분산형", LottoLaboratoryPool.SOURCE_LABEL)
+        val activeLottoSources = setOf("균형형", LottoLaboratoryPool.SOURCE_LABEL)
+        val generatedLottoSources = activeLottoSources + "분산형"
     }
 
     private data class KisBalanceCacheEntry(
@@ -3348,15 +3343,14 @@ class HabitRepository(
 
     suspend fun saveLottoBatch(roundNo: Int, sourceLabel: String, tickets: List<LottoGeneratedTicket>): Int {
         require(roundNo > 0) { "저장할 회차를 확인해 주세요." }
-        require(sourceLabel in generatedLottoSources) { "지원하지 않는 번호 생성 방식입니다." }
+        require(sourceLabel in activeLottoSources) { "지원하지 않는 번호 생성 방식입니다." }
         require(tickets.isNotEmpty()) { "저장할 추천 번호가 없습니다." }
         val snapshot = requireNotNull(tickets.first().generationSnapshot) {
             "생성 당시 입력 정보가 없습니다. 번호를 다시 생성해 주세요."
         }
         val config = JSONObject(snapshot.configJson)
         val frozenPortfolio = config.optString("fiveGameSelection") == LottoBatchCoverage.PORTFOLIO_POLICY
-        val laboratory = config.optJSONObject("candidateSampling")?.optString("method") in
-            setOf(LottoLaboratoryPool.POLICY, LottoLaboratoryPool.LEGACY_POLICY)
+        val laboratory = LottoLaboratoryPool.isPolicy(config.optJSONObject("candidateSampling")?.optString("method"))
         require((sourceLabel == LottoLaboratoryPool.SOURCE_LABEL) == laboratory && (!laboratory || frozenPortfolio)) {
             "실험실 추천은 실험실에서 발급한 번호만 저장할 수 있습니다."
         }

@@ -86,7 +86,6 @@ private val LottoCardColor = Color(0xFFFFFFFF)
 private val LottoTextStrongColor = Color(0xFF171C19)
 private val LottoTextMutedColor = Color(0xFF5C6661)
 private val ChatGptAccent = Color(0xFF256A52)
-private val GeminiAccent = Color(0xFFD6DDDA)
 @Composable
 fun LottoScreen(
     viewModel: LottoViewModel,
@@ -176,13 +175,11 @@ fun LottoScreen(
                         isGenerating = uiState.isGenerating,
                         isSaving = isSavingGenerated,
                         onGenerateChatGpt = viewModel::generateChatGpt,
-                        onGenerateGemini = viewModel::generateGemini,
                         onGenerateLaboratory = viewModel::generateLaboratory,
                     )
                 }
                 val results = listOf(
                     "균형형" to uiState.chatGptResults,
-                    "분산형" to uiState.geminiResults,
                     LottoLaboratoryPool.SOURCE_LABEL to uiState.laboratoryResults,
                 ).sortedByDescending { (source, _) -> source == uiState.lastGeneratedSource }
                 for ((source, tickets) in results) {
@@ -385,7 +382,6 @@ private fun GeneratorSection(
     isGenerating: Boolean,
     isSaving: Boolean,
     onGenerateChatGpt: () -> Unit,
-    onGenerateGemini: () -> Unit,
     onGenerateLaboratory: () -> Unit,
 ) {
     AppSectionCard {
@@ -406,22 +402,14 @@ private fun GeneratorSection(
                     modifier = Modifier.weight(1f),
                 )
                 LottoSourceButton(
-                    text = "분산형 생성",
-                    selected = lastGeneratedSource == "분산형",
-                    color = GeminiAccent,
+                    text = LottoLaboratoryPool.SOURCE_LABEL,
+                    selected = lastGeneratedSource == LottoLaboratoryPool.SOURCE_LABEL,
+                    color = MaterialTheme.colorScheme.primaryContainer,
                     enabled = !isGenerating && !isSaving,
-                    onClick = onGenerateGemini,
+                    onClick = onGenerateLaboratory,
                     modifier = Modifier.weight(1f),
                 )
             }
-            LottoSourceButton(
-                text = LottoLaboratoryPool.SOURCE_LABEL,
-                selected = lastGeneratedSource == LottoLaboratoryPool.SOURCE_LABEL,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                enabled = !isGenerating && !isSaving,
-                onClick = onGenerateLaboratory,
-                modifier = Modifier.fillMaxWidth(),
-            )
             if (isGenerating) {
                 AppLoadingCard("추천 번호를 계산하고 있습니다.")
             } else if (isSaving) {
@@ -471,11 +459,7 @@ private fun GeneratedTicketSection(
 ) {
     if (tickets.isEmpty()) return
     var showExplanation by rememberSaveable(sourceLabel) { mutableStateOf(false) }
-    val accentColor = when (sourceLabel) {
-        "분산형" -> GeminiAccent
-        LottoLaboratoryPool.SOURCE_LABEL -> MaterialTheme.colorScheme.primary
-        else -> ChatGptAccent
-    }
+    val accentColor = if (sourceLabel == LottoLaboratoryPool.SOURCE_LABEL) MaterialTheme.colorScheme.primary else ChatGptAccent
     Card(
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = LottoCardColor),
