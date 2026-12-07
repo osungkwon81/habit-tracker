@@ -159,20 +159,29 @@ internal class MiddleFrequencyGapComparison private constructor(
         }
     }
 
-    fun freezeStage(stage: Map<String, Any?>, poolRef: String): Map<String, Any?> {
+    fun freezeStage(stage: Map<String, Any?>, model: LotteryPatternModel, poolRef: String): Map<String, Any?> {
         val pool = LottoDesignRecordJson.list(stage.getValue("pool")).map(LottoDesignRecordJson::string)
         val rows = LottoDesignRecordJson.list(stage.getValue("allScores")).map(LottoDesignRecordJson::list)
-        require(lotto && pool.size == 12000 && rows.size == pool.size)
+        require(pool.size == (if (lotto) 12000 else 250) && rows.size == pool.size)
         val scores = DoubleArray(pool.size) { LottoDesignRecordJson.decimal(rows[it][0]) }
-        fun shortlist(): List<Int> = pool.indices.sortedByDescending { scores[it] }.take(260)
-        val before = LottoDesignRecordJson.list(stage.getValue("ranked")).map(LottoDesignRecordJson::integer)
-        require(shortlist() == before) { "가점 시험의 기준 압축 순위가 생성 기록과 일치하지 않습니다." }
-        for ((index, number) in pool.withIndex()) {
-            scores[index] = lottoScore(scores[index], number.split(',').map(String::toInt), eligible.single())
+        // 빈 패턴 모델의 연금 점수는 원래 단위다. 기준 정렬을 그대로 두고 가점만 100점 척도에서 환산한다.
+        val point = if (lotto || model.weights.isNotEmpty()) 1.0 else rows.maxOf { LottoDesignRecordJson.decimal(it[1]) }.coerceAtLeast(1.0) / 100.0
+        val usedSuffixes = if (lotto) emptySet() else {
+            val comparison = LottoDesignRecordJson.objectValue(stage.getValue("suffixComparison"))
+            LottoDesignRecordJson.list(comparison.getValue("priorSuffixes")).map(LottoDesignRecordJson::string).toSet()
         }
-        val after = shortlist()
-        val batch = LottoNumberGenerator.freezeGapBatchFromStage(stage, pool, rows, after, scores)
-        return mapOf("group" to stage.getValue("strategy"), "poolRef" to poolRef,
-            "nativePoint" to 1.0, "before" to before, "after" to after, "gapBatch" to batch)
+        fun shortlist(values: DoubleArray): List<Int> = if (lotto) pool.indices.sortedByDescending { values[it] }.take(260)
+            else PensionShortlistComparison.shortlist(pool, values, usedSuffixes)
+        val before = LottoDesignRecordJson.list(stage.getValue("ranked")).map(LottoDesignRecordJson::integer)
+        require(shortlist(scores) == before) { "가점 시험의 기준 압축 순위가 생성 기록과 일치하지 않습니다." }
+        for ((index, number) in pool.withIndex()) {
+            scores[index] = if (lotto) lottoScore(scores[index], number.split(',').map(String::toInt), eligible.single())
+                else scores[index] + point * number.indices.count { number[it].digitToInt() in eligible[it] }
+        }
+        val after = shortlist(scores)
+        val batch = if (lotto) LottoNumberGenerator.freezeGapBatchFromStage(stage, pool, rows, after, scores) else null
+        return mapOf("group" to stage.getValue(if (lotto) "strategy" else "type"), "poolRef" to poolRef,
+            "nativePoint" to point, "before" to before, "after" to after) +
+            (batch?.let { mapOf("gapBatch" to it) } ?: emptyMap())
     }
 }

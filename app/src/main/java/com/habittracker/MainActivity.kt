@@ -365,7 +365,7 @@ private fun HabitTrackerApp(notificationAccount: String? = null, householdProduc
                     )
                 }
             }
-            listOf(AppDestination.LOTTO_CANDIDATE_HISTORY).forEach { destination ->
+            listOf(AppDestination.LOTTO_CANDIDATE_HISTORY, AppDestination.PENSION_CANDIDATE_HISTORY).forEach { destination ->
                 composable(destination.route) {
                     val history: LotteryCandidateHistoryViewModel = viewModel(factory = viewModelFactory)
                     LotteryCandidateHistoryScreen(destination, history) { target ->

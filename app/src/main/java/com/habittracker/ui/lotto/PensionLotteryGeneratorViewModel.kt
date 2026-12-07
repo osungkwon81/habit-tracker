@@ -25,6 +25,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import com.habittracker.data.lotto.PensionOperatingSetting
+import com.habittracker.data.lotto.PensionShortlistComparison
 import com.habittracker.data.lotto.LotteryCandidateArchive
 import com.habittracker.data.lotto.LottoDesignRecordJson
 import com.habittracker.data.lotto.PensionExperimentSummary
@@ -90,7 +91,7 @@ class PensionLotteryGeneratorViewModel(
         val adaptive = repository.adaptiveSettings.setting(LotteryProduct.PENSION_720)
         return buildGeneratorAnalysis(savedDraws, setting.count, setting.approvalHash, softLastDigit = true,
             lastDigitStrength = adaptive?.get("after")?.let(com.habittracker.data.lotto.LottoDesignRecordJson::decimal) ?: 1.0)
-            ?.forIndividualGeneration()?.withCandidatePipeline(PENSION_CASE36_PIPELINE, roundPool = true)?.withAdaptiveHash(adaptive?.get("recordHash") as? String,
+            ?.forIndividualGeneration()?.withCandidatePipeline(PENSION_CASE55837_PIPELINE, roundPool = true)?.withAdaptiveHash(adaptive?.get("recordHash") as? String,
                 adaptive?.get("policy") as? String ?: com.habittracker.data.lotto.LotteryAdaptiveSettings.POLICY)
             ?.withPatternModel(repository.patternEvolution.model(LotteryProduct.PENSION_720))
     }
@@ -165,7 +166,7 @@ class PensionLotteryGeneratorViewModel(
         val adaptive = repository.adaptiveSettings.setting(LotteryProduct.PENSION_720)
         saved to setting?.let { buildGeneratorAnalysis(saved, it.count, it.approvalHash, softLastDigit = true,
             lastDigitStrength = adaptive?.get("after")?.let(com.habittracker.data.lotto.LottoDesignRecordJson::decimal) ?: 1.0)
-            ?.forIndividualGeneration()?.withCandidatePipeline(PENSION_CASE36_PIPELINE, roundPool = true)?.withAdaptiveHash(adaptive?.get("recordHash") as? String,
+            ?.forIndividualGeneration()?.withCandidatePipeline(PENSION_CASE55837_PIPELINE, roundPool = true)?.withAdaptiveHash(adaptive?.get("recordHash") as? String,
                 adaptive?.get("policy") as? String ?: com.habittracker.data.lotto.LotteryAdaptiveSettings.POLICY)
             ?.withPatternModel(repository.patternEvolution.model(LotteryProduct.PENSION_720)) }
     }.flowOn(Dispatchers.Default)
@@ -318,11 +319,28 @@ class PensionLotteryGeneratorViewModel(
                         .distinctBy { it.winningNumber }
                     val comparisonTicket = otherNumbers.filter { it.type.pattern != pattern }.maxByOrNull { it.generatedAt }
                     val context = kotlinx.coroutines.currentCoroutineContext()
+                    val case55837Weights by lazy { pensionCase55837Weights(savedDraws) }
+                    val case557Weights by lazy { PensionSelectionWeights(pensionCase557LastDigitWeights(savedDraws)) }
+                    fun weightsFor(snapshot: PensionLotteryGenerationSnapshot): PensionSelectionWeights? = when {
+                        snapshot.usesCase55837 -> case55837Weights
+                        snapshot.usesCase557 -> case557Weights
+                        else -> null
+                    }
                     repository.nextPensionNumber(analysis.generationSnapshot, type, otherNumbers, excludedWinningNumbers, createStage = { seed, shown ->
                         val stages = mutableListOf<Map<String, Any?>>()
-                        requireNotNull(generateCandidate(analysis, type, comparisonNumber = comparisonTicket?.winningNumber,
-                            excludedWinningNumbers = excludedWinningNumbers + shown, otherNumbers = otherNumbers, generationSeed = seed,
-                            trace = PensionGenerationTrace { context.ensureActive() }, recordPool = { stages += it })) {
+                        val excluded = excludedWinningNumbers + shown
+                        val comparison = comparisonTicket?.winningNumber
+                        val trace = PensionGenerationTrace { context.ensureActive() }
+                        val weights = weightsFor(analysis.generationSnapshot)
+                        val selected = if (weights != null) {
+                            generateWeightedPensionPool(analysis, savedDraws, type, comparison, excluded, otherNumbers, seed, weights, trace) {
+                                stages += it
+                            }
+                        } else {
+                            generateCandidate(analysis, type, comparisonNumber = comparison, excludedWinningNumbers = excluded,
+                                otherNumbers = otherNumbers, generationSeed = seed, trace = trace, recordPool = { stages += it })
+                        }
+                        requireNotNull(selected) {
                             "현재 조건을 만족하는 ${pattern.label} 후보 250개를 확보하지 못했습니다."
                         }
                         stages.single()
@@ -331,7 +349,7 @@ class PensionLotteryGeneratorViewModel(
                             "${snapshot.targetRoundNo}회 고정 후보의 생성 설정을 복원할 수 없습니다."
                         }
                         nextFromPensionPool(stage, frozen, type, excludedWinningNumbers + shown, comparisonTicket?.winningNumber,
-                            otherNumbers, poolSeed, firstIssue)
+                            otherNumbers, poolSeed, firstIssue, weightsFor(snapshot))
                     }).copy(replacesSavedNumberId = replacingSavedId)
                 }
                 val results = if (replacingNumber == null) currentNumbers + generated else currentNumbers.map {
@@ -604,6 +622,12 @@ data class PensionLotteryGenerationSnapshot(
 internal val PensionLotteryGenerationSnapshot.usesCase36: Boolean
     get() = configJson.contains("\"candidatePipelineId\":\"$PENSION_CASE36_PIPELINE\"")
 
+internal val PensionLotteryGenerationSnapshot.usesCase557: Boolean
+    get() = configJson.contains("\"candidatePipelineId\":\"$PENSION_CASE557_PIPELINE\"")
+
+internal val PensionLotteryGenerationSnapshot.usesCase55837: Boolean
+    get() = configJson.contains("\"candidatePipelineId\":\"$PENSION_CASE55837_PIPELINE\"")
+
 data class PensionLotteryGeneratorUiState(
     val latestRoundNo: Int? = null,
     val totalDrawCount: Int = 0,
@@ -752,11 +776,21 @@ private fun PensionLotteryGenerationSnapshot.isUsableWith(current: PensionLotter
     if (inputDataHash != current.inputDataHash || analysisThroughRound != current.analysisThroughRound) return false
     val original = org.json.JSONObject(configJson)
     if (original.optString("roundPool") == LotteryCandidateArchive.PENSION_ROUND_POOL) return true
-    if (current.usesCase36 && original.optString("candidatePipelineId") == PENSION_PRIZE_PIPELINE && !original.has("roundPool")) {
+    if ((current.usesCase36 || current.usesCase557 || current.usesCase55837) &&
+        original.optString("candidatePipelineId") == PENSION_PRIZE_PIPELINE && !original.has("roundPool")) {
         // 고정 후보 도입 전의 미저장 번호도 입력·승인·패턴 설정이 그대로면 저장할 수 있다.
-        original.put("candidatePipelineId", PENSION_CASE36_PIPELINE)
+        val id = when {
+            current.usesCase55837 -> PENSION_CASE55837_PIPELINE
+            current.usesCase557 -> PENSION_CASE557_PIPELINE
+            else -> PENSION_CASE36_PIPELINE
+        }
+        original.put("candidatePipelineId", id)
             .put("roundPool", LotteryCandidateArchive.PENSION_ROUND_POOL)
-            .applyCase36Policies()
+        when (id) {
+            PENSION_CASE55837_PIPELINE -> original.applyCase55837Policies()
+            PENSION_CASE557_PIPELINE -> original.applyCase557Policies()
+            else -> original.applyCase36Policies()
+        }
         return LottoDesignRecordJson.decode(original.toString().toByteArray(), requireCanonical = false) ==
             LottoDesignRecordJson.decode(current.configJson.toByteArray(), requireCanonical = false)
     }
@@ -788,7 +822,9 @@ private fun restoreGenerationSettings(snapshot: PensionLotteryGenerationSnapshot
             ?: return null
         val configured = if (individual) base.forIndividualGeneration() else base
         val pipeline = config.optString("candidatePipelineId")
-        if (config.optBoolean("candidatePipeline", false) && pipeline !in listOf("pension-250-50-1-weighted-v3", PENSION_PREVIOUS_PIPELINE, PENSION_PRIZE_PIPELINE, PENSION_CASE36_PIPELINE)) return null
+        if (config.optBoolean("candidatePipeline", false) && pipeline !in listOf(
+                "pension-250-50-1-weighted-v3", PENSION_PREVIOUS_PIPELINE, PENSION_PRIZE_PIPELINE,
+                PENSION_CASE36_PIPELINE, PENSION_CASE557_PIPELINE, PENSION_CASE55837_PIPELINE)) return null
         val restored = (if (config.optBoolean("candidatePipeline", false)) configured.withCandidatePipeline(pipeline,
             roundPool = config.optString("roundPool") == LotteryCandidateArchive.PENSION_ROUND_POOL,
             spreadShortlist = config.optString("shortlistPolicy") == PENSION_SHORTLIST_SPREAD_POLICY) else configured)
@@ -934,12 +970,16 @@ private fun matchesCurrentGenerationConditions(
 private fun matchesNumberConditions(number: PensionLotteryGeneratedNumber, analysis: PensionLotteryGeneratorAnalysis): Boolean {
     if (number.winningNumber.length != 6 || number.winningNumber.any { it !in '0'..'9' } || number.groupNo !in 1..5) return false
     if (number.winningNumber in analysis.pastWinningNumbers) return false
-    val patternModel = analysis.patternModel()
-    if (pensionDuplicateLabel(number.winningNumber) != analysis.targetDuplicateLabel && !patternModel.admits(number.winningNumber)) return false
-    if (number.duplicateLabel != pensionDuplicateLabel(number.winningNumber)) return false
+    val duplicateLabel = pensionDuplicateLabel(number.winningNumber)
+    val observesNumberStats = analysis.generationSnapshot.let { it.usesCase557 || it.usesCase55837 }
+    if (number.duplicateLabel != duplicateLabel) return false
+    if (!observesNumberStats && duplicateLabel != analysis.targetDuplicateLabel && !analysis.patternModel().admits(number.winningNumber)) return false
 
     val currentDigitScores = calculatePensionNumberScores(analysis.latestDraws, number.winningNumber)
     val actualBand = pensionScoreBandLabel(currentDigitScores.sum())
+    if (observesNumberStats) return number.groupNo == 1 && number.digitScores == currentDigitScores &&
+        number.totalScore == currentDigitScores.sum() && number.scoreBand == actualBand &&
+        number.coldPositions.isEmpty() && number.coldPriorityScores.isEmpty()
     if (analysis.generationSnapshot.usesCase36) {
         if (number.groupNo != 1 || number.digitScores != currentDigitScores ||
             number.totalScore != currentDigitScores.sum() || number.scoreBand != actualBand) return false
@@ -1134,40 +1174,199 @@ private fun generateCandidateSet(
 
 private fun nextFromPensionPool(stage: Map<String, Any?>, analysis: PensionLotteryGeneratorAnalysis,
     type: PensionLotteryGenerationType, excluded: Set<String>, comparison: String?, others: List<PensionLotteryGeneratedNumber>,
-    poolSeed: Long, firstIssue: Boolean): PensionLotteryGeneratedNumber = with(LottoDesignRecordJson) {
+    poolSeed: Long, firstIssue: Boolean, weights: PensionSelectionWeights?): PensionLotteryGeneratedNumber = with(LottoDesignRecordJson) {
     val pool = list(stage.getValue("pool")).map(::string)
     val ranked = list(stage.getValue("ranked")).map(::integer)
     val first = integer(list(stage.getValue("selected")).single())
     val cold = list(stage.getValue("rankedColdPriorities"))
     require(stage["type"] == type.name && pool.size == 250 && pool.toSet().size == 250 && cold.size == 50 &&
         ranked.size == 50 && ranked.toSet().size == 50 && first in ranked && ranked.all { it in pool.indices })
-    val case36 = analysis.generationSnapshot.usesCase36
+    val usesActualScoreBand = analysis.generationSnapshot.usesCase36 || weights != null
     val shownAt = lotteryEvaluationNow()
     val shortlist = ranked.mapIndexed { position, index ->
         val number = pool[index]
         val scores = calculatePensionNumberScores(analysis.latestDraws, number)
         val priorities = objectValue(cold[position]).entries.associate { (key, score) -> key.toInt() to integer(score) }
         val total = scores.sum()
-        val band = if (case36) pensionScoreBandLabel(total) else analysis.targetScoreBand
+        val band = if (usesActualScoreBand) pensionScoreBandLabel(total) else analysis.targetScoreBand
         PensionLotteryGeneratedNumber(type, 1, number, scores, total, band, pensionDuplicateLabel(number),
             priorities.keys, priorities, poolSeed, shownAt, analysis.generationSnapshot)
     }
-    val seed = if (case36 && firstIssue) {
+    val seed = if (usesActualScoreBand && firstIssue) {
         string(objectValue(stage.getValue("generationContext")).getValue("issueSeed")).toLong()
     } else Random.nextLong()
-    val number = generateCandidate(analysis, type, comparisonNumber = comparison, excludedWinningNumbers = excluded,
-        otherNumbers = others, generationSeed = seed, fixedShortlist = shortlist, preferredNumber = pool[first])
+    val number = if (weights != null) {
+        val priorUses = others.groupingBy { it.winningNumber.last().digitToInt() }.eachCount()
+        selectFromCompressedPensionPool(shortlist, true, poolSeed, seed, comparison, null, excluded, others,
+            priorUses, null, null, weights)
+    } else {
+        generateCandidate(analysis, type, comparisonNumber = comparison, excludedWinningNumbers = excluded,
+            otherNumbers = others, generationSeed = seed, fixedShortlist = shortlist, preferredNumber = pool[first])
+    }
     requireNotNull(number) { "${analysis.generationSnapshot.targetRoundNo}회 ${type.label}의 압축 후보 50개에서 현재 조건에 맞는 남은 번호가 없습니다." }
-    number.copy(generationSeed = if (!case36 && number.winningNumber == pool[first]) poolSeed else seed)
+    number.copy(generationSeed = if (!usesActualScoreBand && number.winningNumber == pool[first]) poolSeed else seed)
 }
 
-private fun selectCase36Candidate(
+private data class PensionSelectionWeights(val lastDigits: IntArray, val suffixes: IntArray? = null)
+
+private fun pensionCase557LastDigitWeights(draws: List<PensionLotteryDrawEntity>): IntArray {
+    val recent = IntArray(10)
+    val previous = IntArray(10)
+    draws.take(78).forEachIndexed { index, draw ->
+        val counts = if (index < 26) recent else previous
+        counts[draw.winningNumber.last().digitToInt()]++
+    }
+    return IntArray(10) { digit -> 16 + (2 * recent[digit] - previous[digit]).coerceAtLeast(-8) }
+}
+
+private fun pensionCase55837Weights(draws: List<PensionLotteryDrawEntity>): PensionSelectionWeights {
+    val waiting = IntArray(10) { 36 }
+    val suffixCounts = IntArray(100)
+    draws.take(78).forEachIndexed { age, draw ->
+        val suffix = draw.winningNumber.takeLast(2).toInt()
+        val digit = suffix % 10
+        waiting[digit] = minOf(waiting[digit], age)
+        suffixCounts[suffix]++
+    }
+    return PensionSelectionWeights(
+        lastDigits = IntArray(10) { digit -> 22 + waiting[digit] / 2 },
+        suffixes = IntArray(100) { suffix -> 12 + 10 * suffixCounts[suffix] },
+    )
+}
+
+private fun pensionCase55837Shape(number: String): Int {
+    val counts = IntArray(10)
+    for (digit in number) counts[digit.digitToInt()]++
+    if (counts.any { it >= 3 }) return 3
+    return counts.count { it == 2 }
+}
+
+private fun pensionCase55837Quotas(draws: List<PensionLotteryDrawEntity>): IntArray {
+    val weights = IntArray(4) { 24 }
+    draws.take(156).forEachIndexed { age, draw ->
+        weights[pensionCase55837Shape(draw.winningNumber)] += if (age < 13) 5 else 4
+    }
+    val total = weights.sum()
+    var cumulative = 0
+    var assigned = 0
+    return IntArray(weights.size) { shape ->
+        cumulative += weights[shape]
+        val boundary = 250 * cumulative / total
+        val seats = boundary - assigned
+        assigned = boundary
+        seats
+    }
+}
+
+private fun generateWeightedPensionPool(
+    analysis: PensionLotteryGeneratorAnalysis,
+    draws: List<PensionLotteryDrawEntity>,
+    type: PensionLotteryGenerationType,
+    comparison: String?,
+    excluded: Set<String>,
+    others: List<PensionLotteryGeneratedNumber>,
+    seed: Long,
+    weights: PensionSelectionWeights,
+    trace: PensionGenerationTrace,
+    recordPool: (Map<String, Any?>) -> Unit,
+): PensionLotteryGeneratedNumber? {
+    val quotas = if (analysis.generationSnapshot.usesCase55837) pensionCase55837Quotas(draws) else null
+    val lastDigits = if (quotas == null) {
+        val excludedDigit = comparison?.last()?.digitToInt()
+        (0..9).filter { it != excludedDigit }.toMutableList().apply {
+            java.util.Collections.shuffle(this, java.util.Random(seed xor PENSION_SHORTLIST_SALT))
+        }
+    } else emptyList()
+    val random = java.util.SplittableRandom(seed xor 0x3D64A790237175EAL)
+    // 실험 원본과 같은 위치에서 여섯 자리 난수 추출을 시작한다.
+    if (quotas != null) random.nextInt(10_000)
+    val pool = linkedSetOf<String>()
+    repeat(MAX_GENERATION_ATTEMPTS) {
+        trace.attempt()
+        val value = if (quotas != null) random.nextInt(1_000_000)
+            else random.nextInt(100_000) * 10 + lastDigits[pool.size % lastDigits.size]
+        val number = value.toString().padStart(6, '0')
+        if (number in excluded || number in analysis.pastWinningNumbers || number in pool ||
+            (comparison != null && (number.last() == comparison.last() || differingPositionCount(number, comparison) < 3))) return@repeat
+        if (quotas != null) {
+            val shape = pensionCase55837Shape(number)
+            if (quotas[shape] == 0) return@repeat
+            quotas[shape]--
+        }
+        pool.add(number)
+        if (pool.size == 250) {
+            val generatedAt = lotteryEvaluationNow()
+            val candidates = pool.map { value ->
+                val scores = calculatePensionNumberScores(analysis.latestDraws, value)
+                val total = scores.sum()
+                PensionLotteryGeneratedNumber(type, 1, value, scores, total, pensionScoreBandLabel(total), pensionDuplicateLabel(value),
+                    emptySet(), emptyMap(), seed, generatedAt, analysis.generationSnapshot)
+            }
+            val priorUses = others.groupingBy { it.winningNumber.last().digitToInt() }.eachCount()
+            // 순차 발급 실험은 새 후보 묶음의 첫 발급 시드로 원본 시드 + 16을 사용한다.
+            return selectFromCompressedPensionPool(candidates, false, seed, seed + 16L, comparison, null, excluded, others,
+                priorUses, recordPool, null, weights)
+        }
+    }
+    return null
+}
+
+private fun pensionCase557Order(candidates: List<PensionLotteryGeneratedNumber>, shuffled: List<Int>): List<Int> {
+    val first = IntArray(10) { -1 }
+    val last = IntArray(10) { -1 }
+    val prefixes = candidates.map { it.winningNumber.take(3) }
+    for (index in shuffled) {
+        val digit = candidates[index].winningNumber.last().digitToInt()
+        if (first[digit] < 0 || prefixes[index] < prefixes[first[digit]]) first[digit] = index
+        if (last[digit] < 0 || prefixes[index] > prefixes[last[digit]]) last[digit] = index
+    }
+    return buildSet {
+        for (digit in first.indices) if (first[digit] >= 0) {
+            add(first[digit])
+            add(last[digit])
+        }
+        addAll(shuffled)
+    }.toList()
+}
+
+private fun pensionCase55837Order(candidates: List<PensionLotteryGeneratedNumber>, shuffled: List<Int>): List<Int> {
+    val rows = shuffled.groupBy { candidates[it].winningNumber.last() }.values.map { row ->
+        val prefixes = mutableSetOf<String>()
+        val leading = row.filter { prefixes.add(candidates[it].winningNumber.take(2)) }
+        val leadingSet = leading.toSet()
+        leading + row.filterNot { it in leadingSet }
+    }
+    return buildList(candidates.size) {
+        // 같은 배정 횟수에서는 섞인 후보에서 먼저 등장한 끝자리를 앞에 둔다.
+        for (position in 0 until rows.maxOf { it.size }) {
+            for (row in rows) row.getOrNull(position)?.let { add(it) }
+        }
+    }
+}
+
+private fun <T> Iterable<T>.drawWeighted(random: java.util.Random, weight: (T) -> Int): T {
+    var ticket = random.nextInt(sumOf(weight))
+    return first { item ->
+        ticket -= weight(item)
+        ticket < 0
+    }
+}
+
+private fun selectFromCompressedPensionPool(
     candidates: List<PensionLotteryGeneratedNumber>, fixedShortlist: Boolean, seed: Long, issueSeed: Long,
     comparison: String?, comparisonGroup: Int?, excluded: Set<String>, others: List<PensionLotteryGeneratedNumber>,
     lastDigitUses: Map<Int, Int>, recordPool: ((Map<String, Any?>) -> Unit)?,
+    captureShortlist: ((List<PensionLotteryGeneratedNumber>, List<PensionLotteryGeneratedNumber>) -> Unit)?,
+    weights: PensionSelectionWeights? = null,
 ): PensionLotteryGeneratedNumber? {
-    val order = candidates.indices.toMutableList()
-    if (!fixedShortlist) java.util.Collections.shuffle(order, java.util.Random(seed xor 0x10AF14B51D7180B3L))
+    val shuffled = candidates.indices.toMutableList()
+    if (!fixedShortlist) java.util.Collections.shuffle(shuffled, java.util.Random(seed xor PENSION_SHORTLIST_SALT))
+    val suffixWeights = weights?.suffixes
+    val order = when {
+        fixedShortlist || weights == null -> shuffled
+        suffixWeights != null -> pensionCase55837Order(candidates, shuffled)
+        else -> pensionCase557Order(candidates, shuffled)
+    }
     val ranked = order.take(50)
     val bannedSuffixes = others.sortedByDescending { it.generatedAt }.take(3).map { it.winningNumber.takeLast(2) }.toSet()
     fun uses(index: Int): Int = lastDigitUses[candidates[index].winningNumber.last().digitToInt()] ?: 0
@@ -1178,19 +1377,38 @@ private fun selectCase36Candidate(
     }
     val minimum = remaining.minOfOrNull(::uses) ?: return null
     val eligible = remaining.filter { uses(it) == minimum }
-    val selected = eligible[java.util.Random(issueSeed xor 0x6229D44E034A208FL).nextInt(eligible.size)]
+    val random = java.util.Random(issueSeed xor 0x6229D44E034A208FL)
+    val selected = if (weights == null) {
+        eligible[random.nextInt(eligible.size)]
+    } else {
+        val digits = eligible.groupBy { candidates[it].winningNumber.last().digitToInt() }.toSortedMap()
+        val digit = digits.keys.drawWeighted(random) { weights.lastDigits[it] }
+        val choices = digits.getValue(digit)
+        if (suffixWeights == null) choices[random.nextInt(choices.size)]
+        else choices.drawWeighted(random) { suffixWeights[candidates[it].winningNumber.takeLast(2).toInt()] }
+    }
     if (recordPool != null) {
         val positions = IntArray(candidates.size)
         order.forEachIndexed { position, index -> positions[index] = position + 1 }
         recordPool(mapOf(
             "type" to candidates[selected].type.name, "pool" to candidates.map { it.winningNumber },
-            "allGroups" to true, "rankingBasis" to LotteryCandidateArchive.PENSION_UNIFORM_SHUFFLE,
+            "allGroups" to true,
+            "rankingBasis" to when {
+                suffixWeights != null -> LotteryCandidateArchive.PENSION_LAST_DIGIT_PREFIX_SPREAD
+                weights != null -> LotteryCandidateArchive.PENSION_LAST_DIGIT_PREFIX_EXTREMES
+                else -> LotteryCandidateArchive.PENSION_UNIFORM_SHUFFLE
+            },
             "generationContext" to mapOf("comparisonNumber" to comparison, "comparisonGroupNo" to comparisonGroup,
                 "excludedWinningNumbers" to excluded.sorted(), "otherNumbers" to others.map { it.winningNumber },
                 "seed" to seed.toString(), "issueSeed" to issueSeed.toString()),
             "order" to order, "ranked" to ranked, "selected" to listOf(selected),
-            "rankingReason" to "균등하게 섞은 250개 후보 중 처음 50개에 들지 않음",
-            "scores" to ranked.map { positions[it] }, "scoreColumns" to listOf("균등 추첨 순번", "6자리 총점"),
+            "rankingReason" to when {
+                suffixWeights != null -> "끝자리별로 앞 두 자리가 다른 후보를 우선 배분한 결과 50개에 들지 않음"
+                weights != null -> "끝자리별 앞 세 자리의 최솟값·최댓값을 먼저 남긴 후 50개 한도에서 제외"
+                else -> "균등하게 섞은 250개 후보 중 처음 50개에 들지 않음"
+            },
+            "scores" to ranked.map { positions[it] },
+            "scoreColumns" to listOf(if (weights == null) "균등 추첨 순번" else "압축 순번", "6자리 총점"),
             "allScores" to candidates.mapIndexed { index, number -> listOf(positions[index], number.totalScore) },
             "rankedColdPriorities" to ranked.map { candidates[it].coldPriorityScores.mapKeys { entry -> entry.key.toString() } },
             "selectionReasons" to ranked.associate { index ->
@@ -1198,11 +1416,24 @@ private fun selectCase36Candidate(
                     index == selected -> "SELECTED"
                     candidates[index].winningNumber.takeLast(2) in bannedSuffixes -> "DUPLICATE_TWO_DIGIT_SUFFIX"
                     uses(index) > minimum -> "LAST_DIGIT_REUSE"
-                    else -> "UNIFORM_FINAL_DRAW"
+                    weights == null -> "UNIFORM_FINAL_DRAW"
+                    suffixWeights != null && candidates[index].winningNumber.last() != candidates[selected].winningNumber.last() -> "LAST_DIGIT_WAIT_DRAW"
+                    suffixWeights != null -> "WITHIN_LAST_DIGIT_SUFFIX_DRAW"
+                    candidates[index].winningNumber.last() != candidates[selected].winningNumber.last() -> "LAST_DIGIT_TREND_DRAW"
+                    else -> "WITHIN_LAST_DIGIT_DRAW"
                 }
+            },
+        ) + if (weights == null) emptyMap() else mapOf(
+            "lastDigitSelection" to buildMap<String, Any> {
+                put("chosen", candidates[selected].winningNumber.last().digitToInt())
+                put("eligible", eligible.map { candidates[it].winningNumber.last().digitToInt() }.distinct().sorted())
+                put("weights", weights.lastDigits.toList())
+                put("priorUses", (0..9).map { lastDigitUses[it] ?: 0 })
+                if (suffixWeights != null) put("twoDigitSuffixWeights", suffixWeights.toList())
             },
         ))
     }
+    captureShortlist?.invoke(candidates, ranked.map(candidates::get))
     return candidates[selected]
 }
 
@@ -1220,6 +1451,8 @@ private fun generateCandidate(
     poolSelection: Boolean = org.json.JSONObject(analysis.generationSnapshot.configJson).optBoolean("candidatePipeline", false),
     fixedShortlist: List<PensionLotteryGeneratedNumber>? = null,
     preferredNumber: String? = null,
+    captureShortlist: ((List<PensionLotteryGeneratedNumber>, List<PensionLotteryGeneratedNumber>) -> Unit)? = null,
+    spreadSuffixes: Boolean = false,
 ): PensionLotteryGeneratedNumber? {
     val random = Random(generationSeed)
     val patternModel = analysis.patternModel()
@@ -1244,9 +1477,9 @@ private fun generateCandidate(
             val initialRoundPool = fixedShortlist == null && config.optString("roundPool") == LotteryCandidateArchive.PENSION_ROUND_POOL
             // 순차 발급 실험은 새 풀의 최초 선택에 원본 시드 + 16을 사용했다.
             val issueSeed = if (initialRoundPool) generationSeed + 16L else generationSeed
-            return selectCase36Candidate(candidates, fixedShortlist != null, generationSeed, issueSeed,
+            return selectFromCompressedPensionPool(candidates, fixedShortlist != null, generationSeed, issueSeed,
                 comparisonNumber, comparisonGroupNo, excludedWinningNumbers, otherNumbers, lastDigitUseCounts,
-                recordPool)
+                recordPool, captureShortlist)
         }
         val weights = if (type.pattern == PensionLotteryNumberPattern.APPEARED) analysis.appearedLastDigitWeights else analysis.coldLastDigitWeights
         val suffixPolicy = config.optString("candidatePipelineId") == PENSION_PRIZE_PIPELINE
@@ -1294,7 +1527,12 @@ private fun generateCandidate(
         val ordered = candidates.indices.sortedByDescending { scores[it] }
         // 상위 압축에서도 후보에 존재하는 끝자리별 최상위 번호를 남겨 분산 선택을 유지한다.
         val representatives = ordered.distinctBy { candidates[it].winningNumber.last() }
-        val previousRanked = (representatives + ordered).distinct().take(50).sortedByDescending { scores[it] }
+        val spreadShortlist = spreadSuffixes || config.optString("shortlistPolicy") == PENSION_SHORTLIST_SPREAD_POLICY
+        fun shortlist(order: List<Int>, protected: List<Int>): List<Int> =
+            if (spreadShortlist) PensionShortlistComparison.spreadSeats(order, protected) {
+                candidates[it].winningNumber.takeLast(2).toInt()
+            } else (protected + order).distinct().take(50)
+        val previousRanked = shortlist(ordered, representatives).sortedByDescending { scores[it] }
         val original = drawFrom(previousRanked)
         val ranked = if (previousRanked.any(::available)) previousRanked else {
             val reserve = ordered.firstOrNull(::available) ?: return null
@@ -1319,13 +1557,14 @@ private fun generateCandidate(
             "alternateRanking" to run {
                 val alternativeScores = rankingScores(!useTotal)
                 val alternative = candidates.indices.sortedByDescending { alternativeScores[it] }
-                (alternative.distinctBy { candidates[it].winningNumber.last() } + alternative).distinct().take(50)
+                shortlist(alternative, alternative.distinctBy { candidates[it].winningNumber.last() })
             },
             "generationContext" to mapOf("comparisonNumber" to comparisonNumber, "comparisonGroupNo" to comparisonGroupNo,
                 "excludedWinningNumbers" to excludedWinningNumbers.sorted(),
                 "otherNumbers" to otherNumbers.map { it.winningNumber }, "seed" to generationSeed.toString()),
             "ranked" to ranked, "selected" to listOf(selected), "scores" to ranked.map { scores[it] },
-            "rankingReason" to "끝자리별 대표를 보존한 뒤 상위 50개 한도에서 제외",
+            "rankingReason" to if (spreadShortlist) "끝 두 자리 중복이 적은 번호를 우선한 50개에서 제외"
+                else "끝자리별 대표를 보존한 뒤 상위 50개 한도에서 제외",
             "order" to ordered, "scoreColumns" to listOf("종합", "기존 순위 점수", "반복 패턴 보정", "6자리 총점"),
             "allScores" to candidates.indices.map { listOf(scores[it], baseScore(it), adjustments[it], candidates[it].totalScore.toDouble()) },
             "selectionReasons" to ranked.associate { index -> index.toString() to when {
@@ -1337,10 +1576,11 @@ private fun generateCandidate(
             } }) + if (config.optString("roundPool") == LotteryCandidateArchive.PENSION_ROUND_POOL)
                 mapOf("rankedColdPriorities" to ranked.map { index -> candidates[index].coldPriorityScores.mapKeys { it.key.toString() } })
                 else emptyMap())
+        captureShortlist?.invoke(candidates, ranked.map(candidates::get))
         return candidates[selected]
     }
     if (fixedShortlist != null) {
-        require(poolSelection && fixedShortlist.size == 50 && recordPool == null)
+        require(poolSelection && fixedShortlist.size == 50 && recordPool == null && captureShortlist == null)
         return selectPool()
     }
     var bestLastDigitUseCount = Int.MAX_VALUE
@@ -1639,6 +1879,15 @@ private fun weightedDigit(
     return candidates.last()
 }
 
+internal fun pensionComparisonFrequencyWeights(draws: List<PensionLotteryDrawEntity>, strength: Double): Map<PensionLotteryNumberPattern, IntArray> {
+    val history = draws.sortedByDescending { it.roundNo }
+    val trend = blendPositionScores(buildPositionWeightedScores(history.take(GENERATOR_ANALYSIS_WEEKS)),
+        buildPositionWeightedScores(history.take(LONG_TERM_TREND_WEEKS))).last()
+    val cumulative = buildPositionDigitCounts(history).last()
+    return mapOf(PensionLotteryNumberPattern.APPEARED to IntArray(10) { lastDigitWeight(trend, it, strength) },
+        PensionLotteryNumberPattern.COLD_MIX to IntArray(10) { lastDigitWeight(cumulative, it, strength) })
+}
+
 private fun buildPositionDigitCounts(draws: List<PensionLotteryDrawEntity>): List<IntArray> {
     val counts = List(6) { IntArray(10) }
     draws.forEach { draw ->
@@ -1809,6 +2058,9 @@ internal fun pensionIndividualWeightConfiguration(strength: Double): String = pe
 private const val PENSION_PREVIOUS_PIPELINE = "pension-250-50-1-prize-trial-v4"
 internal const val PENSION_PRIZE_PIPELINE = "pension-250-50-1-distinct-suffix-v5"
 internal const val PENSION_CASE36_PIPELINE = "pension-250-50-1-mixed-uniform-v6"
+internal const val PENSION_CASE557_PIPELINE = "pension-250-50-1-balanced-tail-trend-v7"
+internal const val PENSION_CASE55837_PIPELINE = "pension-250-50-1-repeat-quota-tail-wait-v8"
+private const val PENSION_SHORTLIST_SALT = 0x10AF14B51D7180B3L
 private const val PENSION_SHORTLIST_SPREAD_POLICY = "pension-shortlist-two-digit-spread-v1"
 
 private fun org.json.JSONObject.applyCase36Policies() = apply {
@@ -1820,6 +2072,28 @@ private fun org.json.JSONObject.applyCase36Policies() = apply {
     put("recentTwoDigitSuffixExclusionCount", 3)
 }
 
+private fun org.json.JSONObject.applyCase557Policies() = apply {
+    put("proposalPolicy", "cycle_available_last_digits_and_uniform_prefix")
+    put("scoreBandPolicy", "record_actual_band_without_filter")
+    put("rankingPolicy", "reserve_prefix_extremes_then_uniform_shuffle")
+    put("shortlistPolicy", "per_last_digit_min_max_three_digit_prefix")
+    put("finalSelectionPolicy", "least_used_last_digits_weighted_by_26_vs_52_change")
+    put("recentTwoDigitSuffixExclusionCount", 3)
+    put("duplicatePolicy", "record_actual_type_without_filter")
+    put("coldPositionPolicy", "display_observed_zero_scores")
+}
+
+private fun org.json.JSONObject.applyCase55837Policies() = apply {
+    put("proposalPolicy", "uniform_six_digits_by_repeat_shape_quota_156_plus_13")
+    put("scoreBandPolicy", "record_actual_band_without_filter")
+    put("rankingPolicy", "cycle_last_digits_after_distinct_two_digit_prefixes")
+    put("shortlistPolicy", "per_last_digit_two_digit_prefix_spread")
+    put("finalSelectionPolicy", "least_used_last_digits_weighted_by_wait_then_78_draw_suffix_frequency")
+    put("recentTwoDigitSuffixExclusionCount", 3)
+    put("duplicatePolicy", "historical_repeat_shape_quota_and_record_actual_type")
+    put("coldPositionPolicy", "display_observed_zero_scores")
+}
+
 private fun PensionLotteryGeneratorAnalysis.withCandidatePipeline(id: String = PENSION_PRIZE_PIPELINE, roundPool: Boolean = false,
     spreadShortlist: Boolean = roundPool): PensionLotteryGeneratorAnalysis = copy(
     generationSnapshot = generationSnapshot.copy(configJson = org.json.JSONObject(generationSnapshot.configJson)
@@ -1828,9 +2102,47 @@ private fun PensionLotteryGeneratorAnalysis.withCandidatePipeline(id: String = P
         .put("candidatePoolPerType", 250).put("finalistsPerType", 50)
         .apply {
             if (roundPool) put("roundPool", LotteryCandidateArchive.PENSION_ROUND_POOL)
-            if (id == PENSION_CASE36_PIPELINE) applyCase36Policies()
+            if (id == PENSION_CASE55837_PIPELINE) applyCase55837Policies()
+            else if (id == PENSION_CASE557_PIPELINE) applyCase557Policies()
+            else if (id == PENSION_CASE36_PIPELINE) applyCase36Policies()
             else if (spreadShortlist) put("shortlistPolicy", PENSION_SHORTLIST_SPREAD_POLICY)
         }.toString()))
+
+internal enum class PensionBatchComparisonMode { REUSE_SHORTLIST, SPREAD_SUFFIXES, ALLOW_UNSEEN_TENS }
+internal data class PensionComparisonBatch(val games: List<String>, val shortlists: List<List<String>>)
+
+internal fun generatePensionComparisonBatch(draws: List<PensionLotteryDrawEntity>, seed: Long, strength: Double,
+    patternModel: com.habittracker.data.lotto.LotteryPatternModel, checkActive: () -> Unit,
+    mode: PensionBatchComparisonMode, observeShortlist: (List<String>, List<String>) -> Unit): PensionComparisonBatch {
+    val analysis = requireNotNull(buildGeneratorAnalysis(draws, 3, softLastDigit = true, lastDigitStrength = strength))
+        .forIndividualGeneration().withCandidatePipeline().withPatternModel(patternModel)
+    val appearedAnalysis = if (mode == PensionBatchComparisonMode.ALLOW_UNSEEN_TENS) {
+        analysis.copy(appearedDigits = analysis.appearedDigits.mapIndexed { position, digits ->
+            if (position == LAST_DIGIT_POSITION - 1) (0..9).toList() else digits
+        })
+    } else analysis
+    val fixed = linkedMapOf<PensionLotteryNumberPattern, List<PensionLotteryGeneratedNumber>>()
+    val shortlists = mutableListOf<List<String>>()
+    val shown = mutableListOf<PensionLotteryGeneratedNumber>()
+    val seeds = Random(seed)
+    for (type in PensionLotteryGenerationType.entries) {
+        checkActive()
+        val cached = fixed[type.pattern]
+        val selected = generateCandidate(if (type.pattern == PensionLotteryNumberPattern.APPEARED) appearedAnalysis else analysis, type,
+            comparisonNumber = shown.lastOrNull { it.type.pattern != type.pattern }?.winningNumber,
+            excludedWinningNumbers = shown.map { it.winningNumber }.toSet(), otherNumbers = shown,
+            generationSeed = seeds.nextLong(), trace = PensionGenerationTrace(checkActive), fixedShortlist = cached,
+            spreadSuffixes = mode == PensionBatchComparisonMode.SPREAD_SUFFIXES,
+            captureShortlist = if (cached == null) { pool, games ->
+                if (mode == PensionBatchComparisonMode.REUSE_SHORTLIST) fixed[type.pattern] = games
+                val numbers = games.map { it.winningNumber }
+                shortlists += numbers
+                observeShortlist(pool.map { it.winningNumber }, numbers)
+            } else null)
+        shown += requireNotNull(selected) { "${draws.first().roundNo + 1}회 ${type.label} $mode 비교에서 4번호를 완성할 수 없습니다." }
+    }
+    return PensionComparisonBatch(shown.map { it.winningNumber }, shortlists)
+}
 
 internal fun generateTrackedPension(draws: List<PensionLotteryDrawEntity>, seed: Long, strength: Double,
     checkActive: () -> Unit = {},
@@ -1877,7 +2189,10 @@ private fun PensionLotteryGeneratorAnalysis.withPatternModel(model: com.habittra
     if (model.throughRound == 0) this else copy(generationSnapshot = generationSnapshot.copy(
         configJson = org.json.JSONObject(generationSnapshot.configJson).put("patternModel", org.json.JSONObject(model.json()))
             .apply {
-                if (model.pensionAlternateRanking && !generationSnapshot.usesCase36) put("rankingPolicy", if (lastDigitStrength == 0.5) "last_digit_weight" else "total_historical_score")
+                if (model.pensionAlternateRanking && !generationSnapshot.usesCase36 &&
+                    !generationSnapshot.usesCase557 && !generationSnapshot.usesCase55837) {
+                    put("rankingPolicy", if (lastDigitStrength == 0.5) "last_digit_weight" else "total_historical_score")
+                }
             }.toString()))
 
 private fun PensionLotteryGeneratorAnalysis.patternModel(): com.habittracker.data.lotto.LotteryPatternModel {

@@ -162,7 +162,7 @@ fun PensionLotteryGeneratorScreen(
             AppSectionCard {
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     AppSectionHeader(title = "번호 생성")
-                    AppSupportText("새 후보 묶음은 유형별로 250개를 만든 뒤 무작위로 50개를 남깁니다. 버튼을 누를 때마다 1~5조 공통 번호 하나를 추천합니다. 이미 만든 묶음은 처음 설정을 따릅니다.")
+                    AppSupportText("새 후보 묶음은 55837번 방식으로 250개를 만들어 50개를 남깁니다. 버튼을 누를 때마다 1~5조 공통 번호 하나를 추천합니다. 이미 만든 묶음은 처음 설정을 따릅니다.")
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         PensionLotteryNumberPattern.entries.forEach { pattern ->
                             val isSelected = selectedGenerationPattern == pattern.name
@@ -276,28 +276,15 @@ private fun PensionLotteryGeneratorRuleCard(uiState: PensionLotteryGeneratorUiSt
     AppSectionCard {
         AppSecondaryButton(text = if (showDetails) "생성 조건 접기" else "생성 조건", onClick = { showDetails = !showDetails })
         if (showDetails) {
-        Text("새 후보 묶음 · 실험 36번 방식")
-        AppSupportText("유형별 통계로 번호를 만드는 시도와 000000~999999에서 균등하게 뽑는 시도를 번갈아 합니다. 통계 방식은 끝자리 0~9에 출현 이력에 따른 가중치를 줍니다. 균등 방식은 미출현 자리 수를 제한하지 않습니다.")
-        GeneratorRuleRow(
-            label = "과거 최빈 점수 구간 (참고)",
-            value = uiState.targetScoreBand?.let { band ->
-                "$band · ${uiState.targetScoreBandDrawCount}회"
-            } ?: "계산 대기",
-        )
-        GeneratorRuleRow(
-            label = "기준 동일 숫자 유형",
-            value = uiState.targetDuplicateLabel?.let { label ->
-                "$label · 최근 16주 ${uiState.targetDuplicateDrawCount}회"
-            } ?: "계산 대기",
-        )
-        GeneratorRuleRow(
-            label = "통계 방식의 최빈 0점 자리 수",
-            value = uiState.targetZeroScoreCount?.let { zeroScoreCount ->
-                "${zeroScoreCount}개 · ${uiState.targetZeroScoreDrawCount}회"
-            } ?: "계산 대기",
-        )
-        AppSupportText("번호의 점수 구간은 기록에만 사용합니다. 동일 숫자 유형은 위 기준과 기존 패턴 모델이 허용한 유형을 적용합니다.")
-        AppSupportText("최근 추천 3개의 끝 두 자리를 피하고, 가장 최근 반대 유형 번호와는 끝자리를 다르게 하며 최소 3자리가 달라야 합니다. 50개 중 이 조건에 맞는 후보를 추린 뒤, 같은 회차에서 끝자리가 가장 적게 쓰인 후보 중 하나를 균등하게 뽑습니다.")
+            AppSupportText("사용 가능한 끝자리에 원본 후보 250개를 고르게 배분합니다. 끝자리마다 앞 세 자리가 가장 작은 번호와 가장 큰 번호를 먼저 남기고, 나머지를 뽑아 50개를 채웁니다.")
+            GeneratorRuleRow(
+                label = "과거 최빈 점수 구간 (참고)",
+                value = uiState.targetScoreBand?.let { band ->
+                    "$band · ${uiState.targetScoreBandDrawCount}회"
+                } ?: "계산 대기",
+            )
+            AppSupportText("점수 구간과 동일 숫자 유형은 기록에 사용합니다. 최근 추천 3개의 끝 두 자리를 피하고, 가장 최근 반대 유형 번호와는 끝자리를 다르게 하며 최소 3자리가 달라야 합니다.")
+            AppSupportText("같은 회차에서 가장 적게 사용한 끝자리 중 최근 26회의 출현 비율이 앞선 52회보다 높아진 숫자에 가중치를 줍니다.")
         }
     }
 }
@@ -311,7 +298,11 @@ private fun PensionLotterySavedConditionsCard(uiState: PensionLotteryGeneratorUi
             title = snapshot?.let { "${it.targetRoundNo}회차 생성 당시 조건" } ?: "생성 당시 조건",
             subtitle = if (snapshot?.isIndividual == true) "개별 저장한 번호의 회차·조건입니다." else "저장한 번호는 유지하며, 예비 번호도 같은 회차·조건을 사용합니다.",
         )
-        if (conditions != null && snapshot?.usesCase36 == true) {
+        if (conditions != null && snapshot?.usesCase55837 == true) {
+            Text("분석 기준 ${conditions.analysisThroughRound}회 · 실험 55837번 방식")
+        } else if (conditions != null && snapshot?.usesCase557 == true) {
+            Text("분석 기준 ${conditions.analysisThroughRound}회 · 실험 557번 방식")
+        } else if (conditions != null && snapshot?.usesCase36 == true) {
             Text("분석 기준 ${conditions.analysisThroughRound}회 · 실험 36번 방식")
             Text("과거 최빈 점수 구간 ${conditions.scoreBand} · 기준 동일 숫자 유형 ${conditions.duplicateLabel} · 통계 방식의 최빈 0점 자리 ${conditions.zeroScoreCount}개")
         } else if (conditions != null) {
@@ -377,7 +368,7 @@ private fun PensionLotteryGeneratedNumberCard(
             winningNumber = result.winningNumber,
             highlightedPositions = result.coldPositions,
         )
-        if (result.generationSnapshot?.usesCase36 == true) PensionLotteryCase36NumberStats(result)
+        if (result.generationSnapshot?.let { it.usesCase36 || it.usesCase557 || it.usesCase55837 } == true) PensionLotteryObservedNumberStats(result)
         if (result.replacesSavedNumberId != null) AppSupportText("저장하면 원래 번호를 교체합니다.")
         if (needsRegeneration) AppSupportText(if (canRegenerate) "분석 입력·조건이 바뀌었습니다. 이 번호를 재생성한 뒤 저장해 주세요."
             else "이 번호는 재생성할 수 없습니다. 새 번호를 생성해 주세요.")
@@ -395,8 +386,8 @@ private fun PensionLotteryGeneratedNumberCard(
 
 @Composable
 private fun PensionLotteryNumberExplanation(result: PensionLotteryGeneratedNumber) {
-    if (result.generationSnapshot?.usesCase36 == true) {
-        PensionLotteryCase36NumberStats(result)
+    if (result.generationSnapshot?.let { it.usesCase36 || it.usesCase557 || it.usesCase55837 } == true) {
+        PensionLotteryObservedNumberStats(result)
     } else {
         AppSupportText(result.type.description)
         Text("${result.totalScore}점 · ${result.scoreBand} 구간 · 동일 숫자 ${result.duplicateLabel}", style = MaterialTheme.typography.bodyMedium)
@@ -408,7 +399,7 @@ private fun PensionLotteryNumberExplanation(result: PensionLotteryGeneratedNumbe
 }
 
 @Composable
-private fun PensionLotteryCase36NumberStats(result: PensionLotteryGeneratedNumber) {
+private fun PensionLotteryObservedNumberStats(result: PensionLotteryGeneratedNumber) {
     val cold = result.digitScores.indices.filter { result.digitScores[it] == 0 }
     Text("${result.totalScore}점 · ${result.scoreBand} 구간 · 동일 숫자 ${result.duplicateLabel}", style = MaterialTheme.typography.bodyMedium)
     AppSupportText("최근 16회 미출현 자리 · " + cold.joinToString { generatorPositionLabel(it) }.ifEmpty { "없음" })

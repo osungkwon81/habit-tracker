@@ -88,7 +88,7 @@ private fun CandidateTicketResult.ticketText(pension: Boolean, includeCount: Boo
 @Composable
 internal fun LotteryCandidateHistoryScreen(destination: AppDestination, viewModel: LotteryCandidateHistoryViewModel,
     onOpenDestination: (AppDestination) -> Unit) {
-    val pension = destination.parent == AppDestination.PENSION_LOTTO
+    val pension = destination == AppDestination.PENSION_CANDIDATE_HISTORY
     val product = if (pension) LotteryProduct.PENSION_720 else LotteryProduct.LOTTO_645
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var expanded by rememberSaveable(product) { mutableStateOf<Int?>(null) }
@@ -320,3 +320,4 @@ private fun GapBatchRow(label: String, arm: LottoGapBatchArm) {
     } ?: "결과 기록 없음"
     AppTableRow(listOf(label, result))
 }
+

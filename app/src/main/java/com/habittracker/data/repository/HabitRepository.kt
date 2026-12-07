@@ -152,7 +152,7 @@ class HabitRepository(
     internal val adaptiveSettings = com.habittracker.data.lotto.LotteryAdaptiveSettings(lotteryContext)
     internal val patternEvolution = com.habittracker.data.lotto.LotteryPatternEvolution(lotteryContext)
     private val candidateArchive = com.habittracker.data.lotto.LotteryCandidateArchive(lotteryContext)
-    private val candidateRoundStores = listOf(LotteryProduct.LOTTO_645).associateWith { product ->
+    private val candidateRoundStores = LotteryProduct.entries.associateWith { product ->
         LotteryCandidateRoundStore(product, database, candidateArchive, ::requestLotteryRecordBackup)
     }
     internal val autoImprovement = com.habittracker.data.lotto.LotteryAutoImprovement(lotteryContext, this)
@@ -402,15 +402,13 @@ class HabitRepository(
             LotteryProduct.LOTTO_645 -> syncOfficialLottoDraws(expectedDrawDate)
             LotteryProduct.PENSION_720 -> syncOfficialPensionLotteryDraws(expectedDrawDate)
         }
-        candidateRoundStores[product]?.let { candidates ->
-            try {
-                candidates.prepareForNotification(result.latestOfficialRound)
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                Log.e("LotteryCandidates", "product=$product round=${result.latestOfficialRound} phase=before-result-notification", error)
-                throw IllegalStateException("${result.latestOfficialRound}회 당첨번호를 받았지만 후보 당첨표를 준비하지 못했습니다.", error)
-            }
+        try {
+            candidateRoundStores.getValue(product).prepareForNotification(result.latestOfficialRound)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Log.e("LotteryCandidates", "product=$product round=${result.latestOfficialRound} phase=before-result-notification", error)
+            throw IllegalStateException("${result.latestOfficialRound}회 당첨번호를 받았지만 후보 당첨표를 준비하지 못했습니다.", error)
         }
         enqueueLotteryImprovement(product)
         result
@@ -684,7 +682,8 @@ class HabitRepository(
                         "${first.generationId} 번호는 이미 저장되어 있습니다. 다른 번호를 생성해 주세요."
                     }
                     if (config.optString("candidatePipelineId") in setOf(
-                            com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE36_PIPELINE)) {
+                            com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE36_PIPELINE,
+                            com.habittracker.ui.lotto.PENSION_CASE557_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE55837_PIPELINE)) {
                         val suffix = recommendations.single().winningNumber.takeLast(2)
                         require(habitDao.getRecentPensionRecommendations(targetRound, replacesRecommendationId).none { it.endsWith(suffix) }) {
                             "${targetRound}회차 묶음에 같은 끝 두 자리가 있습니다. 번호를 다시 생성해 주세요."

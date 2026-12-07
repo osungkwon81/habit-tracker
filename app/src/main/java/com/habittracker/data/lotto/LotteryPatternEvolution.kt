@@ -244,6 +244,7 @@ internal class LotteryPatternEvolution(context: Context,
             else -> before.copy(throughRound = through, pensionAlternateRanking = !before.pensionAlternateRanking)
         }
         if (change == null && proposal.weights == before.weights) return@locked
+        val pensionCoverage = if (lotto) null else pensionCoverageEvidence(scoreEvidence, before, operatingValue)
         val scope = if (lotto) mapOf("lottoStrategyScope" to BALANCED_TRIAL_SCOPE) else emptyMap()
         require(inputIsCurrent()) { "${input.product} $through 회차의 가중치 제안 중 추첨 입력이 변경되었습니다." }
         append(input.product, "PROPOSE", scope + mapOf("before" to before.json(), "after" to proposal.json(),
@@ -260,7 +261,26 @@ internal class LotteryPatternEvolution(context: Context,
                 "input" to latestHash, "policy" to LotteryAdaptiveSettings.POLICY, "pipeline" to LotteryCandidateArchive.IMPLEMENTATION,
                 "operatingValue" to operatingValue))), change?.let { shortlist[it] }?.let { rounds ->
                     mapOf("shortlistNetHitsByRound" to rounds.mapKeys { it.key.toString() })
-                }.orEmpty())
+                }.orEmpty() + pensionCoverage?.let { mapOf("pensionSuffixCoverageEvidence" to it) }.orEmpty())
+    }
+
+    private fun pensionCoverageEvidence(evaluations: List<Map<String, Any?>>, current: LotteryPatternModel,
+        operatingValue: Double): Map<String, Any?>? {
+        val byRound = mutableMapOf<Int, Map<String, Any?>>()
+        val role = if (operatingValue == 0.5) "candidate" else "baseline"
+        val modelHash = LottoDesignRecordJson.hash(current.json())
+        for (evaluation in evaluations) {
+            if (evaluation["preDraw"] != true || evaluation["observationSource"] == "user") continue
+            val comparison = evaluation["pensionReuseResult"]?.let(LottoDesignRecordJson::objectValue) ?: continue
+            if (comparison["policy"] != PensionShortlistComparison.REUSE_POLICY) continue
+            val coverage = comparison["suffixCoverage"]?.let(LottoDesignRecordJson::objectValue) ?: continue
+            if (coverage["referenceRole"] == role && coverage["patternModelHash"] == modelHash) {
+                val round = LottoDesignRecordJson.integer(evaluation.getValue("round"))
+                val previous = byRound.put(round, coverage)
+                require(previous == null || previous == coverage) { "${round}회 연금 압축 근거가 서로 다릅니다." }
+            }
+        }
+        return PensionShortlistComparison.coverageSummary(byRound)
     }
 
     private fun shortlistEvidence(evaluations: List<Map<String, Any?>>, current: LotteryPatternModel, operatingValue: Double):
