@@ -216,6 +216,9 @@ interface HabitDao {
     )
     fun observeCardHistories(): Flow<List<CardHistoryEntity>>
 
+    @Query("SELECT * FROM card_history WHERE use_date BETWEEN :start AND :end ORDER BY use_date DESC, id DESC LIMIT 1")
+    fun observeLatestCardHistory(start: LocalDate, end: LocalDate): Flow<CardHistoryEntity?>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCardHistory(history: CardHistoryEntity): Long
 
@@ -233,9 +236,6 @@ interface HabitDao {
 
     @Query("DELETE FROM card_history WHERE id = :historyId")
     suspend fun deleteCardHistoryById(historyId: Long)
-
-    @Query("DELETE FROM card_history")
-    suspend fun deleteAllCardHistories()
 
     @Query("SELECT COUNT(*) FROM card_history")
     suspend fun getCardHistoryCount(): Int

@@ -36,6 +36,7 @@ class CardHistoryViewModel(
         CardHistoryUiState(
             selectedMonth = month,
             paymentDay = day,
+            isLoaded = true,
             histories = histories,
             recentHistories = histories
                 .filter { billingCycleMonth(it.useDate, day) == month },
@@ -48,7 +49,7 @@ class CardHistoryViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = CardHistoryUiState(),
+        initialValue = CardHistoryUiState(selectedMonth = selectedMonth.value, paymentDay = paymentDay.value),
     )
 
     init {
@@ -116,6 +117,7 @@ data class CardHistoryUiState(
     val yearComparisonSeries: List<CardMonthSeries> = emptyList(),
     val statusMessage: String? = null,
     val isSaving: Boolean = false,
+    val isLoaded: Boolean = false,
 )
 
 data class CardTopSummary(
@@ -158,11 +160,11 @@ private fun YearMonth.toSeries(histories: List<CardHistoryEntity>, paymentDay: I
     )
 }
 
-private fun billingCycleMonth(date: LocalDate, paymentDay: Int): YearMonth =
+internal fun billingCycleMonth(date: LocalDate, paymentDay: Int): YearMonth =
     if (date.dayOfMonth <= paymentDay) YearMonth.from(date) else YearMonth.from(date).plusMonths(1)
 
-private fun YearMonth.cycleStart(paymentDay: Int): LocalDate =
+internal fun YearMonth.cycleStart(paymentDay: Int): LocalDate =
     minusMonths(1).atDay(paymentDay + 1)
 
-private fun YearMonth.cycleEnd(paymentDay: Int): LocalDate =
+internal fun YearMonth.cycleEnd(paymentDay: Int): LocalDate =
     atDay(paymentDay.coerceAtMost(lengthOfMonth()))

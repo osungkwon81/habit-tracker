@@ -1,7 +1,6 @@
 package com.habittracker.ui.card
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -14,14 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import com.habittracker.ui.components.AppOutlinedTextField as OutlinedTextField
 import androidx.compose.material3.Surface
@@ -37,21 +31,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -62,17 +52,24 @@ import com.habittracker.R
 import com.habittracker.data.local.entity.CardHistoryEntity
 import com.habittracker.ui.digitsOnly
 import com.habittracker.ui.components.AppHeroCard
+import com.habittracker.ui.components.AppChart
+import com.habittracker.ui.components.AppDatePicker
+import com.habittracker.ui.components.AppIconButton
+import com.habittracker.ui.components.AppLoadingCard
+import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppSaveButton
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSecondaryButton
 import com.habittracker.ui.components.AppStatusText
+import com.habittracker.ui.components.AppSummaryCard
+import com.habittracker.ui.components.AppSummaryValue
+import com.habittracker.ui.components.AppSupportText
+import com.habittracker.ui.components.AppSpacing
 import com.habittracker.ui.components.LocalAppNavigationGuard
 import java.text.NumberFormat
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.util.Locale
 
 private val CardSeriesColors = listOf(Color(0xFF087F6B), Color(0xFF477DB3), Color(0xFF7E8792))
@@ -81,63 +78,85 @@ private val CardSeriesColors = listOf(Color(0xFF087F6B), Color(0xFF477DB3), Colo
 fun CardHistoryScreen(viewModel: CardHistoryViewModel, onOpenCharts: () -> Unit) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     com.habittracker.ui.components.AppActionNotice(uiState.statusMessage, viewModel::clearStatusMessage)
+    var editorOpen by rememberSaveable { mutableStateOf(false) }
     var editingHistoryId by rememberSaveable { mutableStateOf<Long?>(null) }
     var inputUseDate by rememberSaveable { mutableStateOf(LocalDate.now().minusDays(1).toString()) }
     var inputAmount by rememberSaveable { mutableStateOf("") }
     var inputMemo by rememberSaveable { mutableStateOf("") }
     val navigationGuard = LocalAppNavigationGuard.current
     val editingHistory = uiState.histories.firstOrNull { it.id == editingHistoryId }
-    val hasUnsavedChanges = if (editingHistoryId == null) {
+    val hasUnsavedChanges = editorOpen && if (editingHistoryId == null) {
         inputAmount.isNotBlank() || inputMemo.isNotBlank() || inputUseDate != LocalDate.now().minusDays(1).toString()
     } else {
         editingHistory == null || inputUseDate != editingHistory.useDate.toString() ||
             inputAmount != editingHistory.amount.toString() || inputMemo != editingHistory.memo.orEmpty()
     }
-    SideEffect { navigationGuard.hasUnsavedChanges = hasUnsavedChanges }
-    DisposableEffect(navigationGuard) {
-        onDispose { navigationGuard.hasUnsavedChanges = false }
+    val closeEditor = {
+        editorOpen = false
+        editingHistoryId = null
+        inputUseDate = LocalDate.now().minusDays(1).toString()
+        inputAmount = ""
+        inputMemo = ""
     }
-    val summaryDate = inputUseDate.toLocalDateOrNull() ?: LocalDate.now().minusDays(1)
-    val topSummary = remember(uiState.histories, summaryDate) {
-        buildRegistrationDateSummary(uiState.histories, summaryDate)
+    SideEffect {
+        navigationGuard.hasUnsavedChanges = hasUnsavedChanges
+        navigationGuard.onDiscardChanges = if (editorOpen) closeEditor else null
+    }
+    DisposableEffect(navigationGuard) {
+        onDispose {
+            navigationGuard.hasUnsavedChanges = false
+            navigationGuard.onDiscardChanges = null
+        }
+    }
+    val requestClose = {
+        if (!uiState.isSaving) {
+            if (hasUnsavedChanges) navigationGuard.navigate { } else closeEditor()
+        }
+    }
+    BackHandler(enabled = editorOpen, onBack = requestClose)
+
+    if (editorOpen) {
+        val parsedDate = inputUseDate.toLocalDateOrNull()
+        val duplicateDate = uiState.histories.any { it.useDate == parsedDate && it.id != editingHistoryId }
+        val summaryDate = parsedDate ?: LocalDate.now().minusDays(1)
+        val topSummary = remember(uiState.histories, summaryDate) {
+            buildRegistrationDateSummary(uiState.histories, summaryDate)
+        }
+        AppScreen(bottomBar = {
+            AppSaveButton(
+                text = if (editingHistoryId == null) "카드 이력 저장" else "카드 이력 수정",
+                onClick = { viewModel.saveHistory(editingHistoryId, inputUseDate, inputAmount, inputMemo, closeEditor) },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !uiState.isSaving && !duplicateDate,
+            )
+        }) {
+            item {
+                AppHeroCard(
+                    title = if (editingHistoryId == null) "카드 이력 등록" else "카드 이력 수정",
+                    onBack = requestClose,
+                )
+            }
+            item {
+                CardHistoryInputCard(
+                    useDate = inputUseDate,
+                    onUseDateChange = { inputUseDate = it },
+                    amount = inputAmount,
+                    onAmountChange = { inputAmount = it },
+                    memo = inputMemo,
+                    onMemoChange = { inputMemo = it },
+                    duplicateDate = duplicateDate,
+                )
+            }
+            item { CardTopSummaryContent(summary = topSummary) }
+            uiState.statusMessage?.let { message -> item { AppStatusText(message) } }
+        }
+        return
     }
 
-    AppScreen {
-        item {
-            AppHeroCard(
-                title = "카드",
-                action = {
-                    CardTopSummaryContent(summary = topSummary)
-                },
-            )
-        }
-        item {
-            com.habittracker.ui.components.AppNavigationRow(title = "카드 그래프", onClick = onOpenCharts)
-        }
-        item {
-            CardHistoryInputCard(
-                useDate = inputUseDate,
-                onUseDateChange = { inputUseDate = it },
-                amount = inputAmount,
-                onAmountChange = { inputAmount = it },
-                memo = inputMemo,
-                onMemoChange = { inputMemo = it },
-                isEditing = editingHistoryId != null,
-                isSaving = uiState.isSaving,
-                duplicateDate = uiState.histories.any {
-                    it.useDate == inputUseDate.toLocalDateOrNull() && it.id != editingHistoryId
-                },
-                onCancelEdit = {
-                    editingHistoryId = null
-                    inputUseDate = LocalDate.now().minusDays(1).toString()
-                    inputAmount = ""
-                    inputMemo = ""
-                },
-                onSave = { useDate, amount, memo, onSuccess ->
-                    viewModel.saveHistory(editingHistoryId, useDate, amount, memo, onSuccess)
-                },
-            )
-        }
+    AppScreen(bottomBar = {
+        AppPrimaryButton("카드 이력 등록", { editorOpen = true }, Modifier.fillMaxWidth(), enabled = !uiState.isSaving)
+    }) {
+        item { AppHeroCard(title = "카드") }
         item {
             MonthSelectorCard(
                 selectedMonthLabel = "${uiState.selectedMonth.year}년 ${uiState.selectedMonth.monthValue}월",
@@ -146,17 +165,37 @@ fun CardHistoryScreen(viewModel: CardHistoryViewModel, onOpenCharts: () -> Unit)
             )
         }
         item {
-            CardHistoryListCard(
-                histories = uiState.recentHistories,
-                selectedMonthLabel = "${uiState.selectedMonth.year}년 ${uiState.selectedMonth.monthValue}월",
-                onEdit = { history ->
-                    editingHistoryId = history.id
-                    inputUseDate = history.useDate.toString()
-                    inputAmount = history.amount.toString()
-                    inputMemo = history.memo.orEmpty()
-                },
-            )
+            val latest = uiState.recentHistories.firstOrNull()
+            AppSummaryCard(highlighted = true) {
+                Text("결제 예정 금액", style = MaterialTheme.typography.labelLarge)
+                when {
+                    latest != null -> {
+                        AppSummaryValue(formatWon(latest.amount))
+                        AppSupportText("${latest.useDate} 기록 기준")
+                    }
+                    !uiState.isLoaded -> AppSupportText("결제 예정 금액을 불러오고 있습니다.")
+                    else -> AppSupportText("선택한 결제월의 카드 이력이 없습니다.")
+                }
+            }
         }
+        item {
+            if (!uiState.isLoaded) {
+                AppLoadingCard("사용 내역을 불러오고 있습니다.")
+            } else {
+                CardHistoryListCard(
+                    histories = uiState.recentHistories,
+                    selectedMonthLabel = "${uiState.selectedMonth.year}년 ${uiState.selectedMonth.monthValue}월",
+                    onEdit = { history ->
+                        editingHistoryId = history.id
+                        inputUseDate = history.useDate.toString()
+                        inputAmount = history.amount.toString()
+                        inputMemo = history.memo.orEmpty()
+                        editorOpen = true
+                    },
+                )
+            }
+        }
+        item { com.habittracker.ui.components.AppNavigationRow(title = "카드 그래프", onClick = onOpenCharts) }
         item {
             CardPaymentSettingsCard(paymentDay = uiState.paymentDay, onSave = viewModel::updatePaymentDay)
         }
@@ -336,7 +375,6 @@ private fun CardPaymentSettingsCard(paymentDay: Int, onSave: (String) -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun CardHistoryInputCard(
     useDate: String,
@@ -345,40 +383,22 @@ private fun CardHistoryInputCard(
     onAmountChange: (String) -> Unit,
     memo: String,
     onMemoChange: (String) -> Unit,
-    isEditing: Boolean,
-    isSaving: Boolean,
     duplicateDate: Boolean,
-    onCancelEdit: () -> Unit,
-    onSave: (String, String, String, () -> Unit) -> Unit,
 ) {
-    var showDatePicker by remember { mutableStateOf(false) }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
 
     if (showDatePicker) {
-        val datePickerState = androidx.compose.material3.rememberDatePickerState(
-            initialSelectedDateMillis = useDate.toLocalDateOrNull()?.toEpochMillis(),
+        AppDatePicker(
+            initialDate = useDate.toLocalDateOrNull(),
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                showDatePicker = false
+                onUseDateChange(date.toString())
+            },
         )
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        datePickerState.selectedDateMillis?.let { millis ->
-                            onUseDateChange(millis.toLocalDateString())
-                        }
-                        showDatePicker = false
-                    },
-                ) { Text("선택") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("취소") }
-            },
-        ) {
-            DatePicker(state = datePickerState)
-        }
     }
 
     AppSectionCard {
-        AppSectionHeader(title = if (isEditing) "카드 사용 수정" else "카드 사용 등록", subtitle = "결제 예정 금액과 메모")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 value = useDate,
@@ -386,15 +406,10 @@ private fun CardHistoryInputCard(
                 modifier = Modifier.weight(1f),
                 label = { Text("사용 일자") },
                 singleLine = true,
+                isError = duplicateDate,
+                supportingText = if (duplicateDate) { { Text("해당 날짜에 이미 카드 이력이 있습니다.") } } else null,
             )
             AppSecondaryButton(text = "달력", onClick = { showDatePicker = true })
-        }
-        if (duplicateDate) {
-            Text(
-                text = "해당 날짜 이력 있음",
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-            )
         }
         OutlinedTextField(
             value = amount,
@@ -404,21 +419,13 @@ private fun CardHistoryInputCard(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
         )
-        if (amount.isNotBlank()) {
-            Text(text = formatWon(amount.toLongOrNull() ?: 0L), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        amount.toLongOrNull()?.let { AppSupportText(formatWon(it)) }
         OutlinedTextField(
             value = memo,
             onValueChange = onMemoChange,
             modifier = Modifier.fillMaxWidth(),
             label = { Text("메모") },
             singleLine = true,
-        )
-        AppSaveButton(
-            text = if (isEditing) "카드 이력 수정" else "카드 이력 저장",
-            onClick = { onSave(useDate, amount, memo, onCancelEdit) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !isSaving && !duplicateDate,
         )
     }
 }
@@ -432,8 +439,9 @@ private fun MonthSelectorCard(selectedMonthLabel: String, onPrevious: () -> Unit
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            CardMonthNavigationButton(
-                contentDescription = "이전 달",
+            AppIconButton(
+                icon = R.drawable.ic_chevron_right,
+                label = "이전 달",
                 rotation = 180f,
                 onClick = onPrevious,
             )
@@ -442,7 +450,7 @@ private fun MonthSelectorCard(selectedMonthLabel: String, onPrevious: () -> Unit
                     .weight(1f)
                     .background(
                         color = MaterialTheme.colorScheme.primaryContainer,
-                        shape = RoundedCornerShape(16.dp),
+                        shape = MaterialTheme.shapes.large,
                     )
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 contentAlignment = Alignment.Center,
@@ -451,38 +459,13 @@ private fun MonthSelectorCard(selectedMonthLabel: String, onPrevious: () -> Unit
                     text = selectedMonthLabel,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
-            CardMonthNavigationButton(
-                contentDescription = "다음 달",
+            AppIconButton(
+                icon = R.drawable.ic_chevron_right,
+                label = "다음 달",
                 onClick = onNext,
-            )
-        }
-    }
-}
-
-@Composable
-private fun CardMonthNavigationButton(
-    contentDescription: String,
-    rotation: Float = 0f,
-    onClick: () -> Unit,
-) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.size(40.dp),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                painter = painterResource(R.drawable.ic_chevron_right),
-                contentDescription = contentDescription,
-                modifier = Modifier
-                    .size(22.dp)
-                    .rotate(rotation),
             )
         }
     }
@@ -492,7 +475,6 @@ private fun CardMonthNavigationButton(
 private fun CardLineChartCard(title: String, subtitle: String, series: List<CardMonthSeries>) {
     val outlineColor = MaterialTheme.colorScheme.outlineVariant
     val axisColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val legendVertical = title == "최근 3개월 흐름"
     AppSectionCard {
         AppSectionHeader(title = title, subtitle = subtitle)
@@ -548,11 +530,13 @@ private fun CardLineChartCard(title: String, subtitle: String, series: List<Card
                     }
                 }
             }
-            Canvas(modifier = Modifier.fillMaxWidth().height((220 * fontScale).dp).semantics {
-                contentDescription = "$title. " + series.joinToString(". ") { item ->
+            AppChart(
+                description = "$title. " + series.joinToString(". ") { item ->
                     "${item.label}, 최대 ${formatWon(item.points.maxOfOrNull(CardChartPoint::amount) ?: 0L)}"
-                }
-            }) {
+                },
+                height = 220.dp,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
             val allPoints = series.flatMap(CardMonthSeries::points)
             val maxX = series.maxOfOrNull(CardMonthSeries::cycleLength)?.coerceAtLeast(1) ?: 1
             val maxY = allPoints.maxOfOrNull(CardChartPoint::amount)?.coerceAtLeast(1L) ?: 1L
@@ -658,7 +642,7 @@ private fun CardHistoryListCard(histories: List<CardHistoryEntity>, selectedMont
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 12.dp),
+                                .padding(start = AppSpacing.xs, top = 12.dp, bottom = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
@@ -692,7 +676,6 @@ private fun CardHistoryListCard(histories: List<CardHistoryEntity>, selectedMont
                             }
                             TextButton(
                                 onClick = { onEdit(history) },
-                                modifier = Modifier.width(52.dp),
                             ) {
                                 Text(text = "수정")
                             }
@@ -700,7 +683,7 @@ private fun CardHistoryListCard(histories: List<CardHistoryEntity>, selectedMont
                         history.memo?.takeIf(String::isNotBlank)?.let { memo ->
                             Text(
                                 text = memo,
-                                modifier = Modifier.padding(bottom = 12.dp),
+                                modifier = Modifier.padding(start = AppSpacing.xs, bottom = 12.dp),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -751,8 +734,3 @@ private fun buildRegistrationDateSummary(histories: List<CardHistoryEntity>, reg
 private fun String.toLocalDateOrNull(): LocalDate? =
     runCatching { LocalDate.parse(this) }.getOrNull()
 
-private fun LocalDate.toEpochMillis(): Long =
-    atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-
-private fun Long.toLocalDateString(): String =
-    Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate().toString()

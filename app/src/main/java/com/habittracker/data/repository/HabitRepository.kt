@@ -325,8 +325,6 @@ class HabitRepository(
         const val kisMarketOpenValueKey = "market-open-value"
         const val lastStockExecutionSyncDateKey = "last-sync-date"
         const val cardPaymentDayKey = "card-payment-day"
-        const val cardSeedVersionKey = "card-seed-version"
-        const val currentCardSeedVersion = 2
         const val lottoStatVersionKey = "lotto-winning-stat-version"
         const val currentLottoStatVersion = 7
         const val pensionLotteryAllGroupsPrice = 5_000
@@ -808,6 +806,9 @@ class HabitRepository(
 
     fun observeCardHistories(): Flow<List<CardHistoryEntity>> =
         habitDao.observeCardHistories()
+
+    fun observeLatestCardHistory(start: LocalDate, end: LocalDate): Flow<CardHistoryEntity?> =
+        habitDao.observeLatestCardHistory(start, end)
 
     fun observeSavedLottoTickets(limit: Int): Flow<List<LottoTicketEntity>> =
         habitDao.observeSavedLottoTickets(limit)
@@ -3535,23 +3536,23 @@ class HabitRepository(
     }
 
     suspend fun seedCardHistoriesIfEmpty() {
-        val historyCount = habitDao.getCardHistoryCount()
-        val seedVersion = cardPrefs.getInt(cardSeedVersionKey, 0)
-        if (historyCount > 0 && seedVersion >= currentCardSeedVersion) return
+        if (habitDao.getCardHistoryCount() > 0) return
         persistChange {
-            if (historyCount > 0) {
-                habitDao.deleteAllCardHistories()
-            }
-            habitDao.insertCardHistories(
-                CardHistorySeedData.entries.map { seed ->
+            val today = LocalDate.now()
+            val histories = CardHistorySeedData.entries
+                .filter { seed -> !seed.useDate.isAfter(today) }
+                .map { seed ->
                     CardHistoryEntity(
                         useDate = seed.useDate,
                         amount = seed.amount,
                     )
-                },
-            )
+                }
+            database.withTransaction {
+                if (histories.isNotEmpty() && habitDao.getCardHistoryCount() == 0) {
+                    habitDao.insertCardHistories(histories)
+                }
+            }
         }
-        cardPrefs.edit().putInt(cardSeedVersionKey, currentCardSeedVersion).apply()
         if (!cardPrefs.contains(cardPaymentDayKey)) {
             cardPrefs.edit().putInt(cardPaymentDayKey, 9).apply()
         }
