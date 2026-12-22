@@ -126,6 +126,8 @@ dependencies {
     implementation(libs.google.code.scanner)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.compose.foundation.layout)
+    implementation(libs.markwon.core)
+    implementation(libs.markwon.strikethrough)
     ksp(libs.androidx.room.compiler)
 
     debugImplementation(libs.androidx.compose.ui.tooling)

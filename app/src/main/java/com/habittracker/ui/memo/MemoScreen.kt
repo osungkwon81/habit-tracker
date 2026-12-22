@@ -1,6 +1,7 @@
 ﻿package com.habittracker.ui.memo
 
 import android.content.Context
+import androidx.activity.compose.BackHandler
 import android.content.pm.PackageManager
 import android.hardware.fingerprint.FingerprintManager
 import androidx.compose.runtime.DisposableEffect
@@ -8,29 +9,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import android.os.CancellationSignal
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,21 +30,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.R
 import com.habittracker.data.local.entity.MemoNoteEntity
 import com.habittracker.ui.components.AppActionNotice
 import com.habittracker.ui.components.AppButtonRow
+import com.habittracker.ui.components.AppConfirmDialog
+import com.habittracker.ui.components.AppDialog
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppHeroCard
-import com.habittracker.ui.components.AppPrimaryButton
-import com.habittracker.ui.components.AppSaveButton
-import com.habittracker.ui.components.AppSecondaryButton
+import com.habittracker.ui.components.AppFloatingActionButton
+import com.habittracker.ui.components.AppIconButton
+import com.habittracker.ui.components.AppListItem
+import com.habittracker.ui.components.AppMarkdownEditor
+import com.habittracker.ui.components.LocalAppNavigationGuard
 import com.habittracker.ui.components.AppScreen
+import com.habittracker.ui.components.AppSearchBar
+import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppStatusText
 import com.habittracker.ui.components.AppSupportText
@@ -100,9 +103,9 @@ fun MemoScreen(viewModel: MemoViewModel, startNew: Boolean = false) {
                 lifecycleOwner.lifecycle.removeObserver(observer)
             }
         }
-        AlertDialog(
-            onDismissRequest = { fingerprintTarget = null },
-            title = { Text("지문으로 메모 열기") },
+        AppDialog(
+            onDismiss = { fingerprintTarget = null },
+            title = "지문으로 메모 열기",
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("등록된 지문으로만 잠금을 해제할 수 있습니다.")
@@ -201,8 +204,8 @@ private fun MemoListScreen(
     onTogglePinned: (MemoNoteEntity) -> Unit,
     onLoadMore: () -> Unit,
 ) {
-    AppScreen(bottomBar = {
-        AppPrimaryButton(text = "새 메모", onClick = onNewMemo, modifier = Modifier.fillMaxWidth())
+    AppScreen(floatingAction = {
+        AppFloatingActionButton(label = "새 메모", onClick = onNewMemo)
     }) {
         item {
             AppHeroCard(
@@ -210,14 +213,7 @@ private fun MemoListScreen(
             )
         }
         item {
-            AppSectionCard {
-                AppTextField(
-                    value = uiState.searchQuery,
-                    onValueChange = onSearchQueryChange,
-                    label = "제목 또는 내용 검색",
-                    singleLine = true,
-                )
-            }
+            AppSearchBar(uiState.searchQuery, onSearchQueryChange, "제목 또는 내용 검색")
         }
         uiState.statusMessage?.let { message ->
             item { AppStatusText(message) }
@@ -226,6 +222,9 @@ private fun MemoListScreen(
             item { AppEmptyCard(if (uiState.searchQuery.isBlank()) "저장된 메모가 없습니다." else "검색 결과가 없습니다.") }
         } else {
             itemsIndexed(uiState.memoNotes, key = { _, memoNote -> memoNote.id }) { index, memoNote ->
+                if (index == 0 || uiState.memoNotes[index - 1].isPinned != memoNote.isPinned) {
+                    AppSectionHeader(if (memoNote.isPinned) "고정 메모" else "일반 메모")
+                }
                 if (index == uiState.memoNotes.lastIndex && uiState.canLoadMore) {
                     LaunchedEffect(memoNote.id, uiState.visibleLimit, uiState.searchQuery) {
                         onLoadMore()
@@ -240,15 +239,48 @@ private fun MemoListScreen(
 @Composable
 private fun MemoEditorScreen(viewModel: MemoViewModel, uiState: MemoUiState) {
     val context = LocalContext.current
+    // 본문 초안은 기존 ViewModel에 유지하고 잠금 메모 내용을 saved instance state에 추가하지 않는다.
+    var body by remember(uiState.selectedMemoId) { mutableStateOf(TextFieldValue(viewModel.currentContent())) }
+    LaunchedEffect(uiState.content) {
+        // 이전 Flow 방출이 방금 입력한 본문과 커서 위치를 덮어쓰지 않도록 실제 초안만 반영한다.
+        if (uiState.content == viewModel.currentContent() && body.text != uiState.content) {
+            body = TextFieldValue(uiState.content)
+        }
+    }
+    val guard = LocalAppNavigationGuard.current
+    SideEffect {
+        guard.hasUnsavedChanges = viewModel.hasUnsavedChanges()
+        guard.onDiscardChanges = viewModel::showList
+    }
+    DisposableEffect(guard) { onDispose {
+        guard.hasUnsavedChanges = false
+        guard.onDiscardChanges = null
+    } }
+    BackHandler { guard.navigate(viewModel::showList) }
     var lockMessage by remember { mutableStateOf<String?>(null) }
     var speechStatusMessage by remember { mutableStateOf<String?>(null) }
+    var deleteConfirmation by remember { mutableStateOf(false) }
+
+    if (deleteConfirmation) {
+        AppConfirmDialog(
+            title = "메모를 삭제할까요?",
+            message = uiState.title.ifBlank { "제목 없음" },
+            confirmText = "삭제",
+            destructive = true,
+            onConfirm = {
+                deleteConfirmation = false
+                viewModel.deleteMemo()
+            },
+            onDismiss = { deleteConfirmation = false },
+        )
+    }
 
     AppScreen(bottomBar = {
         AppButtonRow(
             primaryText = "저장",
             onPrimaryClick = viewModel::saveMemo,
             secondaryText = "목록",
-            onSecondaryClick = viewModel::showList,
+            onSecondaryClick = { guard.navigate(viewModel::showList) },
         )
     }) {
         item {
@@ -264,14 +296,27 @@ private fun MemoEditorScreen(viewModel: MemoViewModel, uiState: MemoUiState) {
                     label = "제목",
                     singleLine = true,
                 )
-                AppTextField(
-                    value = uiState.content,
-                    onValueChange = viewModel::updateContent,
+                AppMarkdownEditor(
+                    value = body,
+                    onValueChange = { value ->
+                        body = value
+                        viewModel.updateContent(value.text)
+                    },
                     label = "내용",
-                    minLines = 10,
                     trailingContent = {
                         AppVoiceInputButton(
-                            onRecognizedText = viewModel::appendRecognizedContent,
+                            onRecognizedText = { recognized ->
+                                val text = recognized.trim()
+                                if (text.isNotEmpty()) {
+                                    val updated = when {
+                                        body.text.isBlank() -> text
+                                        body.text.endsWith("\n") -> body.text + text
+                                        else -> body.text + "\n" + text
+                                    }
+                                    body = TextFieldValue(updated, TextRange(updated.length))
+                                    viewModel.updateContent(updated)
+                                }
+                            },
                             onStatusMessage = { speechStatusMessage = it },
                         )
                     },
@@ -287,7 +332,7 @@ private fun MemoEditorScreen(viewModel: MemoViewModel, uiState: MemoUiState) {
                 AppSupportText("잠금 메모는 등록된 지문으로만 열 수 있습니다. 비밀번호는 사용하지 않습니다.")
                 lockMessage?.let { AppStatusText(it) }
                 if (uiState.selectedMemoId != null) {
-                    androidx.compose.material3.TextButton(onClick = viewModel::deleteMemo) {
+                    TextButton(onClick = { deleteConfirmation = true }) {
                         Text("메모 삭제", color = MaterialTheme.colorScheme.error)
                     }
                 }
@@ -301,82 +346,49 @@ private fun MemoEditorScreen(viewModel: MemoViewModel, uiState: MemoUiState) {
 
 @Composable
 private fun MemoListCard(memoNote: MemoNoteEntity, onClick: () -> Unit, onTogglePinned: () -> Unit) {
-    val previewText = if (memoNote.isLocked) {
+    val preview = if (memoNote.isLocked) {
         "잠금 해제 후 내용을 볼 수 있습니다."
     } else {
         memoNote.content.lineSequence().firstOrNull().orEmpty().ifBlank { "내용 없음" }
     }
-
-    AppSectionCard(
-        modifier = Modifier.clickable(onClick = onClick),
-    ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = memoNote.title.ifBlank { "제목 없음" },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f),
-            )
-            Surface(
-                onClick = onTogglePinned,
-                modifier = Modifier.size(48.dp),
-                shape = CircleShape,
-                color = if (memoNote.isPinned) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceVariant
-                },
-                contentColor = if (memoNote.isPinned) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
-                border = BorderStroke(
-                    width = 1.dp,
-                    color = if (memoNote.isPinned) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.outlineVariant
-                    },
-                ),
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_push_pin),
-                        contentDescription = if (memoNote.isPinned) "상단 고정 해제" else "상단 고정",
-                        modifier = Modifier
-                            .size(20.dp)
-                            .rotate(if (memoNote.isPinned) 0f else 35f),
-                    )
+    AppListItem(
+        title = memoNote.title.ifBlank { "제목 없음" },
+        onClick = onClick,
+        leadingContent = if (memoNote.isLocked) { { MemoLockIcon() } } else null,
+        supportingContent = {
+            Text(preview, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+            AppSupportText(memoNote.updatedAt.format(MemoDateFormat))
+        },
+        trailingContent = {
+            if (memoNote.isPinned) {
+                AppIconButton(
+                    icon = R.drawable.ic_push_pin,
+                    label = "상단 고정 해제",
+                    onClick = onTogglePinned,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            } else {
+                TextButton(onClick = onTogglePinned) {
+                    Text("고정", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-        }
-        Text(
-            text = previewText,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-        )
-        Text(
-            text = memoNote.updatedAt.format(DateTimeFormatter.ofPattern("M월 d일 HH:mm")),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (memoNote.isPinned) {
-            Text(
-                text = "상단 고정",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
-        if (memoNote.isLocked) {
-            Text(
-                text = "잠금 메모",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+        },
+    )
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+}
+
+private val MemoDateFormat = DateTimeFormatter.ofPattern("M월 d일 HH:mm")
+
+@Composable
+private fun MemoLockIcon() {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Canvas(Modifier.size(20.dp).semantics { contentDescription = "잠금 메모" }) {
+        val stroke = Stroke(1.6.dp.toPx())
+        drawArc(color, 180f, 180f, useCenter = false,
+            topLeft = Offset(size.width * 0.29f, size.height * 0.11f),
+            size = Size(size.width * 0.42f, size.height * 0.48f), style = stroke)
+        drawRoundRect(color, topLeft = Offset(size.width * 0.18f, size.height * 0.36f),
+            size = Size(size.width * 0.64f, size.height * 0.52f),
+            cornerRadius = CornerRadius(2.dp.toPx()), style = stroke)
     }
 }

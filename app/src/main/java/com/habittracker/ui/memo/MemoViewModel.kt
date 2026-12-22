@@ -51,6 +51,13 @@ class MemoViewModel(
     private val screenMode = MutableStateFlow(MemoScreenMode.LIST)
     private val searchQuery = MutableStateFlow("")
     private val visibleLimit = MutableStateFlow(memoPageSize)
+    private var initialEditor = MemoEditorState(null, "", "", false)
+
+    fun currentContent(): String = content.value
+
+    fun hasUnsavedChanges(): Boolean = initialEditor != MemoEditorState(
+        selectedMemoId.value, title.value, content.value, isLocked.value,
+    )
 
     private val memoNotesFlow = combine(searchQuery, visibleLimit) { query, limit -> query to limit }
         .debounce(memoSearchDebounceMillis)
@@ -163,6 +170,7 @@ class MemoViewModel(
     }
 
     private fun openMemoEditor(memoNote: MemoNoteEntity) {
+        initialEditor = MemoEditorState(memoNote.id, memoNote.title, memoNote.content, memoNote.isLocked)
         selectedMemoId.value = memoNote.id
         title.value = memoNote.title
         content.value = memoNote.content
@@ -249,6 +257,7 @@ class MemoViewModel(
     }
 
     private fun resetEditor() {
+        initialEditor = MemoEditorState(null, "", "", false)
         selectedMemoId.value = null
         title.value = ""
         content.value = ""

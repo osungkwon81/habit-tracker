@@ -1,11 +1,11 @@
 ﻿package com.habittracker.ui.diary
 
-import android.app.DatePickerDialog
 import com.habittracker.R
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.BackHandler
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -30,12 +30,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,9 +53,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.ui.components.AppActionNotice
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppEditButton
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppHeroCard
+import com.habittracker.ui.components.AppMarkdownEditor
+import com.habittracker.ui.components.AppMarkdownText
+import com.habittracker.ui.components.LocalAppNavigationGuard
 import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppSaveButton
 import com.habittracker.ui.components.AppScreen
@@ -147,13 +153,29 @@ private fun DiaryListScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) {
 @Composable
 private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) {
     val context = LocalContext.current
-    var dateInput by remember(uiState.diaryDate) { mutableStateOf(TextFieldValue(uiState.diaryDate.toString())) }
-    var title by remember(uiState.diaryDate, uiState.title) { mutableStateOf(TextFieldValue(uiState.title)) }
-    var body by remember(uiState.diaryDate, uiState.body) { mutableStateOf(TextFieldValue(uiState.body)) }
-    var selectedWeather by remember(uiState.diaryDate, uiState.weather) { mutableStateOf(uiState.weather) }
+    var dateInput by rememberSaveable(uiState.diaryDate, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(uiState.diaryDate.toString())) }
+    var title by rememberSaveable(uiState.diaryDate, uiState.title, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(uiState.title)) }
+    var body by rememberSaveable(uiState.diaryDate, uiState.body, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(uiState.body)) }
+    var selectedWeather by rememberSaveable(uiState.diaryDate, uiState.weather) { mutableStateOf(uiState.weather) }
     var speechStatusMessage by remember(uiState.diaryDate) { mutableStateOf<String?>(null) }
-    val imageUris = remember(uiState.diaryDate, uiState.imageUris) { mutableStateListOf<String>().apply { addAll(uiState.imageUris) } }
+    var imageUris by rememberSaveable(uiState.diaryDate, uiState.imageUris) { mutableStateOf(ArrayList(uiState.imageUris)) }
     var expandedImageUri by remember { mutableStateOf<String?>(null) }
+    val guard = LocalAppNavigationGuard.current
+    SideEffect {
+        guard.hasUnsavedChanges = title.text != uiState.title || body.text != uiState.body ||
+            selectedWeather != uiState.weather || imageUris != uiState.imageUris
+        guard.onDiscardChanges = {
+            title = TextFieldValue(uiState.title)
+            body = TextFieldValue(uiState.body)
+            selectedWeather = uiState.weather
+            imageUris = ArrayList(uiState.imageUris)
+        }
+    }
+    DisposableEffect(guard) { onDispose {
+        guard.hasUnsavedChanges = false
+        guard.onDiscardChanges = null
+    } }
+    BackHandler { guard.navigate(viewModel::showList) }
     val weatherOptions = listOf(
         WeatherOption("맑음"),
         WeatherOption("흐림"),
@@ -162,18 +184,18 @@ private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) 
         WeatherOption("바람"),
     )
 
-    val openDatePicker = {
-        DatePickerDialog(
-            context,
-            { _, year, month, dayOfMonth ->
-                val pickedDate = java.time.LocalDate.of(year, month + 1, dayOfMonth)
-                dateInput = TextFieldValue(pickedDate.toString())
-                viewModel.loadDiary(pickedDate.toString())
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    if (showDatePicker) {
+        AppDatePicker(
+            initialDate = uiState.diaryDate,
+            onDismiss = { showDatePicker = false },
+            onSelect = { pickedDate ->
+                showDatePicker = false
+                if (pickedDate != uiState.diaryDate) {
+                    guard.navigate { viewModel.loadDiary(pickedDate.toString()) }
+                }
             },
-            uiState.diaryDate.year,
-            uiState.diaryDate.monthValue - 1,
-            uiState.diaryDate.dayOfMonth,
-        ).show()
+        )
     }
 
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
@@ -190,7 +212,7 @@ private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) 
             val updatedText = body.text.substring(0, cursorPosition) + imageToken + body.text.substring(cursorPosition)
             val nextCursor = cursorPosition + imageToken.length
             body = TextFieldValue(text = updatedText, selection = TextRange(nextCursor))
-            imageUris.add(storedUri)
+            imageUris = ArrayList(imageUris + storedUri)
         }
     }
 
@@ -210,7 +232,7 @@ private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) 
             primaryText = "저장",
             onPrimaryClick = { viewModel.saveDiary(dateInput.text, title.text, body.text, selectedWeather, imageUris.distinct()) },
             secondaryText = "목록",
-            onSecondaryClick = viewModel::showList,
+            onSecondaryClick = { guard.navigate(viewModel::showList) },
         )
     }) {
         item {
@@ -227,7 +249,7 @@ private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) 
                     readOnly = true,
                     singleLine = true,
                     trailingOverlay = {
-                        Box(modifier = Modifier.matchParentSize().clickable(onClick = openDatePicker))
+                        Box(modifier = Modifier.matchParentSize().clickable { showDatePicker = true })
                     },
                 )
             }
@@ -251,11 +273,10 @@ private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) 
         }
         item { AppTextField(value = title.text, onValueChange = { title = TextFieldValue(it) }, label = "제목", singleLine = true) }
         item {
-            AppTextField(
-                value = body.text,
-                onValueChange = { body = TextFieldValue(it) },
+            AppMarkdownEditor(
+                value = body,
+                onValueChange = { body = it },
                 label = "일기 내용",
-                minLines = 10,
                 trailingContent = {
                     AppVoiceInputButton(
                         onRecognizedText = { recognizedText ->
@@ -267,6 +288,7 @@ private fun DiaryEditorScreen(viewModel: DiaryViewModel, uiState: DiaryUiState) 
                     )
                 },
                 supportingText = speechStatusMessage,
+                previewContent = { text -> DiaryContentPreview(text, onImageClick = { expandedImageUri = it }) },
             )
         }
         item { AppSecondaryButton(text = "사진 첨부", onClick = { imagePicker.launch(arrayOf("image/*")) }, modifier = Modifier.fillMaxWidth()) }
@@ -397,11 +419,7 @@ private fun DiaryContentPreview(
                 blocks.forEach { block ->
                     when (block) {
                         is DiaryContentBlock.TextBlock -> {
-                            Text(
-                                text = block.text,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = DiaryTextStrongColor,
-                            )
+                            AppMarkdownText(block.text)
                         }
 
                         is DiaryContentBlock.ImageBlock -> {
