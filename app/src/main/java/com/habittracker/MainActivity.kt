@@ -280,7 +280,6 @@ private fun HabitTrackerApp(
                 val viewModel: HomeViewModel = viewModel(factory = viewModelFactory)
                 HomeScreen(
                     viewModel = viewModel,
-                    onOpenRecord = { date -> navController.navigate("${AppDestination.ENTRY.route}/${date}") },
                     onOpenDestination = { destination -> navController.navigate(destination.route) },
                 )
             }
