@@ -32,11 +32,10 @@ class StockAutomationBootReceiver : BroadcastReceiver() {
                             context,
                             Manifest.permission.POST_NOTIFICATIONS,
                         ) == PackageManager.PERMISSION_GRANTED
-                if (
-                    canPostNotifications &&
-                    application.appContainer.awaitRepository().getStockSafetyConfig().monitoringEnabled
-                ) {
-                    StockAutomationService.start(context.applicationContext)
+                if (canPostNotifications) {
+                    val repo = application.appContainer.awaitRepository()
+                    if (repo.stockReviewAlerts.pending().isNotEmpty()) StockReviewAlertService.start(context)
+                    if (repo.getStockSafetyConfig().monitoringEnabled) StockAutomationService.start(context)
                 }
             } catch (error: Exception) {
                 Log.e("StockAutomationBoot", "Failed to restore stock monitoring after restart.", error)

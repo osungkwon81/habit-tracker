@@ -14,7 +14,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.habittracker.data.local.entity.NamuhOrderAttempt
 import com.habittracker.data.local.entity.StockOrderEntity
+import com.habittracker.data.stock.StockBroker
 import com.habittracker.data.stock.KisOrderSide
 import com.habittracker.data.stock.StockOrderSource
 import com.habittracker.data.stock.StockOrderStatus
@@ -31,8 +33,15 @@ import com.habittracker.ui.components.AppSupportText
 import com.habittracker.ui.components.AppTextField
 
 @Composable
-fun StockJournalScreen(viewModel: StockViewModel) {
+internal fun StockJournalScreen(viewModel: StockViewModel, namuh: NamuhViewModel? = null) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val broker = if (namuh == null) StockBroker.KIS else StockBroker.NAMUH
+    val account = namuh?.state?.collectAsStateWithLifecycle()?.value
+    var resolving by remember { mutableStateOf<NamuhOrderAttempt?>(null) }
+    var showLog by remember { mutableStateOf(false) }
+    if (namuh != null && account != null) {
+        NamuhOrderConfirmation(namuh, account, resolving) { resolving = null }
+    }
     var unknownToResolve by remember { mutableStateOf<StockOrderEntity?>(null) }
     var showClearAutomationEventsDialog by remember { mutableStateOf(false) }
     var isManualTradeExpanded by remember { mutableStateOf(false) }
@@ -57,7 +66,7 @@ fun StockJournalScreen(viewModel: StockViewModel) {
     StockStatusDialog(uiState, viewModel::clearStatusMessage)
 
     LaunchedEffect(uiState.isConfigSaved) {
-        if (uiState.isConfigSaved) {
+        if (namuh == null && uiState.isConfigSaved) {
             viewModel.loadOwnedStocks()
             viewModel.refreshJournal()
         }
@@ -86,7 +95,7 @@ fun StockJournalScreen(viewModel: StockViewModel) {
     if (showClearAutomationEventsDialog) {
         AppConfirmDialog(
             title = "주식 알림·오류 기록 삭제",
-            message = "저장된 주식 알림·오류 기록을 모두 삭제할까요? 삭제한 기록은 되돌릴 수 없습니다.",
+            message = "두 증권사의 공통 모니터링 기록을 모두 삭제할까요? 삭제한 기록은 되돌릴 수 없습니다.",
             confirmText = "전체 삭제",
             onConfirm = {
                 viewModel.clearStockAutomationEvents()
@@ -97,25 +106,73 @@ fun StockJournalScreen(viewModel: StockViewModel) {
     }
 
     AppScreen {
+        item { StockPageHeader(broker, "매매일지", if (showLog) "두 증권사의 감시 기록" else "주문과 체결 내역") }
         item {
-            StockHeroCard(
-                title = "매매일지",
-                description = "오늘부터 KIS 체결을 자동으로 저장하고 매도 건을 실제 매수 lot과 연결합니다.",
-            )
-        }
-        item {
-            AppSecondaryButton(
-                text = if (uiState.isLoadingJournal) "분석 중" else "체결 동기화·다시 분석",
-                onClick = viewModel::refreshJournal,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = uiState.isConfigSaved && !uiState.isLoadingJournal,
-            )
-        }
-        item {
-            AppSectionCard {
-                StockSectionTitle(
-                    if (uiState.manualTradeEditingOrderId == null) "수동 체결 기록" else "수동 체결 기록 수정",
+            val loading = account?.busy ?: uiState.isLoadingJournal
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                AppSecondaryButton(
+                    text = if (loading) "갱신 중" else "체결 갱신",
+                    onClick = { if (namuh == null) viewModel.refreshJournal() else namuh.refresh() },
+                    modifier = Modifier.weight(1f),
+                    enabled = (if (namuh == null) uiState.isConfigSaved else account?.configured == true) && !loading,
                 )
+                AppSecondaryButton(if (showLog) "주문 내역" else "모니터링 기록", { showLog = !showLog }, Modifier.weight(1f))
+            }
+        }
+        if (showLog) {
+            item {
+                StockSectionTitle("두 증권사 공통 알림·오류 기록")
+            }
+            item {
+                AppSecondaryButton(
+                    text = "기록 전체 삭제",
+                    onClick = { showClearAutomationEventsDialog = true },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = uiState.automationEvents.isNotEmpty(),
+                )
+            }
+            if (uiState.automationEvents.isEmpty()) {
+                item { AppSectionCard { AppSupportText("저장된 주식 알림·오류 기록이 없습니다.") } }
+            }
+            items(
+                count = uiState.automationEvents.size,
+                key = { index -> uiState.automationEvents[index].id },
+            ) { index ->
+                val event = uiState.automationEvents[index]
+                if (index == uiState.automationEvents.lastIndex && uiState.canLoadMoreAutomationEvents) {
+                    LaunchedEffect(event.id, uiState.automationEvents.size) {
+                        viewModel.loadMoreStockAutomationEvents()
+                    }
+                }
+                AppSectionCard {
+                    Text(
+                        "${event.level} · ${event.eventType}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = if (event.level == "ERROR") {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                    )
+                    Text(
+                        event.createdAt.toString().replace('T', ' ').take(19),
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.End,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(event.message, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            return@AppScreen
+        }
+        if (account != null) {
+            namuhOrders(account) { resolving = it }
+            return@AppScreen
+        }
+        if (uiState.manualTradeEditingOrderId != null) item {
+            AppSectionCard {
+                StockSectionTitle("수동 체결 기록 수정")
                 AppSecondaryButton(
                     text = if (isManualTradeExpanded) "입력 닫기" else "입력 펼치기",
                     onClick = { isManualTradeExpanded = !isManualTradeExpanded },
@@ -161,7 +218,7 @@ fun StockJournalScreen(viewModel: StockViewModel) {
                         singleLine = true,
                     )
                     AppPrimaryButton(
-                        text = if (uiState.manualTradeEditingOrderId == null) "수동 체결 저장" else "수정 저장",
+                        text = "수정 저장",
                         onClick = viewModel::saveManualTrade,
                         modifier = Modifier.fillMaxWidth(),
                         enabled = uiState.manualTradeProductCode.isNotBlank() &&
@@ -198,50 +255,6 @@ fun StockJournalScreen(viewModel: StockViewModel) {
                         "실현손익은 사용자가 연결한 매수 lot과 실제 매도 체결가로 계산한 세금·수수료 미반영 금액입니다.",
                     )
                 }
-            }
-        }
-        item {
-            StockSectionTitle("주식 알림·오류 기록")
-        }
-        item {
-            AppSecondaryButton(
-                text = "기록 전체 삭제",
-                onClick = { showClearAutomationEventsDialog = true },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = uiState.automationEvents.isNotEmpty(),
-            )
-        }
-        if (uiState.automationEvents.isEmpty()) {
-            item { AppSectionCard { AppSupportText("저장된 주식 알림·오류 기록이 없습니다.") } }
-        }
-        items(
-            count = uiState.automationEvents.size,
-            key = { index -> uiState.automationEvents[index].id },
-        ) { index ->
-            val event = uiState.automationEvents[index]
-            if (index == uiState.automationEvents.lastIndex && uiState.canLoadMoreAutomationEvents) {
-                LaunchedEffect(event.id, uiState.automationEvents.size) {
-                    viewModel.loadMoreStockAutomationEvents()
-                }
-            }
-            AppSectionCard {
-                Text(
-                    "${event.level} · ${event.eventType}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (event.level == "ERROR") {
-                        MaterialTheme.colorScheme.error
-                    } else {
-                        MaterialTheme.colorScheme.onSurface
-                    },
-                )
-                Text(
-                    event.createdAt.toString().replace('T', ' ').take(19),
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(event.message, style = MaterialTheme.typography.bodyMedium)
             }
         }
         item { StockSectionTitle("주문 기록") }
@@ -355,7 +368,7 @@ fun StockJournalScreen(viewModel: StockViewModel) {
                             )
                         }
                         if (availableBuyLots.isEmpty()) {
-                            AppSupportText("연결 가능한 매수 기록이 없습니다. 필요한 매수 체결을 수동으로 먼저 입력해 주세요.")
+                            AppSupportText("연결 가능한 매수 기록이 없습니다. 체결 내역을 갱신해 주세요.")
                         }
                     } else {
                         AppStatusText("매수 건 연결 완료")

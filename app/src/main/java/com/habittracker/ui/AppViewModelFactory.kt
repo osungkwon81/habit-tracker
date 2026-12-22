@@ -57,6 +57,8 @@ class AppViewModelFactory : ViewModelProvider.Factory {
             modelClass.isAssignableFrom(NotificationAssistantViewModel::class.java) -> NotificationAssistantViewModel(application.appContainer.notificationAssistantRepository) as T
             modelClass.isAssignableFrom(com.habittracker.ui.household.HouseholdPriceViewModel::class.java) -> com.habittracker.ui.household.HouseholdPriceViewModel(repository.householdPrices, extras.createSavedStateHandle()) as T
             modelClass.isAssignableFrom(StockViewModel::class.java) -> StockViewModel(repository) as T
+            modelClass.isAssignableFrom(com.habittracker.ui.stock.NamuhViewModel::class.java) ->
+                com.habittracker.ui.stock.NamuhViewModel(repository.namuhTrading) as T
             modelClass.isAssignableFrom(ExchangeViewModel::class.java) -> ExchangeViewModel(
                 application.appContainer.exchangeRepository,
                 application.appContainer.exchangeCollectionSettings,

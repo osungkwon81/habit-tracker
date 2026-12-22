@@ -1120,6 +1120,18 @@ object HabitTrackerMigrations {
         }
     }
 
+    private val MIGRATION_49_50 = object : Migration(49, 50) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            for (column in listOf("review_basis", "review_broker", "review_account", "review_side", "review_expires_at", "review_memo")) {
+                db.execSQL("ALTER TABLE stock_exit_rule ADD COLUMN `$column` TEXT")
+            }
+            db.execSQL("ALTER TABLE stock_exit_rule ADD COLUMN planned_quantity INTEGER")
+            db.execSQL("""CREATE TABLE namuh_order_attempt (id TEXT NOT NULL PRIMARY KEY, accountKey TEXT NOT NULL,
+                day TEXT NOT NULL, code TEXT NOT NULL, side TEXT NOT NULL, quantity INTEGER NOT NULL,
+                unitPrice INTEGER NOT NULL, orderNumber TEXT, resolved INTEGER NOT NULL)""")
+        }
+    }
+
     val all = arrayOf(
         MIGRATION_2_3,
         MIGRATION_3_5,
@@ -1165,6 +1177,7 @@ object HabitTrackerMigrations {
         MIGRATION_46_47,
         MIGRATION_47_48,
         MIGRATION_48_49,
+        MIGRATION_49_50,
     )
 }
 

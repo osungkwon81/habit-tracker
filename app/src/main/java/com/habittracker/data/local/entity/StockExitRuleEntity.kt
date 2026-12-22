@@ -43,4 +43,18 @@ data class StockExitRuleEntity(
     val createdAt: LocalDateTime = LocalDateTime.now(),
     @ColumnInfo(name = "updated_at")
     val updatedAt: LocalDateTime = LocalDateTime.now(),
+    @ColumnInfo(name = "review_basis")
+    val reviewBasis: com.habittracker.data.stock.StockReviewBasis? = null,
+    @ColumnInfo(name = "review_broker")
+    val reviewBroker: com.habittracker.data.stock.StockBroker? = null,
+    @ColumnInfo(name = "review_account")
+    val reviewAccount: String? = null,
+    @ColumnInfo(name = "review_side")
+    val reviewSide: com.habittracker.data.stock.KisOrderSide? = null,
+    @ColumnInfo(name = "planned_quantity")
+    val plannedQuantity: Long? = null,
+    @ColumnInfo(name = "review_expires_at")
+    val reviewExpiresAt: LocalDateTime? = null,
+    @ColumnInfo(name = "review_memo")
+    val reviewMemo: String? = null,
 )

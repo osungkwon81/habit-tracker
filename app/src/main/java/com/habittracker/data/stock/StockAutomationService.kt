@@ -15,13 +15,17 @@ import androidx.core.content.ContextCompat
 import com.habittracker.HabitTrackerApplication
 import com.habittracker.MainActivity
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -34,7 +38,6 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicBoolean
 
 class StockAutomationService : Service() {
     companion object {
@@ -52,6 +55,8 @@ class StockAutomationService : Service() {
         const val realtimeEvaluationCooldownMillis = 100L
         const val approvalKeyRefreshHours = 23L
         const val logTag = "StockAutomation"
+        private val currentStatus = MutableStateFlow<String?>(null)
+        internal val monitoringStatus = currentStatus.asStateFlow()
 
         fun start(context: Context) {
             ContextCompat.startForegroundService(
@@ -70,7 +75,8 @@ class StockAutomationService : Service() {
     private var foregroundNotificationMessage: String? = null
     private var finalSyncAttemptKey: String? = null
     private val realtimeClient = KisRealtimeStockClient()
-    private var cachedApprovalKey: CachedApprovalKey? = null
+    private val namuhRealtimeClient = KisRealtimeStockClient(StockBroker.NAMUH)
+    @Volatile private var cachedApprovalKey: CachedApprovalKey? = null
     private var lastRealtimeErrorAlertAtMillis: Long = 0L
     private var lastFinalSyncErrorAlertAtMillis: Long = 0L
     private var realtimeReconnectAttempt: Int = 0
@@ -101,8 +107,10 @@ class StockAutomationService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
-        realtimeClient.close()
         serviceScope.cancel()
+        realtimeClient.close()
+        namuhRealtimeClient.close()
+        currentStatus.value = null
         super.onDestroy()
     }
 
@@ -117,6 +125,7 @@ class StockAutomationService : Service() {
         }
         while (serviceScope.isActive) {
             val safety = runCatching { repository.getStockSafetyConfig() }.getOrElse {
+                if (it is CancellationException) throw it
                 showErrorAlert(
                     eventType = "MONITORING_CONFIG_FAILED",
                     title = "주식 모니터링 오류",
@@ -175,6 +184,7 @@ class StockAutomationService : Service() {
         refreshIntervalMillis: Long,
     ) {
         val market = marketWindow.market ?: throw IllegalStateException("실시간 감시 시장을 확인하지 못했습니다.")
+        val requestedAt = System.currentTimeMillis()
         var snapshot = repository.prepareStockRealtimeMonitoring(market)
         snapshot.notices.forEach { notice -> showAlert(notice.title, notice.message) }
         if (snapshot.globalOrderBlocked) {
@@ -189,10 +199,6 @@ class StockAutomationService : Service() {
         }
 
         val productCodes = snapshot.positions.map(StockRealtimePosition::productCode).toSet()
-        val approvalKey = getRealtimeApprovalKey()
-        val signalChannel = Channel<RealtimeSessionSignal>(Channel.UNLIMITED)
-        val pendingPrices = ConcurrentHashMap<String, KisRealtimePrice>()
-        val priceSignalPending = AtomicBoolean(false)
         val ignoredRuleIds = mutableSetOf<Long>()
         val referenceHighPrices = mutableMapOf<Long, Long>()
         var positionsByCode = snapshot.positions.associateBy(StockRealtimePosition::productCode)
@@ -201,15 +207,18 @@ class StockAutomationService : Service() {
             .atTime(marketWindow.closeTime ?: marketCloseTime)
             .atZone(koreaZone)
 
-        suspend fun evaluatePrice(productCode: String, currentPrice: Long, changeRatePercent: Double?) {
-            val position = positionsByCode[productCode] ?: return
+        suspend fun evaluatePrice(price: KisRealtimePrice, fallback: Boolean) {
+            val position = positionsByCode[price.productCode] ?: return
+            if (!serviceScope.isActive || !ZonedDateTime.now(koreaZone).isBefore(closeAt) ||
+                System.currentTimeMillis() - price.receivedAtMillis !in 0L..idlePollMillis) return
             val result = repository.runStockAutomationRealtimeTick(
                 position = position,
-                currentPrice = currentPrice,
-                changeRatePercent = changeRatePercent,
+                currentPrice = price.currentPrice,
+                changeRatePercent = price.changeRatePercent,
                 market = market,
                 ignoredRuleIds = ignoredRuleIds,
                 referenceHighPrices = referenceHighPrices,
+                fallbackPrice = fallback,
             )
             ignoredRuleIds += result.triggeredRuleIds
             result.referenceHighPrices.forEach { (ruleId, high) ->
@@ -218,33 +227,28 @@ class StockAutomationService : Service() {
             result.notices.forEach { notice -> showAlert(notice.title, notice.message) }
         }
 
-        snapshot.positions.forEach { position ->
-            position.initialPrice?.let { price ->
-                evaluatePrice(position.productCode, price, null)
-            }
+        val signal = Channel<Unit>(Channel.CONFLATED)
+        val recovered = Channel<RealtimeFeed>(capacity = 1, onUndeliveredElement = { it.close() })
+        var recoveryJob: Job? = null
+        var feed: RealtimeFeed? = null
+        fun switchTo(next: RealtimeFeed) {
+            feed?.close()
+            feed = next
+            realtimeReconnectAttempt = 0
+            Log.i(logTag, "실시간 시세 전환 broker=${next.broker} market=$market count=${productCodes.size}")
+            updateForegroundNotification("${marketWindow.statusMessage} · ${next.broker.label} 실시간 연결")
+            signal.trySend(Unit)
         }
 
-        val connection = realtimeClient.connect(
-            approvalKey = approvalKey,
-            market = market,
-            productCodes = productCodes,
-        ) { event ->
-            when (event) {
-                is KisRealtimeEvent.Price -> {
-                    pendingPrices[event.value.productCode] = event.value
-                    if (priceSignalPending.compareAndSet(false, true)) {
-                        signalChannel.trySend(RealtimeSessionSignal.PricesAvailable)
-                    }
-                }
-                else -> signalChannel.trySend(RealtimeSessionSignal.Connection(event))
-            }
-        }
-
+        var nextProbeAt = 0L
+        var nextPublicCheckAt = 0L
+        var tryNamuhFirst = false
         try {
             while (serviceScope.isActive) {
                 val now = ZonedDateTime.now(koreaZone)
                 if (!now.isBefore(closeAt)) return
-                if (System.currentTimeMillis() >= nextRefreshAt) {
+                val time = System.currentTimeMillis()
+                if (time >= nextRefreshAt) {
                     repository.persistStockRealtimeHighPrices(referenceHighPrices)
                     snapshot = repository.prepareStockRealtimeMonitoring(market)
                     snapshot.notices.forEach { notice -> showAlert(notice.title, notice.message) }
@@ -252,49 +256,128 @@ class StockAutomationService : Service() {
                         updateForegroundNotification("전체 주문 차단 중 · ${snapshot.blockReason.orEmpty()}")
                         return
                     }
-                    val refreshedProductCodes = snapshot.positions.map(StockRealtimePosition::productCode).toSet()
-                    if (refreshedProductCodes != productCodes) return
+                    if (snapshot.positions.map { it.productCode }.toSet() != productCodes) return
                     positionsByCode = snapshot.positions.associateBy(StockRealtimePosition::productCode)
                     ignoredRuleIds.clear()
                     nextRefreshAt = System.currentTimeMillis() + refreshIntervalMillis
                     continue
                 }
-                val untilRefresh = (nextRefreshAt - System.currentTimeMillis()).coerceAtLeast(1L)
-                val untilClose = Duration.between(now, closeAt).toMillis().coerceAtLeast(1L)
-                val signal = withTimeoutOrNull(minOf(untilRefresh, untilClose)) {
-                    signalChannel.receive()
+
+                val readyFeed = recovered.tryReceive().getOrNull()
+                if (readyFeed != null) {
+                    if (readyFeed.failure == null) switchTo(readyFeed) else readyFeed.close()
+                    nextProbeAt = time + refreshIntervalMillis
                 }
-                if (signal == null) {
+                val active = feed
+                if (active != null && active.failure != null) {
+                    Log.w(logTag, "${active.broker.label} 실시간 연결 중단 cause=${active.failure?.javaClass?.simpleName}")
+                    active.close()
+                    feed = null
+                    tryNamuhFirst = active.broker == StockBroker.KIS
+                    updateForegroundNotification(if (tryNamuhFirst) "한국투자 연결 종료 · 나무증권 연결 확인 중" else "나무 연결 종료 · 네이버 시세 확인 중")
+                    if (tryNamuhFirst) cachedApprovalKey = null
+                    nextProbeAt = if (tryNamuhFirst) 0L else time + refreshIntervalMillis
+                    nextPublicCheckAt = 0L
                     continue
                 }
-                when (signal) {
-                    RealtimeSessionSignal.PricesAvailable -> {
-                        priceSignalPending.set(false)
-                        val prices = pendingPrices.entries.associate { it.key to it.value }
-                        prices.forEach { (productCode, price) ->
-                            pendingPrices.remove(productCode, price)
-                            evaluatePrice(productCode, price.currentPrice, price.changeRatePercent)
+                if (time >= nextProbeAt && active?.broker != StockBroker.KIS && (active != null || nextPublicCheckAt > 0L)) {
+                    // 복구 확인 중에도 현재 연결의 체결가와 네이버 조회를 계속 처리한다.
+                    if (recoveryJob?.isActive != true) {
+                        recoveryJob = serviceScope.launch {
+                            val next = openFeed(StockBroker.KIS, market, productCodes, signal)
+                                ?: if (active == null) openFeed(StockBroker.NAMUH, market, productCodes, signal) else null
+                            if (next != null) {
+                                if (recovered.trySend(next).isFailure) next.close() else signal.trySend(Unit)
+                            }
                         }
-                        delay(realtimeEvaluationCooldownMillis)
                     }
-                    is RealtimeSessionSignal.Connection -> when (val event = signal.event) {
-                        KisRealtimeEvent.Connected -> {
-                            realtimeReconnectAttempt = 0
-                            updateForegroundNotification("${marketWindow.statusMessage} · 실시간 시세 연결됨")
-                        }
-                        is KisRealtimeEvent.Failure -> throw IOException(
-                            event.cause.message ?: "KIS 실시간 시세 연결에 실패했습니다.",
-                            event.cause,
-                        )
-                        is KisRealtimeEvent.Closed -> throw IOException(event.reason)
-                        is KisRealtimeEvent.Price -> Unit
-                    }
+                    nextProbeAt = time + refreshIntervalMillis
                 }
+                if (active == null && nextProbeAt == 0L) {
+                    val firstConnection = !tryNamuhFirst
+                    val primary = if (tryNamuhFirst) null else openFeed(StockBroker.KIS, market, productCodes, signal)
+                    tryNamuhFirst = false
+                    if (primary == null) updateForegroundNotification("나무증권 실시간 시세 연결 확인 중")
+                    val replacement = primary ?: openFeed(StockBroker.NAMUH, market, productCodes, signal)
+                    if (replacement != null) {
+                        switchTo(replacement)
+                        if (firstConnection && replacement.broker == StockBroker.KIS) {
+                            for (position in snapshot.positions) {
+                                val price = position.initialPrice ?: continue
+                                if (replacement.failure != null || replacement.prices.containsKey(position.productCode)) continue
+                                evaluatePrice(KisRealtimePrice(position.productCode, price, null, requestedAt), fallback = false)
+                            }
+                        }
+                    }
+                    nextProbeAt = System.currentTimeMillis() + refreshIntervalMillis
+                    continue
+                }
+
+                if (active == null && time >= nextPublicCheckAt) {
+                    if (nextPublicCheckAt == 0L) {
+                        Log.i(logTag, "네이버 시세 전환 market=$market count=${productCodes.size}")
+                        updateForegroundNotification("네이버 시세 확인 중")
+                    }
+                    val prices = naverMonitoringPrices(productCodes, market)
+                    if (prices.isEmpty()) throw IOException("두 증권사와 네이버에서 유효한 현재가를 확인하지 못했습니다.")
+                    realtimeReconnectAttempt = 0
+                    val session = if (market == KisStockMarket.NXT) "NXT 애프터마켓" else "정규장"
+                    updateForegroundNotification("$session · 네이버 1분 조회 ${prices.size}/${productCodes.size}종목")
+                    for (price in prices) evaluatePrice(price, fallback = true)
+                    nextPublicCheckAt = System.currentTimeMillis() + idlePollMillis
+                    continue
+                }
+                val wakeAt = minOf(nextRefreshAt, closeAt.toInstant().toEpochMilli(),
+                    if (active?.broker == StockBroker.KIS) Long.MAX_VALUE else nextProbeAt)
+                if (active == null) {
+                    withTimeoutOrNull((minOf(wakeAt, nextPublicCheckAt) - time).coerceAtLeast(1L)) { signal.receive() }
+                    continue
+                }
+                val available = withTimeoutOrNull((wakeAt - time).coerceAtLeast(1L)) { signal.receive() }
+                if (available == null || active.failure != null) continue
+                for ((code, price) in active.prices.entries) {
+                    if (active.failure != null) break
+                    if (active.prices.remove(code, price)) evaluatePrice(price, active.broker != StockBroker.KIS)
+                }
+                delay(realtimeEvaluationCooldownMillis)
             }
         } finally {
-            connection.close()
-            signalChannel.close()
+            feed?.close()
+            recovered.cancel()
+            signal.close()
+            recoveryJob?.cancelAndJoin()
             repository.persistStockRealtimeHighPrices(referenceHighPrices)
+        }
+    }
+
+    private suspend fun openFeed(
+        broker: StockBroker,
+        market: KisStockMarket,
+        codes: Set<String>,
+        signal: Channel<Unit>,
+    ): RealtimeFeed? {
+        val feed = RealtimeFeed(broker, signal)
+        var accepted = false
+        try {
+            val kis = broker == StockBroker.KIS
+            if (kis && !repository.hasKisApiConfig(KisEnvironment.REAL)) return null
+            if (!kis && !repository.namuhTrading.isConfigured()) return null
+            val client = if (kis) realtimeClient else namuhRealtimeClient
+            val key = if (kis) getRealtimeApprovalKey() else repository.namuhTrading.realtimeToken()
+            feed.connection = client.connect(key, market, codes, feed::onEvent)
+            if (withTimeoutOrNull(idlePollMillis) { feed.ready.await() } != true || feed.failure != null) {
+                throw IOException("실시간 구독 확인 실패", feed.failure)
+            }
+            accepted = true
+            return feed
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            if (broker == StockBroker.KIS) cachedApprovalKey = null
+            Log.w(logTag, "시세 연결 실패 broker=$broker market=$market cause=${error.cause?.javaClass?.simpleName ?: error.javaClass.simpleName}")
+            return null
+        } finally {
+            if (!accepted) feed.close()
         }
     }
 
@@ -311,7 +394,8 @@ class StockAutomationService : Service() {
 
     private suspend fun reportRealtimeFailure(error: Exception) {
         val message = error.message ?: "실시간 시세 연결 중 오류가 발생했습니다."
-        updateForegroundNotification("실시간 연결 재시도 중 · 앱에서 KIS 연결을 확인해 주세요.")
+        Log.w(logTag, "시세·안전 확인 실패 cause=${error.javaClass.simpleName} detail=${error.cause?.javaClass?.simpleName}")
+        updateForegroundNotification("자동 주문 보류 · $message · 재확인 중")
         val now = System.currentTimeMillis()
         if (now - lastRealtimeErrorAlertAtMillis >= realtimeErrorAlertCooldownMillis) {
             showErrorAlert(
@@ -347,13 +431,13 @@ class StockAutomationService : Service() {
             val next = date.atTime(marketPrepareTime).atZone(koreaZone)
             return MarketWindow(false, "장 시작 확인 대기 중 · ${next.format(statusTimeFormatter)}", next)
         }
-        if (!repository.isKisMarketOpenDay(date)) {
-            val next = nextWeekdayPrepare(date).atZone(koreaZone)
-            return MarketWindow(false, "휴장일 대기 중 · 다음 장 확인 ${next.format(statusTimeFormatter)}", next)
-        }
         if (time < marketOpenTime) {
             val next = date.atTime(marketOpenTime).atZone(koreaZone)
             return MarketWindow(false, "개장 대기 중 · ${next.format(statusTimeFormatter)}", next)
+        }
+        if (time < nxtAfterMarketCloseTime && !repository.isStockMarketOpenDay(date)) {
+            val next = nextWeekdayPrepare(date).atZone(koreaZone)
+            return MarketWindow(false, "휴장일 대기 중 · 다음 장 확인 ${next.format(statusTimeFormatter)}", next)
         }
         if (time < marketCloseTime) {
             return MarketWindow(
@@ -392,6 +476,7 @@ class StockAutomationService : Service() {
     }
 
     private suspend fun runFinalOrderSyncOnce(syncKey: String): Boolean {
+        if (!repository.hasKisApiConfig(KisEnvironment.REAL)) return true
         val prefs = getSharedPreferences(servicePrefsName, MODE_PRIVATE)
         if (prefs.getString(finalSyncDateKey, null) == syncKey || finalSyncAttemptKey == syncKey) return true
         finalSyncAttemptKey = syncKey
@@ -436,9 +521,31 @@ class StockAutomationService : Service() {
         val market: KisStockMarket? = null,
     )
 
-    private sealed interface RealtimeSessionSignal {
-        data object PricesAvailable : RealtimeSessionSignal
-        data class Connection(val event: KisRealtimeEvent) : RealtimeSessionSignal
+    private class RealtimeFeed(val broker: StockBroker, private val signal: Channel<Unit>) {
+        val ready = CompletableDeferred<Boolean>()
+        val prices = ConcurrentHashMap<String, KisRealtimePrice>()
+        var connection: KisRealtimeStockClient.Connection? = null
+        @Volatile var failure: Throwable? = null
+
+        fun onEvent(event: KisRealtimeEvent) {
+            when (event) {
+                KisRealtimeEvent.Connected -> ready.complete(true)
+                is KisRealtimeEvent.Price -> {
+                    val price = event.value
+                    prices.compute(price.productCode) { _, previous ->
+                        if (previous == null || previous.receivedAtMillis <= price.receivedAtMillis) price else previous
+                    }
+                }
+                is KisRealtimeEvent.Failure -> failure = event.cause
+                is KisRealtimeEvent.Closed -> failure = IOException(event.reason)
+            }
+            if (failure != null) ready.complete(false)
+            signal.trySend(Unit)
+        }
+
+        fun close() {
+            connection?.close()
+        }
     }
 
     private data class CachedApprovalKey(
@@ -447,6 +554,7 @@ class StockAutomationService : Service() {
     )
 
     private fun startInForeground(message: String) {
+        currentStatus.value = message
         foregroundNotificationMessage = message
         val notification = buildNotification(
             channelId = foregroundChannelId,
@@ -466,7 +574,8 @@ class StockAutomationService : Service() {
     }
 
     private fun updateForegroundNotification(message: String) {
-        if (foregroundNotificationMessage == message) return
+        if (!serviceScope.isActive || foregroundNotificationMessage == message) return
+        currentStatus.value = message
         foregroundNotificationMessage = message
         notificationManager().notify(
             foregroundNotificationId,
@@ -498,53 +607,44 @@ class StockAutomationService : Service() {
         showAlert(title, message)
     }
 
-    private fun buildNotification(
-        channelId: String,
-        title: String,
-        message: String,
-        ongoing: Boolean,
-    ): Notification {
-        val openAppIntent = PendingIntent.getActivity(
-            this,
-            requestCodeOpenApp,
-            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        return Notification.Builder(this, channelId)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(title)
-            .setContentText(message)
-            .setStyle(Notification.BigTextStyle().bigText(message))
-            .setContentIntent(openAppIntent)
-            .setOngoing(ongoing)
-            .setCategory(if (ongoing) Notification.CATEGORY_SERVICE else Notification.CATEGORY_ALARM)
-            .setOnlyAlertOnce(ongoing)
-            .setVisibility(Notification.VISIBILITY_PRIVATE)
-            .build()
-    }
-
-    private fun createNotificationChannels() {
-        notificationManager().createNotificationChannel(
-            NotificationChannel(
-                foregroundChannelId,
-                "주식 자동화 상태",
-                NotificationManager.IMPORTANCE_LOW,
-            ).apply {
-                lockscreenVisibility = Notification.VISIBILITY_PRIVATE
-            },
-        )
-        notificationManager().createNotificationChannel(
-            NotificationChannel(
-                alertChannelId,
-                "주식 손절·익절 알림",
-                NotificationManager.IMPORTANCE_HIGH,
-            ).apply {
-                lockscreenVisibility = Notification.VISIBILITY_PRIVATE
-            },
-        )
-    }
-
     private fun notificationManager(): NotificationManager =
         getSystemService(NotificationManager::class.java)
-
 }
+
+internal fun Service.buildNotification(
+    channelId: String,
+    title: String,
+    message: String,
+    ongoing: Boolean,
+    onlyAlertOnce: Boolean = ongoing,
+): Notification {
+    val openAppIntent = PendingIntent.getActivity(
+        this,
+        StockAutomationService.requestCodeOpenApp,
+        Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+    return Notification.Builder(this, channelId)
+        .setSmallIcon(android.R.drawable.ic_dialog_info)
+        .setContentTitle(title)
+        .setContentText(message)
+        .setStyle(Notification.BigTextStyle().bigText(message))
+        .setContentIntent(openAppIntent)
+        .setOngoing(ongoing)
+        .setCategory(if (ongoing) Notification.CATEGORY_SERVICE else Notification.CATEGORY_ALARM)
+        .setOnlyAlertOnce(onlyAlertOnce)
+        .setVisibility(Notification.VISIBILITY_PRIVATE)
+        .build()
+}
+
+internal fun Service.createNotificationChannels() {
+    val manager = getSystemService(NotificationManager::class.java)
+    fun channel(id: String, name: String, importance: Int) {
+        manager.createNotificationChannel(NotificationChannel(id, name, importance).apply {
+            lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+        })
+    }
+    channel(StockAutomationService.foregroundChannelId, "주식 자동화 상태", NotificationManager.IMPORTANCE_LOW)
+    channel(StockAutomationService.alertChannelId, "주식 매매 알림", NotificationManager.IMPORTANCE_HIGH)
+}
+

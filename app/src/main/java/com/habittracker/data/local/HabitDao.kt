@@ -939,10 +939,32 @@ interface HabitDao {
     @Query("DELETE FROM stock_sell_allocation WHERE id = :allocationId")
     suspend fun deleteStockSellAllocationById(allocationId: Long): Int
 
-    @Query("SELECT * FROM stock_exit_rule ORDER BY product_name ASC, product_code ASC, created_at ASC")
+    @Query("SELECT * FROM stock_exit_rule WHERE review_basis IS NULL ORDER BY product_name ASC, product_code ASC, created_at ASC")
     fun observeStockExitRules(): Flow<List<StockExitRuleEntity>>
 
-    @Query("SELECT * FROM stock_exit_rule WHERE enabled = 1 ORDER BY product_code ASC, created_at ASC")
+    @Query("SELECT * FROM stock_exit_rule WHERE review_basis IS NOT NULL ORDER BY product_name ASC, product_code ASC, created_at ASC")
+    fun observeStockReviewAlerts(): Flow<List<StockExitRuleEntity>>
+
+    @Query("""SELECT * FROM stock_exit_rule WHERE review_basis IS NOT NULL AND enabled = 1
+        AND last_triggered_at IS NULL AND (review_expires_at IS NULL OR review_expires_at > :now)""")
+    suspend fun pendingStockReviewAlerts(now: LocalDateTime): List<StockExitRuleEntity>
+
+    @Query("SELECT * FROM stock_exit_rule WHERE review_basis IS NOT NULL AND id = :id")
+    suspend fun getStockReviewAlert(id: Long): StockExitRuleEntity?
+
+    @Insert
+    suspend fun insertNamuhAttempt(attempt: com.habittracker.data.local.entity.NamuhOrderAttempt)
+
+    @Query("SELECT * FROM namuh_order_attempt WHERE accountKey = :account AND (day = :day OR resolved = 0)")
+    suspend fun getNamuhAttempts(account: String, day: String): List<com.habittracker.data.local.entity.NamuhOrderAttempt>
+
+    @Query("UPDATE namuh_order_attempt SET orderNumber = :number WHERE accountKey = :account AND id = :id AND resolved = 0")
+    suspend fun setNamuhOrderNumber(account: String, id: String, number: String): Int
+
+    @Query("UPDATE namuh_order_attempt SET resolved = 1 WHERE accountKey = :account AND id = :id")
+    suspend fun resolveNamuhAttempt(account: String, id: String): Int
+
+    @Query("SELECT * FROM stock_exit_rule WHERE review_basis IS NULL AND enabled = 1 ORDER BY product_code ASC, created_at ASC")
     suspend fun getEnabledStockExitRules(): List<StockExitRuleEntity>
 
     @Query("SELECT * FROM stock_exit_rule WHERE buy_order_id = :buyOrderId LIMIT 1")
@@ -951,7 +973,7 @@ interface HabitDao {
     @Query(
         """
         SELECT * FROM stock_exit_rule
-        WHERE enabled = 1 AND product_code = :productCode
+        WHERE review_basis IS NULL AND enabled = 1 AND product_code = :productCode
         ORDER BY created_at ASC
         """,
     )

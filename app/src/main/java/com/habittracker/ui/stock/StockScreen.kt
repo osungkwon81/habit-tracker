@@ -21,6 +21,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -49,12 +50,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.R
 import com.habittracker.data.local.entity.StockAssetSnapshotEntity
 import com.habittracker.data.local.entity.StockExitRuleEntity
 import com.habittracker.data.local.entity.StockTargetAllocationEntity
 import com.habittracker.data.stock.KisBalanceStock
+import com.habittracker.data.stock.StockAutomationService
+import com.habittracker.data.stock.StockBroker
 import com.habittracker.data.stock.StockExitRuleType
 import com.habittracker.data.stock.StockRuleAction
 import com.habittracker.data.stock.isCrashGuardOrderBlock
@@ -64,8 +68,13 @@ import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSpacing
 import com.habittracker.ui.components.AppStatusText
+import com.habittracker.ui.components.AppStatusBadge
+import com.habittracker.ui.components.AppStatusTone
 import com.habittracker.ui.components.AppSupportText
+import com.habittracker.ui.components.AppSummaryCard
+import com.habittracker.ui.components.AppSummaryValue
 import com.habittracker.ui.components.AppTextField
+import com.habittracker.ui.theme.LocalAppSemanticColors
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -80,16 +89,106 @@ private val StockTokenDateTimeFormatter: DateTimeFormatter = DateTimeFormatter.o
 private val StockAssetChartDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MM.dd")
 
 @Composable
-fun StockScreen(
+fun StockBrokerMenu(
+    openKis: () -> Unit,
+    openNamuh: () -> Unit,
+) {
+    val status by StockAutomationService.monitoringStatus.collectAsStateWithLifecycle()
+    AppScreen {
+        item { AppHeroCard(title = "주식") }
+        item {
+            Column {
+                StockSectionTitle("증권사 계좌")
+                StockMenuCard("한국투자증권", "KIS", openKis, R.drawable.ic_stock_wallet)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                StockMenuCard("나무증권", "NH투자증권 · PLUG", openNamuh, R.drawable.ic_stock_wallet)
+            }
+        }
+        item {
+            AppSectionCard {
+                StockSectionTitle("시세 감시")
+                AppStatusText(status ?: "실시간 감시가 실행 중이지 않습니다.")
+                Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                    StockDashboardMetric("정규장", "09:00 – 15:30", MaterialTheme.colorScheme.onSurface, Modifier.weight(1f))
+                    StockDashboardMetric("NXT 애프터마켓", "15:40 – 20:00", MaterialTheme.colorScheme.onSurface, Modifier.weight(1f))
+                }
+                AppSupportText("시세는 두 계좌가 공유합니다. 주문은 규칙을 등록한 계좌로만 보냅니다.")
+            }
+        }
+    }
+}
+
+@Composable
+internal fun StockPageHeader(broker: StockBroker, title: String, description: String? = null) {
+    AppHeroCard(title = title, eyebrow = broker.label, description = description)
+}
+
+@Composable
+internal fun StockMonitoringSummary(state: StockUiState) {
+    val status by StockAutomationService.monitoringStatus.collectAsStateWithLifecycle()
+    val safety = state.safetyConfig
+    val blocked = safety.globalOrderBlocked
+    val accent = if (blocked) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val enabled = remember(state.exitRules) { state.exitRules.count { it.enabled } }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+            StockStatusValue("활성 규칙", "${enabled}건", MaterialTheme.colorScheme.onSurface, Modifier.weight(1f))
+            StockStatusValue("자동 주문", when {
+                blocked -> "전체 차단"
+                !safety.automaticOrderEnabled -> "꺼짐"
+                !state.isConfigSaved -> "연결 필요"
+                !safety.monitoringEnabled -> "감시 중지"
+                else -> "허용"
+            }, if (blocked || safety.automaticOrderEnabled) accent else MaterialTheme.colorScheme.onSurfaceVariant, Modifier.weight(1f))
+            StockStatusValue("급락 감시", if (safety.crashGuardEnabled) "켜짐" else "꺼짐",
+                if (safety.crashGuardEnabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                Modifier.weight(1f))
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+            Icon(painterResource(R.drawable.ic_stock_shield), null, Modifier.size(20.dp), tint = accent)
+            Text(when {
+                blocked -> safety.blockReason ?: "두 증권사 모두 주문이 차단됐습니다."
+                !safety.monitoringEnabled -> "시세 감시 꺼짐"
+                else -> status ?: "시세 감시 연결 대기"
+            }, style = MaterialTheme.typography.bodySmall, color = if (blocked) accent else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
+
+@Composable
+private fun StockStatusValue(label: String, value: String, color: Color, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = color)
+    }
+}
+
+@Composable
+internal fun StockConditionHeading(name: String, code: String, status: String, active: Boolean) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
+        Column(Modifier.weight(1f)) {
+            Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(code, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        AppStatusBadge(status, if (active) AppStatusTone.Success else AppStatusTone.Neutral)
+    }
+}
+
+@Composable
+internal fun StockScreen(
     viewModel: StockViewModel,
-    onOpenOrder: () -> Unit,
+    namuh: NamuhViewModel? = null,
     onOpenPortfolio: () -> Unit,
     onOpenAutomation: () -> Unit,
-    onOpenRebalance: () -> Unit,
+    onOpenReview: () -> Unit,
     onOpenJournal: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val uiState = viewModel.accountState(namuh)
+    val broker = if (namuh == null) StockBroker.KIS else StockBroker.NAMUH
+    val namuhState = namuh?.state?.collectAsStateWithLifecycle()?.value
     val dashboardSummary = remember(uiState.ownedStocks, uiState.exitRules, uiState.targetAllocations) {
         buildStockHomeDashboardSummary(
             ownedStocks = uiState.ownedStocks,
@@ -99,72 +198,59 @@ fun StockScreen(
     }
     StockStatusDialog(uiState, viewModel::clearStatusMessage)
 
-    LaunchedEffect(uiState.isConfigSaved) {
-        if (uiState.isConfigSaved) {
-            viewModel.loadOwnedStocks()
+    var firstResume by remember { mutableStateOf(true) }
+    LifecycleResumeEffect(Unit) {
+        if (firstResume) firstResume = false
+        else if (namuh != null) namuh.refresh() else viewModel.loadConfigCompletion()
+        onPauseOrDispose { }
+    }
+    LaunchedEffect(uiState.kisRuleAccountKey) {
+        if (namuh == null && uiState.isConfigSaved) {
+            viewModel.loadOwnedStocks(force = true)
             viewModel.syncOrdersSilently()
         }
     }
 
     AppScreen {
         item {
-            StockHeroCard(
-                title = "주식",
-                description = if (uiState.isConfigSaved) {
-                    uiState.accessTokenExpiredAt.toTokenStatusText()
-                } else {
-                    "주문 전 KIS 실전 계좌 설정이 필요합니다."
-                },
-                status = if (uiState.isConfigSaved) "실전 계좌 연결됨" else "계좌 설정 필요",
-            )
-        }
-        if (uiState.safetyConfig.globalOrderBlocked) {
-            item {
-                StockRiskSummaryCard(
-                    uiState = uiState,
-                    summary = dashboardSummary,
-                )
-            }
-        }
-        item {
             StockPortfolioDashboardCard(
                 uiState = uiState,
                 summary = dashboardSummary,
-                onRefresh = { viewModel.loadOwnedStocks(force = true) },
+                onRefresh = { if (namuh != null) namuh.refresh() else viewModel.loadOwnedStocks(force = true) },
             )
+            namuhState?.snapshot?.balance?.let { AppSupportText("총자산 ${it.total.toWon()} · 예수금 ${it.cash.toWon()}") }
+        }
+        item {
+            AppHeroCard(
+                title = broker.label,
+                eyebrow = if (uiState.isConfigSaved) "실전 계좌" else "계좌 설정 필요",
+                description = when {
+                    namuhState?.loadError != null -> namuhState.loadError
+                    namuhState?.busy == true -> "실전 계좌 확인 중"
+                    !uiState.isConfigSaved -> "계좌·안전 설정에서 실전 계좌를 연결해 주세요."
+                    namuh != null -> namuhState?.snapshot?.maskedAccount ?: "실전 계좌 연결됨"
+                    else -> uiState.accessTokenExpiredAt.toTokenStatusText()
+                },
+            )
+        }
+        item { StockMonitoringSummary(uiState) }
+        item {
+            Column {
+                StockMenuCard("자동 매매", "텍스트 등록 · 감시 관리 · 긴급 차단", onOpenAutomation, R.drawable.ic_category_stock)
+                StockMenuCard("가격 알림", "조건이 맞으면 알림만 받기", onOpenReview, R.drawable.ic_category_reminder)
+            }
+        }
+        item {
+            Column {
+                StockMenuCard("보유 주식", null, onOpenPortfolio, R.drawable.ic_stock_wallet)
+                StockMenuCard("매매일지", null, onOpenJournal, R.drawable.ic_category_diary)
+                StockMenuCard("계좌·안전 설정", null, onOpenSettings, R.drawable.ic_category_settings)
+            }
         }
         if (uiState.assetSnapshots.isNotEmpty()) {
             item { StockAssetHistoryCard(uiState.assetSnapshots) }
         }
-        if (!uiState.safetyConfig.globalOrderBlocked) {
-            item {
-                StockRiskSummaryCard(
-                    uiState = uiState,
-                    summary = dashboardSummary,
-                )
-            }
-        }
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                StockSectionTitle("거래·보유")
-                StockMenuCard("매수·매도", "실전 주문과 체결 상태", onOpenOrder)
-                StockMenuCard("보유·매수 내역", "종목별 보유와 매수 건별 수익률", onOpenPortfolio)
-            }
-        }
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                StockSectionTitle("자동화·전략")
-                StockMenuCard("자동 매매·알림", "손절·익절·분할 매매 설정", onOpenAutomation)
-                StockMenuCard("목표 비중 리밸런싱", "현재 비중과 목표 비중 비교", onOpenRebalance)
-            }
-        }
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                StockSectionTitle("기록·설정")
-                StockMenuCard("매매일지", "주문·체결·실현손익 기록", onOpenJournal)
-                StockMenuCard("KIS·안전 설정", "계좌 연결과 주문 안전 한도", onOpenSettings)
-            }
-        }
+        item { StockRiskSummaryCard(uiState, dashboardSummary) }
     }
 }
 
@@ -390,10 +476,7 @@ private fun StockPortfolioDashboardCard(
     summary: StockHomeDashboardSummary,
     onRefresh: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.sm),
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-    ) {
+    AppSummaryCard(highlighted = true) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -407,12 +490,12 @@ private fun StockPortfolioDashboardCard(
                     text = "내 주식 자산",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
                 Text(
                     text = when {
-                        uiState.isLoadingOwnedStocks -> "KIS 잔고를 갱신하고 있습니다."
-                        uiState.hasLoadedOwnedStocks -> "KIS 실전 계좌 잔고 기준"
+                        uiState.isLoadingOwnedStocks -> "잔고를 갱신하고 있습니다."
+                        uiState.hasLoadedOwnedStocks -> "실전 계좌 잔고 기준"
                         else -> "계좌 잔고를 불러오면 요약이 표시됩니다."
                     },
                     style = MaterialTheme.typography.bodySmall,
@@ -428,7 +511,7 @@ private fun StockPortfolioDashboardCard(
 
         when {
             !uiState.isConfigSaved -> {
-                AppSupportText("KIS·안전 설정에서 실전 계좌를 연결하면 평가금액과 수익률을 확인할 수 있습니다.")
+                AppSupportText("계좌·안전 설정에서 실전 계좌를 연결하면 평가금액과 수익률을 확인할 수 있습니다.")
             }
             !uiState.hasLoadedOwnedStocks -> {
                 AppSupportText(
@@ -449,12 +532,8 @@ private fun StockPortfolioDashboardCard(
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text(
-                        text = summary.totalValuationAmount.toWon(),
-                        style = MaterialTheme.typography.displaySmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                    AppSummaryValue(summary.totalValuationAmount.toWon())
+                    StockEvaluationProfit(summary.estimatedProfit, summary.returnPercent?.toPercent() ?: "-")
                     Text(
                         text = "매입 ${summary.totalPurchaseAmount.toWon()} · ${summary.positions.size}종목",
                         style = MaterialTheme.typography.bodySmall,
@@ -462,21 +541,22 @@ private fun StockPortfolioDashboardCard(
                     )
                 }
 
-                val profitColor = when {
-                    summary.estimatedProfit > 0L -> MaterialTheme.colorScheme.primary
-                    summary.estimatedProfit < 0L -> MaterialTheme.colorScheme.error
-                    else -> MaterialTheme.colorScheme.onSurface
-                }
-                Text(
-                    text = "평가손익 ${summary.estimatedProfit.toSignedWon()} (${summary.returnPercent?.toPercent() ?: "-"})",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = profitColor,
-                )
                 androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 AppSupportText("현재가 기준 추정치이며 세금과 수수료는 반영하지 않습니다.")
             }
         }
     }
+}
+
+@Composable
+private fun StockEvaluationProfit(profit: Long, returnPercent: String? = null) {
+    val color = when {
+        profit > 0L -> LocalAppSemanticColors.current.success
+        profit < 0L -> MaterialTheme.colorScheme.error
+        else -> MaterialTheme.colorScheme.onPrimaryContainer
+    }
+    val rate = returnPercent?.let { " ($it)" }.orEmpty()
+    Text("평가손익 ${profit.toSignedWon()}$rate", style = MaterialTheme.typography.titleMedium, color = color)
 }
 
 @Composable
@@ -517,7 +597,7 @@ private fun StockRiskSummaryCard(
             StockRiskBanner(
                 level = StockRiskLevel.NEUTRAL,
                 title = "계좌 설정이 필요합니다.",
-                detail = "KIS 계좌 연결 후 보유 종목과 손절 규칙을 함께 확인할 수 있습니다.",
+                detail = "계좌 연결 후 보유 종목과 자동 매매 규칙을 함께 확인할 수 있습니다.",
             )
             return@AppSectionCard
         }
@@ -535,7 +615,7 @@ private fun StockRiskSummaryCard(
                 },
                 detail = if (uiState.safetyConfig.globalOrderBlocked) {
                     if (uiState.safetyConfig.isCrashGuardOrderBlock()) {
-                        "급락 안전장치가 발동했습니다. 일반 주문은 중단되고 확인된 긴급 매도만 허용됩니다."
+                        "급락 안전장치가 발동해 두 증권사의 자동 주문을 중지했습니다."
                     } else {
                         uiState.safetyConfig.blockReason ?: "차단 해제 전까지 모든 주식 주문이 중단됩니다."
                     }
@@ -557,7 +637,7 @@ private fun StockRiskSummaryCard(
                 riskLevel = StockRiskLevel.CRITICAL
                 riskTitle = "전체 주문이 차단되어 있습니다."
                 riskDetail = if (uiState.safetyConfig.isCrashGuardOrderBlock()) {
-                    "급락 안전장치가 발동했습니다. 일반 주문은 중단되고 확인된 긴급 매도만 허용됩니다."
+                    "급락 안전장치가 발동해 두 증권사의 자동 주문을 중지했습니다."
                 } else {
                     uiState.safetyConfig.blockReason ?: "차단 해제 전까지 모든 주식 주문이 중단됩니다."
                 }
@@ -699,7 +779,7 @@ private fun StockRiskSummaryCard(
                 modifier = Modifier.weight(1f),
             )
         }
-        AppSupportText("상세 규칙과 안전 설정은 자동 매매·알림 및 KIS·안전 설정에서 변경할 수 있습니다.")
+        AppSupportText("자동 매매에서 규칙을, 계좌·안전 설정에서 주문 한도를 관리할 수 있습니다.")
     }
 }
 
@@ -726,15 +806,16 @@ private fun StockDashboardSectionIcon(
 }
 
 @Composable
-private fun StockRefreshIconButton(
+internal fun StockRefreshIconButton(
     isLoading: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
+    label: String = "보유 잔고 갱신",
 ) {
     Surface(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier.size(38.dp),
+        modifier = Modifier.size(48.dp),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceVariant,
         contentColor = MaterialTheme.colorScheme.primary,
@@ -749,7 +830,7 @@ private fun StockRefreshIconButton(
             } else {
                 Icon(
                     painter = painterResource(R.drawable.ic_stock_refresh),
-                    contentDescription = "보유 잔고 갱신",
+                    contentDescription = label,
                     modifier = Modifier.size(19.dp),
                 )
             }
@@ -928,12 +1009,15 @@ private fun StockSafetyIndicator(
 @Composable
 private fun StockMenuCard(
     title: String,
-    description: String,
+    description: String?,
     onClick: () -> Unit,
+    icon: Int,
 ) {
     com.habittracker.ui.components.AppNavigationRow(
         title = title,
         subtitle = description,
+        iconRes = icon,
+        featureKey = "stock",
         onClick = onClick,
     )
 }
@@ -1034,7 +1118,12 @@ private fun buildStockHomeDashboardSummary(
         .sortedByDescending(StockPositionSummary::valuationAmount)
 
     val activeRules = exitRules.filter(StockExitRuleEntity::enabled)
-    val activeStopRules = activeRules.filter { it.ruleType == StockExitRuleType.STOP_LOSS.name }
+    val quantitiesByCode = positions.associate { it.productCode to it.quantity }
+    val activeStopRules = activeRules.filter { rule ->
+        rule.ruleType == StockExitRuleType.STOP_LOSS.name ||
+            (rule.ruleType == StockExitRuleType.PRICE_BELOW.name && rule.actionMode == StockRuleAction.AUTO_SELL.name &&
+                rule.plannedQuantity?.let { it in 1L..(quantitiesByCode[rule.productCode] ?: 0L) } == true)
+    }
     val protectedCodes = activeStopRules.map(StockExitRuleEntity::productCode).toSet()
     val unprotectedPositionNames = positions
         .filterNot { it.productCode in protectedCodes }
@@ -1057,7 +1146,7 @@ private fun buildStockHomeDashboardSummary(
             .maxByOrNull { (triggerPrice, _) -> triggerPrice }
             ?: return@mapNotNull null
         val (triggerPrice, rule) = nearestRule
-        val sellQuantity = floor(position.quantity * rule.sellQuantityPercent / 100.0)
+        val sellQuantity = rule.plannedQuantity ?: floor(position.quantity * rule.sellQuantityPercent / 100.0)
             .toLong()
             .coerceAtLeast(1L)
             .coerceAtMost(position.quantity)

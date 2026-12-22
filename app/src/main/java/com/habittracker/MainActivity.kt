@@ -115,10 +115,12 @@ import com.habittracker.data.AppScreenMode
 import com.habittracker.data.AppSettingsStore
 import com.habittracker.ui.stock.StockScreen
 import com.habittracker.ui.stock.StockAutomationScreen
+import com.habittracker.ui.stock.StockBrokerMenu
+import com.habittracker.ui.stock.StockReviewScreen
+import com.habittracker.ui.stock.NamuhViewModel
+import com.habittracker.data.stock.StockBroker
 import com.habittracker.ui.stock.StockJournalScreen
-import com.habittracker.ui.stock.StockOrderScreen
 import com.habittracker.ui.stock.StockPortfolioScreen
-import com.habittracker.ui.stock.StockRebalanceScreen
 import com.habittracker.ui.stock.StockSettingsScreen
 import com.habittracker.ui.stock.StockViewModel
 import com.habittracker.ui.theme.HabitTrackerTheme
@@ -334,20 +336,40 @@ private fun HabitTrackerApp(
                 AppManagementScreen(screenMode = screenMode.value, onScreenModeChange = onScreenModeChange)
             }
             composable(AppDestination.STOCK.route) {
+                StockBrokerMenu(
+                    openKis = { navController.navigate(AppDestination.STOCK_KIS.route) },
+                    openNamuh = { navController.navigate(AppDestination.STOCK_NAMUH.route) },
+                )
+            }
+            composable(AppDestination.STOCK_KIS.route) {
                 val viewModel: StockViewModel = viewModel(factory = viewModelFactory)
                 StockScreen(
                     viewModel = viewModel,
-                    onOpenOrder = { navController.navigate(AppDestination.STOCK_ORDER.route) },
                     onOpenPortfolio = { navController.navigate(AppDestination.STOCK_PORTFOLIO.route) },
                     onOpenAutomation = { navController.navigate(AppDestination.STOCK_AUTOMATION.route) },
-                    onOpenRebalance = { navController.navigate(AppDestination.STOCK_REBALANCE.route) },
+                    onOpenReview = { navController.navigate(AppDestination.STOCK_REVIEW.route) },
                     onOpenJournal = { navController.navigate(AppDestination.STOCK_JOURNAL.route) },
                     onOpenSettings = { navController.navigate(AppDestination.STOCK_SETTINGS.route) },
                 )
             }
-            composable(AppDestination.STOCK_ORDER.route) {
-                val viewModel: StockViewModel = viewModel(factory = viewModelFactory)
-                StockOrderScreen(viewModel)
+            composable(AppDestination.STOCK_NAMUH.route) {
+                StockScreen(
+                    viewModel = viewModel(factory = viewModelFactory),
+                    namuh = viewModel<NamuhViewModel>(factory = viewModelFactory),
+                    onOpenPortfolio = { navController.navigate(AppDestination.STOCK_NAMUH_PORTFOLIO.route) },
+                    onOpenAutomation = { navController.navigate(AppDestination.STOCK_NAMUH_AUTOMATION.route) },
+                    onOpenReview = { navController.navigate(AppDestination.STOCK_NAMUH_REVIEW.route) },
+                    onOpenJournal = { navController.navigate(AppDestination.STOCK_NAMUH_JOURNAL.route) },
+                    onOpenSettings = { navController.navigate(AppDestination.STOCK_NAMUH_SETTINGS.route) },
+                )
+            }
+            composable(AppDestination.STOCK_REVIEW.route) {
+                val vm: StockViewModel = viewModel(factory = viewModelFactory)
+                StockReviewScreen(vm, StockBroker.KIS)
+            }
+            composable(AppDestination.STOCK_NAMUH_REVIEW.route) {
+                val vm: StockViewModel = viewModel(factory = viewModelFactory)
+                StockReviewScreen(vm, StockBroker.NAMUH)
             }
             composable(AppDestination.STOCK_PORTFOLIO.route) {
                 val viewModel: StockViewModel = viewModel(factory = viewModelFactory)
@@ -357,9 +379,17 @@ private fun HabitTrackerApp(
                 val viewModel: StockViewModel = viewModel(factory = viewModelFactory)
                 StockAutomationScreen(viewModel)
             }
-            composable(AppDestination.STOCK_REBALANCE.route) {
-                val viewModel: StockViewModel = viewModel(factory = viewModelFactory)
-                StockRebalanceScreen(viewModel)
+            composable(AppDestination.STOCK_NAMUH_AUTOMATION.route) {
+                StockAutomationScreen(viewModel(factory = viewModelFactory), viewModel<NamuhViewModel>(factory = viewModelFactory))
+            }
+            composable(AppDestination.STOCK_NAMUH_PORTFOLIO.route) {
+                StockPortfolioScreen(viewModel(factory = viewModelFactory), viewModel<NamuhViewModel>(factory = viewModelFactory))
+            }
+            composable(AppDestination.STOCK_NAMUH_JOURNAL.route) {
+                StockJournalScreen(viewModel(factory = viewModelFactory), viewModel<NamuhViewModel>(factory = viewModelFactory))
+            }
+            composable(AppDestination.STOCK_NAMUH_SETTINGS.route) {
+                StockSettingsScreen(viewModel(factory = viewModelFactory), viewModel<NamuhViewModel>(factory = viewModelFactory))
             }
             composable(AppDestination.STOCK_JOURNAL.route) {
                 val viewModel: StockViewModel = viewModel(factory = viewModelFactory)

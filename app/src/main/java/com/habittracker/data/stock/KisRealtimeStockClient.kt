@@ -16,6 +16,9 @@ import okio.ByteString.Companion.encodeUtf8
 import org.json.JSONObject
 import java.io.Closeable
 import java.io.IOException
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -23,6 +26,7 @@ internal data class KisRealtimePrice(
     val productCode: String,
     val currentPrice: Long,
     val changeRatePercent: Double?,
+    val receivedAtMillis: Long = System.currentTimeMillis(),
 )
 
 internal sealed interface KisRealtimeEvent {
@@ -32,10 +36,14 @@ internal sealed interface KisRealtimeEvent {
     data class Closed(val reason: String) : KisRealtimeEvent
 }
 
-internal class KisRealtimeStockClient : Closeable {
+internal class KisRealtimeStockClient(private val broker: StockBroker = StockBroker.KIS) : Closeable {
     private companion object {
         const val WEBSOCKET_URL = "ws://ops.koreainvestment.com:21000/tryitout"
+        const val NAMUH_URL = "wss://api.nhplug.com:7070/websocket"
         const val MAX_SUBSCRIPTIONS = 41
+        const val NAMUH_MAX_SUBSCRIPTIONS = 30
+        val tradeTimeFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("HHmmss")
+            .withResolverStyle(java.time.format.ResolverStyle.STRICT)
         const val SUBSCRIPTION_INTERVAL_MILLIS = 150L
         const val KRX_EXECUTION_TR_ID = "H0STCNT0"
         const val NXT_EXECUTION_TR_ID = "H0NXCNT0"
@@ -54,10 +62,11 @@ internal class KisRealtimeStockClient : Closeable {
         productCodes: Set<String>,
         onEvent: (KisRealtimeEvent) -> Unit,
     ): Connection {
-        require(approvalKey.isNotBlank()) { "KIS 실시간 접속키가 없습니다." }
+        require(approvalKey.isNotBlank()) { "${broker.label} 실시간 접속키가 없습니다." }
         require(productCodes.isNotEmpty()) { "실시간으로 감시할 종목이 없습니다." }
-        require(productCodes.size <= MAX_SUBSCRIPTIONS) {
-            "KIS 실시간 감시는 최대 ${MAX_SUBSCRIPTIONS}종목까지 등록할 수 있습니다. (현재=${productCodes.size}종목)"
+        val limit = if (broker == StockBroker.NAMUH) NAMUH_MAX_SUBSCRIPTIONS else MAX_SUBSCRIPTIONS
+        require(productCodes.size <= limit) {
+            "${broker.label} 실시간 연결당 최대 ${limit}종목까지 등록할 수 있습니다. (현재=${productCodes.size}종목)"
         }
         activeConnection?.close()
         return Connection(
@@ -88,10 +97,21 @@ internal class KisRealtimeStockClient : Closeable {
     ) : Closeable {
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         private val isClosed = AtomicBoolean(false)
+        private val pending = productCodes.toMutableSet()
+        private val namuhChannel = when (market) {
+            KisStockMarket.UNIFIED -> "mc"
+            KisStockMarket.NXT -> "nc"
+            KisStockMarket.KRX -> "oc"
+        }
+        private val kisChannel = when (market) {
+            KisStockMarket.KRX -> KRX_EXECUTION_TR_ID
+            KisStockMarket.NXT -> NXT_EXECUTION_TR_ID
+            KisStockMarket.UNIFIED -> UNIFIED_EXECUTION_TR_ID
+        }
         private var webSocket: WebSocket? = null
 
         internal fun open() {
-            val request = Request.Builder().url(WEBSOCKET_URL).build()
+            val request = Request.Builder().url(if (broker == StockBroker.NAMUH) NAMUH_URL else WEBSOCKET_URL).build()
             webSocket = client.newWebSocket(
                 request,
                 object : WebSocketListener() {
@@ -101,20 +121,35 @@ internal class KisRealtimeStockClient : Closeable {
                                 if (isClosed.get()) return@launch
                                 val sent = webSocket.send(subscriptionMessage(productCode))
                                 if (!sent) {
-                                    onEvent(KisRealtimeEvent.Failure(IOException("KIS 실시간 종목 구독 요청을 보내지 못했습니다.")))
+                                    onEvent(KisRealtimeEvent.Failure(IOException("${broker.label} 실시간 종목 구독 요청을 보내지 못했습니다.")))
                                     webSocket.cancel()
                                     return@launch
                                 }
                                 if (index < productCodes.size - 1) delay(SUBSCRIPTION_INTERVAL_MILLIS)
                             }
-                            if (!isClosed.get()) onEvent(KisRealtimeEvent.Connected)
                         }
                     }
 
                     override fun onMessage(webSocket: WebSocket, text: String) {
+                        if (isClosed.get()) return
+                        if (broker == StockBroker.NAMUH) {
+                            try {
+                                handleNamuhMessage(JSONObject(text))
+                            } catch (error: Exception) {
+                                onEvent(KisRealtimeEvent.Failure(IOException("나무증권 시세 또는 구독 응답 오류", error)))
+                                webSocket.cancel()
+                            }
+                            return
+                        }
                         if (text.startsWith("0|") || text.startsWith("1|")) {
-                            parsePrices(text).forEach { price ->
+                            val prices = parsePrices(text)
+                            if (prices.isEmpty()) {
+                                onEvent(KisRealtimeEvent.Failure(IOException("한국투자증권 체결 시세 형식 오류")))
+                                return
+                            }
+                            prices.forEach { price ->
                                 if (price.productCode in productCodes) {
+                                    acknowledge(price.productCode)
                                     onEvent(KisRealtimeEvent.Price(price))
                                 }
                             }
@@ -129,7 +164,7 @@ internal class KisRealtimeStockClient : Closeable {
 
                     override fun onClosed(webSocket: WebSocket, code: Int, reason: String) {
                         if (!isClosed.get()) {
-                            onEvent(KisRealtimeEvent.Closed(reason.ifBlank { "KIS 실시간 연결이 종료되었습니다. (code=$code)" }))
+                            onEvent(KisRealtimeEvent.Closed("${broker.label} 실시간 연결 종료 (code=$code)"))
                         }
                     }
 
@@ -148,10 +183,11 @@ internal class KisRealtimeStockClient : Closeable {
                             return
                         }
                         val body = message.optJSONObject("body") ?: return
-                        if (body.optString("rt_cd").ifBlank { "0" } != "0") {
+                        if (body.optString("rt_cd") == "0" && header.optString("tr_id") == kisChannel) {
+                            acknowledge(header.optString("tr_key"))
+                        } else {
                             val code = body.optString("msg_cd")
-                            val reason = body.optString("msg1").ifBlank { "실시간 종목 구독이 거부되었습니다." }
-                            onEvent(KisRealtimeEvent.Failure(IOException("KIS 실시간 요청에 실패했습니다. (code=$code, reason=$reason)")))
+                            onEvent(KisRealtimeEvent.Failure(IOException("KIS 실시간 구독 거부 (code=$code)")))
                             webSocket.cancel()
                         }
                     }
@@ -159,11 +195,54 @@ internal class KisRealtimeStockClient : Closeable {
             )
         }
 
+        private fun acknowledge(code: String) {
+            if (pending.remove(code) && pending.isEmpty()) onEvent(KisRealtimeEvent.Connected)
+        }
+
+        private fun handleNamuhMessage(message: JSONObject) {
+            val header = message.getJSONObject("header")
+            if (header.has("rsp_cd") || header.has("tr_type")) {
+                check(header.getString("rsp_cd") == "00000") { "나무증권 구독 거부" }
+                check(header.getString("tr_cd") == namuhChannel)
+                val keys = message.getJSONObject("body").getJSONArray("tr_key")
+                for (i in 0 until keys.length()) acknowledge(keys.getString(i).trim())
+                return
+            }
+            if (header.getString("tr_cd") != namuhChannel) return
+            val body = message.getJSONObject("body")
+            val code = body.getString("code").trim()
+            check(code == header.getString("tr_key").trim() && code in productCodes)
+            val price = body.getString("price").trim().toLong()
+            check(price > 0L)
+            val tradedAt = requireNotNull(tradeTimeMillis(body.getString("time"))) { "나무 체결 시각 오류" }
+            val rate = body.optString("chrate").trim().toDoubleOrNull()?.takeIf { it.isFinite() }?.let {
+                when (body.optString("sign").trim()) {
+                    "4", "5", "8", "9" -> -kotlin.math.abs(it)
+                    else -> it
+                }
+            }
+            acknowledge(code)
+            onEvent(KisRealtimeEvent.Price(KisRealtimePrice(code, price, rate, tradedAt)))
+        }
+
+        private fun tradeTimeMillis(value: String): Long? {
+            val time = try {
+                LocalTime.parse(value.trim().replace(":", "").take(6), tradeTimeFormat)
+            } catch (error: DateTimeParseException) {
+                return null
+            }
+            val now = reviewNow()
+            val trade = now.toLocalDate().atTime(time)
+            if (trade > now || trade < now.minusMinutes(1)) return null
+            return trade.atZone(reviewZone).toInstant().toEpochMilli()
+        }
+
         private fun subscriptionMessage(productCode: String): String {
-            val trId = when (market) {
-                KisStockMarket.KRX -> KRX_EXECUTION_TR_ID
-                KisStockMarket.NXT -> NXT_EXECUTION_TR_ID
-                KisStockMarket.UNIFIED -> UNIFIED_EXECUTION_TR_ID
+            if (broker == StockBroker.NAMUH) {
+                return JSONObject()
+                    .put("header", JSONObject().put("token", approvalKey).put("tr_type", "1"))
+                    .put("body", JSONObject().put("tr_cd", namuhChannel).put("tr_key", productCode))
+                    .toString()
             }
             return JSONObject()
                 .put(
@@ -179,7 +258,7 @@ internal class KisRealtimeStockClient : Closeable {
                     JSONObject().put(
                         "input",
                         JSONObject()
-                            .put("tr_id", trId)
+                            .put("tr_id", kisChannel)
                             .put("tr_key", productCode),
                     ),
                 )
@@ -188,13 +267,13 @@ internal class KisRealtimeStockClient : Closeable {
 
         private fun parsePrices(text: String): List<KisRealtimePrice> {
             val parts = text.split("|", limit = 4)
-            if (parts.size < 4 || parts[1] !in setOf(KRX_EXECUTION_TR_ID, NXT_EXECUTION_TR_ID, UNIFIED_EXECUTION_TR_ID)) {
+            if (parts.size < 4 || parts[1] != kisChannel) {
                 return emptyList()
             }
-            val recordCount = parts[2].toIntOrNull()?.takeIf { it > 0 } ?: 1
+            val recordCount = parts[2].toIntOrNull()?.takeIf { it > 0 } ?: return emptyList()
             val fields = parts[3].split("^")
             val fieldsPerRecord = fields.size / recordCount
-            if (fieldsPerRecord < 3) return emptyList()
+            if (fieldsPerRecord < 6) return emptyList()
             return buildList {
                 repeat(recordCount) { index ->
                     val offset = index * fieldsPerRecord
@@ -206,8 +285,9 @@ internal class KisRealtimeStockClient : Closeable {
                     val changeRatePercent = fields.getOrNull(offset + 5)
                         ?.replace(",", "")
                         ?.toDoubleOrNull()
-                    if (productCode.isNotBlank() && currentPrice != null) {
-                        add(KisRealtimePrice(productCode, currentPrice, changeRatePercent))
+                    val tradedAt = tradeTimeMillis(fields[offset + 1])
+                    if (productCode.isNotBlank() && currentPrice != null && tradedAt != null) {
+                        add(KisRealtimePrice(productCode, currentPrice, changeRatePercent, tradedAt))
                     }
                 }
             }

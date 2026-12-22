@@ -69,6 +69,13 @@
             </intent-filter>
         </service>
         <service
+            android:name=".data.stock.StockReviewAlertService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-requested stock and index threshold notifications" />
+        </service>
+        <service
             android:name=".data.stock.StockAutomationService"
             android:exported="false"
             android:foregroundServiceType="specialUse">

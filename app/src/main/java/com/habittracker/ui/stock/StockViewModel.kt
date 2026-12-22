@@ -18,25 +18,36 @@ import com.habittracker.data.stock.KisCurrentPrice
 import com.habittracker.data.stock.KisEnvironment
 import com.habittracker.data.stock.KisMarketCapStock
 import com.habittracker.data.stock.KisOrderSide
+import com.habittracker.data.stock.StockBroker
 import com.habittracker.data.stock.StockBuyLotRow
 import com.habittracker.data.stock.StockExitRuleType
 import com.habittracker.data.stock.StockJournalAnalysis
 import com.habittracker.data.stock.StockOrderSource
 import com.habittracker.data.stock.StockOrderAvailability
 import com.habittracker.data.stock.StockOrderReconciliationResult
+import com.habittracker.data.stock.StockPriceInstruction
+import com.habittracker.data.stock.StockPriceRow
 import com.habittracker.data.stock.StockRebalanceLine
 import com.habittracker.data.stock.StockRuleAction
+import com.habittracker.data.stock.parseStockPriceRows
+import com.habittracker.data.stock.priceCondition
+import com.habittracker.data.stock.reviewNow
+import com.habittracker.data.stock.reviewStatus
 import com.habittracker.ui.digitsOnly
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -53,6 +64,99 @@ class StockViewModel(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(StockUiState())
     val uiState: StateFlow<StockUiState> = _uiState.asStateFlow()
+    private val reviewAlerts = repository.stockReviewAlerts
+    internal val reviewRules = reviewAlerts.rules.map { StockReviewList(it) }.catch { error ->
+        if (error is kotlinx.coroutines.CancellationException) throw error
+        Log.e(stockViewModelLogTag, "매매 검토 알림 목록 조회 실패", error)
+        emit(StockReviewList(issue = "매매 알림 목록을 불러오지 못했습니다."))
+    }
+    internal val reviewReadings = reviewAlerts.readings
+    internal suspend fun refreshReviewQuotes(rules: List<StockExitRuleEntity>) = reviewAlerts.refresh(rules)
+    internal suspend fun reviewAccountLabel(broker: com.habittracker.data.stock.StockBroker): String? =
+        if (broker == com.habittracker.data.stock.StockBroker.KIS) repository.kisReviewAccountLabel() else repository.namuhTrading.accountLabel()
+    internal suspend fun stockRuleAccount(broker: StockBroker) = repository.stockRuleAccount(broker)
+
+    internal suspend fun namuhReviewProducts(): List<StockProductOption> =
+        if (!repository.namuhTrading.isConfigured()) emptyList() else repository.namuhTrading.holdings().map {
+            StockProductOption(it.productCode, it.productName, "${it.quantity}주")
+        }
+    private val reviewBusy = MutableStateFlow(false)
+    internal val reviewSaving = reviewBusy.asStateFlow()
+
+    internal suspend fun previewStockPrices(
+        text: String,
+        automatic: Boolean,
+        broker: StockBroker,
+        holdings: List<StockProductOption>,
+        market: List<StockProductOption>,
+        existing: List<StockExitRuleEntity>,
+        account: String,
+    ): List<StockPriceRow> = withContext(Dispatchers.Default) {
+        val now = reviewNow()
+        val active = existing.asSequence().filter {
+            if (automatic) it.enabled else it.reviewAccount == account.trim() && it.reviewStatus(now) == "대기"
+        }.mapNotNull { it.priceCondition() }.toSet()
+        parseStockPriceRows(text, automatic, holdings.map { it.code to it.name }, market.map { it.code to it.name }).map { row ->
+            val condition = row.instruction?.condition
+            when {
+                condition == null -> row
+                automatic && broker == StockBroker.NAMUH && condition.code.length != 6 ->
+                    StockPriceRow(row.line, issue = "나무 종목코드는 6자리로 입력해 주세요.")
+                condition in active -> StockPriceRow(row.line, issue = "이미 활성화된 조건입니다. 이 줄을 지워 주세요.")
+                else -> row
+            }
+        }
+    }
+
+    internal fun saveStockPrices(
+        instructions: List<StockPriceInstruction>,
+        broker: StockBroker,
+        automatic: Boolean,
+        account: String,
+        accountKey: String?,
+        todayOnly: Boolean,
+        saved: () -> Unit,
+    ) {
+        if (!reviewBusy.compareAndSet(false, true)) return
+        viewModelScope.launch {
+            try {
+                repository.saveStockPriceInstructions(instructions, broker, automatic, account, accountKey, todayOnly)
+                val label = if (automatic) "자동 매매 규칙" else "가격 알림"
+                _uiState.update { it.copy(statusMessage = "${broker.label} $label ${instructions.size}건을 등록했습니다.") }
+                saved()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.e(stockViewModelLogTag, "텍스트 등록 실패 broker=$broker automatic=$automatic count=${instructions.size}", error)
+                _uiState.update { it.copy(statusMessage = error.message ?: "텍스트 등록에 실패했습니다.") }
+            } finally {
+                reviewBusy.value = false
+            }
+        }
+    }
+
+    internal fun saveReview(id: Long?, draft: com.habittracker.data.stock.StockReviewDraft, revision: LocalDateTime?, saved: () -> Unit) {
+        if (!reviewBusy.compareAndSet(false, true)) return
+        viewModelScope.launch {
+            try {
+                reviewAlerts.save(id, draft, revision)
+                _uiState.update { it.copy(statusMessage = "매매 검토 알림을 저장했습니다.") }
+                saved()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.e(stockViewModelLogTag, "매매 검토 알림 저장 실패 id=$id", error)
+                _uiState.update { it.copy(statusMessage = error.message ?: "알림 저장에 실패했습니다.") }
+            } finally {
+                reviewBusy.value = false
+            }
+        }
+    }
+
+    internal fun disableReview(id: Long) = launchAction("알림 비활성화에 실패했습니다.") {
+        reviewAlerts.disable(id)
+        _uiState.update { it.copy(statusMessage = "매매 검토 알림을 비활성화했습니다.") }
+    }
     private val automationEventLimit = MutableStateFlow(stockAutomationEventPageSize)
     private var safetyFormInitialized = false
     private var orderAvailabilityRequestId = 0L
@@ -991,10 +1095,11 @@ class StockViewModel(
         }
     }
 
-    fun runAutomationOnce() {
+    fun runAutomationOnce(broker: StockBroker) {
+        if (_uiState.value.isRunningAutomation) return
         _uiState.update { it.copy(isRunningAutomation = true) }
         viewModelScope.launch {
-            runCatching { repository.runStockAutomationCycle() }
+            runCatching { repository.runStockAutomationCycle(broker) }
                 .onSuccess { result ->
                     _uiState.update {
                         it.copy(
@@ -1232,14 +1337,22 @@ class StockViewModel(
 
     fun clearStatusMessage() = _uiState.update { it.copy(statusMessage = null) }
 
-    private fun loadConfigCompletion() {
+    internal fun loadConfigCompletion() {
         viewModelScope.launch {
             runCatching {
-                repository.hasKisApiConfig(KisEnvironment.REAL) to
+                repository.stockRuleAccount(StockBroker.KIS) to
                     repository.getKisAccessTokenExpiredAt(KisEnvironment.REAL)
-            }.onSuccess { (saved, expiresAt) ->
-                _uiState.update { it.copy(isConfigSaved = saved, accessTokenExpiredAt = expiresAt) }
+            }.onSuccess { (account, expiresAt) ->
+                _uiState.update {
+                    val changed = it.kisRuleAccountKey != account?.key
+                    it.copy(
+                        isConfigSaved = account != null, kisRuleAccountKey = account?.key, accessTokenExpiredAt = expiresAt,
+                        ownedStocks = if (changed) emptyList() else it.ownedStocks,
+                        hasLoadedOwnedStocks = !changed && it.hasLoadedOwnedStocks,
+                    )
+                }
             }.onFailure { error ->
+                if (error is kotlinx.coroutines.CancellationException) throw error
                 recordStockError(
                     eventType = "KIS_CONFIG_CHECK_FAILED",
                     title = "KIS 설정 상태 확인 실패",
@@ -1310,6 +1423,8 @@ class StockViewModel(
     }
 }
 
+internal data class StockReviewList(val rules: List<StockExitRuleEntity>? = null, val issue: String? = null)
+
 data class StockUiState(
     val environment: KisEnvironment = KisEnvironment.REAL,
     val appKey: String = "",
@@ -1317,6 +1432,7 @@ data class StockUiState(
     val accountNumber: String = "",
     val accountProductCode: String = "01",
     val isConfigSaved: Boolean = false,
+    val kisRuleAccountKey: String? = null,
     val isConfigExpanded: Boolean = false,
     val accessTokenExpiredAt: LocalDateTime? = null,
     val ownedStocks: List<KisBalanceStock> = emptyList(),

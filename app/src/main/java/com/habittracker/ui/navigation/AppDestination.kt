@@ -16,12 +16,18 @@ enum class AppDestination(
     STATS("stats", "통계"),
     SETTINGS("settings", "앱 관리"),
     STOCK("stock", "주식"),
-    STOCK_ORDER("stock/order", "매수·매도"),
-    STOCK_PORTFOLIO("stock/portfolio", "보유·매수"),
-    STOCK_AUTOMATION("stock/automation", "자동매매·알림"),
-    STOCK_REBALANCE("stock/rebalance", "리밸런싱"),
+    STOCK_KIS("stock/kis", "한국투자증권"),
+    STOCK_NAMUH("stock/namuh", "나무증권"),
+    STOCK_REVIEW("stock/kis/review", "가격 알림"),
+    STOCK_NAMUH_REVIEW("stock/namuh/review", "가격 알림"),
+    STOCK_PORTFOLIO("stock/portfolio", "보유 주식"),
+    STOCK_NAMUH_PORTFOLIO("stock/namuh/portfolio", "보유 주식"),
+    STOCK_AUTOMATION("stock/automation", "자동 매매"),
+    STOCK_NAMUH_AUTOMATION("stock/namuh/automation", "자동 매매"),
     STOCK_JOURNAL("stock/journal", "매매일지"),
-    STOCK_SETTINGS("stock/settings", "KIS·안전 설정"),
+    STOCK_NAMUH_JOURNAL("stock/namuh/journal", "매매일지"),
+    STOCK_SETTINGS("stock/settings", "계좌·안전 설정"),
+    STOCK_NAMUH_SETTINGS("stock/namuh/settings", "계좌·안전 설정"),
     CARD("card", "카드"),
     CARD_CHARTS("card/charts", "카드 그래프"),
     ADMIN("admin", "기록 관리"),
@@ -74,8 +80,9 @@ enum class AppDestination(
             MEMO_NEW -> MEMO
             PLANT_NEW -> PLANT
             REMINDER_NEW -> REMINDER
-            STOCK_ORDER, STOCK_PORTFOLIO, STOCK_AUTOMATION, STOCK_REBALANCE,
-            STOCK_JOURNAL, STOCK_SETTINGS -> STOCK
+            STOCK_KIS, STOCK_NAMUH, STOCK_REVIEW, STOCK_NAMUH_REVIEW,
+            STOCK_PORTFOLIO, STOCK_AUTOMATION, STOCK_JOURNAL, STOCK_SETTINGS,
+            STOCK_NAMUH_PORTFOLIO, STOCK_NAMUH_AUTOMATION, STOCK_NAMUH_JOURNAL, STOCK_NAMUH_SETTINGS -> STOCK
             CARD_CHARTS -> CARD
             LOTTO_645, PENSION_LOTTO -> LOTTO
             LOTTO_GENERATOR, LOTTO_SAVED, LOTTO_QR, LOTTO_PURCHASE, LOTTO_WINNING,

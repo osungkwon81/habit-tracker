@@ -344,6 +344,39 @@ internal class KisDomesticStockClient {
         )
     }
 
+    fun getReviewQuote(config: KisApiConfig, token: String, key: ReviewQuoteKey): ReviewQuote {
+        val stock = key.basis == StockReviewBasis.PRODUCT
+        val endpoint = if (stock) "inquire-time-itemchartprice" else "inquire-time-indexchartprice"
+        val params = mapOf(
+            "FID_COND_MRKT_DIV_CODE" to if (stock) "J" else "U",
+            "FID_INPUT_ISCD" to key.code,
+            "FID_INPUT_HOUR_1" to if (stock) reviewNow().format(DateTimeFormatter.ofPattern("HHmmss")) else "60",
+            "FID_PW_DATA_INCU_YN" to "N",
+            "FID_ETC_CLS_CODE" to if (stock) "" else if (reviewNow().toLocalTime() >= reviewClose) "0" else "1",
+        )
+        val response = requestJson(
+            url = "$BASE_URL/uapi/domestic-stock/v1/quotations/$endpoint?${params.toQueryString()}",
+            method = "GET", headers = authorizedHeaders(config, token, if (stock) "FHKST03010200" else "FHKUP03500200"),
+        ).body
+        val rows = response.getJSONArray("output2")
+        val latest = (0 until rows.length()).map { rows.getJSONObject(it) }
+            .maxByOrNull { it.getString("stck_bsop_date") + it.getString("stck_cntg_hour") }
+            ?: throw IOException("시세가 없습니다. (코드=${key.code})")
+        val asOf = LocalDateTime.parse(latest.getString("stck_bsop_date") + latest.getString("stck_cntg_hour"),
+            DateTimeFormatter.ofPattern("uuuuMMddHHmmss").withResolverStyle(java.time.format.ResolverStyle.STRICT))
+        val value = latest.getString(if (stock) "stck_prpr" else "bstp_nmix_prpr").toBigDecimal()
+        require(value.signum() > 0) { "시세가 유효하지 않습니다. (코드=${key.code})" }
+        val rate = if (stock) null else response.optJSONObject("output1")?.let { summary ->
+            val percent = summary.optString("bstp_nmix_prdy_ctrt").toDoubleOrNull()?.takeIf { it.isFinite() }
+            when (summary.optString("prdy_vrss_sign")) {
+                "4", "5" -> percent?.let { -kotlin.math.abs(it) }
+                else -> percent
+            }
+        }
+        return ReviewQuote(value, asOf, "한국투자 KIS", changeRatePercent = rate,
+            isClosingIndex = !stock && asOf.toLocalTime() >= reviewClose)
+    }
+
     fun isMarketOpenDay(
         config: KisApiConfig,
         accessToken: String,
@@ -366,7 +399,11 @@ internal class KisDomesticStockClient {
         for (index in 0 until output.length()) {
             val item = output.optJSONObject(index) ?: continue
             if (item.optString("bass_dt") == dateText) {
-                return item.optString("opnd_yn").equals("Y", ignoreCase = true)
+                return when (item.optString("opnd_yn").trim().uppercase()) {
+                    "Y" -> true
+                    "N" -> false
+                    else -> throw IOException("KIS 개장일 여부를 확인할 수 없습니다. (일자=$dateText)")
+                }
             }
         }
         throw IOException("KIS 휴장일 응답에 기준일자가 없습니다. (일자=$dateText)")

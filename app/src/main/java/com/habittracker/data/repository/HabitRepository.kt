@@ -92,6 +92,7 @@ import com.habittracker.data.stock.KisQuoteUnitPolicy
 import com.habittracker.data.stock.KisStockMarket
 import com.habittracker.data.stock.StockAutomationCycleResult
 import com.habittracker.data.stock.StockAutomationNotice
+import com.habittracker.data.stock.StockBroker
 import com.habittracker.data.stock.StockBulkSellFailure
 import com.habittracker.data.stock.StockBulkSellResult
 import com.habittracker.data.stock.StockBuyLotRow
@@ -101,13 +102,28 @@ import com.habittracker.data.stock.StockOrderSource
 import com.habittracker.data.stock.StockOrderAvailability
 import com.habittracker.data.stock.StockOrderReconciliationResult
 import com.habittracker.data.stock.StockOrderStatus
+import com.habittracker.data.stock.StockPriceInstruction
+import com.habittracker.data.stock.StockReviewDraft
+import com.habittracker.data.stock.StockReviewBasis
+import com.habittracker.data.stock.ReviewQuote
+import com.habittracker.data.stock.ReviewQuoteKey
+import com.habittracker.data.stock.publicReviewQuote
+import com.habittracker.data.stock.inReviewSession
 import com.habittracker.data.stock.StockRebalanceLine
 import com.habittracker.data.stock.StockRealtimeMonitoringSnapshot
 import com.habittracker.data.stock.StockRealtimePosition
 import com.habittracker.data.stock.StockRealtimeTickResult
 import com.habittracker.data.stock.StockRuleAction
+import com.habittracker.data.stock.StockRuleAccount
 import com.habittracker.data.stock.STOCK_CRASH_GUARD_BLOCK_PREFIX
 import com.habittracker.data.stock.isCrashGuardOrderBlock
+import com.habittracker.data.stock.isFixedPriceRule
+import com.habittracker.data.stock.isPriceBuy
+import com.habittracker.data.stock.priceCondition
+import com.habittracker.data.stock.reviewNow
+import com.habittracker.data.stock.stockAccountKey
+import com.habittracker.data.stock.stockNameKey
+import com.habittracker.data.stock.toReviewRule
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -346,6 +362,52 @@ class HabitRepository(
     private var kisBalanceCache: KisBalanceCacheEntry? = null
     private val kisConfigCipher = AndroidKeystoreStringCipher()
     private val kisDomesticStockClient = KisDomesticStockClient()
+    internal val namuhTrading = com.habittracker.data.stock.NamuhTrading(database, { databaseProtector.requestBackup(database) },
+        validateLimit = { code, limit, quote ->
+            requireValidLimitOrderPrice(code, limit, quote.price, stockQuoteUnit(quote.price), quote.tickPolicy)
+        },
+    ) {
+        refreshCrashGuard(getStockSafetyConfig())
+    }
+    internal val stockReviewAlerts = com.habittracker.data.stock.StockReviewAlerts(
+        database, { databaseProtector.requestBackup(database) },
+    ) { key -> stockMonitoringQuote(key) }
+
+    private suspend fun stockMonitoringQuote(
+        key: ReviewQuoteKey,
+        accept: (ReviewQuote) -> Boolean = { true },
+    ): ReviewQuote {
+        var kisFailure: Exception? = null
+        if (habitDao.hasKisApiConfig(KisEnvironment.REAL.apiValue)) {
+            try {
+                val (config, token) = getKisConfigAndAccessToken()
+                val quote = withKisAccessTokenRetry(config, token) { current, auth ->
+                    kisDomesticStockClient.getReviewQuote(current, auth, key)
+                }
+                val now = reviewNow()
+                check(accept(quote) && (!now.inReviewSession() || quote.isFresh(now))) {
+                    "한국투자증권 시세 시각 또는 등락률을 확인하지 못했습니다."
+                }
+                return quote
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                kisFailure = error
+                Log.w("StockAutomation", "한국투자 시세 실패, 네이버 조회 code=${key.code} cause=${error.javaClass.simpleName}")
+            }
+        }
+        return try {
+            publicReviewQuote(key).also {
+                check(accept(it)) { "네이버 증권 지수 시각 또는 등락률을 확인하지 못했습니다." }
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            kisFailure?.let { error.addSuppressed(it) }
+            throw error
+        }
+    }
+
     private val dailyRecords = DailyRecordStore(database, habitDao)
     private val lotteryDrawClient = DhlotteryDrawClient()
     private val lotteryDrawSyncStore = LotteryDrawSyncStore(context)
@@ -871,6 +933,21 @@ class HabitRepository(
         habitDao.hasKisApiConfig(environment.apiValue)
     }
 
+    internal suspend fun kisReviewAccountLabel(): String? = withContext(Dispatchers.IO) {
+        habitDao.getKisApiConfig(KisEnvironment.REAL.apiValue)?.let {
+            "•••• ${kisConfigCipher.decrypt(it.encryptedAccountNumber).takeLast(4)}-${kisConfigCipher.decrypt(it.encryptedAccountProductCode)}"
+        }
+    }
+
+    internal suspend fun stockRuleAccount(broker: StockBroker): StockRuleAccount? = withContext(Dispatchers.IO) {
+        if (broker == StockBroker.NAMUH) return@withContext namuhTrading.ruleAccount()
+        habitDao.getKisApiConfig(KisEnvironment.REAL.apiValue)?.let {
+            val number = kisConfigCipher.decrypt(it.encryptedAccountNumber)
+            val product = kisConfigCipher.decrypt(it.encryptedAccountProductCode)
+            StockRuleAccount("•••• ${number.takeLast(4)}-$product", stockAccountKey("kis", "$number-$product"))
+        }
+    }
+
     suspend fun getKisAccessTokenExpiredAt(environment: KisEnvironment): LocalDateTime? = withContext(Dispatchers.IO) {
         habitDao.getKisAccessTokenExpiredAt(environment.apiValue)
     }
@@ -1052,7 +1129,8 @@ class HabitRepository(
     }
 
     suspend fun isKisMarketOpenDay(date: LocalDate): Boolean = withContext(Dispatchers.IO) {
-        if (kisMarketCalendarPrefs.getString(kisMarketOpenDateKey, null) == date.toString()) {
+        if (kisMarketCalendarPrefs.getString(kisMarketOpenDateKey, null) == date.toString() &&
+            kisMarketCalendarPrefs.contains(kisMarketOpenValueKey)) {
             return@withContext kisMarketCalendarPrefs.getBoolean(kisMarketOpenValueKey, false)
         }
         val (config, accessToken) = getKisConfigAndAccessToken()
@@ -1063,6 +1141,35 @@ class HabitRepository(
                 .putString(kisMarketOpenDateKey, date.toString())
                 .putBoolean(kisMarketOpenValueKey, isOpen)
                 .apply()
+        }
+    }
+
+    internal suspend fun isStockMarketOpenDay(date: LocalDate): Boolean = withContext(Dispatchers.IO) {
+        if (date.dayOfWeek == DayOfWeek.SATURDAY || date.dayOfWeek == DayOfWeek.SUNDAY) return@withContext false
+        var calendarFailure: Exception? = null
+        if (habitDao.hasKisApiConfig(KisEnvironment.REAL.apiValue) ||
+            kisMarketCalendarPrefs.getString(kisMarketOpenDateKey, null) == date.toString()) {
+            try {
+                return@withContext isKisMarketOpenDay(date)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                calendarFailure = error
+                Log.w("StockAutomation", "개장일 조회 실패, 당일 코스피 확인 date=$date cause=${error.javaClass.simpleName}")
+            }
+        }
+        // 휴장 응답은 그대로 따른다. 달력을 읽지 못했을 때만 당일 거래 증거를 사용한다.
+        try {
+            val basis = StockReviewBasis.KOSPI
+            stockMonitoringQuote(ReviewQuoteKey(basis, requireNotNull(basis.indexCode))) {
+                it.asOf.toLocalDate() == date && it.isConfirmedIndex(reviewNow())
+            }
+            true
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            calendarFailure?.let { error.addSuppressed(it) }
+            throw IllegalStateException("개장일을 확인하지 못해 자동 주문을 보류합니다. ($date)", error)
         }
     }
 
@@ -1163,6 +1270,76 @@ class HabitRepository(
         )
     }
 
+    internal suspend fun saveStockPriceInstructions(
+        instructions: List<StockPriceInstruction>,
+        broker: StockBroker,
+        automatic: Boolean,
+        account: String,
+        accountKey: String?,
+        todayOnly: Boolean,
+    ) = withContext(Dispatchers.IO) {
+        require(instructions.isNotEmpty() && account.isNotBlank()) { "계좌와 등록할 조건을 확인해 주세요." }
+        if (automatic) {
+            val current = stockRuleAccount(broker)
+            require(current != null && account == current.label && accountKey == current.key) {
+                "${broker.label} 실전 계좌를 다시 확인해 주세요."
+            }
+        }
+        val sells = instructions.filter { it.condition.side == KisOrderSide.SELL }
+        if (automatic && sells.isNotEmpty()) {
+            val holdings = when (broker) {
+                StockBroker.KIS -> getKisBalanceStocks(forceRefresh = true)
+                StockBroker.NAMUH -> namuhTrading.holdings()
+            }.associateBy { it.productCode }
+            for ((name, condition) in sells) {
+                val held = holdings[condition.code]
+                require(held != null && held.productName.stockNameKey() == name.stockNameKey() &&
+                    held.quantity.toLongOrNull()?.let { it > 0L } == true) {
+                    "${condition.code} 보유 내역을 확인할 수 없어 등록하지 않았습니다."
+                }
+            }
+        }
+        persistChange {
+            database.withTransaction {
+                val now = reviewNow()
+                val active = if (automatic) {
+                    habitDao.getEnabledStockExitRules().filter {
+                        (it.reviewBroker ?: StockBroker.KIS) == broker && (it.reviewAccount == accountKey || it.reviewBroker == null)
+                    }
+                } else habitDao.pendingStockReviewAlerts(now).filter { it.reviewBroker == broker && it.reviewAccount == account.trim() }
+                val seen = active.mapNotNullTo(mutableSetOf()) { it.priceCondition() }
+                for ((name, condition) in instructions) {
+                    val (code, price, direction, side, quantity) = condition
+                    require(name.isNotBlank() && code.matches(Regex("[A-Z0-9]{6,7}")) && price > 0) {
+                        "종목과 가격을 확인해 주세요."
+                    }
+                    require(seen.add(condition)) { "$code ${price}원 ${direction.label} 조건이 중복됩니다." }
+                    val rule = if (automatic) {
+                        require(side != null && quantity != null && quantity > 0L) { "매매 구분과 고정 수량을 확인해 주세요." }
+                        require(broker != StockBroker.NAMUH || code.length == 6) { "나무 종목코드는 6자리로 입력해 주세요." }
+                        val action = when (side) {
+                            KisOrderSide.BUY -> StockRuleAction.AUTO_BUY
+                            KisOrderSide.SELL -> StockRuleAction.AUTO_SELL
+                        }
+                        StockExitRuleEntity(
+                            productCode = code, productName = name, ruleType = condition.type.name,
+                            triggerPrice = price, triggerValue = 0.0, plannedQuantity = quantity,
+                            reviewBroker = broker, reviewAccount = requireNotNull(accountKey),
+                            sellQuantityPercent = 0.0, actionMode = action.name, orderDivisionCode = stockLimitOrderCode,
+                        )
+                    } else {
+                        require(side == null && quantity == null) { "가격 알림은 매매 구분과 수량 없이 등록해 주세요." }
+                        StockReviewDraft(
+                            broker = broker, account = account, code = code, name = name, priceOnly = true,
+                            target = price.toString(), direction = direction, todayOnly = todayOnly,
+                        ).toReviewRule(now)
+                    }
+                    habitDao.upsertStockExitRule(rule)
+                }
+            }
+        }
+    }
+
     suspend fun saveStockExitRule(
         ruleId: Long?,
         productCode: String,
@@ -1176,6 +1353,7 @@ class HabitRepository(
     ) {
         val sanitizedCode = productCode.trim()
         require(sanitizedCode.length in 6..7) { "종목코드를 선택해 주세요." }
+        require(!ruleType.isFixedPriceRule) { "고정 수량 목표가 규칙은 텍스트 등록에서 확인해 주세요." }
         if (ruleType == StockExitRuleType.TIME_EXIT) {
             require(triggerValue != null && triggerValue > 0.0) { "보유 기간은 0보다 커야 합니다." }
         } else if (ruleType == StockExitRuleType.INTRADAY_RISE) {
@@ -1225,6 +1403,27 @@ class HabitRepository(
     }
 
     suspend fun setStockExitRuleEnabled(rule: StockExitRuleEntity, enabled: Boolean) {
+        if (enabled && rule.isFixedPriceRule) {
+            val broker = requireNotNull(rule.reviewBroker)
+            val account = stockRuleAccount(broker)
+            check(account != null && account.key == rule.reviewAccount) { "등록한 실전 계좌를 확인해 주세요." }
+            val condition = requireNotNull(rule.priceCondition())
+            if (condition.side == KisOrderSide.SELL) {
+                val holdings = if (broker == StockBroker.KIS) getKisBalanceStocks(forceRefresh = true) else namuhTrading.holdings()
+                check(holdings.any { it.productCode == rule.productCode && it.productName.stockNameKey() == rule.productName.stockNameKey() }) {
+                    "보유 중인 종목만 매도 규칙을 다시 사용할 수 있습니다."
+                }
+            }
+            persistChange {
+                database.withTransaction {
+                    check(habitDao.getEnabledStockExitRules(rule.productCode).none {
+                        it.reviewBroker == broker && it.reviewAccount == account.key && it.priceCondition() == condition
+                    }) { "이미 활성화된 조건입니다." }
+                    habitDao.updateStockExitRule(rule.copy(enabled = true, lastTriggeredAt = null, updatedAt = LocalDateTime.now()))
+                }
+            }
+            return
+        }
         persistChange {
             habitDao.updateStockExitRule(
                 rule.copy(
@@ -1312,6 +1511,7 @@ class HabitRepository(
         verifiedQuoteUnit: Long? = null,
         skipCrashGuardRefresh: Boolean = false,
         intendedBuyOrderId: Long? = null,
+        priceRule: StockExitRuleEntity? = null,
     ): StockOrderEntity = withContext(Dispatchers.IO) {
         stockOrderMutex.withLock {
             require(!isEmergencyLiquidation || draft.side == KisOrderSide.SELL) {
@@ -1366,8 +1566,15 @@ class HabitRepository(
             }
 
             val (config, accessToken) = getKisConfigAndAccessToken()
+            if (priceRule != null) {
+                check(priceRule.reviewBroker == StockBroker.KIS && priceRule.reviewBasis == null && priceRule.isFixedPriceRule &&
+                    priceRule.reviewAccount == stockAccountKey("kis", "${config.accountNumber}-${config.accountProductCode}") &&
+                    priceRule.productCode == draft.productCode && priceRule.plannedQuantity == quantity &&
+                    priceRule.priceCondition()?.side == draft.side && draft.orderDivisionCode == stockLimitOrderCode &&
+                    requireAutomaticEnabled) { "한국투자증권 계좌 또는 등록한 가격 규칙과 주문이 일치하지 않습니다." }
+            }
             if (!isEmergencyLiquidation && !skipCrashGuardRefresh) {
-                safety = refreshCrashGuard(safety, config, accessToken)
+                safety = refreshCrashGuard(safety)
             }
             require(!isStockOrderBlocked(safety, isEmergencyLiquidation)) {
                 "급락 안전장치로 전체 주문이 차단되었습니다. ${safety.blockReason.orEmpty()}"
@@ -1442,8 +1649,26 @@ class HabitRepository(
             }
 
             val now = LocalDateTime.now()
+            if (priceRule != null) {
+                check(resolveActiveStockMarket(reviewNow().toLocalTime()) == quoteMarket) { "주문 전에 거래 시간이 변경되었습니다." }
+                persistChange {
+                    database.withTransaction {
+                        check(habitDao.getStockSafetyConfig() == safety && safety.monitoringEnabled &&
+                            habitDao.getEnabledStockExitRules(priceRule.productCode).any { it == priceRule }) {
+                            "주문 전에 안전 설정 또는 규칙이 변경되었습니다."
+                        }
+                        // 주문 응답을 받지 못해도 다음 시세에서 같은 규칙을 다시 전송하지 않는다.
+                        habitDao.updateStockExitRule(priceRule.copy(enabled = false, lastTriggeredAt = now, updatedAt = now))
+                    }
+                }
+            }
             val result = try {
                 withKisAccessTokenRetry(config, accessToken) { retryConfig, retryToken ->
+                    if (priceRule != null) {
+                        check(retryConfig.accountNumber == config.accountNumber && retryConfig.accountProductCode == config.accountProductCode) {
+                            "주문 도중 한국투자증권 계좌가 변경되었습니다."
+                        }
+                    }
                     kisDomesticStockClient.placeCashOrder(retryConfig, retryToken, draft)
                 }
             } catch (timeout: SocketTimeoutException) {
@@ -1999,17 +2224,8 @@ class HabitRepository(
                     blockReason = null,
                 )
             }
-            if (
-                habitDao.getUnfinishedStockOrders().any {
-                    it.status == StockOrderStatus.SUBMITTED.name ||
-                        it.status == StockOrderStatus.PARTIALLY_FILLED.name
-                }
-            ) {
-                syncStockOrderExecutions()
-            }
-            val (config, accessToken) = getKisConfigAndAccessToken()
             val wasBlocked = safety.globalOrderBlocked
-            safety = refreshCrashGuard(safety, config, accessToken)
+            safety = refreshCrashGuard(safety)
             if (safety.globalOrderBlocked) {
                 if (!wasBlocked) {
                     notices += StockAutomationNotice(
@@ -2025,7 +2241,32 @@ class HabitRepository(
                 )
             }
 
-            val rules = habitDao.getEnabledStockExitRules()
+            val namuhRules = currentAccountRules(StockBroker.NAMUH)
+            var kisRules: List<StockExitRuleEntity> = emptyList()
+            val balanceMap: Map<String, KisBalanceStock> = try {
+                if (habitDao.hasKisApiConfig(KisEnvironment.REAL.apiValue)) {
+                    if (habitDao.getUnfinishedStockOrders().any {
+                            it.status == StockOrderStatus.SUBMITTED.name ||
+                                it.status == StockOrderStatus.PARTIALLY_FILLED.name
+                        }) syncStockOrderExecutions()
+                    kisRules = currentAccountRules(StockBroker.KIS)
+                }
+                if (kisRules.isEmpty()) emptyMap() else {
+                    val (config, token) = getKisConfigAndAccessToken()
+                    withKisAccessTokenRetry(config, token) { current, auth ->
+                        kisDomesticStockClient.getBalance(current, auth, market)
+                    }.associateBy(KisBalanceStock::productCode)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (namuhRules.isEmpty()) throw error
+                Log.w("StockAutomation", "한국투자 계좌 동기화 실패, 나무 감시 유지 cause=${error.javaClass.simpleName}")
+                kisRules = emptyList()
+                notices += StockAutomationNotice("한국투자증권 감시 보류", "계좌 동기화에 실패해 나무증권 규칙만 확인합니다.")
+                emptyMap()
+            }
+            val rules = kisRules + namuhRules
             if (rules.isEmpty()) {
                 return@withLock StockRealtimeMonitoringSnapshot(
                     positions = emptyList(),
@@ -2034,22 +2275,22 @@ class HabitRepository(
                     blockReason = null,
                 )
             }
-            val balanceMap = withKisAccessTokenRetry(config, accessToken) { retryConfig, retryToken ->
-                kisDomesticStockClient.getBalance(retryConfig, retryToken, market)
-            }.associateBy(KisBalanceStock::productCode)
             val positions = rules.groupBy(StockExitRuleEntity::productCode).mapNotNull { (productCode, productRules) ->
                 val balance = balanceMap[productCode]
-                val hasIntradayRule = productRules.any { it.ruleType == StockExitRuleType.INTRADAY_RISE.name }
+                val canMonitorWithoutHolding = productRules.any {
+                    it.reviewBroker == StockBroker.NAMUH || it.ruleType == StockExitRuleType.INTRADAY_RISE.name || it.isPriceBuy
+                }
                 val holdingQuantity = balance?.quantity?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
                 val averagePrice = balance?.averagePrice?.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
-                if (!hasIntradayRule && (holdingQuantity <= 0L ||
-                        (averagePrice <= 0.0 && productRules.none { it.buyOrderId != null }))) return@mapNotNull null
+                if (!canMonitorWithoutHolding && (holdingQuantity <= 0L ||
+                        (averagePrice <= 0.0 && productRules.none { it.buyOrderId != null || it.isFixedPriceRule }))) return@mapNotNull null
                 StockRealtimePosition(
                     productCode = productCode,
                     productName = balance?.productName ?: productRules.first().productName,
                     holdingQuantity = holdingQuantity,
                     averagePrice = averagePrice,
                     initialPrice = balance?.currentPrice?.toLongOrNull()?.takeIf { it > 0L },
+                    ruleIds = productRules.map { it.id }.toSet(),
                 )
             }
             StockRealtimeMonitoringSnapshot(
@@ -2068,13 +2309,15 @@ class HabitRepository(
         market: KisStockMarket,
         ignoredRuleIds: Set<Long>,
         referenceHighPrices: Map<Long, Long>,
+        fallbackPrice: Boolean,
     ): StockRealtimeTickResult = withContext(Dispatchers.IO) {
         stockAutomationMutex.withLock {
             val safety = getStockSafetyConfig()
-            if (!safety.monitoringEnabled || safety.globalOrderBlocked || currentPrice <= 0L) {
+            if (!safety.monitoringEnabled || safety.globalOrderBlocked || currentPrice <= 0L ||
+                resolveActiveStockMarket(reviewNow().toLocalTime()) != market) {
                 return@withLock StockRealtimeTickResult(emptyList())
             }
-            val rules = habitDao.getEnabledStockExitRules(position.productCode)
+            val rules = habitDao.getEnabledStockExitRules(position.productCode).filter { it.id in position.ruleIds }
             if (rules.isEmpty()) return@withLock StockRealtimeTickResult(emptyList())
             val balance = KisBalanceStock(
                 productCode = position.productCode,
@@ -2095,6 +2338,7 @@ class HabitRepository(
                 ignoredRuleIds = ignoredRuleIds,
                 referenceHighPrices = referenceHighPrices,
                 persistReferenceHighPrices = false,
+                fallbackPrice = fallbackPrice,
             )
             StockRealtimeTickResult(
                 notices = result.notices,
@@ -2130,7 +2374,7 @@ class HabitRepository(
         }
     }
 
-    suspend fun runStockAutomationCycle(): StockAutomationCycleResult = withContext(Dispatchers.IO) {
+    suspend fun runStockAutomationCycle(broker: StockBroker = StockBroker.KIS): StockAutomationCycleResult = withContext(Dispatchers.IO) {
         stockAutomationMutex.withLock {
             val notices = mutableListOf<StockAutomationNotice>()
             var safety = getStockSafetyConfig()
@@ -2151,24 +2395,23 @@ class HabitRepository(
                     skippedReason = "정규장 09:00~15:30 및 NXT 애프터마켓 15:40~20:00 외에는 자동화 규칙을 확인하지 않습니다.",
                 )
             }
-            if (!isKisMarketOpenDay(marketDate)) {
+            if (!isStockMarketOpenDay(marketDate)) {
                 return@withLock StockAutomationCycleResult(
                     checkedAt = marketNow.toLocalDateTime(),
                     notices = emptyList(),
-                    skippedReason = "KIS 휴장일이므로 자동화 규칙을 확인하지 않습니다.",
+                    skippedReason = "휴장일이므로 자동화 규칙을 확인하지 않습니다.",
                 )
             }
             if (
-                habitDao.getUnfinishedStockOrders().any {
+                broker == StockBroker.KIS && habitDao.getUnfinishedStockOrders().any {
                     it.status == StockOrderStatus.SUBMITTED.name ||
                         it.status == StockOrderStatus.PARTIALLY_FILLED.name
                 }
             ) {
                 syncStockOrderExecutions()
             }
-            val (config, accessToken) = getKisConfigAndAccessToken()
             val wasBlocked = safety.globalOrderBlocked
-            safety = refreshCrashGuard(safety, config, accessToken)
+            safety = refreshCrashGuard(safety)
             if (safety.globalOrderBlocked) {
                 if (!wasBlocked) {
                     notices += StockAutomationNotice(
@@ -2179,27 +2422,36 @@ class HabitRepository(
                 return@withLock StockAutomationCycleResult(LocalDateTime.now(), notices)
             }
 
-            val rulesByProduct = habitDao.getEnabledStockExitRules().groupBy(StockExitRuleEntity::productCode)
+            val rulesByProduct = currentAccountRules(broker).groupBy(StockExitRuleEntity::productCode)
             if (rulesByProduct.isEmpty()) {
                 return@withLock StockAutomationCycleResult(LocalDateTime.now(), emptyList())
             }
             val activeRuleCount = rulesByProduct.values.sumOf { rules -> rules.size }
             var monitoredProductCount = 0
-            val balanceMap = withKisAccessTokenRetry(config, accessToken) { retryConfig, retryToken ->
-                kisDomesticStockClient.getBalance(retryConfig, retryToken, market)
-            }.associateBy(KisBalanceStock::productCode)
+            val balanceMap = if (broker == StockBroker.NAMUH) emptyMap() else {
+                val (config, accessToken) = getKisConfigAndAccessToken()
+                withKisAccessTokenRetry(config, accessToken) { retryConfig, retryToken ->
+                    kisDomesticStockClient.getBalance(retryConfig, retryToken, market)
+                }.associateBy(KisBalanceStock::productCode)
+            }
             for ((productCode, rules) in rulesByProduct) {
                 val storedBalance = balanceMap[productCode]
-                val hasIntradayRule = rules.any { it.ruleType == StockExitRuleType.INTRADAY_RISE.name }
+                val needsQuote = broker == StockBroker.NAMUH || rules.any { it.ruleType == StockExitRuleType.INTRADAY_RISE.name || it.isPriceBuy }
                 val holdingQuantity = storedBalance?.quantity?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
                 val averagePrice = storedBalance?.averagePrice?.toDoubleOrNull()?.coerceAtLeast(0.0) ?: 0.0
-                if (!hasIntradayRule && (holdingQuantity <= 0L ||
-                        (averagePrice <= 0.0 && rules.none { it.buyOrderId != null }))) continue
-                val quote = if (hasIntradayRule || storedBalance?.currentPrice?.toLongOrNull()?.let { it > 0L } != true) {
+                if (!needsQuote && (holdingQuantity <= 0L ||
+                        (averagePrice <= 0.0 && rules.none { it.buyOrderId != null || it.isFixedPriceRule }))) continue
+                var changeRatePercent: Double? = null
+                val currentPrice = if (needsQuote || storedBalance?.currentPrice?.toLongOrNull()?.let { it > 0L } != true) {
                     try {
-                        withKisAccessTokenRetry(config, accessToken) { retryConfig, retryToken ->
-                            kisDomesticStockClient.getCurrentPrice(retryConfig, retryToken, productCode, market)
+                        if (broker == StockBroker.NAMUH) namuhTrading.quote(productCode, market).price else {
+                            val quote = getKisCurrentStockQuote(productCode)
+                            check(quote.market == market) { "거래 시간이 변경되었습니다." }
+                            changeRatePercent = quote.changeRatePercent
+                            quote.currentPrice.toLong()
                         }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
                     } catch (error: Exception) {
                         saveStockAutomationEvent(
                             level = "ERROR",
@@ -2210,11 +2462,8 @@ class HabitRepository(
                         continue
                     }
                 } else {
-                    null
+                    storedBalance?.currentPrice?.toLongOrNull()?.takeIf { it > 0L } ?: continue
                 }
-                val currentPrice = quote?.currentPrice?.toLongOrNull()?.takeIf { it > 0L }
-                    ?: storedBalance?.currentPrice?.toLongOrNull()?.takeIf { it > 0L }
-                    ?: continue
                 val balance = storedBalance ?: KisBalanceStock(
                     productCode = productCode,
                     productName = rules.first().productName,
@@ -2230,7 +2479,7 @@ class HabitRepository(
                     holdingQuantity = holdingQuantity,
                     averagePrice = averagePrice,
                     currentPrice = currentPrice,
-                    changeRatePercent = quote?.changeRatePercent,
+                    changeRatePercent = changeRatePercent,
                     rules = rules,
                     persistReferenceHighPrices = true,
                 ).notices
@@ -2241,6 +2490,14 @@ class HabitRepository(
                 monitoredProductCount = monitoredProductCount,
                 activeRuleCount = activeRuleCount,
             )
+        }
+    }
+
+    private suspend fun currentAccountRules(broker: StockBroker? = null): List<StockExitRuleEntity> {
+        val rules = habitDao.getEnabledStockExitRules().filter { broker == null || (it.reviewBroker ?: StockBroker.KIS) == broker }
+        val keys = rules.mapNotNull { it.reviewBroker }.distinct().associateWith { stockRuleAccount(it)?.key }
+        return rules.filter { rule ->
+            rule.reviewBroker == null || (rule.reviewAccount != null && rule.reviewAccount == keys[rule.reviewBroker])
         }
     }
 
@@ -2256,13 +2513,41 @@ class HabitRepository(
         ignoredRuleIds: Set<Long> = emptySet(),
         referenceHighPrices: Map<Long, Long> = emptyMap(),
         persistReferenceHighPrices: Boolean,
+        fallbackPrice: Boolean = false,
     ): StockRuleEvaluationResult {
         val notices = mutableListOf<StockAutomationNotice>()
         val triggeredRuleIds = mutableSetOf<Long>()
         val updatedReferenceHighPrices = mutableMapOf<Long, Long>()
         var autoOrderSubmitted = false
 
-        for (storedRule in rules.sortedBy(StockExitRuleEntity::createdAt)) {
+        // 시세 구독은 공유하지만 나무 규칙에는 한국투자 잔고나 주문 경로를 사용하지 않는다.
+        for (rule in rules) {
+            if (rule.reviewBroker != StockBroker.NAMUH || rule.id in ignoredRuleIds || !rule.isFixedPriceRule) continue
+            val condition = rule.priceCondition() ?: continue
+            if (!condition.type.meetsPrice(currentPrice, condition.price)) continue
+            triggeredRuleIds += rule.id
+            if (rule.reviewAccount == null || rule.reviewAccount != namuhTrading.ruleAccount()?.key) continue
+            var submitted = false
+            val result = if (!safety.automaticOrderEnabled) "자동 주문 꺼짐 · 주문 없음" else try {
+                check(resolveActiveStockMarket(reviewNow().toLocalTime()) == market) { "거래 시간이 변경되었습니다." }
+                val receipt = namuhTrading.submitRule(rule, market) { resolveActiveStockMarket(reviewNow().toLocalTime()) == market }
+                submitted = true
+                "현재가 지정가 주문 접수 · 주문번호 $receipt"
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.e("StockAutomation", "나무 자동 주문 실패 rule=${rule.id} code=${rule.productCode} cause=${error.javaClass.simpleName}")
+                "주문 실패 · ${error.message.orEmpty()}"
+            }
+            val message = "나무증권 · ${rule.productName} (${rule.productCode})\n" +
+                "${condition.price}원 ${condition.direction.label} · ${condition.side?.label} ${condition.quantity}주\n$result"
+            notices += StockAutomationNotice("[나무증권] 목표가 도달", message, rule.productCode)
+            saveStockAutomationEvent(if (result.contains("실패")) "ERROR" else "WARN", "NAMUH_PRICE_TRIGGERED", rule.productCode, message)
+            if (submitted) break
+        }
+
+        for (storedRule in rules) {
+            if (storedRule.reviewBroker == StockBroker.NAMUH) continue
             var rule = storedRule
             val ruleType = StockExitRuleType.values().firstOrNull { it.name == rule.ruleType } ?: continue
             val buyLot = rule.buyOrderId?.let { habitDao.getStockOrderById(it) }
@@ -2281,7 +2566,9 @@ class HabitRepository(
             }
             val referencePrice = buyLot?.let { (it.filledAveragePrice ?: it.referencePrice).toDouble() }
                 ?: averagePrice
-            if (ruleType != StockExitRuleType.INTRADAY_RISE && (holdingQuantity <= 0L || referencePrice <= 0.0)) {
+            if (ruleType.isFixedPriceRule) {
+                if (!rule.isPriceBuy && holdingQuantity <= 0L) continue
+            } else if (ruleType != StockExitRuleType.INTRADAY_RISE && (holdingQuantity <= 0L || referencePrice <= 0.0)) {
                 continue
             }
             if (ruleType == StockExitRuleType.TRAILING_STOP && rule.triggerPrice == null) {
@@ -2300,30 +2587,35 @@ class HabitRepository(
             }
             if (rule.id in ignoredRuleIds) continue
 
-            val ruleReturnPercent = referencePrice.takeIf { it > 0.0 }
-                ?.let { price -> (currentPrice.toDouble() - price) / price * 100.0 }
-            val triggered = when (ruleType) {
-                StockExitRuleType.STOP_LOSS -> rule.triggerPrice?.let { currentPrice <= it }
-                    ?: (ruleReturnPercent?.let { it <= -rule.triggerValue } == true)
-                StockExitRuleType.TAKE_PROFIT -> rule.triggerPrice?.let { currentPrice >= it }
-                    ?: (ruleReturnPercent?.let { it >= rule.triggerValue } == true)
-                StockExitRuleType.TRAILING_STOP -> {
-                    rule.triggerPrice?.let { currentPrice <= it } ?: run {
+            fun returnAt(price: Long) = referencePrice.takeIf { it > 0.0 }?.let { (price - it) / it * 100.0 }
+            suspend fun matchesCondition(price: Long, rate: Double?): Boolean {
+                return when (ruleType) {
+                    StockExitRuleType.PRICE_ABOVE, StockExitRuleType.PRICE_BELOW ->
+                        rule.triggerPrice?.let { it > 0L && ruleType.meetsPrice(price, it) } == true
+                    StockExitRuleType.STOP_LOSS -> rule.triggerPrice?.let { price <= it }
+                        ?: (returnAt(price)?.let { it <= -rule.triggerValue } == true)
+                    StockExitRuleType.TAKE_PROFIT -> rule.triggerPrice?.let { price >= it }
+                        ?: (returnAt(price)?.let { it >= rule.triggerValue } == true)
+                    StockExitRuleType.TRAILING_STOP -> rule.triggerPrice?.let { price <= it } ?: run {
                         val high = rule.referenceHighPrice ?: currentPrice
-                        currentPrice.toDouble() <= high.toDouble() * (1.0 - rule.triggerValue / 100.0)
+                        price.toDouble() <= high.toDouble() * (1.0 - rule.triggerValue / 100.0)
                     }
+                    StockExitRuleType.TIME_EXIT -> {
+                        val oldestBuyDate = habitDao.getOldestOpenStockBuyDate(balance.productCode)
+                        oldestBuyDate != null && ChronoUnit.DAYS.between(oldestBuyDate, LocalDate.now()) >= rule.triggerValue.toLong()
+                    }
+                    StockExitRuleType.INTRADAY_RISE -> rate?.let { it >= rule.triggerValue } == true
                 }
-                StockExitRuleType.TIME_EXIT -> {
-                    val oldestBuyDate = habitDao.getOldestOpenStockBuyDate(balance.productCode)
-                    oldestBuyDate != null && ChronoUnit.DAYS.between(oldestBuyDate, LocalDate.now()) >= rule.triggerValue.toLong()
-                }
-                StockExitRuleType.INTRADAY_RISE ->
-                    changeRatePercent?.let { it >= rule.triggerValue } == true
             }
-            if (!triggered) continue
+            if (!matchesCondition(currentPrice, changeRatePercent)) continue
+            val ruleReturnPercent = returnAt(currentPrice)
 
             triggeredRuleIds += rule.id
+            if (ruleType.isFixedPriceRule && (rule.reviewBroker != StockBroker.KIS || rule.reviewAccount == null ||
+                    rule.reviewAccount != stockRuleAccount(StockBroker.KIS)?.key)) continue
             val triggerMessage = when (ruleType) {
+                StockExitRuleType.PRICE_ABOVE, StockExitRuleType.PRICE_BELOW ->
+                    "발동 조건: ${ruleType.label} ${formatStockPrice(requireNotNull(rule.triggerPrice))} · ${rule.plannedQuantity}주"
                 StockExitRuleType.STOP_LOSS -> rule.triggerPrice?.let { "발동 조건: ${formatStockPrice(it)} 이하" }
                     ?: "발동 조건: 손절 -${formatStockRuleValue(rule.triggerValue)}% 이하"
                 StockExitRuleType.TAKE_PROFIT -> rule.triggerPrice?.let { "발동 조건: ${formatStockPrice(it)} 이상" }
@@ -2373,14 +2665,33 @@ class HabitRepository(
                         conditionPrice = "",
                     )
                     runCatching {
+                        val confirmedQuote = if (fallbackPrice) getKisCurrentStockQuote(rule.productCode) else null
+                        if (confirmedQuote != null) {
+                            check(confirmedQuote.market == market &&
+                                matchesCondition(confirmedQuote.currentPrice.toLong(), confirmedQuote.changeRatePercent)) {
+                                "한국투자증권 현재가로 주문 조건을 확인하지 못했습니다."
+                            }
+                        }
                         val availability = getStockOrderAvailability(
-                            draft = baseDraft,
-                            verifiedCurrentPrice = currentPrice,
+                            draft = if (confirmedQuote != null && orderDivisionCode == stockLimitOrderCode) {
+                                baseDraft.copy(orderUnitPrice = confirmedQuote.currentPrice)
+                            } else baseDraft,
+                            verifiedCurrentPrice = confirmedQuote?.currentPrice?.toLong() ?: currentPrice,
+                            verifiedQuote = confirmedQuote,
                             knownHoldingQuantity = holdingQuantity,
                         )
                         val availableForRule = if (buyLot == null) availability.availableQuantity
                             else minOf(availability.availableQuantity, buyLot.remainingQuantity)
-                        val orderQuantity = if (availableForRule > 0L) {
+                        val orderQuantity = if (ruleType.isFixedPriceRule) {
+                            require(ruleType.meetsPrice(availability.currentPrice, requireNotNull(rule.triggerPrice))) {
+                                "주문 직전 현재가가 목표가 조건을 벗어났습니다."
+                            }
+                            val planned = requireNotNull(rule.plannedQuantity) { "고정 주문 수량이 없습니다." }
+                            require(planned > 0L && planned <= availableForRule) {
+                                "${side.label} 요청 ${planned}주 · 가능 ${availableForRule}주로 주문하지 않았습니다."
+                            }
+                            planned
+                        } else if (availableForRule > 0L) {
                             floor(availableForRule * rule.sellQuantityPercent / 100.0)
                                 .toLong()
                                 .coerceAtLeast(1L)
@@ -2390,6 +2701,8 @@ class HabitRepository(
                         }
                         require(orderQuantity > 0L) { "${side.label} 가능 수량이 없습니다." }
                         val source = when {
+                            rule.isPriceBuy -> StockOrderSource.PRICE_BUY
+                            ruleType.isFixedPriceRule -> StockOrderSource.PRICE_SELL
                             action == StockRuleAction.AUTO_BUY -> StockOrderSource.INTRADAY_BUY
                             ruleType == StockExitRuleType.STOP_LOSS -> StockOrderSource.STOP_LOSS
                             ruleType == StockExitRuleType.TAKE_PROFIT -> StockOrderSource.TAKE_PROFIT
@@ -2411,21 +2724,22 @@ class HabitRepository(
                             requireAutomaticEnabled = true,
                             verifiedCurrentPrice = availability.currentPrice,
                             verifiedQuoteUnit = availability.quoteUnit,
-                            skipCrashGuardRefresh = true,
                             intendedBuyOrderId = buyLot?.id,
+                            priceRule = rule.takeIf { ruleType.isFixedPriceRule },
                         )
                     }.onSuccess { (orderQuantity, order) ->
                         noticeLines += "처리: ${orderTypeLabel} ${orderQuantity}주 ${side.label} 접수 · 주문번호 ${order.orderNumber}"
                         autoOrderSubmitted = true
-                        shouldDisableRule = true
+                        shouldDisableRule = !ruleType.isFixedPriceRule
                     }.onFailure { error ->
+                        if (error is CancellationException) throw error
                         noticeLines += "처리: ${orderTypeLabel} ${side.label} 실패 · ${error.message.orEmpty()}"
                     }
                 }
             }
             val noticeMessage = noticeLines.joinToString("\n")
             notices += StockAutomationNotice(
-                title = "[${balance.productName}] ${ruleType.label} 조건 충족",
+                title = "[한국투자증권] ${balance.productName} ${ruleType.label} 조건 충족",
                 message = noticeMessage,
                 productCode = balance.productCode,
             )
@@ -2532,25 +2846,35 @@ class HabitRepository(
     ): Boolean = safety.globalOrderBlocked &&
         !(isEmergencyLiquidation && safety.isCrashGuardOrderBlock())
 
-    private suspend fun refreshCrashGuard(
-        safety: StockSafetyConfigEntity,
-        config: KisApiConfig,
-        accessToken: String,
-    ): StockSafetyConfigEntity {
+    private suspend fun refreshCrashGuard(safety: StockSafetyConfigEntity): StockSafetyConfigEntity {
         if (safety.globalOrderBlocked || !safety.crashGuardEnabled) return safety
-        val benchmarkCode = safety.crashBenchmarkCode ?: return safety
-        val threshold = safety.crashThresholdPercent ?: return safety
-        val index = withKisAccessTokenRetry(config, accessToken) { retryConfig, retryToken ->
-            kisDomesticStockClient.getIndexPrice(retryConfig, retryToken, benchmarkCode)
+        val benchmarkCode = requireNotNull(safety.crashBenchmarkCode) { "급락 감시 지수가 없습니다." }
+        val basis = StockReviewBasis.values().single { it.indexCode == benchmarkCode }
+        val threshold = requireNotNull(safety.crashThresholdPercent?.takeIf { it.isFinite() && it > 0 }) {
+            "급락 차단 기준을 확인해 주세요."
         }
-        if (index.changeRatePercent > -threshold) return safety
-        val reason = "$STOCK_CRASH_GUARD_BLOCK_PREFIX ${index.name} 전일 대비 ${"%.2f".format(index.changeRatePercent)}%로 급락 기준 -${threshold}% 도달"
-        val blocked = safety.copy(
-            globalOrderBlocked = true,
-            blockReason = reason,
-            updatedAt = LocalDateTime.now(),
-        )
-        persistChange { habitDao.upsertStockSafetyConfig(blocked) }
+        val index = try {
+            stockMonitoringQuote(ReviewQuoteKey(basis, benchmarkCode)) {
+                it.isConfirmedIndex(reviewNow()) && it.changeRatePercent != null
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            throw IllegalStateException("${basis.label} 급락 여부를 확인하지 못해 주문을 보류합니다.", error)
+        }
+        val rate = requireNotNull(index.changeRatePercent)
+        if (rate > -threshold) return safety
+        val reason = "$STOCK_CRASH_GUARD_BLOCK_PREFIX ${basis.label} 전일 대비 ${"%.2f".format(rate)}%로 급락 기준 -${threshold}% 도달 (${index.source})"
+        val blocked = persistChange {
+            database.withTransaction {
+                val current = requireNotNull(habitDao.getStockSafetyConfig())
+                if (current.globalOrderBlocked) return@withTransaction current
+                check(current == safety) { "급락 확인 중 안전 설정이 변경되었습니다." }
+                current.copy(globalOrderBlocked = true, blockReason = reason, updatedAt = LocalDateTime.now())
+                    .also { habitDao.upsertStockSafetyConfig(it) }
+            }
+        }
+        if (blocked.blockReason != reason) return blocked
         saveStockAutomationEvent(
             level = "WARN",
             eventType = "CRASH_GUARD_TRIGGERED",

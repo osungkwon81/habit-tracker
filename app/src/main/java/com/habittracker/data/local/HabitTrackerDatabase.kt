@@ -67,6 +67,7 @@ import com.habittracker.data.local.entity.VocabularyWordEntity
         KisApiConfigEntity::class,
         StockOrderEntity::class,
         StockExitRuleEntity::class,
+        com.habittracker.data.local.entity.NamuhOrderAttempt::class,
         StockTargetAllocationEntity::class,
         StockSafetyConfigEntity::class,
         StockSellAllocationEntity::class,
@@ -79,7 +80,7 @@ import com.habittracker.data.local.entity.VocabularyWordEntity
         ExchangeRateEntity::class,
         ExchangeExpenseEntity::class,
     ],
-    version = 49,
+    version = 50,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
@@ -89,7 +90,7 @@ abstract class HabitTrackerDatabase : RoomDatabase() {
 
     companion object {
         const val DB_NAME = "habit-tracker.db"
-        const val DB_VERSION = 49
+        const val DB_VERSION = 50
 
         // builder와 create를 나누면 암호화/복구 계층이 필요에 따라 빌더 설정을 재사용할 수 있다.
         fun builder(context: Context) =

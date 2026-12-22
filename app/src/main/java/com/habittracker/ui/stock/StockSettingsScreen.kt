@@ -12,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.habittracker.data.stock.StockBroker
+import com.habittracker.ui.components.AppActionNotice
 import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSecondaryButton
@@ -23,20 +25,23 @@ import com.habittracker.ui.components.AppSupportText
 import com.habittracker.ui.components.AppTextField
 
 @Composable
-fun StockSettingsScreen(viewModel: StockViewModel) {
+internal fun StockSettingsScreen(viewModel: StockViewModel, namuh: NamuhViewModel? = null) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val broker = if (namuh == null) StockBroker.KIS else StockBroker.NAMUH
+    if (namuh != null) {
+        val account by namuh.state.collectAsStateWithLifecycle()
+        AppActionNotice(account.message, namuh::dismiss)
+    }
     StockStatusDialog(uiState, viewModel::clearStatusMessage)
 
     AppScreen {
         item {
-            StockHeroCard(
-                title = "KIS·안전 설정",
-                description = "KIS 실전 계좌와 주문·자동화 안전 한도를 관리합니다.",
-            )
+            StockPageHeader(broker, "계좌·안전 설정", "자동 주문과 안전 설정은 두 증권사에 함께 적용됩니다.")
         }
-        item {
+        if (namuh != null) item { NamuhAccountForm(namuh) }
+        else item {
             AppSectionCard {
-                StockSectionTitle("KIS 실전 계좌")
+                StockSectionTitle("한국투자증권 실전 계좌")
                 AppStatusText(if (uiState.isConfigSaved) "실전 계좌 설정 저장됨" else "설정 필요")
                 AppSecondaryButton(
                     text = if (uiState.isConfigExpanded) "입력 닫기" else "설정 입력",
@@ -130,7 +135,8 @@ fun StockSettingsScreen(viewModel: StockViewModel) {
                         label = "전체 주문 차단 하락률 (%)",
                         singleLine = true,
                     )
-                    AppSupportText("예: 3을 입력하면 선택 지수가 전일 대비 -3% 이하일 때 영구 차단하며, 사용자가 직접 확인 후 해제해야 합니다.")
+                    AppSupportText("3을 입력하면 지수가 전일 대비 3% 이상 하락할 때 전체 주문을 차단합니다. 차단은 직접 해제해야 합니다.")
+                    AppSupportText("한국투자와 네이버에서 모두 지수를 확인할 수 없으면 주문을 보류합니다. NXT 애프터마켓에서는 당일 정규장 마감 지수를 기준으로 합니다.")
                 }
             }
         }
@@ -146,7 +152,7 @@ fun StockSettingsScreen(viewModel: StockViewModel) {
                 AppTextField(
                     value = uiState.maxOrderAmount,
                     onValueChange = viewModel::updateMaxOrderAmount,
-                    label = "1회 최대 주문금액 (원, 빈칸 제한 없음·긴급 전체 매도 제외)",
+                    label = "1회 최대 주문금액 (원, 빈칸 제한 없음)",
                     singleLine = true,
                 )
                 AppTextField(
@@ -160,8 +166,7 @@ fun StockSettingsScreen(viewModel: StockViewModel) {
                     onClick = viewModel::saveSafetySettings,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                AppSupportText("시장가 주문도 주문 직전 현재가를 기준으로 한도를 검사합니다. 체결금액은 가격 변동에 따라 달라질 수 있습니다.")
-                AppSupportText("손절·익절 가격은 실시간으로 감시하며, 입력한 주기는 잔고·활성 규칙·급락 안전장치를 다시 확인하는 간격입니다.")
+                AppSupportText("하루 매수금액은 증권사별로 집계합니다. 입력한 주기마다 잔고와 활성 규칙, 급락 안전장치를 다시 확인합니다.")
             }
         }
     }
