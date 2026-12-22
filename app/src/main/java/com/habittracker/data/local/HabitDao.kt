@@ -72,6 +72,9 @@ interface HabitDao {
     @Query("SELECT * FROM exchange_rate WHERE currency = :currency ORDER BY quoted_at ASC, quote_round ASC")
     fun observeExchangeRates(currency: String): Flow<List<ExchangeRateEntity>>
 
+    @Query("SELECT * FROM exchange_rate WHERE currency = :currency ORDER BY quoted_at DESC, quote_round DESC LIMIT 1")
+    fun observeLatestExchangeRate(currency: String): Flow<ExchangeRateEntity?>
+
     @Query("SELECT * FROM exchange_rate WHERE currency = :currency ORDER BY quoted_at ASC, quote_round ASC")
     suspend fun getExchangeRates(currency: String): List<ExchangeRateEntity>
 

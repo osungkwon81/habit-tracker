@@ -21,6 +21,18 @@ internal fun compareCardExpense(currency: ExchangeCurrency, foreignAmount: BigDe
     return ExchangeCardComparison(rate, averageWon, averageRate?.let(rate::subtract), averageWon?.let(cardWonAmount::subtract))
 }
 
+internal fun dailyAverageExchangeRates(quotes: List<ExchangeQuote>): Map<LocalDate, BigDecimal> =
+    quotes.filter { it.rate.signum() > 0 }.groupBy { it.quotedAt.toLocalDate() }.mapValues { (_, dayQuotes) ->
+        dayQuotes.fold(BigDecimal.ZERO) { sum, quote -> sum.add(quote.rate) }
+            .divide(dayQuotes.size.toBigDecimal(), 16, RoundingMode.HALF_UP)
+    }
+
+internal fun estimateExpenseWon(currency: ExchangeCurrency, amount: BigDecimal?, dailyRate: BigDecimal?): BigDecimal? {
+    if (amount == null || amount.signum() <= 0 || dailyRate == null || dailyRate.signum() <= 0) return null
+    return amount.multiply(dailyRate).divide(currency.unit.toBigDecimal(), 2, RoundingMode.HALF_UP)
+        .takeIf { it.signum() > 0 }
+}
+
 data class ExchangeExpenseAnalysis(
     val quote: ExchangeQuote?,
     val marketWonAmount: BigDecimal?,

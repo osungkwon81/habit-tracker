@@ -1,9 +1,9 @@
 package com.habittracker.ui.exchange
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -12,10 +12,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
@@ -23,7 +22,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
@@ -34,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.contentDescription
@@ -50,31 +49,48 @@ import com.habittracker.data.exchange.ExchangeRateSource
 import com.habittracker.data.exchange.ExchangeRecord
 import com.habittracker.data.exchange.ExchangeExpense
 import com.habittracker.data.exchange.ExchangeAnalytics
+import com.habittracker.data.exchange.ExchangeBalance
 import com.habittracker.data.exchange.compareCardExpense
+import com.habittracker.data.exchange.exchangedForeignAmount
+import com.habittracker.data.exchange.estimateExpenseWon
+import com.habittracker.R
 import com.habittracker.ui.components.AppActionNotice
+import com.habittracker.ui.components.AppBottomSheet
+import com.habittracker.ui.components.AppChart
+import com.habittracker.ui.components.AppChevron
 import com.habittracker.ui.components.AppConfirmDialog
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppButtonRow
 import com.habittracker.ui.components.AppEmptyCard
+import com.habittracker.ui.components.AppErrorState
 import com.habittracker.ui.components.AppHeroCard
+import com.habittracker.ui.components.AppIconButton
 import com.habittracker.ui.components.AppLoadingCard
+import com.habittracker.ui.components.AppListItem
+import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppSaveButton
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSecondaryButton
 import com.habittracker.ui.components.AppSelectableChip
+import com.habittracker.ui.components.AppSegmentedControl
 import com.habittracker.ui.components.AppSpacing
 import com.habittracker.ui.components.AppSupportText
+import com.habittracker.ui.components.AppSummaryCard
+import com.habittracker.ui.components.AppSummaryValue
+import com.habittracker.ui.components.AppNavigationRow
 import com.habittracker.ui.components.AppTextField
+import com.habittracker.ui.components.AppTimePicker
 import com.habittracker.ui.components.LocalAppNavigationGuard
+import com.habittracker.ui.theme.LocalAppSemanticColors
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
-import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -92,22 +108,13 @@ fun ExchangeScreen(
     onOpenCollectionSettings: () -> Unit = {},
     initialEntryType: ExchangeEntryType? = null,
 ) {
-    var menuEntryInitialized by rememberSaveable { mutableStateOf(false) }
-    androidx.compose.runtime.LaunchedEffect(viewModel, initialEntryType) {
-        if (!menuEntryInitialized && initialEntryType != null) {
-            viewModel.selectEntryType(initialEntryType)
-            menuEntryInitialized = true
-        }
+    if (page == ExchangePage.RECORDS) {
+        ExchangeRecordsScreen(viewModel, initialEntryType, onOpenRates)
+        return
     }
-    val isRecordsPage = page == ExchangePage.RECORDS
     val isRatesPage = page == ExchangePage.RATES
     val isCollectionSettingsPage = page == ExchangePage.COLLECTION_SETTINGS
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val editor by viewModel.editor.collectAsStateWithLifecycle()
-    val expenseEditor by viewModel.expenseEditor.collectAsStateWithLifecycle()
-    val entryTypeCode by viewModel.entryType.collectAsStateWithLifecycle()
-    val entryType = ExchangeEntryType.valueOf(entryTypeCode)
-    val isExpenseEntry = entryType == ExchangeEntryType.EXPENSE
     val selectedCode by viewModel.currency.collectAsStateWithLifecycle()
     val collectionInterval by viewModel.collectionIntervalMinutes.collectAsStateWithLifecycle()
     val recollectionStartDate by viewModel.recollectionStartDate.collectAsStateWithLifecycle()
@@ -128,46 +135,27 @@ fun ExchangeScreen(
     }
     val selected = ExchangeCurrency.valueOf(selectedCode)
     val guard = LocalAppNavigationGuard.current
-    var deleteTarget by remember { mutableStateOf<ExchangeRecord?>(null) }
-    var deleteExpenseTarget by remember { mutableStateOf<ExchangeExpense?>(null) }
-    var showExpenseDatePicker by rememberSaveable { mutableStateOf(false) }
-    var showExchangeDatePicker by rememberSaveable { mutableStateOf(false) }
     var showRecollectionDatePicker by rememberSaveable { mutableStateOf(false) }
     var confirmRecollection by rememberSaveable { mutableStateOf(false) }
     SideEffect {
-        guard.hasUnsavedChanges = when (page) {
-            ExchangePage.RECORDS -> editor.hasChanges || expenseEditor.hasChanges
-            ExchangePage.COLLECTION_SETTINGS -> collectionHasChanges || (recollectionStartDate != null && !state.isRecollecting)
-            ExchangePage.RATES -> false
-        }
+        guard.hasUnsavedChanges = isCollectionSettingsPage &&
+            (collectionHasChanges || (recollectionStartDate != null && !state.isRecollecting))
     }
     DisposableEffect(guard) { onDispose { guard.hasUnsavedChanges = false } }
     AppActionNotice(state.message, viewModel::clearMessage)
     val hasSelectedData = state.currency == selected
     val quotes = if (hasSelectedData) state.quotes else emptyList()
     val latest = quotes.lastOrNull()
-    val amount = positiveDecimal(editor.wonAmount)
-    val rate = positiveDecimal(editor.appliedRate)
-    val expenseAmount = positiveDecimal(expenseEditor.foreignAmount)
     if (isCollectionSettingsPage && showRecollectionDatePicker) {
-        val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = recollectionStartDate?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli(),
-        )
-        DatePickerDialog(
-            onDismissRequest = { showRecollectionDatePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        datePickerState.selectedDateMillis?.let { millis ->
-                            viewModel.updateRecollectionStartDate(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
-                        }
-                        showRecollectionDatePicker = false
-                    },
-                    enabled = datePickerState.selectedDateMillis != null && !state.isRecollecting,
-                ) { Text("선택") }
+        AppDatePicker(
+            initialDate = recollectionStartDate,
+            onDismiss = { showRecollectionDatePicker = false },
+            onSelect = { date ->
+                showRecollectionDatePicker = false
+                viewModel.updateRecollectionStartDate(date)
             },
-            dismissButton = { TextButton(onClick = { showRecollectionDatePicker = false }) { Text("취소") } },
-        ) { DatePicker(state = datePickerState) }
+            enabled = !state.isRecollecting,
+        )
     }
     if (isCollectionSettingsPage && confirmRecollection && recollectionStartDate != null) {
         AppConfirmDialog(
@@ -178,152 +166,57 @@ fun ExchangeScreen(
             onDismiss = { confirmRecollection = false },
         )
     }
-    if (isRecordsPage && ((isExpenseEntry && showExpenseDatePicker) || (!isExpenseEntry && showExchangeDatePicker))) {
-        val inputDate = if (isExpenseEntry) expenseEditor.expenseDate else editor.exchangeDate
-        val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = inputDate?.atStartOfDay(ZoneOffset.UTC)?.toInstant()?.toEpochMilli(),
-        )
-        DatePickerDialog(
-            onDismissRequest = { showExpenseDatePicker = false; showExchangeDatePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        datePickerState.selectedDateMillis?.let { millis ->
-                            val date = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
-                            if (isExpenseEntry) viewModel.updateExpenseDate(date) else viewModel.updateExchangeDate(date)
-                        }
-                        showExpenseDatePicker = false
-                        showExchangeDatePicker = false
-                    },
-                    enabled = datePickerState.selectedDateMillis != null && !state.isSaving,
-                ) { Text("선택") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showExpenseDatePicker = false; showExchangeDatePicker = false }) { Text("취소") }
-            },
-        ) {
-            DatePicker(state = datePickerState)
-        }
-    }
-    deleteTarget?.let { record ->
-        AppConfirmDialog(
-            title = "환전 기록 삭제",
-            message = "${record.wonAmount.money()}원 환전 기록을 삭제할까요? 삭제한 기록은 되돌릴 수 없습니다.",
-            confirmText = "삭제",
-            onConfirm = { viewModel.delete(record.id); deleteTarget = null },
-            onDismiss = { deleteTarget = null },
-        )
-    }
-    deleteExpenseTarget?.let { expense ->
-        AppConfirmDialog(
-            title = "지출 기록 삭제",
-            message = "${expense.description} · ${expense.foreignAmount.money()} ${selected.amountUnitLabel} 지출을 삭제할까요? " +
-                if (expense.usesForeignBalance) "삭제하면 외화 잔액에 다시 반영됩니다." else "기존 별도 지출 집계에서 제외됩니다.",
-            confirmText = "삭제",
-            onConfirm = { viewModel.deleteExpense(expense.id); deleteExpenseTarget = null },
-            onDismiss = { deleteExpenseTarget = null },
-        )
-    }
-    AppScreen(bottomBar = if (isRecordsPage) { {
-        AppSaveButton(
-            onClick = if (isExpenseEntry) viewModel::saveExpense else viewModel::save,
-            text = if (isExpenseEntry) "지출 저장" else "환전 저장",
-            enabled = !state.isSaving && (if (isExpenseEntry) expenseAmount != null && expenseEditor.description.isNotBlank() &&
-                expenseEditor.hasValidTime && (positiveDecimal(expenseEditor.cardWonAmount) != null || (expenseEditor.id != null && expenseEditor.cardWonAmount.isBlank()))
-                else amount != null && rate != null && editor.hasValidTime),
-            modifier = Modifier.fillMaxWidth(),
-        )
-    } } else null) {
+    AppScreen {
         item {
             AppHeroCard(
-                title = when (page) {
-                    ExchangePage.RATES -> "환율"
-                    ExchangePage.RECORDS -> "환전·지출"
-                    ExchangePage.COLLECTION_SETTINGS -> "환율 수집 설정"
-                },
-                description = when (page) {
-                    ExchangePage.RATES -> "신한은행 매매기준율과 수집 이력을 확인합니다."
-                    ExchangePage.RECORDS -> "보유 외화의 원가와 평가차액, 결제수단별 지출 비용을 확인합니다."
-                    ExchangePage.COLLECTION_SETTINGS -> "자동 수집 주기는 달러·엔화에 공통으로 적용됩니다."
-                },
+                title = if (isRatesPage) "환율" else "환율 수집 설정",
+                description = if (isRatesPage) null else "자동 수집 주기는 달러·엔화에 공통으로 적용됩니다.",
+                trailingAction = if (isRatesPage) { {
+                    AppIconButton(
+                        icon = R.drawable.ic_stock_refresh,
+                        label = "환율 새로고침",
+                        onClick = viewModel::refresh,
+                        enabled = !state.isRefreshing && !state.isBackfilling && !state.isRecollecting,
+                    )
+                } } else null,
             )
         }
         if (!isCollectionSettingsPage) item {
-            com.habittracker.ui.components.AppNavigationRow(
-                title = if (isRecordsPage) "현재 환율" else "환전·지출 기록",
-                onClick = {
-                    guard.navigate {
-                        if (isRecordsPage) {
-                            viewModel.clearInputs()
-                            onOpenRates()
-                        } else {
-                            discardCollectionChanges()
-                            onOpenRecords()
-                        }
+            AppSegmentedControl(
+                options = ExchangeCurrency.entries,
+                selected = selected,
+                label = { "${it.label} ${it.name}" },
+                onSelect = { currency ->
+                    if (selected != currency) guard.navigate {
+                        discardCollectionChanges()
+                        viewModel.selectCurrency(currency.name)
                     }
                 },
-                modifier = Modifier.fillMaxWidth(),
                 enabled = !state.isSaving && !state.isUpdatingCollection,
             )
         }
-        if (isRatesPage) item {
-            com.habittracker.ui.components.AppNavigationRow(
-                title = "환율 수집 설정",
-                onClick = { guard.navigate { onOpenCollectionSettings() } },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !state.isUpdatingCollection,
-            )
-        }
-        if (!isCollectionSettingsPage) item {
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                ExchangeCurrency.entries.forEach { currency ->
-                    AppSelectableChip(currency.label, selected == currency, onClick = {
-                        if (selected != currency && !state.isSaving && !state.isUpdatingCollection) guard.navigate {
-                            discardCollectionChanges()
-                            viewModel.selectCurrency(currency.name)
-                        }
-                    })
-                }
-            }
-        }
-        if (isRecordsPage) item {
-            AppSectionHeader("보유 금액")
-            when {
-                state.loadError != null -> Text(state.loadError.orEmpty(), color = MaterialTheme.colorScheme.error)
-                !state.isLoaded || !hasSelectedData -> AppLoadingCard("${selected.label} 금액을 불러오고 있습니다.")
-                else -> Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
-                    state.balances.filter { it.currency == selected }.forEach { balance ->
-                        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                            AppSupportText(balance.currency.amountUnitLabel)
-                            ExchangeSummaryTable(
-                                headers = listOf("환전 합계", "지출 합계", "남은 외화"),
-                                values = listOf(balance.exchangedAmount.money(), balance.spentAmount.money(), balance.remainingAmount.money()),
-                            )
-                            if (balance.cardSpentAmount.signum() > 0) AppSupportText("기존 별도 지출 ${balance.cardSpentAmount.money()} ${balance.currency.amountUnitLabel} · 잔액 차감 없음")
-                            if (balance.remainingAmount.signum() < 0) Text("외화 지출이 환전 합계보다 많습니다. 누락된 기록을 확인해 주세요.", color = MaterialTheme.colorScheme.error)
-                        }
-                    }
-                    state.analytics?.let { ExchangePositionAnalysis(it, selected, latest, state.expenses.size) }
-                }
-            }
-        }
         if (isRatesPage) {
         item {
-            AppSectionHeader(title = "현재 고시환율", subtitle = selected.rateLabel)
-            if (latest != null) {
-                Text("${latest.rate.money()}원", style = MaterialTheme.typography.displaySmall)
-                AppSupportText("고시 ${latest.quotedAt.format(quoteTimeFormat)} · ${latest.round}회차")
+            AppSummaryCard {
+                Text(selected.rateLabel, style = MaterialTheme.typography.labelLarge)
+                if (latest != null) {
+                    AppSummaryValue("${latest.rate.money()}원")
+                    AppSupportText("${latest.source.label} 매매기준율")
+                    AppSupportText("${latest.quotedAt.format(quoteTimeFormat)} · ${latest.round}회차")
+                }
+                if (state.isRefreshing) AppSupportText("신한은행 환율을 조회하고 있습니다.")
+                when {
+                    state.refreshError != null -> {
+                        AppErrorState(state.refreshError.orEmpty())
+                        if (latest != null) AppSupportText("마지막으로 저장된 고시환율입니다.")
+                    }
+                    state.loadError != null -> AppErrorState(state.loadError.orEmpty())
+                    !state.isRefreshing && latest == null -> {
+                        if (state.isLoaded && hasSelectedData) AppSupportText("아직 수집된 환율이 없습니다.")
+                        else AppSupportText("저장된 환율을 불러오고 있습니다.")
+                    }
+                }
             }
-            if (state.isRefreshing) AppSupportText("신한은행 환율을 조회하고 있습니다.")
-            if (state.refreshError != null) {
-                Text(state.refreshError.orEmpty(), color = MaterialTheme.colorScheme.error)
-                if (latest != null) AppSupportText("갱신에 실패하여 마지막으로 저장된 고시환율을 표시합니다.")
-            } else if (state.loadError != null) {
-                Text(state.loadError.orEmpty(), color = MaterialTheme.colorScheme.error)
-            } else if (!state.isRefreshing && latest == null && state.isLoaded && hasSelectedData) {
-                AppSupportText("아직 수집된 환율이 없습니다.")
-            }
-            AppSecondaryButton("새로고침", viewModel::refresh, enabled = !state.isRefreshing && !state.isBackfilling && !state.isRecollecting)
         }
         item {
             val chart by viewModel.chartState.collectAsStateWithLifecycle()
@@ -347,6 +240,19 @@ fun ExchangeScreen(
                 chart.quotes.isEmpty() -> AppEmptyCard(if (period == ExchangeChartPeriod.TODAY) "오늘 저장된 고시환율이 없습니다." else "수집한 환율이 쌓이면 변화를 볼 수 있습니다.")
                 else -> ExchangeRateChart(chart.quotes, selected, period)
             }
+        }
+        item {
+            AppNavigationRow(
+                title = "환전·지출 기록",
+                onClick = { guard.navigate { discardCollectionChanges(); onOpenRecords() } },
+                enabled = !state.isSaving && !state.isUpdatingCollection,
+            )
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            AppNavigationRow(
+                title = "환율 수집 설정",
+                onClick = { guard.navigate { onOpenCollectionSettings() } },
+                enabled = !state.isUpdatingCollection,
+            )
         }
         }
         if (isCollectionSettingsPage) {
@@ -411,189 +317,585 @@ fun ExchangeScreen(
             if (state.backfillError != null) Text(state.backfillError.orEmpty(), color = MaterialTheme.colorScheme.error)
         }
         }
-        if (isRecordsPage) {
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ExchangeRecordsScreen(
+    viewModel: ExchangeViewModel,
+    initialEntryType: ExchangeEntryType?,
+    onOpenRates: () -> Unit,
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val currencyCode by viewModel.currency.collectAsStateWithLifecycle()
+    val entryTypeCode by viewModel.entryType.collectAsStateWithLifecycle()
+    val editorOpen by viewModel.recordEditorOpen.collectAsStateWithLifecycle()
+    val editor by viewModel.editor.collectAsStateWithLifecycle()
+    val expenseEditor by viewModel.expenseEditor.collectAsStateWithLifecycle()
+    val currency = ExchangeCurrency.valueOf(currencyCode)
+    val entryType = ExchangeEntryType.valueOf(entryTypeCode)
+    val isExpense = entryType == ExchangeEntryType.EXPENSE
+    val isEditing = if (isExpense) expenseEditor.id != null else editor.id != null
+    val hasDraft = editor.hasChanges || expenseEditor.hasChanges
+    val hasSelectedData = state.currency == currency
+    val latest = state.quotes.lastOrNull().takeIf { hasSelectedData }
+    val analytics = state.analytics.takeIf { hasSelectedData }
+    val ready = hasSelectedData && state.isLoaded && state.loadError == null
+    val actionsEnabled = !state.isSaving && !state.isUpdatingCollection
+
+    var recordTab by rememberSaveable(initialEntryType) { mutableStateOf(initialEntryType ?: ExchangeEntryType.EXCHANGE) }
+    var detailId by rememberSaveable(currency, recordTab) { mutableStateOf<Long?>(null) }
+    var deleteRecord by remember { mutableStateOf<ExchangeRecord?>(null) }
+    var deleteExpense by remember { mutableStateOf<ExchangeExpense?>(null) }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    var pendingEntryType by rememberSaveable { mutableStateOf<ExchangeEntryType?>(null) }
+    val guard = LocalAppNavigationGuard.current
+
+    fun closeEditor() {
+        showDatePicker = false
+        showTimePicker = false
+        viewModel.closeRecordEditor()
+        viewModel.clearMessage()
+    }
+
+    fun confirmEditorChange(nextType: ExchangeEntryType? = null) {
+        pendingEntryType = nextType
+        confirmDiscard = true
+    }
+
+    fun requestEditorClose() {
+        if (!state.isSaving) {
+            if (hasDraft) confirmEditorChange() else closeEditor()
+        }
+    }
+
+    SideEffect {
+        guard.hasUnsavedChanges = editorOpen && hasDraft
+        guard.onDiscardChanges = if (editorOpen) ::closeEditor else null
+    }
+    DisposableEffect(guard) {
+        onDispose {
+            guard.hasUnsavedChanges = false
+            guard.onDiscardChanges = null
+        }
+    }
+    AppActionNotice(state.message.takeUnless { editorOpen }, viewModel::clearMessage)
+
+    AppScreen {
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
-                ExchangeEntryType.entries.forEach { type ->
-                    AppSelectableChip(if (type == ExchangeEntryType.EXCHANGE) "환전 입력" else "지출 입력", entryType == type, onClick = {
-                        if (entryType != type && !state.isSaving) guard.navigate { viewModel.selectEntryType(type) }
-                    })
+            AppHeroCard(
+                title = "환전·지출",
+                trailingAction = {
+                    TextButton(
+                        onClick = { guard.navigate(onOpenRates) },
+                        enabled = actionsEnabled,
+                    ) { Text("현재 환율") }
+                },
+            )
+        }
+        item {
+            AppSegmentedControl(
+                options = ExchangeCurrency.entries,
+                selected = currency,
+                label = { "${it.label} ${it.name}" },
+                onSelect = { if (it != currency) guard.navigate { viewModel.selectCurrency(it.name) } },
+                enabled = actionsEnabled,
+            )
+        }
+        when {
+            hasSelectedData && state.loadError != null -> item { AppErrorState(state.loadError.orEmpty()) }
+            !ready -> item { AppLoadingCard("${currency.label} 잔액과 거래 내역을 불러오고 있습니다.") }
+            else -> {
+                state.balances.firstOrNull { it.currency == currency }?.let { balance ->
+                    item { ExchangeHoldingsSummary(balance, analytics, latest) }
+                }
+                analytics?.let { analysis ->
+                    item { ExchangePositionAnalysis(analysis, currency, latest, state.expenses.size) }
                 }
             }
         }
-        if (isExpenseEntry) {
         item {
-            AppSectionCard {
-                if (expenseEditor.id != null) AppSupportText("지출 기록 수정 중")
-                if (expenseEditor.id == null) AppSupportText("신한 트래블카드")
-                AppSecondaryButton(
-                    text = expenseEditor.expenseDate?.let { "지출 날짜: $it · 달력" } ?: "지출 날짜 선택 · 달력",
-                    onClick = { showExpenseDatePicker = true },
-                    modifier = Modifier.fillMaxWidth(),
+            Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    AppSectionHeader("거래 내역", modifier = Modifier.weight(1f))
+                    AppPrimaryButton("+ 기록", { viewModel.openRecordEditor(recordTab) }, enabled = actionsEnabled)
+                }
+                AppSegmentedControl(
+                    options = ExchangeEntryType.entries,
+                    selected = recordTab,
+                    label = { if (it == ExchangeEntryType.EXCHANGE) "환전" else "지출" },
+                    onSelect = { recordTab = it },
                     enabled = !state.isSaving,
                 )
-                AppTextField(
-                    value = expenseEditor.foreignAmount, onValueChange = viewModel::updateExpenseAmount,
-                    label = "${selected.label} 결제액(${selected.amountUnitLabel})", singleLine = true,
-                    enabled = !state.isSaving, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = expenseEditor.foreignAmount.isNotBlank() && expenseAmount == null,
-                    supportingText = if (expenseEditor.foreignAmount.isNotBlank() && expenseAmount == null) "0보다 큰 외화 금액을 입력해 주세요." else null,
-                )
-                AppTextField(
-                    value = expenseEditor.cardWonAmount, onValueChange = viewModel::updateCardWonAmount,
-                    label = "카드 표시 원화 환산액(원)", singleLine = true, enabled = !state.isSaving,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = expenseEditor.cardWonAmount.isNotBlank() && positiveDecimal(expenseEditor.cardWonAmount) == null,
-                    supportingText = if (expenseEditor.cardWonAmount.isNotBlank() && positiveDecimal(expenseEditor.cardWonAmount) == null)
-                        "0보다 큰 원화 금액을 입력해 주세요." else null,
-                )
-                if (expenseEditor.expenseTime.isNotBlank() || state.analytics?.basisIssue?.contains("순서") == true) {
-                    AppTextField(value = expenseEditor.expenseTime, onValueChange = viewModel::updateExpenseTime,
-                        label = "거래 시각(HH:mm)", singleLine = true, enabled = !state.isSaving,
-                        isError = !expenseEditor.hasValidTime, supportingText = "같은 날 환전·지출의 순서를 확인할 때 입력하세요.")
-                }
-                CardExpenseComparison(expenseAmount, positiveDecimal(expenseEditor.cardWonAmount),
-                    state.analytics?.takeIf { hasSelectedData }?.cumulativeAverageRate, selected)
-                AppTextField(
-                    value = expenseEditor.description, onValueChange = viewModel::updateExpenseDescription,
-                    label = "지출 내용(필수)", enabled = !state.isSaving,
-                    isError = expenseEditor.description.isNotEmpty() && expenseEditor.description.isBlank(),
-                    supportingText = if (expenseEditor.description.isNotEmpty() && expenseEditor.description.isBlank()) "지출 내용을 입력해 주세요." else null,
-                )
-                if (expenseEditor.id != null) AppSecondaryButton("수정 취소", {
-                    guard.navigate { viewModel.clearExpenseEditor() }
-                }, enabled = !state.isSaving)
-                if (state.isSaving) AppSupportText("지출 기록을 저장하고 있습니다.")
             }
         }
-        } else {
-        item {
-            AppSectionCard {
-                if (editor.id != null) AppSupportText("환전 기록 수정 중")
-                AppSecondaryButton(
-                    text = editor.exchangeDate?.let { "환전 날짜: $it · 달력" } ?: "환전 날짜 선택 · 달력",
-                    onClick = { showExchangeDatePicker = true }, modifier = Modifier.fillMaxWidth(), enabled = !state.isSaving,
-                )
-                AppTextField(
-                    value = editor.wonAmount, onValueChange = viewModel::updateAmount,
-                    label = "환전에 쓴 원화 금액(원)", singleLine = true, enabled = !state.isSaving,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = editor.wonAmount.isNotBlank() && amount == null,
-                    supportingText = if (editor.wonAmount.isNotBlank() && amount == null) "0보다 큰 숫자를 입력해 주세요." else null,
-                )
-                AppTextField(
-                    value = editor.appliedRate, onValueChange = viewModel::updateRate,
-                    label = "당시 실제 적용 환율(${selected.rateLabel})", singleLine = true, enabled = !state.isSaving,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = editor.appliedRate.isNotBlank() && rate == null,
-                    supportingText = if (editor.appliedRate.isNotBlank() && rate == null) "0보다 큰 숫자를 입력해 주세요." else null,
-                )
-                if (amount != null && rate != null) {
-                    Comparison(amount, rate, latest?.rate, selected)
+        if (ready) {
+            if (recordTab == ExchangeEntryType.EXCHANGE) {
+                if (state.records.isEmpty()) item { AppEmptyCard("저장된 환전 기록이 없습니다.") }
+                items(state.records, key = { "exchange:${it.id}" }) { record ->
+                    val foreign = remember(record, currency) { exchangedForeignAmount(record, currency) }
+                    ExchangeRecordRow(
+                        title = "${record.wonAmount.money()}원 환전",
+                        description = "${transactionDate(record.exchangeDate, record.exchangeTime)} · ${record.appliedRate.money()}원",
+                        amount = "${foreign.money()} ${currency.name}",
+                        enabled = actionsEnabled,
+                        onClick = { detailId = record.id },
+                    )
                 }
-                if (editor.exchangeTime.isNotBlank() || state.analytics?.basisIssue?.contains("순서") == true) {
-                    AppTextField(value = editor.exchangeTime, onValueChange = viewModel::updateExchangeTime,
-                        label = "거래 시각(HH:mm)", singleLine = true, enabled = !state.isSaving,
-                        isError = !editor.hasValidTime, supportingText = "같은 날 환전·지출의 순서를 확인할 때 입력하세요.")
+            } else {
+                if (state.expenses.isEmpty()) item { AppEmptyCard("저장된 지출 내역이 없습니다.") }
+                items(state.expenses, key = { "expense:${it.id}" }) { expense ->
+                    ExchangeRecordRow(
+                        title = expense.description,
+                        description = transactionDate(expense.expenseDate, expense.expenseTime),
+                        amount = "${expense.foreignAmount.money()} ${currency.name}",
+                        enabled = actionsEnabled,
+                        onClick = { detailId = expense.id },
+                    )
                 }
-                if (editor.id != null) AppSecondaryButton("수정 취소", {
-                    guard.navigate { discardCollectionChanges(); viewModel.clearEditor() }
-                }, enabled = !state.isSaving)
-                if (state.isSaving) AppSupportText("환전 기록을 저장하고 있습니다.")
             }
         }
-        }
-        if (!isExpenseEntry) {
-        item { AppSectionHeader("환전 기록") }
-        when {
-            !hasSelectedData || (!state.isLoaded && state.loadError == null) -> item { AppLoadingCard("환전 기록을 불러오고 있습니다.") }
-            state.loadError != null -> item { Text(state.loadError.orEmpty(), color = MaterialTheme.colorScheme.error) }
-            state.records.isEmpty() -> item { AppEmptyCard("저장된 환전 기록이 없습니다.") }
-            else -> items(state.records, key = { it.id }) { record ->
-                AppSectionCard {
-                    Text("${record.wonAmount.money()}원 환전", style = MaterialTheme.typography.titleMedium)
-                    AppSupportText(record.exchangeDate?.toString() ?: "날짜 미등록")
-                    AppSupportText("당시 ${record.appliedRate.money()}원 · ${selected.rateLabel}")
+    }
+
+    if (ready && detailId != null) {
+        if (recordTab == ExchangeEntryType.EXCHANGE) {
+            state.records.firstOrNull { it.id == detailId }?.let { record ->
+                ExchangeRecordDetail(
+                    title = "환전 기록",
+                    enabled = actionsEnabled,
+                    onDismiss = { detailId = null },
+                    onEdit = { detailId = null; viewModel.edit(record) },
+                    onDelete = { deleteRecord = record },
+                ) {
+                    AppSectionHeader("${record.wonAmount.money()}원 환전")
+                    AppSupportText(transactionDate(record.exchangeDate, record.exchangeTime))
+                    AppSupportText("당시 적용 환율 ${record.appliedRate.money()}원 · ${currency.rateLabel}")
                     AppSupportText("원래 환전분 전체 비교 · 사용한 외화 포함")
-                    Comparison(record.wonAmount, record.appliedRate, latest?.rate, selected)
-                    AppButtonRow(
-                        primaryText = "수정",
-                        onPrimaryClick = {
-                            guard.navigate { discardCollectionChanges(); viewModel.edit(record) }
-                        },
-                        secondaryText = "삭제",
-                        onSecondaryClick = { deleteTarget = record },
-                        primaryEnabled = !state.isSaving,
-                        secondaryEnabled = !state.isSaving,
-                    )
+                    Comparison(record.wonAmount, record.appliedRate, latest?.rate, currency)
                 }
             }
-        }
-        }
-        if (isExpenseEntry) {
-        item { AppSectionHeader("지출 내역") }
-        when {
-            !hasSelectedData || (!state.isLoaded && state.loadError == null) -> item { AppLoadingCard("지출 내역을 불러오고 있습니다.") }
-            state.loadError != null -> item { Text(state.loadError.orEmpty(), color = MaterialTheme.colorScheme.error) }
-            state.expenses.isEmpty() -> item { AppEmptyCard("저장된 지출 내역이 없습니다.") }
-            else -> items(state.expenses, key = { "expense:${it.id}" }) { expense ->
-                AppSectionCard {
-                    Text(expense.description, style = MaterialTheme.typography.titleMedium)
-                    AppSupportText(expense.expenseDate?.toString() ?: "날짜 미등록")
+        } else {
+            state.expenses.firstOrNull { it.id == detailId }?.let { expense ->
+                ExchangeRecordDetail(
+                    title = "지출 기록",
+                    enabled = actionsEnabled,
+                    onDismiss = { detailId = null },
+                    onEdit = { detailId = null; viewModel.editExpense(expense) },
+                    onDelete = { deleteExpense = expense },
+                ) {
+                    AppSectionHeader(expense.description)
+                    AppSupportText(transactionDate(expense.expenseDate, expense.expenseTime))
+                    Text("${expense.foreignAmount.money()} ${currency.name}", style = MaterialTheme.typography.titleMedium)
+                    expense.paymentMethod?.let { AppSupportText(it.label) }
                     if (!expense.usesForeignBalance) AppSupportText("기존 기록 · 외화 잔액 차감 없음")
-                    Text("${expense.foreignAmount.money()} ${selected.amountUnitLabel}")
-                    if (expense.cardWonAmount != null) CardExpenseComparison(expense.foreignAmount, expense.cardWonAmount,
-                        state.analytics?.cumulativeAverageRate, selected)
-                    else AppSupportText("카드 표시 원화 환산액 미등록 · 수정에서 입력해 주세요.")
-                    AppButtonRow(
-                        primaryText = "수정", onPrimaryClick = { guard.navigate { viewModel.editExpense(expense) } },
-                        secondaryText = "삭제", onSecondaryClick = { deleteExpenseTarget = expense },
-                        primaryEnabled = !state.isSaving, secondaryEnabled = !state.isSaving,
-                    )
+                    if (expense.cardWonAmount != null) {
+                        CardExpenseComparison(expense.foreignAmount, expense.cardWonAmount, analytics?.cumulativeAverageRate, currency)
+                    } else {
+                        AppSupportText("카드 표시 원화 환산액 미등록 · 수정에서 입력해 주세요.")
+                    }
                 }
             }
         }
+    }
+
+    if (editorOpen) {
+        val amount = positiveDecimal(editor.wonAmount)
+        val rate = positiveDecimal(editor.appliedRate)
+        val expenseAmount = positiveDecimal(expenseEditor.foreignAmount)
+        val dailyRate = expenseEditor.expenseDate?.let { state.dailyAverageRates[it] }.takeIf { ready }
+        val estimatedCardAmount = estimateExpenseWon(currency, expenseAmount, dailyRate)
+        val cardAmount = if (expenseEditor.cardWonAmount.isBlank()) estimatedCardAmount else positiveDecimal(expenseEditor.cardWonAmount)
+        val canSave = if (isExpense) {
+            expenseAmount != null && expenseEditor.description.isNotBlank() && expenseEditor.hasValidTime &&
+                (cardAmount != null || (expenseEditor.id != null && expenseEditor.cardWonAmount.isBlank()))
+        } else amount != null && rate != null && editor.hasValidTime
+        AppBottomSheet(
+            title = if (!isEditing) "거래 기록 추가" else if (isExpense) "지출 기록 수정" else "환전 기록 수정",
+            onDismiss = ::requestEditorClose,
+            confirmDismiss = {
+                if (!state.isSaving && hasDraft) confirmEditorChange()
+                !state.isSaving && !hasDraft
+            },
+            bottomBar = {
+                AppSaveButton(
+                    onClick = if (isExpense) viewModel::saveExpense else viewModel::save,
+                    text = when {
+                        state.isSaving -> "저장 중"
+                        isExpense -> "지출 저장"
+                        else -> "환전 저장"
+                    },
+                    enabled = !state.isSaving && canSave,
+                    modifier = Modifier.fillMaxWidth().padding(bottom = AppSpacing.xs),
+                )
+            },
+        ) {
+            Column(
+                Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = AppSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.compact),
+            ) {
+                if (!isEditing) {
+                    AppSegmentedControl(
+                        options = ExchangeEntryType.entries,
+                        selected = entryType,
+                        label = { if (it == ExchangeEntryType.EXCHANGE) "환전 입력" else "지출 입력" },
+                        onSelect = { type ->
+                            if (type != entryType && !state.isSaving) {
+                                if (hasDraft) confirmEditorChange(type) else viewModel.openRecordEditor(type)
+                            }
+                        },
+                        enabled = !state.isSaving,
+                    )
+                }
+                if (isExpense) {
+                    ExchangeExpenseFields(
+                        viewModel, expenseEditor, currency, analytics, expenseAmount, cardAmount, dailyRate, state.isSaving,
+                        onSelectDate = { showDatePicker = true },
+                        onSelectTime = { showTimePicker = true },
+                    )
+                } else {
+                    ExchangeConversionFields(
+                        viewModel, editor, currency, analytics, latest, amount, rate, state.isSaving,
+                        onSelectDate = { showDatePicker = true },
+                        onSelectTime = { showTimePicker = true },
+                    )
+                }
+                state.message?.let { AppErrorState(it) }
+            }
         }
+    }
+
+    if (editorOpen && showDatePicker) {
+        val inputDate = if (isExpense) expenseEditor.expenseDate else editor.exchangeDate
+        AppDatePicker(
+            initialDate = inputDate,
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                showDatePicker = false
+                if (isExpense) viewModel.updateExpenseDate(date) else viewModel.updateExchangeDate(date)
+            },
+            enabled = !state.isSaving,
+        )
+    }
+    if (editorOpen && showTimePicker) {
+        val inputTime = if (isExpense) expenseEditor.expenseTime else editor.exchangeTime
+        AppTimePicker(
+            initialTime = parseExchangeTime(inputTime) ?: LocalTime.now(),
+            onDismiss = { showTimePicker = false },
+            onSelect = { time ->
+                showTimePicker = false
+                if (isExpense) viewModel.updateExpenseTime(time.toString()) else viewModel.updateExchangeTime(time.toString())
+            },
+            enabled = !state.isSaving,
+        )
+    }
+    if (editorOpen && confirmDiscard) {
+        AppConfirmDialog(
+            title = "작성 중인 내용을 버릴까요?",
+            message = "저장하지 않은 변경 내용은 사라집니다.",
+            confirmText = "변경 버리기",
+            destructive = true,
+            onConfirm = {
+                val next = pendingEntryType
+                confirmDiscard = false
+                pendingEntryType = null
+                if (next == null) closeEditor() else viewModel.openRecordEditor(next)
+            },
+            onDismiss = {
+                confirmDiscard = false
+                pendingEntryType = null
+            },
+        )
+    }
+    deleteRecord?.let { record ->
+        AppConfirmDialog(
+            title = "환전 기록 삭제",
+            message = "${record.wonAmount.money()}원 환전 기록을 삭제할까요? 삭제한 기록은 되돌릴 수 없습니다.",
+            confirmText = "삭제",
+            destructive = true,
+            onConfirm = { detailId = null; deleteRecord = null; viewModel.delete(record.id) },
+            onDismiss = { deleteRecord = null },
+        )
+    }
+    deleteExpense?.let { expense ->
+        AppConfirmDialog(
+            title = "지출 기록 삭제",
+            message = "${expense.description} · ${expense.foreignAmount.money()} ${currency.amountUnitLabel} 지출을 삭제할까요? " +
+                if (expense.usesForeignBalance) "삭제하면 외화 잔액에 다시 반영됩니다." else "기존 별도 지출 집계에서 제외됩니다.",
+            confirmText = "삭제",
+            destructive = true,
+            onConfirm = { detailId = null; deleteExpense = null; viewModel.deleteExpense(expense.id) },
+            onDismiss = { deleteExpense = null },
+        )
+    }
+}
+
+@Composable
+private fun ExchangeHoldingsSummary(balance: ExchangeBalance, analytics: ExchangeAnalytics?, latest: ExchangeQuote?) {
+    val valuation = analytics?.currentValueWon
+    val difference = analytics?.valuationDifferenceWon
+    val valuationLabel = valuation?.let { "${it.money()}원" } ?: if (latest == null) "고시 없음" else "확인 필요"
+    Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+        AppSummaryCard(highlighted = true) {
+            Text("남은 외화", style = MaterialTheme.typography.labelLarge)
+            AppSummaryValue("${balance.remainingAmount.money()} ${balance.currency.name}")
+            ExchangeMetricPair(
+                "현재 평가액" to valuationLabel,
+                "평가차액" to difference.signedWon(),
+                difference = difference,
+            )
+        }
+        ExchangeMetricPair(
+            "환전 합계" to "${balance.exchangedAmount.money()} ${balance.currency.name}",
+            "지출 합계" to "${balance.spentAmount.money()} ${balance.currency.name}",
+        )
+        if (balance.cardSpentAmount.signum() > 0) {
+            AppSupportText("기존 별도 지출 ${balance.cardSpentAmount.money()} ${balance.currency.amountUnitLabel} · 잔액 차감 없음")
+        }
+        if (balance.remainingAmount.signum() < 0) {
+            AppErrorState("외화 지출이 환전 합계보다 많습니다. 누락된 기록을 확인해 주세요.")
         }
     }
 }
 
 @Composable
-private fun ExchangePositionAnalysis(analysis: ExchangeAnalytics, currency: ExchangeCurrency, latest: ExchangeQuote?, expenseCount: Int) {
-    var showDetails by rememberSaveable(currency) { mutableStateOf(false) }
-    val rateDifference = analysis.cumulativeAverageRate?.let { average -> latest?.rate?.subtract(average) }
-    AppSectionHeader("누적 환전 환율", currency.rateLabel)
-    ExchangeSummaryTable(
-        headers = listOf("누적 평균", "현재 환율", "차이"),
-        values = listOf(analysis.cumulativeAverageRate?.let { "${it.money()}원" } ?: "기록 없음",
-            latest?.rate?.let { "${it.money()}원" } ?: "고시 없음", rateDifference.signedWon()),
-        difference = rateDifference,
-    )
-    AppSectionHeader("남은 외화 평가", "보유 평균 환율 ${analysis.remainingAverageRate?.let { "${it.money()}원 · ${currency.rateLabel}" } ?: "확인 필요"}")
-    ExchangeSummaryTable(
-        headers = listOf("매입 원가", "현재 평가액", "평가차액"),
-        values = listOf(analysis.remainingCostWon?.let { "${it.money()}원" } ?: "확인 필요",
-            analysis.currentValueWon?.let { "${it.money()}원" } ?: "고시 없음", analysis.valuationDifferenceWon.signedWon()),
-        difference = analysis.valuationDifferenceWon,
-    )
-    latest?.let { AppSupportText("고시 ${it.quotedAt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))}") }
-    analysis.basisIssue?.let { AppSupportText(if (it.contains("시각") || it.contains("순서"))
-        "거래 순서를 확인할 수 없어 보유 원가는 미확인입니다. 지출 비교는 현재 누적 평균으로 표시합니다." else it) }
-    AppSecondaryButton(if (showDetails) "원가·지출 요약 접기" else "원가·지출 요약 보기", { showDetails = !showDetails })
-    if (showDetails) {
-        Text("확인된 원화 지출 비용 ${analysis.knownExpenseWon.money()}원 · ${expenseCount - analysis.unknownExpenseCostCount}/${expenseCount}건")
-        if (analysis.unknownExpenseCostCount > 0) AppSupportText("원가 미확인 ${analysis.unknownExpenseCostCount}건은 합계에서 제외")
-        AppSupportText("환율 차이는 현재−누적 평균, 평가차액은 현재 평가액−매입 원가입니다.")
-        AppSupportText("평균 원가는 환전·지출 순서에 따른 이동 가중평균입니다. 최신 고시 평가액은 실제 재환전 수령액과 다릅니다.")
+private fun ExchangeMetricPair(
+    first: Pair<String, String>,
+    second: Pair<String, String>,
+    difference: BigDecimal? = null,
+) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AppSpacing.compact)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
+            AppSupportText(first.first)
+            Text(first.second, style = MaterialTheme.typography.titleMedium)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)) {
+            AppSupportText(second.first)
+            Text(
+                second.second,
+                style = MaterialTheme.typography.titleMedium,
+                color = when (difference?.signum()) {
+                    1 -> LocalAppSemanticColors.current.success
+                    -1 -> MaterialTheme.colorScheme.error
+                    else -> androidx.compose.material3.LocalContentColor.current
+                },
+            )
+        }
     }
 }
+
+@Composable
+private fun ExchangePositionAnalysis(
+    analysis: ExchangeAnalytics,
+    currency: ExchangeCurrency,
+    latest: ExchangeQuote?,
+    expenseCount: Int,
+) {
+    var showDetails by rememberSaveable(currency) { mutableStateOf(false) }
+    val rateDifference = analysis.cumulativeAverageRate?.let { average -> latest?.rate?.subtract(average) }
+    AppSummaryCard {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppSectionHeader("환율·원가", currency.rateLabel, modifier = Modifier.weight(1f))
+            TextButton(onClick = { showDetails = !showDetails }) {
+                Text(if (showDetails) "요약 접기" else "지출 요약")
+            }
+        }
+        ExchangeMetricPair(
+            "누적 평균 환율" to (analysis.cumulativeAverageRate?.let { "${it.money()}원" } ?: "기록 없음"),
+            "현재 환율" to (latest?.rate?.let { "${it.money()}원" } ?: "고시 없음"),
+        )
+        rateDifference?.let { AppSupportText("환율 차이 ${it.signedWon()}") }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        ExchangeMetricPair(
+            "보유 평균 환율" to (analysis.remainingAverageRate?.let { "${it.money()}원" } ?: "확인 필요"),
+            "매입 원가" to (analysis.remainingCostWon?.let { "${it.money()}원" } ?: "확인 필요"),
+        )
+        latest?.let { AppSupportText("고시 ${it.quotedAt.format(quoteTimeFormat)}") }
+        analysis.basisIssue?.let { issue ->
+            AppSupportText(if (issue.contains("시각") || issue.contains("순서")) {
+                "거래 순서를 확인할 수 없어 보유 원가는 미확인입니다. 지출 비교는 현재 누적 평균으로 표시합니다."
+            } else issue)
+        }
+        if (showDetails) {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Text("확인된 원화 지출 비용 ${analysis.knownExpenseWon.money()}원 · ${expenseCount - analysis.unknownExpenseCostCount}/${expenseCount}건")
+            if (analysis.unknownExpenseCostCount > 0) AppSupportText("원가 미확인 ${analysis.unknownExpenseCostCount}건은 합계에서 제외")
+            AppSupportText("환율 차이는 현재−누적 평균, 평가차액은 현재 평가액−매입 원가입니다.")
+            AppSupportText("평균 원가는 환전·지출 순서에 따른 이동 가중평균입니다. 최신 고시 평가액은 실제 재환전 수령액과 다릅니다.")
+        }
+    }
+}
+
+@Composable
+private fun ExchangeRecordRow(title: String, description: String, amount: String, enabled: Boolean, onClick: () -> Unit) {
+    AppListItem(
+        title = title,
+        supportingContent = { AppSupportText(description) },
+        trailingContent = {
+            Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                Text(amount, Modifier.widthIn(max = 122.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.End)
+                AppChevron()
+            }
+        },
+        enabled = enabled,
+        onClick = onClick,
+    )
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+}
+
+@Composable
+private fun ExchangeRecordDetail(
+    title: String,
+    enabled: Boolean,
+    onDismiss: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    AppBottomSheet(
+        title = title,
+        onDismiss = onDismiss,
+        bottomBar = {
+            AppButtonRow(
+                primaryText = "수정",
+                onPrimaryClick = onEdit,
+                secondaryText = "삭제",
+                onSecondaryClick = onDelete,
+                primaryEnabled = enabled,
+                secondaryEnabled = enabled,
+                modifier = Modifier.padding(bottom = AppSpacing.xs),
+            )
+        },
+    ) {
+        Column(
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(bottom = AppSpacing.xs),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+        ) { content() }
+    }
+}
+
+@Composable
+private fun ExchangeExpenseFields(
+    viewModel: ExchangeViewModel,
+    editor: ExchangeExpenseEditorState,
+    currency: ExchangeCurrency,
+    analytics: ExchangeAnalytics?,
+    amount: BigDecimal?,
+    cardAmount: BigDecimal?,
+    dailyRate: BigDecimal?,
+    isSaving: Boolean,
+    onSelectDate: () -> Unit,
+    onSelectTime: () -> Unit,
+) {
+    val isAutoFilled = editor.cardWonAmount.isBlank() && cardAmount != null
+    if (editor.id == null) AppSupportText("신한 트래블카드")
+    AppSecondaryButton(
+        text = editor.expenseDate?.let { "지출 날짜: $it · 달력" } ?: "지출 날짜 선택 · 달력",
+        onClick = onSelectDate,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = !isSaving,
+    )
+    AppTextField(
+        value = editor.foreignAmount, onValueChange = viewModel::updateExpenseAmount,
+        label = "${currency.label} 결제액(${currency.amountUnitLabel})", singleLine = true,
+        enabled = !isSaving, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        isError = editor.foreignAmount.isNotBlank() && amount == null,
+        supportingText = if (editor.foreignAmount.isNotBlank() && amount == null) "0보다 큰 외화 금액을 입력해 주세요." else null,
+    )
+    AppTextField(
+        value = if (isAutoFilled) requireNotNull(cardAmount).stripTrailingZeros().toPlainString() else editor.cardWonAmount,
+        onValueChange = viewModel::updateCardWonAmount,
+        label = "카드 표시 원화 환산액(원)", singleLine = true, enabled = !isSaving,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        isError = editor.cardWonAmount.isNotBlank() && cardAmount == null,
+        supportingText = when {
+            editor.cardWonAmount.isNotBlank() && cardAmount == null -> "0보다 큰 원화 금액을 입력해 주세요."
+            isAutoFilled -> "지출일 수집 고시 평균 ${dailyRate?.money()}원 기준 자동 입력 · 저장 후에는 변경되지 않습니다."
+            editor.expenseDate == null -> "날짜를 선택하면 해당 날짜 평균 환율로 자동 계산합니다."
+            dailyRate == null -> "해당 날짜의 고시 환율이 없습니다. 실제 카드 표시액을 입력해 주세요."
+            else -> null
+        },
+    )
+    if (editor.expenseTime.isNotBlank() || analytics?.basisIssue?.contains("순서") == true) {
+        AppTextField(
+            value = editor.expenseTime, onValueChange = viewModel::updateExpenseTime,
+            label = "거래 시각(HH:mm)", singleLine = true, enabled = !isSaving,
+            isError = !editor.hasValidTime, supportingText = "같은 날 환전·지출의 순서를 확인할 때 입력하세요.",
+            trailingContent = { TextButton(onClick = onSelectTime, enabled = !isSaving) { Text("선택") } },
+        )
+    }
+    AppTextField(
+        value = editor.description, onValueChange = viewModel::updateExpenseDescription,
+        label = "지출 내용(필수)", enabled = !isSaving,
+        isError = editor.description.isNotEmpty() && editor.description.isBlank(),
+        supportingText = if (editor.description.isNotEmpty() && editor.description.isBlank()) "지출 내용을 입력해 주세요." else null,
+    )
+    CardExpenseComparison(amount, cardAmount, analytics?.cumulativeAverageRate, currency)
+}
+
+@Composable
+private fun ExchangeConversionFields(
+    viewModel: ExchangeViewModel,
+    editor: ExchangeEditorState,
+    currency: ExchangeCurrency,
+    analytics: ExchangeAnalytics?,
+    latest: ExchangeQuote?,
+    amount: BigDecimal?,
+    rate: BigDecimal?,
+    isSaving: Boolean,
+    onSelectDate: () -> Unit,
+    onSelectTime: () -> Unit,
+) {
+    AppSecondaryButton(
+        text = editor.exchangeDate?.let { "환전 날짜: $it · 달력" } ?: "환전 날짜 선택 · 달력",
+        onClick = onSelectDate,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = !isSaving,
+    )
+    AppTextField(
+        value = editor.wonAmount, onValueChange = viewModel::updateAmount,
+        label = "환전에 쓴 원화 금액(원)", singleLine = true, enabled = !isSaving,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        isError = editor.wonAmount.isNotBlank() && amount == null,
+        supportingText = if (editor.wonAmount.isNotBlank() && amount == null) "0보다 큰 숫자를 입력해 주세요." else null,
+    )
+    AppTextField(
+        value = editor.appliedRate, onValueChange = viewModel::updateRate,
+        label = "당시 실제 적용 환율(${currency.rateLabel})", singleLine = true, enabled = !isSaving,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        isError = editor.appliedRate.isNotBlank() && rate == null,
+        supportingText = if (editor.appliedRate.isNotBlank() && rate == null) "0보다 큰 숫자를 입력해 주세요." else null,
+    )
+    if (editor.exchangeTime.isNotBlank() || analytics?.basisIssue?.contains("순서") == true) {
+        AppTextField(
+            value = editor.exchangeTime, onValueChange = viewModel::updateExchangeTime,
+            label = "거래 시각(HH:mm)", singleLine = true, enabled = !isSaving,
+            isError = !editor.hasValidTime, supportingText = "같은 날 환전·지출의 순서를 확인할 때 입력하세요.",
+            trailingContent = { TextButton(onClick = onSelectTime, enabled = !isSaving) { Text("선택") } },
+        )
+    }
+    if (amount != null && rate != null) Comparison(amount, rate, latest?.rate, currency)
+}
+
+private fun transactionDate(date: LocalDate?, time: LocalTime?): String =
+    date?.let { if (time != null) "$it $time" else it.toString() } ?: "날짜 미등록"
 
 private fun BigDecimal?.signedWon(): String = this?.let {
     "${if (it.signum() > 0) "+" else ""}${it.money()}원"
 } ?: "확인 필요"
 
 @Composable
-private fun ExchangeSummaryTable(headers: List<String>, values: List<String>, difference: BigDecimal? = null) {
+private fun ExchangeSummaryTable(headers: List<String>, values: List<String>) {
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val tableWidth = maxOf(maxWidth, 324.dp * fontScale)
@@ -611,12 +913,7 @@ private fun ExchangeSummaryTable(headers: List<String>, values: List<String>, di
                         Text(value, modifier = Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 12.dp),
                             style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.End,
                             fontWeight = if (index == values.lastIndex) FontWeight.Bold else FontWeight.Medium,
-                            color = when {
-                                index != values.lastIndex || difference == null -> MaterialTheme.colorScheme.onSurface
-                                difference.signum() < 0 -> MaterialTheme.colorScheme.error
-                                difference.signum() > 0 -> MaterialTheme.colorScheme.primary
-                                else -> MaterialTheme.colorScheme.onSurface
-                            })
+                            color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -696,14 +993,16 @@ private fun ExchangeRateChart(quotes: List<ExchangeQuote>, currency: ExchangeCur
     }
     val lineColor = MaterialTheme.colorScheme.primary
     val gridColor = MaterialTheme.colorScheme.outlineVariant
-    val chartHeight = (180 * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)).dp
     Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
         Text("${selected.rate.money()}원", style = MaterialTheme.typography.headlineSmall)
         AppSupportText("$pointLabel ${selected.quotedAt.format(axisFormat)}")
         AppSupportText("최저 ${quotes.minOf { it.rate }.money()}원 · 최고 ${quotes.maxOf { it.rate }.money()}원")
-        Canvas(Modifier.fillMaxWidth().height(chartHeight).padding(4.dp).semantics {
-            contentDescription = "${currency.label} ${period.label} 환율 그래프. ${quotes.size}개 지점. 아래 슬라이더로 환율을 확인할 수 있습니다."
-        }) {
+        AppChart(
+            description = "${currency.label} ${period.label} 환율 그래프. ${quotes.size}개 지점." +
+                if (quotes.size > 1) " 아래 슬라이더로 환율을 확인할 수 있습니다." else "",
+            height = 180.dp,
+            modifier = Modifier.fillMaxWidth().padding(AppSpacing.xxs),
+        ) {
             listOf(0f, 0.5f, 1f).forEach { ratio ->
                 drawLine(gridColor, Offset(0f, size.height * ratio), Offset(size.width, size.height * ratio))
             }

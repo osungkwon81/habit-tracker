@@ -14,6 +14,8 @@ import com.habittracker.widget.ExchangeRateWidgetProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -69,6 +71,12 @@ data class ExchangeBalance(
     val remainingAmount: BigDecimal get() = exchangedAmount.subtract(spentAmount)
 }
 
+internal data class ExchangeLedgerSnapshot(
+    val records: Map<ExchangeCurrency, List<ExchangeRecord>>,
+    val expenses: Map<ExchangeCurrency, List<ExchangeExpense>>,
+    val balances: List<ExchangeBalance>,
+)
+
 class ExchangeRepository(
     private val database: HabitTrackerDatabase,
     private val protector: HabitTrackerDatabaseProtector,
@@ -84,9 +92,30 @@ class ExchangeRepository(
         .build()
 
     fun observeRates(currency: ExchangeCurrency) = dao.observeExchangeRates(currency.name)
+    fun observeLatestRate(currency: ExchangeCurrency) = dao.observeLatestExchangeRate(currency.name)
     fun observeRecords(currency: ExchangeCurrency) = dao.observeExchangeRecords(currency.name)
     fun observeAllRecords() = dao.observeAllExchangeRecords()
     fun observeAllExpenses() = dao.observeAllExchangeExpenses()
+
+    internal fun observeLedger() = combine(observeAllRecords(), observeAllExpenses()) { records, expenses ->
+        val recordGroups = records.groupBy { ExchangeCurrency.valueOf(it.currency) }.mapValues { (_, rows) ->
+            rows.map { ExchangeRecord(it.id, it.wonAmount.toBigDecimal(), it.appliedRate.toBigDecimal(), it.exchangeDate, it.exchangeTime) }
+        }
+        val expenseGroups = expenses.groupBy { ExchangeCurrency.valueOf(it.currency) }.mapValues { (_, rows) ->
+            rows.map { ExchangeExpense(it.id, it.foreignAmount.toBigDecimal(), it.description, it.expenseDate, it.expenseTime,
+                it.paymentMethod?.let(ExchangePaymentMethod::valueOf), it.cardWonAmount?.toBigDecimal()) }
+        }
+        val balances = ExchangeCurrency.entries.map { currency ->
+            val exchanged = recordGroups[currency].orEmpty().fold(BigDecimal.ZERO) { total, record ->
+                total.add(exchangedForeignAmount(record, currency))
+            }
+            val selectedExpenses = expenseGroups[currency].orEmpty()
+            val spent = selectedExpenses.filter { it.usesForeignBalance }.fold(BigDecimal.ZERO) { total, expense -> total.add(expense.foreignAmount) }
+            val cardSpent = selectedExpenses.filterNot { it.usesForeignBalance }.fold(BigDecimal.ZERO) { total, expense -> total.add(expense.foreignAmount) }
+            ExchangeBalance(currency, exchanged, spent, cardSpent)
+        }
+        ExchangeLedgerSnapshot(recordGroups, expenseGroups, balances)
+    }.flowOn(Dispatchers.Default)
 
     suspend fun refresh() = refreshMutex.withLock {
         // 공개 조회 화면의 요청 형식. 제휴 Open API와는 별도 경로다.

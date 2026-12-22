@@ -15,7 +15,8 @@ import com.habittracker.data.exchange.ExchangeBalance
 import com.habittracker.data.exchange.ExchangeAnalytics
 import com.habittracker.data.exchange.ExchangePaymentMethod
 import com.habittracker.data.exchange.analyzeExchange
-import com.habittracker.data.exchange.exchangedForeignAmount
+import com.habittracker.data.exchange.dailyAverageExchangeRates
+import com.habittracker.data.exchange.estimateExpenseWon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -65,6 +66,7 @@ private data class ExchangeChartSeries(
 data class ExchangeUiState(
     val currency: ExchangeCurrency = ExchangeCurrency.USD,
     val quotes: List<ExchangeQuote> = emptyList(),
+    val dailyAverageRates: Map<LocalDate, BigDecimal> = emptyMap(),
     val records: List<ExchangeRecord> = emptyList(),
     val expenses: List<ExchangeExpense> = emptyList(),
     val balances: List<ExchangeBalance> = emptyList(),
@@ -138,6 +140,12 @@ class ExchangeViewModel(
     val currency = savedState.getStateFlow("currency",
         ExchangeCurrency.entries.firstOrNull { it.name == savedState.get<String>("widgetCurrency") }?.name ?: ExchangeCurrency.USD.name)
     val entryType = savedState.getStateFlow("entryType", ExchangeEntryType.EXCHANGE.name)
+    val recordEditorOpen = savedState.getStateFlow(
+        "recordEditorOpen",
+        listOf("amount", "rate", "expenseAmount", "expenseDescription", "cardWonAmount", "exchangeTime", "expenseTime")
+            .any { !savedState.get<String>(it).isNullOrEmpty() } ||
+            listOf("recordId", "expenseId", "exchangeDate", "expenseDate").any { savedState.get<Long>(it) != null },
+    )
     private val actions = MutableStateFlow(ExchangeUiState())
     private val exchangeFields = combine(
         savedState.getStateFlow("amount", ""), savedState.getStateFlow("rate", ""),
@@ -175,25 +183,9 @@ class ExchangeViewModel(
         fields.copy(cardWonAmount = cardWon, initialCardWonAmount = initialCardWon)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ExchangeExpenseEditorState())
 
-    private val ledger = combine(repository.observeAllRecords(), repository.observeAllExpenses()) { records, expenses ->
-        val recordGroups = records.groupBy { ExchangeCurrency.valueOf(it.currency) }.mapValues { (_, rows) ->
-            rows.map { ExchangeRecord(it.id, it.wonAmount.toBigDecimal(), it.appliedRate.toBigDecimal(), it.exchangeDate, it.exchangeTime) }
-        }
-        val expenseGroups = expenses.groupBy { ExchangeCurrency.valueOf(it.currency) }.mapValues { (_, rows) ->
-            rows.map { ExchangeExpense(it.id, it.foreignAmount.toBigDecimal(), it.description, it.expenseDate, it.expenseTime,
-                it.paymentMethod?.let(ExchangePaymentMethod::valueOf), it.cardWonAmount?.toBigDecimal()) }
-        }
-        val balances = ExchangeCurrency.entries.map { currency ->
-            val exchanged = recordGroups[currency].orEmpty().fold(BigDecimal.ZERO) { total, record ->
-                total.add(exchangedForeignAmount(record, currency))
-            }
-            val selectedExpenses = expenseGroups[currency].orEmpty()
-            val spent = selectedExpenses.filter { it.usesForeignBalance }.fold(BigDecimal.ZERO) { total, expense -> total.add(expense.foreignAmount) }
-            val cardSpent = selectedExpenses.filterNot { it.usesForeignBalance }.fold(BigDecimal.ZERO) { total, expense -> total.add(expense.foreignAmount) }
-            ExchangeBalance(currency, exchanged, spent, cardSpent)
-        }
-        ExchangeLedger(recordGroups, expenseGroups, balances, isLoaded = true)
-    }.flowOn(Dispatchers.Default).catch { error ->
+    private val ledger = repository.observeLedger().map { snapshot ->
+        ExchangeLedger(snapshot.records, snapshot.expenses, snapshot.balances, isLoaded = true)
+    }.catch { error ->
         if (error is CancellationException) throw error
         Log.e("Exchange", "환전·지출 기록 및 통화별 잔액 조회 실패", error)
         emit(ExchangeLedger(error = "환전·지출 기록 및 잔액을 불러오지 못했습니다."))
@@ -208,6 +200,7 @@ class ExchangeViewModel(
             ExchangeUiState(
                 currency = selected,
                 quotes = quotes,
+                dailyAverageRates = dailyAverageExchangeRates(quotes),
                 records = records,
                 expenses = expenses,
                 balances = ledgerState.balances,
@@ -265,8 +258,23 @@ class ExchangeViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ExchangeChartState())
 
     fun selectChartPeriod(period: ExchangeChartPeriod) { savedState["chartPeriod"] = period.name }
-    fun selectCurrency(code: String) { savedState["currency"] = ExchangeCurrency.valueOf(code).name; clearInputs() }
+    fun selectCurrency(code: String) {
+        savedState["currency"] = ExchangeCurrency.valueOf(code).name
+        closeRecordEditor()
+    }
     fun selectEntryType(type: ExchangeEntryType) { clearInputs(); savedState["entryType"] = type.name }
+
+    fun openRecordEditor(type: ExchangeEntryType) {
+        selectEntryType(type)
+        clearMessage()
+        savedState["recordEditorOpen"] = true
+    }
+
+    fun closeRecordEditor() {
+        savedState["recordEditorOpen"] = false
+        clearInputs()
+    }
+
     fun updateExpenseAmount(value: String) { savedState["expenseAmount"] = value }
     fun updateExpenseDescription(value: String) { savedState["expenseDescription"] = value }
     fun updateExpenseDate(value: LocalDate) { savedState["expenseDate"] = value.toEpochDay() }
@@ -301,6 +309,7 @@ class ExchangeViewModel(
         savedState["exchangeTime"] = ""; savedState["initialExchangeTime"] = ""
     }
     fun edit(record: ExchangeRecord) {
+        clearMessage()
         clearExpenseEditor()
         savedState["entryType"] = ExchangeEntryType.EXCHANGE.name
         savedState["amount"] = record.wonAmount.toPlainString()
@@ -310,6 +319,7 @@ class ExchangeViewModel(
         savedState["recordId"] = record.id
         savedState["exchangeDate"] = record.exchangeDate?.toEpochDay(); savedState["initialExchangeDate"] = record.exchangeDate?.toEpochDay()
         savedState["exchangeTime"] = record.exchangeTime?.toString().orEmpty(); savedState["initialExchangeTime"] = record.exchangeTime?.toString().orEmpty()
+        savedState["recordEditorOpen"] = true
     }
 
     fun clearExpenseEditor() {
@@ -322,6 +332,7 @@ class ExchangeViewModel(
     }
     fun clearInputs() { clearEditor(); clearExpenseEditor() }
     fun editExpense(expense: ExchangeExpense) {
+        clearMessage()
         clearEditor()
         savedState["entryType"] = ExchangeEntryType.EXPENSE.name
         savedState["expenseAmount"] = expense.foreignAmount.toPlainString()
@@ -335,6 +346,7 @@ class ExchangeViewModel(
         savedState["initialPaymentMethod"] = expense.paymentMethod?.name
         savedState["cardWonAmount"] = expense.cardWonAmount?.toPlainString().orEmpty()
         savedState["initialCardWonAmount"] = expense.cardWonAmount?.toPlainString().orEmpty()
+        savedState["recordEditorOpen"] = true
     }
 
     fun saveExpense() {
@@ -351,21 +363,28 @@ class ExchangeViewModel(
         val paymentMethod = if (id == null) ExchangePaymentMethod.FOREIGN_CARD
             else savedState.get<String>("initialPaymentMethod")?.let(ExchangePaymentMethod::valueOf)
         val cardInput = savedState.get<String>("cardWonAmount").orEmpty()
-        val cardWonAmount = positiveDecimal(cardInput)
+        val manualCardWonAmount = positiveDecimal(cardInput)
         if (amount == null || description.isEmpty()) {
             actions.update { it.copy(message = "0보다 큰 외화 금액과 지출 내용을 입력해 주세요.") }
             return
         }
+        val selected = ExchangeCurrency.valueOf(currency.value)
+        val cardWonAmount = if (cardInput.isBlank()) {
+            val quoteState = uiState.value
+            val dailyRate = expenseDate?.let { quoteState.dailyAverageRates[it] }
+                .takeIf { quoteState.currency == selected && quoteState.loadError == null }
+            estimateExpenseWon(selected, amount, dailyRate)
+        } else manualCardWonAmount
         if ((id == null || cardInput.isNotBlank()) && cardWonAmount == null) {
-            actions.update { it.copy(message = "카드에 표시된 원화 환산액을 0보다 큰 금액으로 입력해 주세요.") }
+            actions.update { it.copy(message = "실제 카드 원화 환산액을 입력하거나 고시 환율이 있는 지출 날짜를 선택해 주세요.") }
             return
         }
-        val selected = ExchangeCurrency.valueOf(currency.value)
         actions.update { it.copy(isSaving = true) }
         viewModelScope.launch {
             try {
                 repository.saveExpense(id, selected, amount, description, expenseDate, expenseTime, paymentMethod, cardWonAmount)
                 clearExpenseEditor()
+                savedState["recordEditorOpen"] = false
                 actions.update { it.copy(message = "지출 기록을 저장했습니다.") }
             } catch (cancelled: CancellationException) { throw cancelled
             } catch (error: Exception) {
@@ -472,6 +491,7 @@ class ExchangeViewModel(
             try {
                 repository.save(id, selected, amount, rate, exchangeDate, exchangeTime)
                 clearEditor()
+                savedState["recordEditorOpen"] = false
                 actions.update { it.copy(message = "환전 기록을 저장했습니다.") }
             } catch (cancelled: CancellationException) { throw cancelled
             } catch (error: Exception) {
