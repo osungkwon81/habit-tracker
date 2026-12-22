@@ -48,7 +48,7 @@ internal fun HouseholdTrackingSection(vm: HouseholdPriceViewModel, row: Househol
         removal = null
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        AppSectionHeader("가격 추적", subtitle = "1시간마다 등록한 링크를 확인합니다. 기본 배송비 포함 단위당 가격이 내 최저가의 105% 이하면 알립니다.")
+        AppSectionHeader("가격 추적", subtitle = "1시간마다 등록한 링크를 확인합니다. 내 최저가보다 단위당 판매가가 5% 이상 저렴하거나 조회에 실패하면 알립니다.")
         Row(Modifier.fillMaxWidth().selectableGroup()) {
             listOf(true to "켜기", false to "끄기").forEach { (enable, label) ->
                 val active = !busy && settings.links.isNotEmpty()
@@ -68,7 +68,7 @@ internal fun HouseholdTrackingSection(vm: HouseholdPriceViewModel, row: Househol
             }
         }
         if (settings.enabled && permissionBlocked) {
-            AppSupportText("가격·품절 알림을 받으려면 휴대폰 설정에서 알림을 허용해 주세요.")
+            AppSupportText("가격·품절·조회 실패 알림을 받으려면 휴대폰 설정에서 알림을 허용해 주세요.")
             AppSecondaryButton("알림 설정", onClick = {
                 val channel = manager.areNotificationsEnabled() && manager.getNotificationChannel(HouseholdPriceTracking.CHANNEL) != null
                 context.startActivity(Intent(if (channel) Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS else Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -76,14 +76,17 @@ internal fun HouseholdTrackingSection(vm: HouseholdPriceViewModel, row: Househol
             })
         }
         settings.links.forEach { link ->
-            HorizontalDivider()
-            Text("${offerSite(link.url)} · ${link.count}${link.unit}" + link.option.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty(),
-                style = MaterialTheme.typography.titleSmall)
-            Text(link.url, style = MaterialTheme.typography.bodySmall)
-            if (link.status.isNotBlank()) AppSupportText(link.status)
-            Row {
-                TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url))) }) { Text("상품 열기") }
-                TextButton(enabled = !busy, onClick = { removal = link.id }) { Text("링크 삭제") }
+            key(link.id) {
+                HorizontalDivider()
+                Text("${offerSite(link.url)} · ${link.count}${link.unit}" + link.option.takeIf { it.isNotBlank() }?.let { " · $it" }.orEmpty(),
+                    style = MaterialTheme.typography.titleSmall)
+                Text(link.url, style = MaterialTheme.typography.bodySmall)
+                AppSupportText(link.status.ifBlank { if (settings.enabled) "첫 가격 확인 대기 중" else "가격 추적 꺼짐" })
+                Row {
+                    TextButton(onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url))) }) { Text("상품 열기") }
+                    TextButton(enabled = !busy, onClick = { removal = link.id }) { Text("링크 삭제") }
+                }
+                HouseholdOfferPriceChart(link)
             }
         }
         AppSecondaryButton("추적 링크 추가", enabled = !busy, onClick = { vm.editLink(row) })
@@ -94,6 +97,6 @@ internal fun HouseholdTrackingSection(vm: HouseholdPriceViewModel, row: Househol
 internal fun ConfirmRemoveOffer(row: HouseholdSummary, link: HouseholdOfferLink, dismiss: () -> Unit, confirm: () -> Unit) {
     AppConfirmDialog(title = "추적 링크를 삭제할까요?",
         message = "${row.history.product.name} · ${offerSite(link.url)} · ${link.count}${link.unit}" +
-            link.option.takeIf { it.isNotEmpty() }?.let { " · $it" }.orEmpty() + "\n${link.url}\n이 링크의 가격 확인이 중단됩니다.",
+            link.option.takeIf { it.isNotEmpty() }?.let { " · $it" }.orEmpty() + "\n${link.url}\n이 링크의 가격 확인이 중단되고 가격 추이 기록이 삭제됩니다.",
         confirmText = "링크 삭제", onDismiss = dismiss, onConfirm = confirm)
 }

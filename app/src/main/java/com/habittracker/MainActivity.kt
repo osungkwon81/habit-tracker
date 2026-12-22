@@ -193,7 +193,7 @@ private fun HabitTrackerApp(
     val guard = remember { AppNavigationGuard() }
     var householdNoticeOpened by rememberSaveable { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(householdProduct, householdLink) {
-        if (!householdNoticeOpened && householdProduct != null && householdLink != null) {
+        if (!householdNoticeOpened && householdProduct != null) {
             navController.navigate(AppDestination.HOUSEHOLD_PRICES.route)
             navController.currentBackStackEntry?.savedStateHandle?.apply {
                 set("householdNoticeProduct", householdProduct)

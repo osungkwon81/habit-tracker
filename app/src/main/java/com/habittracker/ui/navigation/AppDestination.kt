@@ -63,7 +63,7 @@ enum class AppDestination(
     EXCHANGE_COLLECTION_SETTINGS("exchange/collection-settings", "환율 수집 설정"),
     GOOGLE_BALANCE("google-balance", "구글 잔액 관리"),
     GOOGLE_BALANCE_ACCOUNT("google-balance/account/{accountId}", "계정 상세"),
-    HOUSEHOLD_PRICES("household-prices", "생활용품 가격 기록"),
+    HOUSEHOLD_PRICES("household-prices", "생활용품"),
     NOTIFICATION_ASSISTANT("notification-assistant", "뽐뿌 알림"),
     NOTIFICATION_ASSISTANT_APPS("notification-assistant/apps", "알림 체크 앱"),
     NOTIFICATION_ASSISTANT_ACTIVE("notification-assistant/active", "실제 알림 목록"),

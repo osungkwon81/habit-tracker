@@ -2,6 +2,7 @@ package com.habittracker.data
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.View
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -17,7 +18,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 
 internal sealed interface OfferResult {
-    data class Available(val delivered: Long) : OfferResult
+    data class Available(val amount: Long) : OfferResult
     data class Unavailable(val reason: String) : OfferResult
     data class Failed(val reason: String) : OfferResult
 }
@@ -87,6 +88,7 @@ private fun sameOffer(expected: String, actual: String): Boolean {
 @SuppressLint("SetJavaScriptEnabled")
 internal suspend fun readHouseholdOffer(context: Context, link: HouseholdOfferLink): OfferResult {
     val address = requireNotNull(offerUrl(link.url)) { "지원하는 상품 주소가 아닙니다." }
+    val desktopNaver = link.option.isNotBlank() && address.toHttpUrlOrNull()?.host in setOf("brand.naver.com", "smartstore.naver.com")
     val script = withContext(Dispatchers.IO) {
         context.assets.open("household_offer.js").bufferedReader().use { it.readText() }
     }
@@ -94,6 +96,7 @@ internal suspend fun readHouseholdOffer(context: Context, link: HouseholdOfferLi
         val browser = WebView(context)
         val loaded = CompletableDeferred<Unit>()
         var problem: String? = null
+        var pendingReason: String? = null
         var gone = false
         var missingPage = false
         var rendererGone = false
@@ -104,11 +107,26 @@ internal suspend fun readHouseholdOffer(context: Context, link: HouseholdOfferLi
                 allowFileAccess = false
                 allowContentAccess = false
                 blockNetworkImage = true
+                if (desktopNaver) {
+                    // PC 상품 화면에는 구매 화면으로 이동하지 않고 가격과 옵션을 확인할 수 있는 영역이 있다.
+                    val chrome = Regex("Chrome/[0-9.]+").find(userAgentString)?.value
+                    if (chrome != null) {
+                        userAgentString = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) $chrome Safari/537.36"
+                        useWideViewPort = true
+                        loadWithOverviewMode = true
+                    }
+                }
+            }
+            if (desktopNaver) {
+                browser.measure(View.MeasureSpec.makeMeasureSpec(1200, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(900, View.MeasureSpec.EXACTLY))
+                browser.layout(0, 0, 1200, 900)
             }
             browser.webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                     if (!request.isForMainFrame || sameOffer(address, request.url.toString())) return false
-                    problem = "상품 주소 또는 판매 옵션이 변경됐습니다."
+                    problem = if (offerUrl(request.url.toString()) != null) "상품 주소 또는 판매 옵션이 변경됐습니다."
+                    else "상품 페이지가 다른 주소로 이동해 가격을 확인할 수 없습니다."
                     loaded.complete(Unit)
                     return true
                 }
@@ -130,7 +148,10 @@ internal suspend fun readHouseholdOffer(context: Context, link: HouseholdOfferLi
                     } else if (response.statusCode == 404 && sameOffer(address, request.url.toString())) {
                         missingPage = true
                     } else {
-                        problem = "페이지 응답 오류 (HTTP ${response.statusCode})"
+                        problem = when (response.statusCode) {
+                            403, 429 -> "판매 사이트에서 상품 조회를 제한했습니다 (HTTP ${response.statusCode})"
+                            else -> "페이지 응답 오류 (HTTP ${response.statusCode})"
+                        }
                         loaded.complete(Unit)
                     }
                 }
@@ -151,14 +172,17 @@ internal suspend fun readHouseholdOffer(context: Context, link: HouseholdOfferLi
                         if (!sameOffer(address, data.optString("url"))) return@withTimeoutOrNull OfferResult.Failed("상품 옵션이 변경됐습니다.")
                         if (data.has("unavailable")) return@withTimeoutOrNull OfferResult.Unavailable(data.getString("unavailable"))
                         if (data.has("error")) return@withTimeoutOrNull OfferResult.Failed(data.getString("error"))
-                        val total = data.getLong("total")
-                        if (total > 0) return@withTimeoutOrNull OfferResult.Available(total)
+                        if (data.has("pending")) pendingReason = data.getString("pending")
+                        else {
+                            val price = data.getLong("price")
+                            if (price > 0) return@withTimeoutOrNull OfferResult.Available(price)
+                        }
                     }
                     delay(1500)
                 }
                 @Suppress("UNREACHABLE_CODE")
                 null
-            } ?: OfferResult.Failed("판매 상태 또는 배송비 포함 가격을 확인하지 못했습니다.")
+            } ?: OfferResult.Failed(pendingReason ?: "판매 상태 또는 판매 가격을 확인하지 못했습니다.")
         } finally {
             if (!rendererGone) browser.stopLoading()
             browser.destroy()

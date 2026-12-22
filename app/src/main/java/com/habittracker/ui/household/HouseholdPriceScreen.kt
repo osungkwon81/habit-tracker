@@ -1,6 +1,5 @@
 package com.habittracker.ui.household
 
-import android.app.DatePickerDialog
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -16,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
@@ -31,7 +29,10 @@ import kotlinx.coroutines.flow.*
 import org.json.JSONObject
 import java.math.BigDecimal
 import java.text.DecimalFormat
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import java.util.UUID
 
 data class HouseholdPriceState(val loaded: Boolean = false, val rows: List<HouseholdSummary> = emptyList(), val issue: String? = null)
@@ -43,6 +44,7 @@ class HouseholdPriceViewModel(private val store: HouseholdPrices, private val sa
     val draft = saved.getStateFlow("household.draft", "")
     val selected = saved.getStateFlow("household.selected", "")
     fun observeTracking(id: String) = store.tracking.observe(id)
+    fun observeFailedProducts() = store.tracking.observeFailedProducts()
     fun editLink(row: HouseholdSummary) {
         if (!busy.value) open(JSONObject().put("kind", "link").put("productId", row.history.product.id)
             .put("unit", row.history.product.unit).put("url", "").put("count", "").put("option", ""))
@@ -210,6 +212,16 @@ fun HouseholdPriceScreen(vm: HouseholdPriceViewModel, notificationProduct: Strin
     }
     val row = state.rows.find { it.history.product.id == selected }
     var trackingRefresh by remember { mutableIntStateOf(0) }
+    val productFailures = if (row == null && raw.isEmpty()) {
+        remember(vm, trackingRefresh) {
+            vm.observeFailedProducts().map { Result.success(it) }.catch { error ->
+                if (error is CancellationException) throw error
+                android.util.Log.e("HouseholdPrices", "가격 조회 오류 상태 불러오기 실패", error)
+                emit(Result.failure(error))
+            }
+        }.collectAsStateWithLifecycle(initialValue = Result.success(emptySet())).value
+    } else Result.success(emptySet<String>())
+    val failedProducts = productFailures.getOrDefault(emptySet())
     val tracking = if (row != null && raw.isEmpty()) key(selected, trackingRefresh) {
         remember(selected, trackingRefresh) {
             vm.observeTracking(selected).map { TrackingPanel(settings = it) }.catch { error ->
@@ -250,7 +262,7 @@ fun HouseholdPriceScreen(vm: HouseholdPriceViewModel, notificationProduct: Strin
     if (raw.isNotEmpty()) {
         HouseholdEditor(vm, raw, row, state.rows, busy) { guard.navigate { vm.close() } }
     } else AppScreen {
-        item { AppHeroCard(title = row?.history?.product?.name ?: "생활용품 가격 기록", description = if (row == null) "내가 산 가격을 기준으로 비교하세요." else null) }
+        item { AppHeroCard(title = row?.history?.product?.name ?: "생활용품", description = if (row == null) "내가 산 가격을 기준으로 비교하세요." else null) }
         if (!state.loaded) {
             item { if (state.issue != null) { Text(state.issue!!); AppSecondaryButton("다시 불러오기", onClick = vm::refresh) } else AppLoadingCard("구매 기록을 불러오고 있습니다.") }
         } else if (row == null) {
@@ -267,13 +279,21 @@ fun HouseholdPriceScreen(vm: HouseholdPriceViewModel, notificationProduct: Strin
                 )
             }
             item { AppPrimaryButton("제품 등록", onClick = { vm.editProduct() }) }
+            if (productFailures.isFailure) item {
+                AppSupportText("가격 조회 오류 상태를 불러오지 못했습니다.")
+                AppSecondaryButton("다시 불러오기", onClick = { trackingRefresh++ })
+            }
             if (state.rows.isEmpty()) item { AppEmptyCard("제품을 등록하고 첫 구매 가격을 남겨보세요.") }
             else if (matchingProducts.isEmpty()) item { AppEmptyCard("검색 결과가 없습니다.") }
             else item { AppTableRow(listOf("제품", "구매 가격"), header = true, trailingContent = { Text("기록") }) }
             items(matchingProducts, key = { it.history.product.id }) { summary ->
                 val latest = summary.latest
-                AppTableRow(listOf(summary.history.product.name, if (latest == null) "구매 기록 없음" else
+                val product = summary.history.product
+                val hasLookupFailure = product.id in failedProducts
+                val productLabel = if (hasLookupFailure) "${product.name}\n조회 실패" else product.name
+                AppTableRow(listOf(productLabel, if (latest == null) "구매 기록 없음" else
                     "최근 ${money(householdPrice(latest))}\n최저 ${money(householdPrice(requireNotNull(summary.cheapest)))}\n${latest.unit}당"),
+                    firstColumnColor = if (hasLookupFailure) MaterialTheme.colorScheme.error else null,
                     modifier = Modifier.clickable { vm.select(summary.history.product.id) }, trailingContent = {
                         TextButton(onClick = { vm.select(summary.history.product.id); vm.editPurchase(summary) }) { Text("추가") }
                     })
@@ -287,7 +307,7 @@ fun HouseholdPriceScreen(vm: HouseholdPriceViewModel, notificationProduct: Strin
             }
             val latest = row.latest
             val cheapest = row.cheapest
-            if (latest == null || cheapest == null) item { AppEmptyCard("첫 구매를 기록하면 최저가와 추이를 확인할 수 있습니다.") }
+            if (latest == null || cheapest == null) item { AppEmptyCard("첫 구매를 기록하면 내 최저가와 할인 알림 기준을 확인할 수 있습니다.") }
             else {
                 item {
                     AppSectionCard {
@@ -333,10 +353,9 @@ fun HouseholdPriceScreen(vm: HouseholdPriceViewModel, notificationProduct: Strin
                     HorizontalDivider()
                 }
             }
-            if (row.ordered.isNotEmpty()) item { PriceChart(row) }
             item {
                 AppSecondaryButton("제품 정보 수정", onClick = { vm.editProduct(row) })
-                TextButton(enabled = !busy, onClick = { deleteProduct = true; deleteName = "${row.history.product.name} 및 구매 기록 ${row.ordered.size}건"; deletion = row.history.product.id }) { Text("제품 삭제") }
+                TextButton(enabled = !busy, onClick = { deleteProduct = true; deleteName = "${row.history.product.name}, 구매 기록 ${row.ordered.size}건 및 가격 추적 기록"; deletion = row.history.product.id }) { Text("제품 삭제") }
             }
         }
     }
@@ -352,7 +371,7 @@ private fun HouseholdEditor(vm: HouseholdPriceViewModel, raw: String, row: House
     val newProduct = product && !draft.getBoolean("existing")
     val recordsPurchase = !product || newProduct
     val unit = draft.getString("unit")
-    val context = LocalContext.current
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
     var nameFocused by remember { mutableStateOf(false) }
     val query = draft.optString("name").trim()
     val suggestions = remember(products, query, newProduct) {
@@ -363,6 +382,17 @@ private fun HouseholdEditor(vm: HouseholdPriceViewModel, raw: String, row: House
         AppTextField(draft.optString(key), { vm.set(key, it) }, label, modifier = modifier, enabled = !busy, singleLine = key != "note",
             keyboardOptions = KeyboardOptions(keyboardType = if (!numeric) KeyboardType.Text else if (key == "size") KeyboardType.Decimal else KeyboardType.Number),
             isError = errors.containsKey(key), supportingText = errors[key] ?: help)
+    }
+    if (recordsPurchase && showDatePicker) {
+        AppDatePicker(
+            initialDate = LocalDate.parse(draft.optString("date", LocalDate.now().toString())),
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                showDatePicker = false
+                vm.set("date", date.toString())
+            },
+            enabled = !busy,
+        )
     }
     AppScreen(bottomBar = {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -375,7 +405,7 @@ private fun HouseholdEditor(vm: HouseholdPriceViewModel, raw: String, row: House
             item { field("url", "네이버·쿠팡 상품 링크") }
             item { field("count", "한 묶음에 들어 있는 수량($unit)", numeric = true, help = "예: 치약 3개입 상품이고 비교 단위가 개라면 3") }
             if (draft.optString("url").contains("naver", ignoreCase = true))
-                item { field("option", "브랜드·스마트스토어 옵션명 (선택)", help = "선택 옵션이 여러 개면 판매 페이지의 옵션명을 입력하세요. 복수 항목은 ' / '로 연결하세요.") }
+                item { field("option", "브랜드·스마트스토어 옵션명 (선택)", help = "비워두면 대표 판매가를 추적합니다. 특정 옵션명은 판매 페이지와 동일하게 입력하세요. 복수 항목은 ' / '로 연결하세요.") }
             return@AppScreen
         }
         item { AppHeroCard(title = if (newProduct) "제품·첫 구매 등록" else if (product) "제품 정보" else "구매 기록", description = if (product) null else draft.getString("name")) }
@@ -425,9 +455,7 @@ private fun HouseholdEditor(vm: HouseholdPriceViewModel, raw: String, row: House
         if (recordsPurchase) {
             item {
                 val date = LocalDate.parse(draft.optString("date", LocalDate.now().toString()))
-                AppSecondaryButton("구매일 ${date}", enabled = !busy, onClick = {
-                    DatePickerDialog(context, { _, y, m, day -> vm.set("date", LocalDate.of(y, m + 1, day).toString()) }, date.year, date.monthValue - 1, date.dayOfMonth).show()
-                })
+                AppSecondaryButton("구매일 ${date}", enabled = !busy, onClick = { showDatePicker = true })
             }
             item { field("shop", "판매처(선택)") }
             item { field("note", "메모(선택)") }
@@ -436,44 +464,61 @@ private fun HouseholdEditor(vm: HouseholdPriceViewModel, raw: String, row: House
 }
 
 @Composable
-private fun PriceChart(row: HouseholdSummary) {
-    val purchases = row.ordered
-    var selected by rememberSaveable(row.history.product.id) { mutableStateOf("") }
-    val index = purchases.indexOfFirst { it.id == selected }.takeIf { it >= 0 } ?: purchases.lastIndex
-    val current = purchases[index]
-    val prices = remember(purchases) { purchases.map { householdPrice(it).toDouble() } }
-    val dates = remember(purchases) { purchases.map { LocalDate.parse(it.date).toEpochDay() } }
-    val low = prices.minOrNull()!!; val high = prices.maxOrNull()!!
+internal fun HouseholdOfferPriceChart(link: HouseholdOfferLink) {
+    val records = link.prices
+    AppSectionHeader("가격 추이", subtitle = (if (link.tracksRepresentativePrice) "대표 판매가 · " else "판매가 · ") +
+        "${link.unit}당 · 가격이 달라질 때 자동 기록")
+    if (records.isEmpty()) {
+        AppSupportText("아직 확인된 가격이 없습니다.")
+        return
+    }
+    var selected by rememberSaveable(link.id) { mutableStateOf<Int?>(null) }
+    val index = selected?.takeIf { it in records.indices } ?: records.lastIndex
+    val current = records[index]
+    val prices = remember(records, link.count) { records.map { householdOfferUnitPrice(it.amount, link.count).toDouble() } }
+    val times = remember(records) { records.map { it.checkedAt } }
+    val firstTime = times.minOrNull()!!
+    val timeRange = (times.maxOrNull()!! - firstTime).toDouble()
+    val low = prices.minOrNull()!!
+    val high = prices.maxOrNull()!!
+    val zone = ZoneId.systemDefault()
+    val axisFormat = DateTimeFormatter.ofPattern("MM/dd HH:mm")
+    val detailFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
+    fun formatTime(time: Long, format: DateTimeFormatter) = Instant.ofEpochMilli(time).atZone(zone).format(format)
+    fun position(time: Long): Double = if (timeRange == 0.0) 0.5 else (time - firstTime) / timeRange
     val color = MaterialTheme.colorScheme.primary
     val grid = MaterialTheme.colorScheme.outlineVariant
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        AppSectionHeader("가격 추이", subtitle = "${current.unit}당 · 실제 구매 시점")
         Text("${money(BigDecimal.valueOf(low))} ~ ${money(BigDecimal.valueOf(high))}", style = MaterialTheme.typography.bodySmall)
         Canvas(Modifier.fillMaxWidth().height(170.dp)
-            .semantics { contentDescription = "구매 ${purchases.size}건의 단위가격 추이. 아래 이전·다음 기록으로 확인할 수 있습니다." }
-            .pointerInput(dates, prices) {
+            .semantics { contentDescription = "온라인 가격 ${records.size}건의 단위가격 추이. 아래 이전·다음 기록으로 확인할 수 있습니다." }
+            .pointerInput(times) {
                 detectTapGestures { point ->
                     val width = (size.width - 24.dp.toPx()).coerceAtLeast(1f)
-                    val range = (dates.last() - dates.first()).coerceAtLeast(1).toDouble()
-                    val nearest = dates.indices.minByOrNull { kotlin.math.abs((if (dates.last() == dates.first()) width.toDouble() / 2 else (dates[it] - dates.first()) / range * width) + 12.dp.toPx() - point.x) }
-                    if (nearest != null) selected = purchases[nearest].id
+                    selected = times.indices.minByOrNull { kotlin.math.abs(position(times[it]) * width + 12.dp.toPx() - point.x) }
                 }
             }) {
             val inset = 12.dp.toPx(); val width = size.width - inset * 2; val height = size.height - inset * 2
-            val range = (dates.last() - dates.first()).coerceAtLeast(1).toDouble()
             val spread = (high - low).takeIf { it > 0 } ?: 1.0
-            val points = prices.indices.map { i -> Offset(inset + if (dates.last() == dates.first()) width / 2 else ((dates[i] - dates.first()) / range * width).toFloat(),
+            val points = prices.indices.map { i -> Offset(inset + (position(times[i]) * width).toFloat(),
                 inset + height - ((prices[i] - low) / spread * height).toFloat()) }
             repeat(3) { n -> val y = inset + height * n / 2; drawLine(grid, Offset(inset, y), Offset(size.width - inset, y)) }
-            points.zipWithNext().forEach { (a, b) -> drawLine(color, a, b, strokeWidth = 2.dp.toPx()) }
+            points.zipWithNext().forEach { (a, b) ->
+                val change = Offset(b.x, a.y)
+                drawLine(color, a, change, strokeWidth = 2.dp.toPx())
+                drawLine(color, change, b, strokeWidth = 2.dp.toPx())
+            }
             points.forEachIndexed { i, p -> drawCircle(color, if (i == index) 6.dp.toPx() else 3.dp.toPx(), p) }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text(purchases.first().date); Text(purchases.last().date) }
-        Text("${current.date} · ${unitPrice(current)}", style = MaterialTheme.typography.titleSmall)
-        Text("${configuration(current)} · 총 ${money(current.amount)}${current.shop.takeIf { it.isNotBlank() }?.let { " · $it" } ?: ""}")
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(formatTime(firstTime, axisFormat))
+            Text(formatTime(firstTime + timeRange.toLong(), axisFormat))
+        }
+        Text("${formatTime(current.checkedAt, detailFormat)} · ${link.unit}당 ${money(householdOfferUnitPrice(current.amount, link.count))}", style = MaterialTheme.typography.titleSmall)
+        Text("${link.count}${link.unit} · 상품 총액 ${money(current.amount)}")
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            TextButton(onClick = { selected = purchases[index - 1].id }, enabled = index > 0) { Text("이전 기록") }
-            TextButton(onClick = { selected = purchases[index + 1].id }, enabled = index < purchases.lastIndex) { Text("다음 기록") }
+            TextButton(onClick = { selected = index - 1 }, enabled = index > 0) { Text("이전 기록") }
+            TextButton(onClick = { selected = index + 1 }, enabled = index < records.lastIndex) { Text("다음 기록") }
         }
     }
 }
