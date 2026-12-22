@@ -1,6 +1,5 @@
 package com.habittracker.ui.stats
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -22,8 +21,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import com.habittracker.ui.components.AppChart
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
@@ -179,11 +177,13 @@ private fun TaskLineChartCard(
             }
         } else {
             Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-            Canvas(modifier = Modifier.width((maxOf(320, chart.points.size * 72) * fontScale).dp).height((200 * fontScale).dp).semantics {
-                contentDescription = chart.taskName + ". " + chart.points.joinToString(". ") { point ->
+            AppChart(
+                description = chart.taskName + ". " + chart.points.joinToString(". ") { point ->
                     "${formatPointLabel(point, chart.periodMode)} ${formatSeriesValue(point.value, chart.valueType, chart.unit)}"
-                }
-            }) {
+                },
+                height = 200.dp,
+                modifier = Modifier.width((maxOf(320, chart.points.size * 72) * fontScale).dp),
+            ) {
                 val maxValue = chart.points.maxOfOrNull { it.value }?.coerceAtLeast(1.0) ?: 1.0
                 val leftPadding = (36 * fontScale).dp.toPx()
                 val rightPadding = (36 * fontScale).dp.toPx()

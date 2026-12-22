@@ -1,8 +1,6 @@
 package com.habittracker.ui.reminder
 
 import android.Manifest
-import android.app.DatePickerDialog
-import android.app.TimePickerDialog
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -23,6 +21,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.data.local.entity.ReminderEntity
 import com.habittracker.ui.components.AppActionNotice
 import com.habittracker.ui.components.AppConfirmDialog
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppHeroCard
 import com.habittracker.ui.components.AppPrimaryButton
@@ -45,6 +45,7 @@ import com.habittracker.ui.components.AppSecondaryButton
 import com.habittracker.ui.components.AppSpacing
 import com.habittracker.ui.components.AppSupportText
 import com.habittracker.ui.components.AppTextField
+import com.habittracker.ui.components.AppTimePicker
 import com.habittracker.ui.components.LocalAppNavigationGuard
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -73,6 +74,8 @@ private fun ReminderEditorScreen(viewModel: ReminderViewModel, uiState: Reminder
     val intervalMinutes by viewModel.intervalMinutes.collectAsStateWithLifecycle()
     val date = remember(dateValue) { LocalDate.parse(dateValue) }
     val time = remember(timeValue) { LocalTime.parse(timeValue) }
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    var showTimePicker by rememberSaveable { mutableStateOf(false) }
     val navigationGuard = LocalAppNavigationGuard.current
     val hasUnsavedChanges = title.isNotBlank() || intervalMinutes.isNotBlank()
     var notificationPermissionGranted by remember {
@@ -95,6 +98,27 @@ private fun ReminderEditorScreen(viewModel: ReminderViewModel, uiState: Reminder
         (intervalMinutes.toIntOrNull() ?: 0) > 0 &&
         remindAt.isAfter(LocalDateTime.now()) &&
         !uiState.isSaving
+
+    if (showDatePicker) {
+        AppDatePicker(
+            initialDate = date,
+            onDismiss = { showDatePicker = false },
+            onSelect = {
+                showDatePicker = false
+                viewModel.updateDate(it)
+            },
+        )
+    }
+    if (showTimePicker) {
+        AppTimePicker(
+            initialTime = time,
+            onDismiss = { showTimePicker = false },
+            onSelect = {
+                showTimePicker = false
+                viewModel.updateTime(it.hour, it.minute)
+            },
+        )
+    }
 
     AppScreen(bottomBar = {
         com.habittracker.ui.components.AppButtonRow(
@@ -140,28 +164,12 @@ private fun ReminderEditorScreen(viewModel: ReminderViewModel, uiState: Reminder
                 ) {
                     AppSecondaryButton(
                         text = date.format(DateTimeFormatter.ofPattern("yyyy년 M월 d일")),
-                        onClick = {
-                            DatePickerDialog(
-                                context,
-                                { _, year, month, day -> viewModel.updateDate(LocalDate.of(year, month + 1, day)) },
-                                date.year,
-                                date.monthValue - 1,
-                                date.dayOfMonth,
-                            ).show()
-                        },
+                        onClick = { showDatePicker = true },
                         modifier = Modifier.weight(1f),
                     )
                     AppSecondaryButton(
                         text = time.format(DateTimeFormatter.ofPattern("HH:mm")),
-                        onClick = {
-                            TimePickerDialog(
-                                context,
-                                { _, hour, minute -> viewModel.updateTime(hour, minute) },
-                                time.hour,
-                                time.minute,
-                                true,
-                            ).show()
-                        },
+                        onClick = { showTimePicker = true },
                         modifier = Modifier.weight(1f),
                     )
                 }

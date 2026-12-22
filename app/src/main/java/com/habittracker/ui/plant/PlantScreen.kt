@@ -1,6 +1,5 @@
 package com.habittracker.ui.plant
 
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -34,6 +33,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +48,7 @@ import com.habittracker.R
 import com.habittracker.data.local.entity.PlantEntity
 import com.habittracker.ui.components.AppActionNotice
 import com.habittracker.ui.components.AppConfirmDialog
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppEditButton
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppHeroCard
@@ -62,7 +63,6 @@ import com.habittracker.ui.components.AppTextField
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.UUID
 import kotlin.math.ceil
@@ -161,16 +161,16 @@ private fun PlantListScreen(viewModel: PlantViewModel, uiState: PlantUiState) {
 private fun PlantEditorScreen(viewModel: PlantViewModel, uiState: PlantUiState) {
     val context = LocalContext.current
     var expandedImageUri by remember { mutableStateOf<String?>(null) }
-    val openDatePicker = {
-        DatePickerDialog(
-            context,
-            { _, year, month, dayOfMonth ->
-                viewModel.updateLastWateredDate(LocalDate.of(year, month + 1, dayOfMonth))
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    if (showDatePicker) {
+        AppDatePicker(
+            initialDate = uiState.lastWateredDate,
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                showDatePicker = false
+                viewModel.updateLastWateredDate(date)
             },
-            uiState.lastWateredDate.year,
-            uiState.lastWateredDate.monthValue - 1,
-            uiState.lastWateredDate.dayOfMonth,
-        ).show()
+        )
     }
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -271,7 +271,7 @@ private fun PlantEditorScreen(viewModel: PlantViewModel, uiState: PlantUiState) 
                                     color = MaterialTheme.colorScheme.surfaceVariant,
                                     shape = MaterialTheme.shapes.small,
                                 )
-                                .clickable(onClick = openDatePicker)
+                                .clickable { showDatePicker = true }
                                 .padding(
                                     horizontal = com.habittracker.ui.components.AppSpacing.sm,
                                     vertical = com.habittracker.ui.components.AppSpacing.xs,

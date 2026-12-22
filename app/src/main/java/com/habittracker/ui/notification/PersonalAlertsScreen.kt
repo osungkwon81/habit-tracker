@@ -4,16 +4,25 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,6 +36,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
+import java.math.BigInteger
 import java.time.LocalDate
 import java.util.UUID
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -176,7 +186,7 @@ private fun label(key: String) = when (key) {
     "billAmount" -> "월 결제 금액(원)"; "day" -> "매월 결제일(1~31)"; else -> "결제 며칠 전 알림(0~31)"
 }
 
-private fun alertMoney(value: Long): String = java.text.NumberFormat.getIntegerInstance(java.util.Locale.KOREA).format(value) + "원"
+private fun alertMoney(value: Number): String = java.text.NumberFormat.getIntegerInstance(java.util.Locale.KOREA).format(value) + "원"
 
 @Composable
 fun PersonalAlertsScreen(
@@ -184,6 +194,7 @@ fun PersonalAlertsScreen(
     google: Boolean,
     accountDetails: Boolean = false,
     onOpenAccount: ((String) -> Unit)? = null,
+    onBack: (() -> Unit)? = null,
 ) {
     val raw by viewModel.snapshot.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
@@ -193,6 +204,10 @@ fun PersonalAlertsScreen(
     val loadIssue by viewModel.loadIssue.collectAsStateWithLifecycle()
     val errors by viewModel.errors.collectAsStateWithLifecycle()
     val data = remember(raw) { raw?.let(::JSONObject) }
+    val account = remember(data, selected, accountDetails) {
+        if (accountDetails) data?.getJSONArray("accounts")?.objects()?.find { it.getString("id") == selected }
+        else null
+    }
     var deleting by remember { mutableStateOf<Pair<String, JSONObject>?>(null) }
     var editor by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(editor) { if (editor.isNotEmpty()) viewModel.message.value = null }
@@ -221,7 +236,28 @@ fun PersonalAlertsScreen(
     val guard = LocalAppNavigationGuard.current
     SideEffect { guard.hasUnsavedChanges = dirty }
     DisposableEffect(Unit) { onDispose { guard.hasUnsavedChanges = false } }
-    BackHandler(enabled = editor.isNotEmpty()) { guard.navigate { viewModel.clearDraft(); editor = "" } }
+    val closeEditor = { guard.navigate { viewModel.clearDraft(); editor = "" } }
+    BackHandler(enabled = editor.isNotEmpty(), onBack = closeEditor)
+    val editorTitle = when (editor) {
+        "account" -> "계정 등록"
+        "balance" -> "잔액 수정"
+        "expense" -> "사용 기록"
+        else -> "정기결제"
+    }
+    val detailTopBar: (@Composable () -> Unit)? = if (accountDetails) { {
+        AppHeroCard(
+            title = if (editor.isEmpty()) "구글 기프트 잔액" else editorTitle,
+            onBack = if (editor.isNotEmpty()) closeEditor else onBack?.let { back -> { guard.navigate(back) } },
+            trailingAction = if (editor.isEmpty() && account != null) { {
+                GiftBalanceMenu(
+                    label = "계정 더보기",
+                    deleteLabel = "계정 삭제",
+                    deleteEnabled = !busy,
+                    onDelete = { deleting = "accounts" to account },
+                )
+            } } else null,
+        )
+    } } else null
     @Composable fun input(key: String, modifier: Modifier = Modifier) {
         val value by viewModel.field(key).collectAsStateWithLifecycle()
         AppTextField(value = value, onValueChange = { viewModel.set(key, it) }, label = label(key), enabled = !busy, modifier = modifier,
@@ -238,13 +274,13 @@ fun PersonalAlertsScreen(
     paying?.let { bill -> AppConfirmDialog(title = "결제 기록", message = "${bill.getString("name")} ${bill.getLong("amount")}원을 사용 내역에 기록하고 잔액에서 차감합니다.",
         confirmText = "결제 완료", onConfirm = { viewModel.payBill(bill.getString("id")); paying = null }, onDismiss = { paying = null }) }
     if (editor.isNotEmpty()) {
-        AppScreen(bottomBar = {
+        AppScreen(topBar = detailTopBar, bottomBar = {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                AppSecondaryButton(text = "취소", enabled = !busy, modifier = Modifier.weight(1f), onClick = { guard.navigate { viewModel.clearDraft(); editor = "" } })
+                AppSecondaryButton(text = "취소", enabled = !busy, modifier = Modifier.weight(1f), onClick = closeEditor)
                 AppPrimaryButton(text = if (isMutating) "저장 중" else "저장", enabled = !busy, modifier = Modifier.weight(1f), onClick = { viewModel.save(editor) })
             }
         }) {
-            item { AppHeroCard(title = when (editor) { "account" -> "계정 등록"; "balance" -> "잔액 수정"; "expense" -> "사용 기록"; else -> "정기결제" }, description = "") }
+            if (!accountDetails) item { AppHeroCard(title = editorTitle) }
             item {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     when (editor) {
@@ -266,14 +302,22 @@ fun PersonalAlertsScreen(
         val manager = context.getSystemService(android.app.NotificationManager::class.java)
         (manager.getNotificationChannel(channelId) ?: manager.getNotificationChannel("personal-alerts"))?.importance == android.app.NotificationManager.IMPORTANCE_NONE
     }
-    val upcoming = remember(raw, selected) {
-        data?.let { com.habittracker.data.upcomingBills(it, selected, LocalDate.now(java.time.ZoneId.of("Asia/Seoul"))) }.orEmpty()
+    val today = LocalDate.now(java.time.ZoneId.of("Asia/Seoul"))
+    val upcoming = remember(data, selected, account, today) {
+        if (account != null && data != null) com.habittracker.data.upcomingBills(data, selected, today)
+        else emptyList()
     }
-    AppScreen {
-        item { AppHeroCard(title = if (google) {
-            if (accountDetails) "계정 상세" else "구글 잔액 관리"
-        } else "뽐뿌 알림", description = "") }
-        if (!androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() || channelBlocked) item {
+    val subscriptions = remember(data, selected, account) {
+        if (account != null && data != null) data.getJSONArray("subscriptions").objects().filter { it.getString("account") == selected }
+        else emptyList()
+    }
+    val expenses = remember(data, selected, account) {
+        if (account != null && data != null) data.getJSONArray("expenses").objects().filter { it.getString("account") == selected }.asReversed()
+        else emptyList()
+    }
+    val showPermissionNotice = !androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() || channelBlocked
+    @Composable fun permissionNotice() {
+        Column(verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
             AppSupportText(if (channelBlocked) "이 기능의 알림이 차단되어 있습니다." else "알림을 허용해 주세요.")
             AppSecondaryButton(text = "알림 권한 설정", onClick = {
                 if (Build.VERSION.SDK_INT >= 33 && androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -282,6 +326,10 @@ fun PersonalAlertsScreen(
                     .putExtra(android.provider.Settings.EXTRA_CHANNEL_ID, channelId))
             })
         }
+    }
+    AppScreen(topBar = detailTopBar) {
+        if (!accountDetails) item { AppHeroCard(title = if (google) "구글 잔액 관리" else "뽐뿌 알림") }
+        if (showPermissionNotice && account == null) item { permissionNotice() }
         if (data == null) item {
             if (loadIssue == null) AppLoadingCard("불러오는 중") else AppEmptyCard(loadIssue!!)
             if (loadIssue != null) AppSecondaryButton(text = "다시 불러오기", onClick = { viewModel.refresh() })
@@ -322,59 +370,191 @@ fun PersonalAlertsScreen(
                     Text("내역 보기 ›", color = MaterialTheme.colorScheme.primary)
                 })
             } }
+        } else if (account == null) {
+            item { AppEmptyCard("계정이 없거나 삭제되었습니다.") }
         } else {
-            val account = data.getJSONArray("accounts").objects().find { it.getString("id") == selected }
-            if (account == null) item { AppEmptyCard("계정이 없거나 삭제되었습니다.") }
-            if (account != null) {
-                item {
-                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        AppSectionHeader(title = account.getString("name"))
-                        Text(alertMoney(account.getLong("balance")), modifier = Modifier.align(Alignment.End), style = MaterialTheme.typography.headlineMedium)
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            AppSecondaryButton(text = "잔액 수정", enabled = !isMutating, modifier = Modifier.weight(1f), onClick = { viewModel.set("balance", account.getLong("balance").toString()); viewModel.captureDraft(); editor = "balance" })
-                            AppPrimaryButton(text = "사용 기록", enabled = !isMutating, modifier = Modifier.weight(1f), onClick = { editor = "expense" })
+            val balance = account.getLong("balance")
+            item {
+                AppSummaryCard(highlighted = true) {
+                    Text("현재 잔액", style = MaterialTheme.typography.labelLarge)
+                    AppSummaryValue(alertMoney(balance))
+                    AppSupportText(account.getString("name"))
+                    AppButtonRow(
+                        primaryText = "사용 기록",
+                        onPrimaryClick = { editor = "expense" },
+                        secondaryText = "잔액 수정",
+                        onSecondaryClick = {
+                            viewModel.set("balance", balance.toString())
+                            viewModel.captureDraft()
+                            editor = "balance"
+                        },
+                        primaryEnabled = !isMutating,
+                        secondaryEnabled = !isMutating,
+                    )
+                }
+            }
+            item { GiftBalanceNextPayment(upcoming, balance) }
+            if (showPermissionNotice) item { permissionNotice() }
+            item {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    AppSectionHeader("정기결제", modifier = Modifier.weight(1f))
+                    TextButton(enabled = !isMutating, onClick = { editor = "subscription" }) { Text("+ 추가") }
+                }
+            }
+            if (subscriptions.isEmpty()) item { AppEmptyCard("등록된 정기결제가 없습니다.") }
+            subscriptions.forEach { bill ->
+                item(key = bill.getString("id")) {
+                    AppSummaryCard {
+                        AppListItem(
+                            title = bill.getString("name"),
+                            supportingContent = {
+                                AppSupportText("매월 ${bill.getInt("day")}일 · ${bill.getInt("advance")}일 전 알림")
+                            },
+                            trailingContent = { GiftBalanceAmount(bill.getLong("amount")) },
+                        )
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs, Alignment.End),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            if (billPaid(bill, java.time.YearMonth.from(today))) {
+                                AppStatusBadge("이번 달 처리됨", AppStatusTone.Success)
+                            } else {
+                                AppSecondaryButton("결제 기록", { paying = bill }, enabled = !busy, compact = true)
+                            }
+                            GiftBalanceMenu(
+                                label = "${bill.getString("name")} 정기결제 더보기",
+                                deleteLabel = "삭제",
+                                editEnabled = !isMutating,
+                                deleteEnabled = !busy,
+                                onEdit = {
+                                    viewModel.editBill(bill)
+                                    editor = "subscription"
+                                },
+                                onDelete = { deleting = "subscriptions" to bill },
+                            )
                         }
                     }
                 }
-                upcoming.firstOrNull()?.let { (bill, date) -> item {
-                    AppSectionCard {
-                        AppTableRow(listOf("다음 결제일", date.toString()))
-                        AppTableRow(listOf(bill.getString("name"), alertMoney(bill.getLong("amount"))))
-                        val dueTotal = upcoming.filter { !it.second.isAfter(date) }.fold(0L) { sum, entry -> Math.addExact(sum, entry.first.getLong("amount")) }
-                        AppTableRow(listOf("예정 합계", alertMoney(dueTotal)))
-                        if (dueTotal > account.getLong("balance")) Text("${alertMoney(dueTotal - account.getLong("balance"))} 부족", modifier = Modifier.align(Alignment.End), color = MaterialTheme.colorScheme.error)
-                    }
-                } }
-                item {
-                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(AppSpacing.md)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        Text("정기결제", style = MaterialTheme.typography.titleMedium)
-                        AppSecondaryButton(text = "추가", enabled = !isMutating, compact = true, onClick = { editor = "subscription" })
-                    }
-                    AppSupportText("삭제 전까지 매월 결제일에 등록 잔액에서 자동 차감합니다. 잔액이 부족하면 음수로 표시됩니다.")
-                    AppTableRow(listOf("결제명", "금액", "일정"), header = true)
-                    }
-                }
-                if (data.getJSONArray("subscriptions").objects().none { it.getString("account") == selected }) item { AppEmptyCard("등록된 정기결제가 없습니다.") }
-                data.getJSONArray("subscriptions").objects().filter { it.getString("account") == selected }.forEach { bill -> item(key = bill.getString("id")) {
-                    AppTableRow(listOf(bill.getString("name"), alertMoney(bill.getLong("amount")), "매월 ${bill.getInt("day")}일\n${bill.getInt("advance")}일 전 알림"))
-                    val paid = billPaid(bill, java.time.YearMonth.now(java.time.ZoneId.of("Asia/Seoul")))
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                        if (paid) Text("이번 달 처리됨", color = MaterialTheme.colorScheme.primary)
-                        else TextButton(enabled = !busy, onClick = { paying = bill }) { Text("결제 기록") }
-                        TextButton(enabled = !isMutating, onClick = { viewModel.editBill(bill); editor = "subscription" }) { Text("수정") }
-                        TextButton(enabled = !busy, onClick = { deleting = "subscriptions" to bill }) { Text("삭제") }
-                    }
-                } }
-                item { AppSectionHeader(title = "사용 내역"); AppTableRow(listOf("날짜·내용", "금액"), header = true, trailingContent = { Text("관리") }) }
-                if (data.getJSONArray("expenses").objects().none { it.getString("account") == selected }) item { AppEmptyCard("사용 내역이 없습니다.") }
-                data.getJSONArray("expenses").objects().filter { it.getString("account") == selected }.asReversed().forEach { expense -> item(key = expense.getString("id")) {
-                    AppTableRow(listOf("${expense.getString("date")}\n${expense.getString("name")}", alertMoney(expense.getLong("amount"))), trailingContent = {
-                        TextButton(enabled = !busy, onClick = { deleting = "expenses" to expense }) { Text("취소") }
-                    })
-                } }
-                item { AppSecondaryButton(text = "계정 삭제", enabled = !busy, onClick = { deleting = "accounts" to account }) }
             }
+            item { AppSupportText("삭제 전까지 매월 결제일에 등록 잔액에서 자동 차감합니다. 잔액이 부족하면 음수로 표시됩니다.") }
+            item { AppSectionHeader(title = "사용 내역") }
+            if (expenses.isEmpty()) item { AppEmptyCard("사용 내역이 없습니다.") }
+            expenses.forEachIndexed { index, expense ->
+                item(key = expense.getString("id")) {
+                    AppListItem(
+                        title = expense.getString("name"),
+                        supportingContent = { AppSupportText(expense.getString("date").replace('-', '.')) },
+                        trailingContent = {
+                            Column(horizontalAlignment = Alignment.End) {
+                                GiftBalanceAmount(expense.getLong("amount"))
+                                TextButton(enabled = !busy, onClick = { deleting = "expenses" to expense }) { Text("취소") }
+                            }
+                        },
+                    )
+                    if (index < expenses.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GiftBalanceNextPayment(upcoming: List<Pair<JSONObject, LocalDate>>, balance: Long) {
+    val date = upcoming.firstOrNull()?.second
+    AppSummaryCard {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppSectionHeader("다음 결제", modifier = Modifier.weight(1f))
+            if (date != null) {
+                Text(
+                    text = date.toString().replace('-', '.'),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (date == null) {
+            AppSupportText("예정된 결제가 없습니다.")
+        } else {
+            val due = remember(upcoming, date) { upcoming.takeWhile { it.second == date }.map { it.first } }
+            val dueTotal = remember(due) { due.fold(BigInteger.ZERO) { sum, bill -> sum + BigInteger.valueOf(bill.getLong("amount")) } }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            due.forEach { bill ->
+                AppListItem(
+                    title = bill.getString("name"),
+                    trailingContent = { GiftBalanceAmount(bill.getLong("amount")) },
+                )
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            AppListItem(title = "예정 합계", trailingContent = { GiftBalanceAmount(dueTotal) })
+            val shortfall = dueTotal - BigInteger.valueOf(balance)
+            if (shortfall.signum() > 0) {
+                AppStatusText("${alertMoney(shortfall)} 부족", tone = AppStatusTone.Error)
+            }
+        }
+    }
+}
+
+@Composable
+private fun GiftBalanceAmount(amount: Number) {
+    Text(
+        alertMoney(amount),
+        modifier = Modifier.widthIn(max = 144.dp),
+        style = MaterialTheme.typography.titleMedium,
+        textAlign = TextAlign.End,
+    )
+}
+
+@Composable
+private fun GiftBalanceMenu(
+    label: String,
+    deleteLabel: String,
+    deleteEnabled: Boolean,
+    onDelete: () -> Unit,
+    editEnabled: Boolean = false,
+    onEdit: (() -> Unit)? = null,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(
+            onClick = { expanded = true },
+            enabled = deleteEnabled || editEnabled,
+            modifier = Modifier.size(48.dp).semantics { contentDescription = label },
+        ) {
+            val color = androidx.compose.material3.LocalContentColor.current
+            Canvas(Modifier.size(24.dp)) {
+                repeat(3) { index ->
+                    drawCircle(color, radius = 1.5.dp.toPx(), center = Offset(center.x, center.y + (index - 1) * 5.dp.toPx()))
+                }
+            }
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            if (onEdit != null) {
+                DropdownMenuItem(
+                    text = { Text("수정") },
+                    enabled = editEnabled,
+                    onClick = {
+                        expanded = false
+                        onEdit()
+                    },
+                )
+            }
+            DropdownMenuItem(
+                text = { Text(deleteLabel) },
+                enabled = deleteEnabled,
+                onClick = {
+                    expanded = false
+                    onDelete()
+                },
+            )
         }
     }
 }

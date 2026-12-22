@@ -1,24 +1,26 @@
 ﻿package com.habittracker
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import com.habittracker.ui.exchange.ExchangeScreen
 import com.habittracker.ui.exchange.ExchangePage
 import com.habittracker.ui.exchange.ExchangeViewModel
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -29,6 +31,9 @@ import com.habittracker.ui.components.LocalAppSnackbar
 import com.habittracker.ui.components.AppConfirmDialog
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppHeroCard
+import com.habittracker.ui.components.AppTopBar
+import com.habittracker.ui.components.AppNavigationBar
+import com.habittracker.ui.components.AppScaffold
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,7 +47,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -106,6 +110,8 @@ import com.habittracker.ui.reminder.ReminderViewModel
 import com.habittracker.ui.stats.MonthlyStatsScreen
 import com.habittracker.ui.stats.MonthlyStatsViewModel
 import com.habittracker.ui.settings.AppManagementScreen
+import com.habittracker.data.AppScreenMode
+import com.habittracker.data.AppSettingsStore
 import com.habittracker.ui.stock.StockScreen
 import com.habittracker.ui.stock.StockAutomationScreen
 import com.habittracker.ui.stock.StockJournalScreen
@@ -121,21 +127,54 @@ import java.time.LocalDate
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        val screenMode = mutableStateOf(AppSettingsStore.getScreenMode(this))
+        val changeScreenMode: (AppScreenMode) -> Unit = { mode ->
+            if (screenMode.value != mode) {
+                AppSettingsStore.setScreenMode(this, mode)
+                screenMode.value = mode
+            }
+        }
         setContent {
-            HabitTrackerTheme {
-                HabitTrackerApp(intent.getStringExtra("googleBalanceAccount"), intent.getStringExtra("householdProduct"),
-                    intent.getStringExtra("householdUnavailableLink"))
+            val darkTheme = when (screenMode.value) {
+                AppScreenMode.SYSTEM -> isSystemInDarkTheme()
+                AppScreenMode.LIGHT -> false
+                AppScreenMode.DARK -> true
+            }
+            LaunchedEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(
+                        lightScrim = 0xE6FFFFFF.toInt(),
+                        darkScrim = 0x801B1B1B.toInt(),
+                    ) { darkTheme },
+                )
+            }
+            HabitTrackerTheme(darkTheme = darkTheme) {
+                HabitTrackerApp(
+                    screenMode = screenMode,
+                    onScreenModeChange = changeScreenMode,
+                    notificationAccount = intent.getStringExtra("googleBalanceAccount"),
+                    householdProduct = intent.getStringExtra("householdProduct"),
+                    householdLink = intent.getStringExtra("householdUnavailableLink"),
+                )
             }
         }
     }
 }
 
 @Composable
-private fun HabitTrackerApp(notificationAccount: String? = null, householdProduct: String? = null, householdLink: String? = null) {
+private fun HabitTrackerApp(
+    screenMode: State<AppScreenMode>,
+    onScreenModeChange: (AppScreenMode) -> Unit,
+    notificationAccount: String? = null,
+    householdProduct: String? = null,
+    householdLink: String? = null,
+) {
     val container = (LocalContext.current.applicationContext as HabitTrackerApplication).appContainer
     val readiness by container.readiness.collectAsStateWithLifecycle()
     if (readiness?.isSuccess != true) {
-        AppScreen {
+        AppScreen(modifier = Modifier.statusBarsPadding().navigationBarsPadding()) {
             item { AppHeroCard(title = "Habit Tracker") }
             item {
                 if (readiness == null) com.habittracker.ui.components.AppLoadingCard("기록을 불러오고 있습니다.")
@@ -190,29 +229,24 @@ private fun HabitTrackerApp(notificationAccount: String? = null, householdProduc
             title = "작성 중인 기록을 나갈까요?",
             message = "저장하지 않은 변경 내용은 사라집니다.",
             confirmText = "변경 버리기",
+            destructive = true,
             onConfirm = {
                 guard.pendingAction = null
-                guard.hasUnsavedChanges = false
+                guard.discardChanges()
                 action()
             },
             onDismiss = { guard.pendingAction = null },
         )
     }
-    Scaffold(
+    AppScaffold(
+        snackbar = snackbar,
         bottomBar = { AppBottomNavigation(navController) },
-        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
-            if (!isTopLevel && route != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .statusBarsPadding()
-                        .padding(horizontal = AppSpacing.sm, vertical = AppSpacing.xs),
-                ) {
-                    TextButton(
-                        onClick = { guard.navigate { navController.popBackStack() } },
-                        modifier = Modifier.sizeIn(minWidth = 88.dp, minHeight = 48.dp),
-                    ) { Text("‹ 뒤로") }
-                }
+            if (!isTopLevel && route != null && route != AppDestination.GOOGLE_BALANCE_ACCOUNT.route) {
+                AppTopBar(
+                    modifier = Modifier.statusBarsPadding().padding(horizontal = AppSpacing.xs),
+                    onBack = { guard.navigate { navController.popBackStack() } },
+                )
             }
         },
     ) { innerPadding ->
@@ -293,7 +327,7 @@ private fun HabitTrackerApp(notificationAccount: String? = null, householdProduc
                 MonthlyStatsScreen(viewModel = viewModel, onOpenEntry = { navController.navigate(AppDestination.ENTRY.route) })
             }
             composable(AppDestination.SETTINGS.route) {
-                AppManagementScreen()
+                AppManagementScreen(screenMode = screenMode.value, onScreenModeChange = onScreenModeChange)
             }
             composable(AppDestination.STOCK.route) {
                 val viewModel: StockViewModel = viewModel(factory = viewModelFactory)
@@ -499,7 +533,12 @@ private fun HabitTrackerApp(notificationAccount: String? = null, householdProduc
                 arguments = listOf(androidx.navigation.navArgument("accountId") { type = androidx.navigation.NavType.StringType }),
             ) {
                 val viewModel: com.habittracker.ui.notification.PersonalAlertsViewModel = viewModel(factory = viewModelFactory)
-                com.habittracker.ui.notification.PersonalAlertsScreen(viewModel, google = true, accountDetails = true)
+                com.habittracker.ui.notification.PersonalAlertsScreen(
+                    viewModel,
+                    google = true,
+                    accountDetails = true,
+                    onBack = { navController.popBackStack() },
+                )
             }
             composable(AppDestination.HOUSEHOLD_PRICES.route) { entry ->
                 val viewModel: com.habittracker.ui.household.HouseholdPriceViewModel = viewModel(factory = viewModelFactory)
@@ -611,44 +650,34 @@ private fun AppBottomNavigation(navController: NavHostController) {
     val currentDestination = navBackStackEntry?.destination
 
     val guard = LocalAppNavigationGuard.current
-    NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
-        AppDestination.bottomNavigation.forEach { destination ->
-            val selected = if (destination == AppDestination.MORE) {
+    AppNavigationBar(
+        items = AppDestination.bottomNavigation,
+        label = { if (it == AppDestination.LOTTO) "복권" else it.label },
+        icon = { destination, color -> NavigationIcon(destination, color) },
+        isSelected = { destination ->
+            if (destination == AppDestination.MORE) {
                 currentDestination != null && AppDestination.bottomNavigation
                     .filterNot { it == AppDestination.MORE }
                     .none { it.matches(currentDestination.route) }
             } else currentDestination?.hierarchy?.any { current ->
                 destination.matches(current.route)
             } == true
-            NavigationBarItem(
-                label = { Text(destination.label, style = MaterialTheme.typography.labelSmall) },
-                colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
-                    selectedIconColor = MaterialTheme.colorScheme.primary,
-                    selectedTextColor = MaterialTheme.colorScheme.primary,
-                    indicatorColor = MaterialTheme.colorScheme.surface,
-                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                icon = { NavigationIcon(destination) },
-                selected = selected,
-                onClick = {
-                    if (destination.route != currentDestination?.route) guard.navigate {
-                        val popped = navController.popBackStack(destination.route, false)
-                        if (!popped) {
-                            navController.navigate(destination.route) {
-                                launchSingleTop = true
-                            }
-                        }
+        },
+        onSelect = { destination ->
+            if (destination.route != currentDestination?.route) guard.navigate {
+                val popped = navController.popBackStack(destination.route, false)
+                if (!popped) {
+                    navController.navigate(destination.route) {
+                        launchSingleTop = true
                     }
-                },
-            )
-        }
-    }
+                }
+            }
+        },
+    )
 }
 
 @Composable
-private fun NavigationIcon(destination: AppDestination) {
-    val color = androidx.compose.material3.LocalContentColor.current
+private fun NavigationIcon(destination: AppDestination, color: Color) {
     Canvas(Modifier.size(24.dp)) {
         val u = size.width / 24f
         val stroke = Stroke(1.8f * u)

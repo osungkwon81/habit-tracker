@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,18 +28,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import com.habittracker.data.AppScreenMode
 import com.habittracker.data.AppSettingsStore
 import com.habittracker.data.lotto.LottoTicketResultNotifier
 import com.habittracker.ui.components.AppActionNotice
 import com.habittracker.ui.components.AppHeroCard
-import com.habittracker.ui.components.AppPrimaryButton
+import com.habittracker.ui.components.AppListItem
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSupportText
 
 @Composable
-fun AppManagementScreen() {
+fun AppManagementScreen(screenMode: AppScreenMode, onScreenModeChange: (AppScreenMode) -> Unit) {
     val context = LocalContext.current
     var resultNotificationsEnabled by remember {
         mutableStateOf(AppSettingsStore.areLotteryResultNotificationsEnabled(context))
@@ -62,6 +66,29 @@ fun AppManagementScreen() {
             AppHeroCard(
                 title = "앱 관리",
             )
+        }
+        item {
+            AppSectionCard {
+                AppSectionHeader(title = "화면 모드")
+                Column(Modifier.selectableGroup()) {
+                    AppScreenMode.entries.forEach { mode ->
+                        val selected = screenMode == mode
+                        AppListItem(
+                            title = when (mode) {
+                                AppScreenMode.SYSTEM -> "시스템 설정 따르기"
+                                AppScreenMode.LIGHT -> "라이트"
+                                AppScreenMode.DARK -> "다크"
+                            },
+                            modifier = Modifier.selectable(
+                                selected = selected,
+                                role = Role.RadioButton,
+                                onClick = { onScreenModeChange(mode) },
+                            ),
+                            trailingContent = { RadioButton(selected = selected, onClick = null) },
+                        )
+                    }
+                }
+            }
         }
         item {
             AppSectionCard {

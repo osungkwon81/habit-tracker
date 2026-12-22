@@ -1,6 +1,5 @@
 ﻿package com.habittracker.ui.entry
 
-import android.app.DatePickerDialog
 import android.os.Bundle
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.listSaver
@@ -36,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
@@ -44,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.data.local.ValueType
 import com.habittracker.ui.components.AppActionNotice
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppHeroCard
 import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppSaveButton
@@ -53,7 +52,6 @@ import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSelectableChip
 import com.habittracker.ui.components.AppStatusText
 import com.habittracker.ui.components.AppTextField
-import java.time.LocalDate
 
 @Composable
 fun DailyEntryScreen(
@@ -64,7 +62,6 @@ fun DailyEntryScreen(
     initialCategory: String = "전체",
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val navigationGuard = LocalAppNavigationGuard.current
     LaunchedEffect(initialDate) { viewModel.initializeRecord(initialDate) }
     AppActionNotice(uiState.statusMessage, viewModel::clearStatusMessage)
@@ -107,20 +104,19 @@ fun DailyEntryScreen(
     val filteredVisibleItems = editableItems.filter {
         visibleItemIds.value.contains(it.taskItemMasterId) && (selectedCategory == "전체" || it.category == selectedCategory)
     }
-    val openDatePicker = {
-        DatePickerDialog(
-            context,
-            { _, year, month, dayOfMonth ->
-                val pickedDate = LocalDate.of(year, month + 1, dayOfMonth)
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
+    if (showDatePicker) {
+        AppDatePicker(
+            initialDate = uiState.selectedDate,
+            onDismiss = { showDatePicker = false },
+            onSelect = { pickedDate ->
+                showDatePicker = false
                 if (pickedDate != uiState.selectedDate) navigationGuard.navigate {
                     dateInput = TextFieldValue(pickedDate.toString())
                     viewModel.loadRecord(pickedDate.toString())
                 }
             },
-            uiState.selectedDate.year,
-            uiState.selectedDate.monthValue - 1,
-            uiState.selectedDate.dayOfMonth,
-        ).show()
+        )
     }
 
     AppScreen(bottomBar = {
@@ -163,7 +159,7 @@ fun DailyEntryScreen(
                     readOnly = true,
                     singleLine = true,
                     trailingOverlay = {
-                        Box(modifier = Modifier.matchParentSize().clickable(onClick = openDatePicker))
+                        Box(modifier = Modifier.matchParentSize().clickable { showDatePicker = true })
                     },
                 )
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

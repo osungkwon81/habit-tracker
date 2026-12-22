@@ -1,7 +1,6 @@
 package com.habittracker.ui.notification
 
 import android.app.NotificationManager
-import android.app.DatePickerDialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -23,6 +22,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -38,6 +38,7 @@ import com.habittracker.data.notification.NotificationAssistantPreferences
 import com.habittracker.data.notification.NotificationAssistantStatus
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppConfirmDialog
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppHeroCard
 import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppScreen
@@ -371,6 +372,18 @@ private fun AssistantItem(
         if (it.toLocalTime() == java.time.LocalTime.MIDNIGHT) it.toLocalDate().toString()
         else it.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
     } ?: "날짜 확인 필요"
+    var showDatePicker by rememberSaveable(entry.id) { mutableStateOf(false) }
+    if (showDatePicker) {
+        AppDatePicker(
+            initialDate = entry.eventAt?.toLocalDate() ?: LocalDate.now(),
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                showDatePicker = false
+                viewModel.updateDate(entry, date)
+            },
+            enabled = entry.id !in busyIds,
+        )
+    }
     AppSectionCard {
         Text("$category · $label", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Text(entry.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -379,16 +392,7 @@ private fun AssistantItem(
         if (entry.status == NotificationAssistantStatus.PENDING || entry.status == NotificationAssistantStatus.ACCEPTED) {
             AppSecondaryButton(
                 text = if (entry.eventAt == null) "날짜 설정" else "날짜 수정",
-                onClick = {
-                    val initial = entry.eventAt?.toLocalDate() ?: LocalDate.now()
-                    DatePickerDialog(
-                        context,
-                        { _, year, month, day -> viewModel.updateDate(entry, LocalDate.of(year, month + 1, day)) },
-                        initial.year,
-                        initial.monthValue - 1,
-                        initial.dayOfMonth,
-                    ).show()
-                },
+                onClick = { showDatePicker = true },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = entry.id !in busyIds,
             )
