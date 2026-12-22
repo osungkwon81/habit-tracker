@@ -1,0 +1,3572 @@
+{
+  "original": {
+    "2.50": {
+      "cyclic": {
+        "counts": [
+          0,
+          0,
+          1,
+          1,
+          52
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 71,
+        "fourthRounds": 2,
+        "anyRounds": 51,
+        "firstHigh": 1,
+        "lastHigh": 0,
+        "meanBalls": 34.652,
+        "meanPairOverlap": 0.7372444444444445,
+        "meanMatchesOldUnion": 0.224,
+        "top": [
+          {
+            "draw": 1123,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              9,
+              13,
+              19,
+              21,
+              24,
+              35
+            ]
+          }
+        ],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "core": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          44
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 2,
+        "anyRounds": 31,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 25.88,
+        "meanPairOverlap": 1.8410666666666666,
+        "meanMatchesOldUnion": 0.18,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "grid": {
+        "counts": [
+          0,
+          0,
+          0,
+          1,
+          57
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 1,
+        "anyRounds": 55,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 36.976,
+        "meanPairOverlap": 0.6999111111111112,
+        "meanMatchesOldUnion": 0.168,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "exchange": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          55
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 3,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 37.584,
+        "meanPairOverlap": 0.6424888888888889,
+        "meanMatchesOldUnion": 0.32,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "posterior": {
+        "counts": [
+          0,
+          0,
+          0,
+          7,
+          55
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 7,
+        "anyRounds": 55,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.308,
+        "meanPairOverlap": 0.8720888888888889,
+        "meanMatchesOldUnion": 0.164,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "triples": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 2,
+        "anyRounds": 62,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 35.184,
+        "meanPairOverlap": 0.7340444444444445,
+        "meanMatchesOldUnion": 0.152,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "concentrate": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 2,
+        "anyRounds": 52,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 28.644,
+        "meanPairOverlap": 1.3377777777777777,
+        "meanMatchesOldUnion": 0.192,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "downside": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          48
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 4,
+        "anyRounds": 45,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.096,
+        "meanPairOverlap": 0.8308444444444445,
+        "meanMatchesOldUnion": 0.196,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "simultaneous": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 3,
+        "anyRounds": 57,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 31.296,
+        "meanPairOverlap": 1.0349333333333333,
+        "meanMatchesOldUnion": 0.152,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "eras": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          55
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 0,
+        "anyRounds": 50,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.712,
+        "meanPairOverlap": 0.9261333333333334,
+        "meanMatchesOldUnion": 0.208,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "chain": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          66
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 3,
+        "anyRounds": 68,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 44.92,
+        "meanPairOverlap": 0.3353777777777778,
+        "meanMatchesOldUnion": 0.296,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "star": {
+        "counts": [
+          0,
+          0,
+          0,
+          9,
+          56
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 9,
+        "anyRounds": 47,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 38.776,
+        "meanPairOverlap": 2.076,
+        "meanMatchesOldUnion": 0.188,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "paired": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          54
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 2,
+        "anyRounds": 51,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 40.22,
+        "meanPairOverlap": 0.48302222222222224,
+        "meanMatchesOldUnion": 0.22,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "relay": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          48
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 3,
+        "anyRounds": 45,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.848,
+        "meanPairOverlap": 0.6623111111111111,
+        "meanMatchesOldUnion": 0.236,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "quota": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          52
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 3,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.248,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "native": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          54
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 4,
+        "anyRounds": 57,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.284,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "representatives": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          64
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 6,
+        "anyRounds": 49,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 16.168,
+        "meanPairOverlap": 2.240088888888889,
+        "meanMatchesOldUnion": 0.328,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "tournament": {
+        "counts": [
+          0,
+          0,
+          2,
+          6,
+          48
+        ],
+        "highRounds": 2,
+        "rawHighRounds": 71,
+        "fourthRounds": 8,
+        "anyRounds": 43,
+        "firstHigh": 0,
+        "lastHigh": 2,
+        "meanBalls": 24.884,
+        "meanPairOverlap": 1.728888888888889,
+        "meanMatchesOldUnion": 10.0,
+        "top": [
+          {
+            "draw": 1176,
+            "slot": 8,
+            "grade": 3,
+            "numbers": [
+              3,
+              7,
+              9,
+              11,
+              21,
+              35
+            ]
+          },
+          {
+            "draw": 1228,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              16,
+              24,
+              30,
+              31,
+              35,
+              44
+            ]
+          }
+        ],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          0.0021966371203094217,
+          0.02869452958320804
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      },
+      "random": {
+        "counts": [
+          0,
+          0,
+          0,
+          1,
+          58
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 71,
+        "fourthRounds": 1,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.128,
+        "meanPairOverlap": 0.9604444444444444,
+        "meanMatchesOldUnion": 0.16,
+        "top": [],
+        "rawFifth400": 38,
+        "rawMeanFifth": 281.22,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 7
+      }
+    },
+    "2.75": {
+      "cyclic": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          46
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 46,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.624,
+        "meanPairOverlap": 0.7433777777777778,
+        "meanMatchesOldUnion": 0.196,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "core": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 39,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 25.612,
+        "meanPairOverlap": 1.8452444444444445,
+        "meanMatchesOldUnion": 0.22,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "grid": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          56
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 5,
+        "anyRounds": 56,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 36.884,
+        "meanPairOverlap": 0.7000888888888889,
+        "meanMatchesOldUnion": 0.184,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "exchange": {
+        "counts": [
+          0,
+          0,
+          1,
+          4,
+          62
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 81,
+        "fourthRounds": 5,
+        "anyRounds": 63,
+        "firstHigh": 0,
+        "lastHigh": 1,
+        "meanBalls": 37.388,
+        "meanPairOverlap": 0.6583111111111111,
+        "meanMatchesOldUnion": 0.328,
+        "top": [
+          {
+            "draw": 1187,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              5,
+              26,
+              29,
+              35,
+              37,
+              40
+            ]
+          }
+        ],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "posterior": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          48
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 44,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.02,
+        "meanPairOverlap": 0.8956444444444445,
+        "meanMatchesOldUnion": 0.248,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "triples": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          56
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 4,
+        "anyRounds": 58,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.644,
+        "meanPairOverlap": 0.7648888888888888,
+        "meanMatchesOldUnion": 0.192,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "concentrate": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          66
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 53,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 28.236,
+        "meanPairOverlap": 1.3872888888888888,
+        "meanMatchesOldUnion": 0.14,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "downside": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          42
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 5,
+        "anyRounds": 42,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.892,
+        "meanPairOverlap": 0.8413333333333334,
+        "meanMatchesOldUnion": 0.18,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "simultaneous": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          65
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 0,
+        "anyRounds": 57,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 31.0,
+        "meanPairOverlap": 1.0726222222222221,
+        "meanMatchesOldUnion": 0.172,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "eras": {
+        "counts": [
+          0,
+          0,
+          1,
+          6,
+          63
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 81,
+        "fourthRounds": 7,
+        "anyRounds": 64,
+        "firstHigh": 1,
+        "lastHigh": 0,
+        "meanBalls": 31.956,
+        "meanPairOverlap": 0.9635555555555556,
+        "meanMatchesOldUnion": 0.192,
+        "top": [
+          {
+            "draw": 1016,
+            "slot": 6,
+            "grade": 3,
+            "numbers": [
+              25,
+              26,
+              28,
+              34,
+              41,
+              42
+            ]
+          }
+        ],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "chain": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          57
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 4,
+        "anyRounds": 61,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 44.844,
+        "meanPairOverlap": 0.33786666666666665,
+        "meanMatchesOldUnion": 0.244,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "star": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          64
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 52,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 38.384,
+        "meanPairOverlap": 2.0856,
+        "meanMatchesOldUnion": 0.196,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "paired": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          60
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 53,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 39.876,
+        "meanPairOverlap": 0.4943111111111111,
+        "meanMatchesOldUnion": 0.268,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "relay": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          58
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 0,
+        "anyRounds": 48,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.752,
+        "meanPairOverlap": 0.6748444444444445,
+        "meanMatchesOldUnion": 0.204,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "quota": {
+        "counts": [
+          0,
+          0,
+          1,
+          4,
+          58
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 81,
+        "fourthRounds": 5,
+        "anyRounds": 59,
+        "firstHigh": 1,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.356,
+        "top": [
+          {
+            "draw": 1033,
+            "slot": 4,
+            "grade": 3,
+            "numbers": [
+              3,
+              9,
+              11,
+              15,
+              20,
+              35
+            ]
+          }
+        ],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "native": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          53
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 4,
+        "anyRounds": 56,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.368,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "representatives": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 2,
+        "anyRounds": 41,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 15.388,
+        "meanPairOverlap": 2.2916444444444446,
+        "meanMatchesOldUnion": 0.388,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "tournament": {
+        "counts": [
+          0,
+          0,
+          1,
+          1,
+          59
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 81,
+        "fourthRounds": 1,
+        "anyRounds": 47,
+        "firstHigh": 0,
+        "lastHigh": 1,
+        "meanBalls": 24.204,
+        "meanPairOverlap": 1.8193777777777778,
+        "meanMatchesOldUnion": 10.0,
+        "top": [
+          {
+            "draw": 1176,
+            "slot": 10,
+            "grade": 3,
+            "numbers": [
+              3,
+              7,
+              11,
+              21,
+              30,
+              35
+            ]
+          }
+        ],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      },
+      "random": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          68
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 81,
+        "fourthRounds": 4,
+        "anyRounds": 62,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.056,
+        "meanPairOverlap": 0.9682666666666667,
+        "meanMatchesOldUnion": 0.156,
+        "top": [],
+        "rawFifth400": 46,
+        "rawMeanFifth": 283.612,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 15
+      }
+    },
+    "3.00": {
+      "cyclic": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          56
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 2,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.46,
+        "meanPairOverlap": 0.7519111111111111,
+        "meanMatchesOldUnion": 0.192,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "core": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          64
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 3,
+        "anyRounds": 47,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 25.908,
+        "meanPairOverlap": 1.835911111111111,
+        "meanMatchesOldUnion": 0.232,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "grid": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          50
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 6,
+        "anyRounds": 51,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 36.932,
+        "meanPairOverlap": 0.6977777777777778,
+        "meanMatchesOldUnion": 0.22,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "exchange": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          62
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 4,
+        "anyRounds": 61,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 37.096,
+        "meanPairOverlap": 0.6683555555555556,
+        "meanMatchesOldUnion": 0.292,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "posterior": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          62
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 3,
+        "anyRounds": 58,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.712,
+        "meanPairOverlap": 0.9131555555555556,
+        "meanMatchesOldUnion": 0.16,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "triples": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          71
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 4,
+        "anyRounds": 70,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.596,
+        "meanPairOverlap": 0.7864888888888889,
+        "meanMatchesOldUnion": 0.192,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "concentrate": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          70
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 3,
+        "anyRounds": 53,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 27.744,
+        "meanPairOverlap": 1.4328,
+        "meanMatchesOldUnion": 0.152,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "downside": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          54
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 5,
+        "anyRounds": 52,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.468,
+        "meanPairOverlap": 0.8723555555555556,
+        "meanMatchesOldUnion": 0.152,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "simultaneous": {
+        "counts": [
+          0,
+          0,
+          0,
+          9,
+          55
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 8,
+        "anyRounds": 57,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 30.664,
+        "meanPairOverlap": 1.090311111111111,
+        "meanMatchesOldUnion": 0.096,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "eras": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          64
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 2,
+        "anyRounds": 59,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 31.424,
+        "meanPairOverlap": 1.0149333333333332,
+        "meanMatchesOldUnion": 0.236,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "chain": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          62
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 3,
+        "anyRounds": 62,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 44.736,
+        "meanPairOverlap": 0.3403555555555556,
+        "meanMatchesOldUnion": 0.368,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "star": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          45
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 3,
+        "anyRounds": 42,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 38.332,
+        "meanPairOverlap": 2.0886222222222224,
+        "meanMatchesOldUnion": 0.164,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "paired": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          48
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 0,
+        "anyRounds": 46,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 39.76,
+        "meanPairOverlap": 0.49306666666666665,
+        "meanMatchesOldUnion": 0.312,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "relay": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          57
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 3,
+        "anyRounds": 49,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.728,
+        "meanPairOverlap": 0.6802666666666667,
+        "meanMatchesOldUnion": 0.216,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "quota": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          48
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 5,
+        "anyRounds": 52,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.416,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "native": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 2,
+        "anyRounds": 66,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.368,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "representatives": {
+        "counts": [
+          0,
+          0,
+          1,
+          4,
+          72
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 66,
+        "fourthRounds": 4,
+        "anyRounds": 49,
+        "firstHigh": 0,
+        "lastHigh": 1,
+        "meanBalls": 15.048,
+        "meanPairOverlap": 2.3052444444444444,
+        "meanMatchesOldUnion": 0.352,
+        "top": [
+          {
+            "draw": 1168,
+            "slot": 10,
+            "grade": 3,
+            "numbers": [
+              21,
+              24,
+              26,
+              30,
+              33,
+              37
+            ]
+          }
+        ],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "tournament": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          61
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 6,
+        "anyRounds": 43,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 23.492,
+        "meanPairOverlap": 1.898488888888889,
+        "meanMatchesOldUnion": 10.0,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      },
+      "random": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 66,
+        "fourthRounds": 4,
+        "anyRounds": 61,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 31.492,
+        "meanPairOverlap": 1.0124444444444445,
+        "meanMatchesOldUnion": 0.132,
+        "top": [],
+        "rawFifth400": 57,
+        "rawMeanFifth": 284.776,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 26
+      }
+    },
+    "3.25": {
+      "cyclic": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          57
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 6,
+        "anyRounds": 58,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.184,
+        "meanPairOverlap": 0.7725333333333333,
+        "meanMatchesOldUnion": 0.164,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "core": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          52
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 5,
+        "anyRounds": 41,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 25.56,
+        "meanPairOverlap": 1.8618666666666666,
+        "meanMatchesOldUnion": 0.172,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "grid": {
+        "counts": [
+          0,
+          0,
+          0,
+          7,
+          52
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 7,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 36.716,
+        "meanPairOverlap": 0.7188444444444444,
+        "meanMatchesOldUnion": 0.232,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "exchange": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 3,
+        "anyRounds": 59,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 37.224,
+        "meanPairOverlap": 0.6707555555555555,
+        "meanMatchesOldUnion": 0.324,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "posterior": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          69
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 5,
+        "anyRounds": 64,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.62,
+        "meanPairOverlap": 0.9159111111111111,
+        "meanMatchesOldUnion": 0.192,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "triples": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          54
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 4,
+        "anyRounds": 51,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.928,
+        "meanPairOverlap": 0.8154666666666667,
+        "meanMatchesOldUnion": 0.144,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "concentrate": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          64
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 2,
+        "anyRounds": 53,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 27.192,
+        "meanPairOverlap": 1.4801777777777778,
+        "meanMatchesOldUnion": 0.168,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "downside": {
+        "counts": [
+          0,
+          0,
+          1,
+          5,
+          52
+        ],
+        "highRounds": 1,
+        "rawHighRounds": 64,
+        "fourthRounds": 6,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 1,
+        "meanBalls": 33.072,
+        "meanPairOverlap": 0.8914666666666666,
+        "meanMatchesOldUnion": 0.16,
+        "top": [
+          {
+            "draw": 1232,
+            "slot": 1,
+            "grade": 3,
+            "numbers": [
+              12,
+              15,
+              17,
+              22,
+              24,
+              36
+            ]
+          }
+        ],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "simultaneous": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 3,
+        "anyRounds": 51,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 30.104,
+        "meanPairOverlap": 1.1531555555555555,
+        "meanMatchesOldUnion": 0.184,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "eras": {
+        "counts": [
+          0,
+          0,
+          0,
+          8,
+          54
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 8,
+        "anyRounds": 59,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 31.296,
+        "meanPairOverlap": 1.015288888888889,
+        "meanMatchesOldUnion": 0.216,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "chain": {
+        "counts": [
+          0,
+          0,
+          0,
+          7,
+          60
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 7,
+        "anyRounds": 63,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 44.604,
+        "meanPairOverlap": 0.3440888888888889,
+        "meanMatchesOldUnion": 0.484,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "star": {
+        "counts": [
+          0,
+          0,
+          0,
+          1,
+          85
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 1,
+        "anyRounds": 50,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 37.956,
+        "meanPairOverlap": 2.0989333333333335,
+        "meanMatchesOldUnion": 0.16,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "paired": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          59
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 5,
+        "anyRounds": 58,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 39.48,
+        "meanPairOverlap": 0.5086222222222222,
+        "meanMatchesOldUnion": 0.336,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "relay": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          56
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 3,
+        "anyRounds": 50,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.596,
+        "meanPairOverlap": 0.6977777777777778,
+        "meanMatchesOldUnion": 0.264,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "quota": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          57
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 3,
+        "anyRounds": 58,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.376,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "native": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 5,
+        "anyRounds": 67,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.33342222222222223,
+        "meanMatchesOldUnion": 0.448,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "representatives": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 6,
+        "anyRounds": 43,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 14.992,
+        "meanPairOverlap": 2.307733333333333,
+        "meanMatchesOldUnion": 0.36,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "tournament": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          55
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 2,
+        "anyRounds": 40,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 22.816,
+        "meanPairOverlap": 1.993511111111111,
+        "meanMatchesOldUnion": 10.0,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      },
+      "random": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 64,
+        "fourthRounds": 3,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 30.968,
+        "meanPairOverlap": 1.0475555555555556,
+        "meanMatchesOldUnion": 0.12,
+        "top": [],
+        "rawFifth400": 58,
+        "rawMeanFifth": 285.528,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 86,
+        "rawFifth400to500": 27
+      }
+    },
+    "3.50": {
+      "cyclic": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          71
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 4,
+        "anyRounds": 64,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 34.032,
+        "meanPairOverlap": 0.7792,
+        "meanMatchesOldUnion": 0.184,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "core": {
+        "counts": [
+          0,
+          0,
+          0,
+          1,
+          55
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 1,
+        "anyRounds": 39,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 25.648,
+        "meanPairOverlap": 1.8564444444444443,
+        "meanMatchesOldUnion": 0.196,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "grid": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          45
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 2,
+        "anyRounds": 46,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 36.376,
+        "meanPairOverlap": 0.7384888888888889,
+        "meanMatchesOldUnion": 0.22,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "exchange": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          56
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 2,
+        "anyRounds": 50,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 36.988,
+        "meanPairOverlap": 0.6872,
+        "meanMatchesOldUnion": 0.324,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "posterior": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          69
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 4,
+        "anyRounds": 62,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.668,
+        "meanPairOverlap": 0.9243555555555556,
+        "meanMatchesOldUnion": 0.2,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "triples": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 3,
+        "anyRounds": 59,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.864,
+        "meanPairOverlap": 0.8288,
+        "meanMatchesOldUnion": 0.256,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "concentrate": {
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          59
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 5,
+        "anyRounds": 47,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 26.76,
+        "meanPairOverlap": 1.5164444444444445,
+        "meanMatchesOldUnion": 0.136,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "downside": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          61
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 3,
+        "anyRounds": 55,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 33.156,
+        "meanPairOverlap": 0.9052444444444444,
+        "meanMatchesOldUnion": 0.168,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "simultaneous": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          52
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 5,
+        "anyRounds": 48,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 29.824,
+        "meanPairOverlap": 1.1758222222222223,
+        "meanMatchesOldUnion": 0.14,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "eras": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          62
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 3,
+        "anyRounds": 53,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 31.028,
+        "meanPairOverlap": 1.0520888888888889,
+        "meanMatchesOldUnion": 0.24,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "chain": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          50
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 5,
+        "anyRounds": 54,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 44.476,
+        "meanPairOverlap": 0.3472,
+        "meanMatchesOldUnion": 0.556,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "star": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          54
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 5,
+        "anyRounds": 47,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 37.836,
+        "meanPairOverlap": 2.1032888888888888,
+        "meanMatchesOldUnion": 0.18,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "paired": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          52
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 5,
+        "anyRounds": 55,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 39.128,
+        "meanPairOverlap": 0.5192888888888889,
+        "meanMatchesOldUnion": 0.38,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "relay": {
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          48
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 5,
+        "anyRounds": 47,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 32.468,
+        "meanPairOverlap": 0.7094222222222222,
+        "meanMatchesOldUnion": 0.188,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "quota": {
+        "counts": [
+          0,
+          0,
+          0,
+          1,
+          57
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 1,
+        "anyRounds": 57,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.416,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "native": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          58
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 4,
+        "anyRounds": 61,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 45.0,
+        "meanPairOverlap": 0.3333333333333333,
+        "meanMatchesOldUnion": 0.452,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "representatives": {
+        "counts": [
+          0,
+          0,
+          0,
+          4,
+          73
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 4,
+        "anyRounds": 46,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 14.976,
+        "meanPairOverlap": 2.2977777777777777,
+        "meanMatchesOldUnion": 0.312,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "tournament": {
+        "counts": [
+          0,
+          0,
+          0,
+          3,
+          72
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 2,
+        "anyRounds": 51,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 22.292,
+        "meanPairOverlap": 2.0646222222222224,
+        "meanMatchesOldUnion": 10.0,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      },
+      "random": {
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          74
+        ],
+        "highRounds": 0,
+        "rawHighRounds": 59,
+        "fourthRounds": 2,
+        "anyRounds": 62,
+        "firstHigh": 0,
+        "lastHigh": 0,
+        "meanBalls": 30.46,
+        "meanPairOverlap": 1.1012444444444445,
+        "meanMatchesOldUnion": 0.128,
+        "top": [],
+        "rawFifth400": 74,
+        "rawMeanFifth": 289.956,
+        "highRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "rawFifth500": 31,
+        "rawFifthBelow200": 85,
+        "rawFifth400to500": 43
+      }
+    }
+  },
+  "sources": {
+    "uniform": {
+      "counts": [
+        0,
+        0,
+        0,
+        4,
+        41
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 70,
+      "fourthRounds": 4,
+      "anyRounds": 42,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 31.176,
+      "meanPairOverlap": 1.0312,
+      "meanMatchesOldUnion": 0.004,
+      "top": [],
+      "rawFifth400": 0,
+      "rawMeanFifth": 270.124,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 0,
+      "rawFifthBelow200": 0,
+      "rawFifth400to500": 0
+    },
+    "strata": {
+      "counts": [
+        0,
+        0,
+        0,
+        4,
+        59
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 71,
+      "fourthRounds": 4,
+      "anyRounds": 47,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 30.624,
+      "meanPairOverlap": 1.0924444444444446,
+      "meanMatchesOldUnion": 0.012,
+      "top": [],
+      "rawFifth400": 0,
+      "rawMeanFifth": 267.988,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 0,
+      "rawFifthBelow200": 0,
+      "rawFifth400to500": 0
+    },
+    "clusters": {
+      "counts": [
+        0,
+        0,
+        0,
+        3,
+        51
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 44,
+      "fourthRounds": 3,
+      "anyRounds": 37,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 26.104,
+      "meanPairOverlap": 1.6614222222222221,
+      "meanMatchesOldUnion": 0.012,
+      "top": [],
+      "rawFifth400": 59,
+      "rawMeanFifth": 277.592,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 30,
+      "rawFifthBelow200": 102,
+      "rawFifth400to500": 29
+    },
+    "crossover": {
+      "counts": [
+        0,
+        0,
+        0,
+        5,
+        50
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 68,
+      "fourthRounds": 4,
+      "anyRounds": 44,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 28.76,
+      "meanPairOverlap": 1.2788444444444445,
+      "meanMatchesOldUnion": 0.04,
+      "top": [],
+      "rawFifth400": 15,
+      "rawMeanFifth": 269.38,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 3,
+      "rawFifthBelow200": 52,
+      "rawFifth400to500": 12
+    },
+    "subspace": {
+      "counts": [
+        0,
+        0,
+        0,
+        2,
+        76
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 26,
+      "fourthRounds": 2,
+      "anyRounds": 45,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 18.744,
+      "meanPairOverlap": 2.324177777777778,
+      "meanMatchesOldUnion": 0.012,
+      "top": [],
+      "rawFifth400": 75,
+      "rawMeanFifth": 282.008,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 67,
+      "rawFifthBelow200": 175,
+      "rawFifth400to500": 8
+    }
+  },
+  "unmapped": {
+    "cyclic": {
+      "counts": [
+        0,
+        0,
+        0,
+        3,
+        58
+      ],
+      "highRounds": 0,
+      "rawHighRounds": null,
+      "fourthRounds": 3,
+      "anyRounds": 57,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 35.0,
+      "meanPairOverlap": 0.5555555555555556,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": null,
+      "rawMeanFifth": null,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ]
+    },
+    "core": {
+      "counts": [
+        0,
+        0,
+        0,
+        6,
+        48
+      ],
+      "highRounds": 0,
+      "rawHighRounds": null,
+      "fourthRounds": 2,
+      "anyRounds": 17,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 19.0,
+      "meanPairOverlap": 3.1333333333333333,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": null,
+      "rawMeanFifth": null,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ]
+    },
+    "grid": {
+      "counts": [
+        0,
+        0,
+        0,
+        4,
+        41
+      ],
+      "highRounds": 0,
+      "rawHighRounds": null,
+      "fourthRounds": 4,
+      "anyRounds": 44,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 45.0,
+      "meanPairOverlap": 0.4444444444444444,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": null,
+      "rawMeanFifth": null,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ]
+    },
+    "exchange": {
+      "counts": [
+        0,
+        0,
+        0,
+        7,
+        49
+      ],
+      "highRounds": 0,
+      "rawHighRounds": null,
+      "fourthRounds": 7,
+      "anyRounds": 54,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 45.0,
+      "meanPairOverlap": 0.3333333333333333,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": null,
+      "rawMeanFifth": null,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ]
+    },
+    "posterior": {
+      "counts": [
+        0,
+        0,
+        0,
+        5,
+        57
+      ],
+      "highRounds": 0,
+      "rawHighRounds": null,
+      "fourthRounds": 5,
+      "anyRounds": 56,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 33.912,
+      "meanPairOverlap": 0.8226666666666667,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": null,
+      "rawMeanFifth": null,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ]
+    }
+  },
+  "sourceRandom": {
+    "uniform": {
+      "counts": [
+        0,
+        0,
+        0,
+        6,
+        66
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 70,
+      "fourthRounds": 5,
+      "anyRounds": 66,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 34.464,
+      "meanPairOverlap": 0.7901333333333334,
+      "meanMatchesOldUnion": 0.004,
+      "top": [],
+      "rawFifth400": 0,
+      "rawMeanFifth": 270.124,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 0,
+      "rawFifthBelow200": 0,
+      "rawFifth400to500": 0
+    },
+    "strata": {
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        56
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 71,
+      "fourthRounds": 0,
+      "anyRounds": 52,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 34.184,
+      "meanPairOverlap": 0.8006222222222222,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": 0,
+      "rawMeanFifth": 267.988,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 0,
+      "rawFifthBelow200": 0,
+      "rawFifth400to500": 0
+    },
+    "clusters": {
+      "counts": [
+        0,
+        0,
+        0,
+        3,
+        64
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 44,
+      "fourthRounds": 3,
+      "anyRounds": 59,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 32.084,
+      "meanPairOverlap": 0.9561777777777778,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": 59,
+      "rawMeanFifth": 277.592,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 30,
+      "rawFifthBelow200": 102,
+      "rawFifth400to500": 29
+    },
+    "crossover": {
+      "counts": [
+        0,
+        0,
+        0,
+        3,
+        54
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 68,
+      "fourthRounds": 3,
+      "anyRounds": 51,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 33.592,
+      "meanPairOverlap": 0.8478222222222223,
+      "meanMatchesOldUnion": 0.004,
+      "top": [],
+      "rawFifth400": 15,
+      "rawMeanFifth": 269.38,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 3,
+      "rawFifthBelow200": 52,
+      "rawFifth400to500": 12
+    },
+    "subspace": {
+      "counts": [
+        0,
+        0,
+        0,
+        4,
+        67
+      ],
+      "highRounds": 0,
+      "rawHighRounds": 26,
+      "fourthRounds": 4,
+      "anyRounds": 53,
+      "firstHigh": 0,
+      "lastHigh": 0,
+      "meanBalls": 21.072,
+      "meanPairOverlap": 1.6291555555555555,
+      "meanMatchesOldUnion": 0.0,
+      "top": [],
+      "rawFifth400": 75,
+      "rawMeanFifth": 282.008,
+      "highRoundRateWilson95": [
+        8.673617379884035e-19,
+        0.015133299495444574
+      ],
+      "rawFifth500": 67,
+      "rawFifthBelow200": 175,
+      "rawFifth400to500": 8
+    }
+  },
+  "mapping": {
+    "2.50": {
+      "cyclic": {
+        "exactGames": 1,
+        "meanCommonOfSix": 4.254,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 1
+      },
+      "core": {
+        "exactGames": 4,
+        "meanCommonOfSix": 4.1776,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "grid": {
+        "exactGames": 4,
+        "meanCommonOfSix": 4.2492,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "exchange": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.262,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "posterior": {
+        "exactGames": 1,
+        "meanCommonOfSix": 4.2876,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      }
+    },
+    "2.75": {
+      "cyclic": {
+        "exactGames": 2,
+        "meanCommonOfSix": 4.2408,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "core": {
+        "exactGames": 7,
+        "meanCommonOfSix": 4.1916,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "grid": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.234,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "exchange": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.2468,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 1
+      },
+      "posterior": {
+        "exactGames": 6,
+        "meanCommonOfSix": 4.2796,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      }
+    },
+    "3.00": {
+      "cyclic": {
+        "exactGames": 1,
+        "meanCommonOfSix": 4.2244,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "core": {
+        "exactGames": 10,
+        "meanCommonOfSix": 4.1592,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "grid": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.2496,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "exchange": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.2452,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "posterior": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.2676,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      }
+    },
+    "3.25": {
+      "cyclic": {
+        "exactGames": 5,
+        "meanCommonOfSix": 4.218,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "core": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.1496,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "grid": {
+        "exactGames": 4,
+        "meanCommonOfSix": 4.2256,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "exchange": {
+        "exactGames": 9,
+        "meanCommonOfSix": 4.2332,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "posterior": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.2492,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      }
+    },
+    "3.50": {
+      "cyclic": {
+        "exactGames": 2,
+        "meanCommonOfSix": 4.2168,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "core": {
+        "exactGames": 4,
+        "meanCommonOfSix": 4.1472,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "grid": {
+        "exactGames": 2,
+        "meanCommonOfSix": 4.2068,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "exchange": {
+        "exactGames": 6,
+        "meanCommonOfSix": 4.226,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      },
+      "posterior": {
+        "exactGames": 3,
+        "meanCommonOfSix": 4.2624,
+        "upperOnlyBefore": 0,
+        "upperOnlyAfter": 0
+      }
+    }
+  },
+  "primary": {
+    "cyclic": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "core": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "grid": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "exchange": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "posterior": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "triples": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "concentrate": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "downside": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "simultaneous": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "eras": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "chain": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "star": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "paired": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "relay": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "quota": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "uniform": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "strata": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "clusters": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "crossover": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    },
+    "subspace": {
+      "onlyMethod": 0,
+      "onlyControl": 0,
+      "ppDifference": 0.0,
+      "exactTwoSidedMcNemar": 1.0,
+      "adjustedFor20": 1.0
+    }
+  },
+  "fairBenchmark": {
+    "maximumHitRounds": {
+      "observed": 0,
+      "simMean": 0.796875,
+      "simCentral95": [
+        0,
+        2
+      ],
+      "replicationsAtLeastObserved": 1024
+    },
+    "armsWithHit": {
+      "observed": 0,
+      "simMean": 1.3837890625,
+      "simCentral95": [
+        0,
+        4
+      ],
+      "replicationsAtLeastObserved": 1024
+    },
+    "sumOfHitRounds": {
+      "observed": 0,
+      "simMean": 1.427734375,
+      "simCentral95": [
+        0,
+        4
+      ],
+      "replicationsAtLeastObserved": 1024
+    }
+  },
+  "old20MeanBalls": {
+    "localLevel": 19.144,
+    "cycle": 19.172,
+    "surprise": 25.944,
+    "lagLogit": 18.508,
+    "tripletLift": 23.848,
+    "medoids": 31.508,
+    "sliced": 32.82,
+    "splitPairs": 38.06,
+    "independentSets": 28.944,
+    "boundary": 35.908,
+    "lastDigit": 33.044,
+    "residue": 31.628,
+    "rankQuantile": 31.084,
+    "repeatState": 31.7,
+    "sumDynamics": 31.784,
+    "bootstrap": 22.352,
+    "tree": 27.98,
+    "orderedChain": 25.56,
+    "tournament": 23.492,
+    "inverse": 34.36
+  },
+  "old20PairwiseIdenticalTickets": 0.04404210526315793,
+  "samePool15PairwiseIdenticalTickets": 0.12076190476190476,
+  "status": "complete",
+  "distinctDraws": 250,
+  "newFinalGrades": 200000,
+  "separateDirectGrades": 12500,
+  "roundsSha256": "d8cb905d3eae799e74f7fdb6fdf7503134d2b881f2ea6c5110647231c55d5d58"
+}

@@ -1,0 +1,4 @@
+{
+  "status": "incomplete",
+  "error": "Traceback (most recent call last):\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-swap-first5-20261201/replay.py\", line 221, in <module>\n    record_run(output, Path(temp))\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-swap-first5-20261201/replay.py\", line 152, in record_run\n    java = build_tools(tmp, output)\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-swap-first5-20261201/replay.py\", line 51, in build_tools\n    assert (ROOT.parents[2] / relative).read_bytes() == z.read(relative), source\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: LottoNumberGenerator.kt\n"
+}

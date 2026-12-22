@@ -1,0 +1,394 @@
+{
+  "status": "complete",
+  "draws": 250,
+  "finalGamesPerWeightPerMethod": 2500,
+  "byWeight": {
+    "2.50": {
+      "methods": {
+        "native": {
+          "exactGradeCounts": [
+            2442,
+            0,
+            0,
+            0,
+            4,
+            54
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 14.184,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2350.0,
+          "fullThirdOrBetterCoverageDraws": 250
+        },
+        "representatives": {
+          "exactGradeCounts": [
+            2430,
+            0,
+            0,
+            0,
+            6,
+            64
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 6,
+          "meanRawTargetsWithinOneBall": 103.46,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2337.128,
+          "fullThirdOrBetterCoverageDraws": 8
+        },
+        "composition": {
+          "exactGradeCounts": [
+            2437,
+            0,
+            0,
+            0,
+            2,
+            61
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 2,
+          "meanRawTargetsWithinOneBall": 18.096,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.52,
+          "fullThirdOrBetterCoverageDraws": 220
+        },
+        "random": {
+          "exactGradeCounts": [
+            2441,
+            0,
+            0,
+            0,
+            1,
+            58
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 1,
+          "meanRawTargetsWithinOneBall": 19.156,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.164,
+          "fullThirdOrBetterCoverageDraws": 213
+        }
+      },
+      "rawThirdOrBetterGames": 94,
+      "roundsWithRawThirdOrBetter": 71,
+      "expectedRandomRetentionGames": 0.07833333333333334,
+      "expectedRandomRetentionHitRounds": 0.07831458510462741
+    },
+    "2.75": {
+      "methods": {
+        "native": {
+          "exactGradeCounts": [
+            2443,
+            0,
+            0,
+            0,
+            4,
+            53
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 14.828,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2350.0,
+          "fullThirdOrBetterCoverageDraws": 250
+        },
+        "representatives": {
+          "exactGradeCounts": [
+            2433,
+            0,
+            0,
+            0,
+            2,
+            65
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 2,
+          "meanRawTargetsWithinOneBall": 122.164,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2335.848,
+          "fullThirdOrBetterCoverageDraws": 3
+        },
+        "composition": {
+          "exactGradeCounts": [
+            2433,
+            0,
+            0,
+            0,
+            5,
+            62
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 5,
+          "meanRawTargetsWithinOneBall": 18.872,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.568,
+          "fullThirdOrBetterCoverageDraws": 226
+        },
+        "random": {
+          "exactGradeCounts": [
+            2428,
+            0,
+            0,
+            0,
+            4,
+            68
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 21.28,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.504,
+          "fullThirdOrBetterCoverageDraws": 220
+        }
+      },
+      "rawThirdOrBetterGames": 122,
+      "roundsWithRawThirdOrBetter": 81,
+      "expectedRandomRetentionGames": 0.10166666666666667,
+      "expectedRandomRetentionHitRounds": 0.10162605452992568
+    },
+    "3.00": {
+      "methods": {
+        "native": {
+          "exactGradeCounts": [
+            2433,
+            0,
+            0,
+            0,
+            2,
+            65
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 2,
+          "meanRawTargetsWithinOneBall": 14.932,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2350.0,
+          "fullThirdOrBetterCoverageDraws": 250
+        },
+        "representatives": {
+          "exactGradeCounts": [
+            2423,
+            0,
+            0,
+            1,
+            4,
+            72
+          ],
+          "highestGrade": 3,
+          "thirdOrBetterGames": 1,
+          "thirdOrBetterHitRounds": 1,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 142.248,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2336.904,
+          "fullThirdOrBetterCoverageDraws": 9
+        },
+        "composition": {
+          "exactGradeCounts": [
+            2430,
+            0,
+            0,
+            0,
+            3,
+            67
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 3,
+          "meanRawTargetsWithinOneBall": 22.212,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.324,
+          "fullThirdOrBetterCoverageDraws": 220
+        },
+        "random": {
+          "exactGradeCounts": [
+            2433,
+            0,
+            0,
+            0,
+            4,
+            63
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 22.856,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.408,
+          "fullThirdOrBetterCoverageDraws": 217
+        }
+      },
+      "rawThirdOrBetterGames": 105,
+      "roundsWithRawThirdOrBetter": 66,
+      "expectedRandomRetentionGames": 0.0875,
+      "expectedRandomRetentionHitRounds": 0.0874512792615697
+    },
+    "3.25": {
+      "methods": {
+        "native": {
+          "exactGradeCounts": [
+            2428,
+            0,
+            0,
+            0,
+            5,
+            67
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 5,
+          "meanRawTargetsWithinOneBall": 15.564,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2350.0,
+          "fullThirdOrBetterCoverageDraws": 250
+        },
+        "representatives": {
+          "exactGradeCounts": [
+            2428,
+            0,
+            0,
+            0,
+            6,
+            66
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 6,
+          "meanRawTargetsWithinOneBall": 161.652,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2336.896,
+          "fullThirdOrBetterCoverageDraws": 7
+        },
+        "composition": {
+          "exactGradeCounts": [
+            2438,
+            0,
+            0,
+            0,
+            1,
+            61
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 1,
+          "meanRawTargetsWithinOneBall": 27.488,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2348.708,
+          "fullThirdOrBetterCoverageDraws": 209
+        },
+        "random": {
+          "exactGradeCounts": [
+            2439,
+            0,
+            0,
+            0,
+            3,
+            58
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 3,
+          "meanRawTargetsWithinOneBall": 25.72,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.264,
+          "fullThirdOrBetterCoverageDraws": 209
+        }
+      },
+      "rawThirdOrBetterGames": 117,
+      "roundsWithRawThirdOrBetter": 64,
+      "expectedRandomRetentionGames": 0.0975,
+      "expectedRandomRetentionHitRounds": 0.09742069334553183
+    },
+    "3.50": {
+      "methods": {
+        "native": {
+          "exactGradeCounts": [
+            2438,
+            0,
+            0,
+            0,
+            4,
+            58
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 15.768,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2350.0,
+          "fullThirdOrBetterCoverageDraws": 250
+        },
+        "representatives": {
+          "exactGradeCounts": [
+            2423,
+            0,
+            0,
+            0,
+            4,
+            73
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 4,
+          "meanRawTargetsWithinOneBall": 181.392,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2337.744,
+          "fullThirdOrBetterCoverageDraws": 3
+        },
+        "composition": {
+          "exactGradeCounts": [
+            2426,
+            0,
+            0,
+            0,
+            1,
+            73
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 1,
+          "meanRawTargetsWithinOneBall": 28.064,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2349.004,
+          "fullThirdOrBetterCoverageDraws": 205
+        },
+        "random": {
+          "exactGradeCounts": [
+            2424,
+            0,
+            0,
+            0,
+            2,
+            74
+          ],
+          "highestGrade": 4,
+          "thirdOrBetterGames": 0,
+          "thirdOrBetterHitRounds": 0,
+          "fourthOrBetterHitRounds": 2,
+          "meanRawTargetsWithinOneBall": 29.508,
+          "meanUnrestrictedThirdOrBetterOutcomes": 2348.828,
+          "fullThirdOrBetterCoverageDraws": 194
+        }
+      },
+      "rawThirdOrBetterGames": 103,
+      "roundsWithRawThirdOrBetter": 59,
+      "expectedRandomRetentionGames": 0.08583333333333333,
+      "expectedRandomRetentionHitRounds": 0.08576651481675812
+    }
+  },
+  "jackpot1176FinalBest": {
+    "native": 4,
+    "representatives": 5,
+    "composition": null,
+    "random": 5
+  },
+  "roundsSha256": "2a513a2c96b92c8c039faaffca7a17ecb01cd03676839b46793e950e81395910"
+}

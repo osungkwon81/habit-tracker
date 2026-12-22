@@ -1,0 +1,44 @@
+{
+  "design": "retrospective, inspected draws 1001..1250 excluded from independent final evaluation",
+  "draws": [
+    1001,
+    1250
+  ],
+  "rawSize": 12000,
+  "finalSize": 10,
+  "primaryWeight": "3.00 (previous final-ten candidate)",
+  "sensitivityWeights": [
+    "2.50",
+    "2.75",
+    "3.25",
+    "3.50"
+  ],
+  "primary": "number of draws retaining at least one 3rd-or-better game; ties stay tied",
+  "secondary": "exact prize counts; number of draws with at least one 4th-or-better or any prize",
+  "controls": [
+    "native",
+    "representatives",
+    "random"
+  ],
+  "methods": [
+    "analogue",
+    "paircover",
+    "marginal",
+    "consensus",
+    "shape"
+  ],
+  "tieBreak": "oldest original pool slot on exact ties",
+  "selectors": "see source.zip; only ascending previous 156 main draw masks and 12000 raw tickets supplied",
+  "selection": "retain every prespecified arm; no pooling results across weights or methods",
+  "uncertainty": "round-based Wilson 95% intervals; exact paired McNemar, 5 new methods x 3 controls at primary weight; sensitivity descriptive",
+  "rawSeed": "0x145B2 + draw * 1000003; identical ordered candidate pools to previous run",
+  "historicalSettings": "archived simulation, native controls use empty pattern/reservation history",
+  "oldRecordsSha256": "2a513a2c96b92c8c039faaffca7a17ecb01cd03676839b46793e950e81395910",
+  "priorPlanSha256": "9195bbbbd6c80ae09f5afb39589727cbe0843c22e61c02752ea107cafe6dcf33",
+  "rawRecordsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "rawPrizesSha256": "f7cc2b0e15bae4a26e25c10bea8afbb5af98bd35a939ac3f5e78ef63623036bf",
+  "drawsSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceZipSha256": "845ef1c1f122b7810f5eaa8922a12590a4936e6830f794331c8cda901b2e9158",
+  "generationSourceSha256": "6e931263365b18daa107564a273656355de6d8549331db66cbf5c4abd4edaa95",
+  "toolSha256": "2af1111bcff5e5f14b3f36544aca752a6684469cedd6474e33230c799c8cc0d7"
+}

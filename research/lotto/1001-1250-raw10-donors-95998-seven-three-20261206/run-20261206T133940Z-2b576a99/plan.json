@@ -1,0 +1,41 @@
+{
+  "caseCount": 5,
+  "cases": [
+    "설치 기준 759번+1329번",
+    "10번+95998번",
+    "원본 보강만",
+    "7+3 선택만",
+    "원본 보강+7+3"
+  ],
+  "caseRawIndices": [
+    0,
+    1,
+    2,
+    1,
+    2
+  ],
+  "draws": [
+    1001,
+    1250
+  ],
+  "referenceSeeds": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "freshSeeds": [
+    8904239743381246185,
+    3471242138608764258,
+    13435858401195553942
+  ],
+  "sourceSha256": "13495893c9528d39b2d61d4b52e5dca4db858869f28b5edc1f05c02f035d933e",
+  "binarySha256": "5404a7d17bf5f7d93c57eca449dc2b85351b1eb03ce2ae8d405fdfa14c3afc31",
+  "parentSourceSha256": "6c0c35d41300ed9ce1c70aa6cbdc1cfc96629fc6708e4ee20bad0befec710b9c",
+  "rawInputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "keep10": 10800,
+  "unique759Donors": 1200,
+  "donorScore": "Sum of floor(10000/(1+current triple frequency)), update after each pick",
+  "rescueRule": "First 7 output positions of case 95998, then maximize the number of newly covered 4- and 5-subsets with fixed seeded ties",
+  "statistic": "Equal weight for actual draws, average over the same six seeds. Separate original and fresh-seed panels.",
+  "uncertainty": "Resample 250 actual draw rows, not the six seed repetitions as independent observations. Paired 30,000 samples."
+}

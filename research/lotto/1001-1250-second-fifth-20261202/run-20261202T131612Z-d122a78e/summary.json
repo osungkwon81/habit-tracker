@@ -1,0 +1,10335 @@
+{
+  "original": {
+    "fifth400to500": [
+      20,
+      14,
+      17
+    ],
+    "fifth400plus": [
+      51,
+      45,
+      48
+    ],
+    "fifth500plus": [
+      31,
+      31,
+      31
+    ],
+    "below200": [
+      92,
+      94,
+      90
+    ],
+    "meanFifth": [
+      287.308,
+      286.92,
+      287.916
+    ],
+    "medianFifth": [
+      222.0,
+      219.5,
+      220.5
+    ],
+    "minFifth": [
+      84,
+      85,
+      81
+    ],
+    "maxFifth": [
+      1467,
+      1464,
+      1423
+    ],
+    "jackpot": [
+      0,
+      1,
+      1
+    ],
+    "jointBand": [
+      0,
+      0,
+      0
+    ],
+    "joint400plus": [
+      0,
+      1,
+      1
+    ]
+  },
+  "baseline": {
+    "fifth400to500": [
+      51,
+      52,
+      51
+    ],
+    "fifth400plus": [
+      83,
+      83,
+      83
+    ],
+    "fifth500plus": [
+      32,
+      31,
+      32
+    ],
+    "below200": [
+      121,
+      125,
+      125
+    ],
+    "meanFifth": [
+      295.096,
+      293.708,
+      294.772
+    ],
+    "medianFifth": [
+      201.5,
+      199.5,
+      199.5
+    ],
+    "minFifth": [
+      26,
+      32,
+      28
+    ],
+    "maxFifth": [
+      1970,
+      1993,
+      1948
+    ],
+    "jackpot": [
+      0,
+      1,
+      2
+    ],
+    "jointBand": [
+      0,
+      0,
+      0
+    ],
+    "joint400plus": [
+      0,
+      1,
+      2
+    ]
+  },
+  "cases": [
+    {
+      "fifth400to500": [
+        51,
+        52,
+        51
+      ],
+      "fifth400plus": [
+        82,
+        83,
+        83
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        32
+      ],
+      "below200": [
+        87,
+        92,
+        91
+      ],
+      "meanFifth": [
+        290.976,
+        290.232,
+        290.52
+      ],
+      "medianFifth": [
+        223.0,
+        223.0,
+        224.0
+      ],
+      "minFifth": [
+        4,
+        6,
+        4
+      ],
+      "maxFifth": [
+        1731,
+        1733,
+        1765
+      ],
+      "jackpot": [
+        0,
+        0,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        2
+      ],
+      "id": 1,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "정확구간·두 그룹",
+      "bandGain": 0,
+      "gain400plus": -1,
+      "bandGainFirst125": 0,
+      "bandGainLast125": 0,
+      "gain400plusFirst125": -1,
+      "gain400plusLast125": 0,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 1178
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1159
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 738
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1178
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        40,
+        46,
+        44
+      ],
+      "fifth400plus": [
+        71,
+        77,
+        75
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        86,
+        86,
+        87
+      ],
+      "meanFifth": [
+        287.772,
+        287.168,
+        286.74
+      ],
+      "medianFifth": [
+        231.0,
+        229.0,
+        229.0
+      ],
+      "minFifth": [
+        38,
+        37,
+        38
+      ],
+      "maxFifth": [
+        1501,
+        1488,
+        1522
+      ],
+      "jackpot": [
+        0,
+        0,
+        3
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        2
+      ],
+      "id": 2,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -24,
+      "gain400plus": -26,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -14,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -15,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 2,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 1016
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1025
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 660
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1029
+        },
+        {
+          "draw": 1179,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 59,
+          "fifth": 90
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        40,
+        46,
+        44
+      ],
+      "fifth400plus": [
+        71,
+        77,
+        75
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        86,
+        86,
+        87
+      ],
+      "meanFifth": [
+        287.772,
+        287.168,
+        286.74
+      ],
+      "medianFifth": [
+        231.0,
+        229.0,
+        229.0
+      ],
+      "minFifth": [
+        38,
+        37,
+        38
+      ],
+      "maxFifth": [
+        1501,
+        1488,
+        1522
+      ],
+      "jackpot": [
+        0,
+        0,
+        3
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        2
+      ],
+      "id": 3,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "400개 이상 우선",
+      "bandGain": -24,
+      "gain400plus": -26,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -14,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -15,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 2,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 1016
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1025
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 660
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1029
+        },
+        {
+          "draw": 1179,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 59,
+          "fifth": 90
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        26,
+        27,
+        29
+      ],
+      "fifth400plus": [
+        29,
+        28,
+        31
+      ],
+      "fifth500plus": [
+        3,
+        1,
+        2
+      ],
+      "below200": [
+        11,
+        12,
+        17
+      ],
+      "meanFifth": [
+        279.832,
+        276.468,
+        273.5
+      ],
+      "medianFifth": [
+        254.0,
+        253.0,
+        249.0
+      ],
+      "minFifth": [
+        189,
+        168,
+        187
+      ],
+      "maxFifth": [
+        1026,
+        1039,
+        673
+      ],
+      "jackpot": [
+        0,
+        0,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 4,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제",
+      "bandGain": -72,
+      "gain400plus": -161,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -28,
+      "gain400plusFirst125": -86,
+      "gain400plusLast125": -75,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 423
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 447
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 416
+        },
+        {
+          "draw": 1179,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 59,
+          "fifth": 251
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        16,
+        18,
+        19
+      ],
+      "fifth400plus": [
+        17,
+        19,
+        20
+      ],
+      "fifth500plus": [
+        1,
+        1,
+        1
+      ],
+      "below200": [
+        16,
+        15,
+        16
+      ],
+      "meanFifth": [
+        276.004,
+        274.112,
+        273.608
+      ],
+      "medianFifth": [
+        265.0,
+        256.0,
+        257.5
+      ],
+      "minFifth": [
+        154,
+        155,
+        156
+      ],
+      "maxFifth": [
+        605,
+        563,
+        638
+      ],
+      "jackpot": [
+        0,
+        0,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 5,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -101,
+      "gain400plus": -193,
+      "bandGainFirst125": -57,
+      "bandGainLast125": -44,
+      "gain400plusFirst125": -100,
+      "gain400plusLast125": -93,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 423
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 447
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 488
+        },
+        {
+          "draw": 1179,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 59,
+          "fifth": 219
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        49,
+        50,
+        52
+      ],
+      "fifth400plus": [
+        80,
+        81,
+        83
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        91,
+        89,
+        92
+      ],
+      "meanFifth": [
+        291.6,
+        290.108,
+        290.188
+      ],
+      "medianFifth": [
+        222.0,
+        218.5,
+        220.0
+      ],
+      "minFifth": [
+        20,
+        14,
+        16
+      ],
+      "maxFifth": [
+        1736,
+        1716,
+        1722
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 6,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -3,
+      "gain400plus": -5,
+      "bandGainFirst125": -3,
+      "bandGainLast125": 0,
+      "gain400plusFirst125": -4,
+      "gain400plusLast125": -1,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1159
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1162
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 733
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1163
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        45,
+        45,
+        46
+      ],
+      "fifth400plus": [
+        76,
+        76,
+        77
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        91,
+        89,
+        88
+      ],
+      "meanFifth": [
+        290.1,
+        289.56,
+        289.64
+      ],
+      "medianFifth": [
+        223.0,
+        220.5,
+        223.0
+      ],
+      "minFifth": [
+        46,
+        49,
+        45
+      ],
+      "maxFifth": [
+        1656,
+        1651,
+        1644
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 7,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -18,
+      "gain400plus": -20,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -8,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -9,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1099
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1106
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 692
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1103
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        45,
+        45,
+        46
+      ],
+      "fifth400plus": [
+        76,
+        76,
+        77
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        91,
+        89,
+        88
+      ],
+      "meanFifth": [
+        290.1,
+        289.56,
+        289.64
+      ],
+      "medianFifth": [
+        223.0,
+        220.5,
+        223.0
+      ],
+      "minFifth": [
+        46,
+        49,
+        45
+      ],
+      "maxFifth": [
+        1656,
+        1651,
+        1644
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 8,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "400개 이상 우선",
+      "bandGain": -18,
+      "gain400plus": -20,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -8,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -9,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1099
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1106
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 692
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1103
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        45,
+        45,
+        46
+      ],
+      "fifth400plus": [
+        76,
+        76,
+        77
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        91,
+        89,
+        88
+      ],
+      "meanFifth": [
+        290.1,
+        289.56,
+        289.64
+      ],
+      "medianFifth": [
+        223.0,
+        220.5,
+        223.0
+      ],
+      "minFifth": [
+        46,
+        49,
+        45
+      ],
+      "maxFifth": [
+        1656,
+        1651,
+        1644
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 9,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제",
+      "bandGain": -18,
+      "gain400plus": -20,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -8,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -9,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1099
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1106
+        },
+        {
+          "draw": 1123,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 811,
+          "fifth": 692
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1103
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        27,
+        23,
+        30
+      ],
+      "fifth400plus": [
+        32,
+        28,
+        35
+      ],
+      "fifth500plus": [
+        5,
+        5,
+        5
+      ],
+      "below200": [
+        15,
+        10,
+        12
+      ],
+      "meanFifth": [
+        279.988,
+        280.532,
+        280.44
+      ],
+      "medianFifth": [
+        253.5,
+        257.0,
+        253.5
+      ],
+      "minFifth": [
+        185,
+        176,
+        188
+      ],
+      "maxFifth": [
+        1002,
+        1020,
+        1009
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 10,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -74,
+      "gain400plus": -154,
+      "bandGainFirst125": -45,
+      "bandGainLast125": -29,
+      "gain400plusFirst125": -82,
+      "gain400plusLast125": -72,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 670
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 689
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 668
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        49,
+        44,
+        43
+      ],
+      "fifth400plus": [
+        80,
+        75,
+        74
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        87,
+        92,
+        93
+      ],
+      "meanFifth": [
+        290.708,
+        288.256,
+        289.528
+      ],
+      "medianFifth": [
+        220.0,
+        215.0,
+        220.0
+      ],
+      "minFifth": [
+        41,
+        31,
+        32
+      ],
+      "maxFifth": [
+        1616,
+        1627,
+        1588
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 11,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -18,
+      "gain400plus": -20,
+      "bandGainFirst125": -7,
+      "bandGainLast125": -11,
+      "gain400plusFirst125": -8,
+      "gain400plusLast125": -12,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1090
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1119
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1112
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        45,
+        43,
+        44
+      ],
+      "fifth400plus": [
+        76,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        89,
+        92,
+        94
+      ],
+      "meanFifth": [
+        290.392,
+        288.504,
+        290.044
+      ],
+      "medianFifth": [
+        219.0,
+        215.0,
+        221.0
+      ],
+      "minFifth": [
+        41,
+        36,
+        38
+      ],
+      "maxFifth": [
+        1635,
+        1631,
+        1609
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 12,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -22,
+      "gain400plus": -24,
+      "bandGainFirst125": -9,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -10,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1088
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1110
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1109
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        44,
+        43,
+        44
+      ],
+      "fifth400plus": [
+        75,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        89,
+        92,
+        94
+      ],
+      "meanFifth": [
+        290.392,
+        288.528,
+        290.048
+      ],
+      "medianFifth": [
+        219.0,
+        215.0,
+        221.0
+      ],
+      "minFifth": [
+        41,
+        36,
+        38
+      ],
+      "maxFifth": [
+        1635,
+        1631,
+        1609
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 13,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "400개 이상 우선",
+      "bandGain": -23,
+      "gain400plus": -25,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1088
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1110
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1109
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        44,
+        43,
+        44
+      ],
+      "fifth400plus": [
+        75,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        89,
+        93,
+        94
+      ],
+      "meanFifth": [
+        290.432,
+        288.456,
+        290.104
+      ],
+      "medianFifth": [
+        219.5,
+        215.0,
+        221.0
+      ],
+      "minFifth": [
+        41,
+        36,
+        38
+      ],
+      "maxFifth": [
+        1635,
+        1621,
+        1609
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 14,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제",
+      "bandGain": -23,
+      "gain400plus": -25,
+      "bandGainFirst125": -10,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -11,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1088
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1110
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1109
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        45,
+        43,
+        44
+      ],
+      "fifth400plus": [
+        76,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        89,
+        92,
+        94
+      ],
+      "meanFifth": [
+        290.392,
+        288.504,
+        290.044
+      ],
+      "medianFifth": [
+        219.0,
+        215.0,
+        221.0
+      ],
+      "minFifth": [
+        41,
+        36,
+        38
+      ],
+      "maxFifth": [
+        1635,
+        1631,
+        1609
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 15,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -22,
+      "gain400plus": -24,
+      "bandGainFirst125": -9,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -10,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1088
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1110
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1109
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        47,
+        49,
+        47
+      ],
+      "fifth400plus": [
+        78,
+        80,
+        78
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        101,
+        108,
+        100
+      ],
+      "meanFifth": [
+        292.96,
+        291.08,
+        292.544
+      ],
+      "medianFifth": [
+        209.5,
+        205.5,
+        210.5
+      ],
+      "minFifth": [
+        41,
+        46,
+        37
+      ],
+      "maxFifth": [
+        1798,
+        1785,
+        1748
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 16,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -11,
+      "gain400plus": -13,
+      "bandGainFirst125": -6,
+      "bandGainLast125": -5,
+      "gain400plusFirst125": -7,
+      "gain400plusLast125": -6,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1175
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1202
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1202
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        47,
+        48,
+        48
+      ],
+      "fifth400plus": [
+        78,
+        79,
+        79
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        101,
+        108,
+        102
+      ],
+      "meanFifth": [
+        293.104,
+        291.264,
+        292.548
+      ],
+      "medianFifth": [
+        208.5,
+        206.5,
+        209.0
+      ],
+      "minFifth": [
+        39,
+        46,
+        40
+      ],
+      "maxFifth": [
+        1803,
+        1788,
+        1751
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 17,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -11,
+      "gain400plus": -13,
+      "bandGainFirst125": -7,
+      "bandGainLast125": -4,
+      "gain400plusFirst125": -8,
+      "gain400plusLast125": -5,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1175
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1205
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1202
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        47,
+        48,
+        48
+      ],
+      "fifth400plus": [
+        78,
+        79,
+        79
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        101,
+        108,
+        102
+      ],
+      "meanFifth": [
+        293.104,
+        291.264,
+        292.548
+      ],
+      "medianFifth": [
+        208.5,
+        206.5,
+        209.0
+      ],
+      "minFifth": [
+        39,
+        46,
+        40
+      ],
+      "maxFifth": [
+        1803,
+        1788,
+        1751
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 18,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "400개 이상 우선",
+      "bandGain": -11,
+      "gain400plus": -13,
+      "bandGainFirst125": -7,
+      "bandGainLast125": -4,
+      "gain400plusFirst125": -8,
+      "gain400plusLast125": -5,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1175
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1205
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1202
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        47,
+        48,
+        48
+      ],
+      "fifth400plus": [
+        78,
+        79,
+        79
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        101,
+        108,
+        102
+      ],
+      "meanFifth": [
+        293.104,
+        291.264,
+        292.548
+      ],
+      "medianFifth": [
+        208.5,
+        206.5,
+        209.0
+      ],
+      "minFifth": [
+        39,
+        46,
+        40
+      ],
+      "maxFifth": [
+        1803,
+        1788,
+        1751
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 19,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제",
+      "bandGain": -11,
+      "gain400plus": -13,
+      "bandGainFirst125": -7,
+      "bandGainLast125": -4,
+      "gain400plusFirst125": -8,
+      "gain400plusLast125": -5,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1175
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1205
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1202
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        47,
+        48,
+        48
+      ],
+      "fifth400plus": [
+        78,
+        79,
+        79
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        101,
+        108,
+        102
+      ],
+      "meanFifth": [
+        293.104,
+        291.264,
+        292.548
+      ],
+      "medianFifth": [
+        208.5,
+        206.5,
+        209.0
+      ],
+      "minFifth": [
+        39,
+        46,
+        40
+      ],
+      "maxFifth": [
+        1803,
+        1788,
+        1751
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 20,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -11,
+      "gain400plus": -13,
+      "bandGainFirst125": -7,
+      "bandGainLast125": -4,
+      "gain400plusFirst125": -8,
+      "gain400plusLast125": -5,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1175
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1205
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1202
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        26,
+        31,
+        29
+      ],
+      "fifth400plus": [
+        54,
+        60,
+        57
+      ],
+      "fifth500plus": [
+        28,
+        30,
+        28
+      ],
+      "below200": [
+        108,
+        105,
+        103
+      ],
+      "meanFifth": [
+        277.576,
+        280.912,
+        277.8
+      ],
+      "medianFifth": [
+        230.0,
+        230.5,
+        231.5
+      ],
+      "minFifth": [
+        8,
+        7,
+        6
+      ],
+      "maxFifth": [
+        1027,
+        1036,
+        1065
+      ],
+      "jackpot": [
+        2,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        2,
+        0,
+        1
+      ],
+      "id": 21,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -68,
+      "gain400plus": -78,
+      "bandGainFirst125": -35,
+      "bandGainLast125": -33,
+      "gain400plusFirst125": -34,
+      "gain400plusLast125": -44,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 2,
+      "events": [
+        {
+          "draw": 1030,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 69,
+          "fifth": 642
+        },
+        {
+          "draw": 1066,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 676
+        },
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 468
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 531
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 469
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        26,
+        24,
+        25
+      ],
+      "fifth400plus": [
+        57,
+        55,
+        57
+      ],
+      "fifth500plus": [
+        32,
+        31,
+        32
+      ],
+      "below200": [
+        115,
+        114,
+        114
+      ],
+      "meanFifth": [
+        274.172,
+        273.66,
+        275.08
+      ],
+      "medianFifth": [
+        212.0,
+        212.5,
+        212.5
+      ],
+      "minFifth": [
+        11,
+        12,
+        14
+      ],
+      "maxFifth": [
+        1013,
+        1023,
+        1021
+      ],
+      "jackpot": [
+        1,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        1,
+        0,
+        1
+      ],
+      "id": 22,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -79,
+      "gain400plus": -80,
+      "bandGainFirst125": -38,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -36,
+      "gain400plusLast125": -44,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1066,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 653
+        },
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 478
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 543
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 469
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        26,
+        25,
+        25
+      ],
+      "fifth400plus": [
+        57,
+        57,
+        58
+      ],
+      "fifth500plus": [
+        32,
+        32,
+        33
+      ],
+      "below200": [
+        114,
+        110,
+        113
+      ],
+      "meanFifth": [
+        274.624,
+        277.596,
+        276.752
+      ],
+      "medianFifth": [
+        212.0,
+        218.5,
+        213.0
+      ],
+      "minFifth": [
+        11,
+        12,
+        14
+      ],
+      "maxFifth": [
+        1013,
+        1023,
+        1021
+      ],
+      "jackpot": [
+        1,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        1,
+        0,
+        1
+      ],
+      "id": 23,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "400개 이상 우선",
+      "bandGain": -78,
+      "gain400plus": -77,
+      "bandGainFirst125": -37,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -33,
+      "gain400plusLast125": -44,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1066,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 653
+        },
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 478
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 543
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 469
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        17,
+        17
+      ],
+      "fifth400plus": [
+        23,
+        20,
+        20
+      ],
+      "fifth500plus": [
+        4,
+        3,
+        3
+      ],
+      "below200": [
+        59,
+        63,
+        61
+      ],
+      "meanFifth": [
+        269.06,
+        268.176,
+        267.66
+      ],
+      "medianFifth": [
+        261.5,
+        254.5,
+        259.0
+      ],
+      "minFifth": [
+        134,
+        144,
+        134
+      ],
+      "maxFifth": [
+        691,
+        730,
+        732
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 24,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제",
+      "bandGain": -101,
+      "gain400plus": -186,
+      "bandGainFirst125": -57,
+      "bandGainLast125": -44,
+      "gain400plusFirst125": -96,
+      "gain400plusLast125": -90,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 470
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 513
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 491
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        25,
+        24,
+        24
+      ],
+      "fifth400plus": [
+        58,
+        57,
+        58
+      ],
+      "fifth500plus": [
+        34,
+        33,
+        34
+      ],
+      "below200": [
+        113,
+        111,
+        113
+      ],
+      "meanFifth": [
+        278.04,
+        279.368,
+        279.04
+      ],
+      "medianFifth": [
+        212.0,
+        217.5,
+        213.0
+      ],
+      "minFifth": [
+        11,
+        12,
+        14
+      ],
+      "maxFifth": [
+        1013,
+        1023,
+        1021
+      ],
+      "jackpot": [
+        1,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        1,
+        0,
+        1
+      ],
+      "id": 25,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -81,
+      "gain400plus": -76,
+      "bandGainFirst125": -40,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -32,
+      "gain400plusLast125": -44,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1066,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 653
+        },
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 478
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 543
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 469
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        20,
+        23
+      ],
+      "fifth400plus": [
+        49,
+        50,
+        50
+      ],
+      "fifth500plus": [
+        30,
+        30,
+        28
+      ],
+      "below200": [
+        111,
+        109,
+        110
+      ],
+      "meanFifth": [
+        273.596,
+        275.484,
+        275.864
+      ],
+      "medianFifth": [
+        233.5,
+        239.0,
+        241.5
+      ],
+      "minFifth": [
+        15,
+        12,
+        12
+      ],
+      "maxFifth": [
+        1119,
+        1151,
+        1129
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 26,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -91,
+      "gain400plus": -100,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -56,
+      "gain400plusLast125": -44,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 756
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 782
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 735
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        25,
+        23,
+        25
+      ],
+      "fifth400plus": [
+        56,
+        55,
+        57
+      ],
+      "fifth500plus": [
+        31,
+        32,
+        33
+      ],
+      "below200": [
+        115,
+        113,
+        114
+      ],
+      "meanFifth": [
+        277.956,
+        278.88,
+        279.26
+      ],
+      "medianFifth": [
+        230.0,
+        229.5,
+        227.5
+      ],
+      "minFifth": [
+        20,
+        12,
+        13
+      ],
+      "maxFifth": [
+        1401,
+        1398,
+        1375
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 27,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -81,
+      "gain400plus": -81,
+      "bandGainFirst125": -47,
+      "bandGainLast125": -34,
+      "gain400plusFirst125": -42,
+      "gain400plusLast125": -39,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 747
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 765
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 682
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        25,
+        23,
+        25
+      ],
+      "fifth400plus": [
+        56,
+        55,
+        57
+      ],
+      "fifth500plus": [
+        31,
+        32,
+        33
+      ],
+      "below200": [
+        115,
+        114,
+        115
+      ],
+      "meanFifth": [
+        277.704,
+        278.16,
+        277.928
+      ],
+      "medianFifth": [
+        230.0,
+        228.0,
+        227.0
+      ],
+      "minFifth": [
+        20,
+        12,
+        13
+      ],
+      "maxFifth": [
+        1401,
+        1398,
+        1375
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 28,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "400개 이상 우선",
+      "bandGain": -81,
+      "gain400plus": -81,
+      "bandGainFirst125": -47,
+      "bandGainLast125": -34,
+      "gain400plusFirst125": -42,
+      "gain400plusLast125": -39,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 747
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 765
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 682
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        19,
+        19
+      ],
+      "fifth400plus": [
+        39,
+        39,
+        39
+      ],
+      "fifth500plus": [
+        20,
+        20,
+        20
+      ],
+      "below200": [
+        97,
+        99,
+        99
+      ],
+      "meanFifth": [
+        274.728,
+        272.492,
+        274.964
+      ],
+      "medianFifth": [
+        249.5,
+        247.0,
+        250.5
+      ],
+      "minFifth": [
+        34,
+        26,
+        26
+      ],
+      "maxFifth": [
+        1129,
+        1161,
+        1127
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 29,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제",
+      "bandGain": -96,
+      "gain400plus": -132,
+      "bandGainFirst125": -62,
+      "bandGainLast125": -34,
+      "gain400plusFirst125": -76,
+      "gain400plusLast125": -56,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 739
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 777
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 763
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        25,
+        23,
+        24
+      ],
+      "fifth400plus": [
+        56,
+        56,
+        56
+      ],
+      "fifth500plus": [
+        31,
+        33,
+        33
+      ],
+      "below200": [
+        115,
+        114,
+        115
+      ],
+      "meanFifth": [
+        276.436,
+        278.972,
+        276.464
+      ],
+      "medianFifth": [
+        226.0,
+        228.0,
+        227.0
+      ],
+      "minFifth": [
+        20,
+        12,
+        13
+      ],
+      "maxFifth": [
+        1401,
+        1398,
+        1375
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 30,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -82,
+      "gain400plus": -81,
+      "bandGainFirst125": -48,
+      "bandGainLast125": -34,
+      "gain400plusFirst125": -42,
+      "gain400plusLast125": -39,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 747
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 765
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 682
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        15,
+        15,
+        16
+      ],
+      "fifth400plus": [
+        50,
+        49,
+        50
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        34
+      ],
+      "below200": [
+        113,
+        115,
+        123
+      ],
+      "meanFifth": [
+        284.224,
+        282.72,
+        282.78
+      ],
+      "medianFifth": [
+        212.0,
+        207.5,
+        205.5
+      ],
+      "minFifth": [
+        31,
+        29,
+        26
+      ],
+      "maxFifth": [
+        1565,
+        1571,
+        1531
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 31,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -108,
+      "gain400plus": -100,
+      "bandGainFirst125": -58,
+      "bandGainLast125": -50,
+      "gain400plusFirst125": -56,
+      "gain400plusLast125": -44,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1001
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1025
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1024
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        24,
+        23,
+        24
+      ],
+      "fifth400plus": [
+        58,
+        57,
+        58
+      ],
+      "fifth500plus": [
+        34,
+        34,
+        34
+      ],
+      "below200": [
+        118,
+        121,
+        121
+      ],
+      "meanFifth": [
+        287.236,
+        285.228,
+        286.988
+      ],
+      "medianFifth": [
+        209.5,
+        206.0,
+        207.0
+      ],
+      "minFifth": [
+        38,
+        33,
+        35
+      ],
+      "maxFifth": [
+        1561,
+        1571,
+        1531
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 32,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -83,
+      "gain400plus": -76,
+      "bandGainFirst125": -48,
+      "bandGainLast125": -35,
+      "gain400plusFirst125": -46,
+      "gain400plusLast125": -30,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1042
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1067
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1066
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        18,
+        19
+      ],
+      "fifth400plus": [
+        54,
+        52,
+        53
+      ],
+      "fifth500plus": [
+        34,
+        34,
+        34
+      ],
+      "below200": [
+        121,
+        122,
+        123
+      ],
+      "meanFifth": [
+        284.712,
+        283.024,
+        282.64
+      ],
+      "medianFifth": [
+        208.5,
+        204.5,
+        201.0
+      ],
+      "minFifth": [
+        38,
+        22,
+        27
+      ],
+      "maxFifth": [
+        1509,
+        1508,
+        1475
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 33,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "400개 이상 우선",
+      "bandGain": -97,
+      "gain400plus": -90,
+      "bandGainFirst125": -56,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -54,
+      "gain400plusLast125": -36,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 993
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1006
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1030
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        18,
+        18
+      ],
+      "fifth400plus": [
+        53,
+        52,
+        52
+      ],
+      "fifth500plus": [
+        34,
+        34,
+        34
+      ],
+      "below200": [
+        115,
+        118,
+        119
+      ],
+      "meanFifth": [
+        285.952,
+        284.464,
+        285.472
+      ],
+      "medianFifth": [
+        211.0,
+        210.5,
+        205.5
+      ],
+      "minFifth": [
+        41,
+        51,
+        42
+      ],
+      "maxFifth": [
+        1561,
+        1508,
+        1475
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 34,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제",
+      "bandGain": -99,
+      "gain400plus": -92,
+      "bandGainFirst125": -56,
+      "bandGainLast125": -43,
+      "gain400plusFirst125": -54,
+      "gain400plusLast125": -38,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1018
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1034
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1030
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        23,
+        22,
+        22
+      ],
+      "fifth400plus": [
+        57,
+        56,
+        56
+      ],
+      "fifth500plus": [
+        34,
+        34,
+        34
+      ],
+      "below200": [
+        112,
+        115,
+        116
+      ],
+      "meanFifth": [
+        288.944,
+        286.648,
+        287.756
+      ],
+      "medianFifth": [
+        215.0,
+        217.0,
+        213.0
+      ],
+      "minFifth": [
+        38,
+        33,
+        35
+      ],
+      "maxFifth": [
+        1561,
+        1571,
+        1531
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 35,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -87,
+      "gain400plus": -80,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -36,
+      "gain400plusFirst125": -49,
+      "gain400plusLast125": -31,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1042
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1067
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1066
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        35,
+        37,
+        37
+      ],
+      "fifth400plus": [
+        69,
+        71,
+        70
+      ],
+      "fifth500plus": [
+        34,
+        34,
+        33
+      ],
+      "below200": [
+        121,
+        124,
+        130
+      ],
+      "meanFifth": [
+        291.236,
+        289.82,
+        290.82
+      ],
+      "medianFifth": [
+        205.0,
+        200.5,
+        195.0
+      ],
+      "minFifth": [
+        29,
+        33,
+        34
+      ],
+      "maxFifth": [
+        1827,
+        1807,
+        1773
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 36,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -45,
+      "gain400plus": -39,
+      "bandGainFirst125": -23,
+      "bandGainLast125": -22,
+      "gain400plusFirst125": -21,
+      "gain400plusLast125": -18,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1175
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1205
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1192
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        36,
+        37
+      ],
+      "fifth400plus": [
+        71,
+        70,
+        71
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        34
+      ],
+      "below200": [
+        120,
+        122,
+        130
+      ],
+      "meanFifth": [
+        291.82,
+        290.392,
+        291.22
+      ],
+      "medianFifth": [
+        204.5,
+        204.0,
+        196.0
+      ],
+      "minFifth": [
+        26,
+        30,
+        31
+      ],
+      "maxFifth": [
+        1829,
+        1809,
+        1774
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 37,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -45,
+      "gain400plus": -37,
+      "bandGainFirst125": -23,
+      "bandGainLast125": -22,
+      "gain400plusFirst125": -21,
+      "gain400plusLast125": -16,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1173
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1208
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1212
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        35,
+        36,
+        38
+      ],
+      "fifth400plus": [
+        70,
+        70,
+        72
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        34
+      ],
+      "below200": [
+        119,
+        122,
+        130
+      ],
+      "meanFifth": [
+        292.072,
+        290.552,
+        290.772
+      ],
+      "medianFifth": [
+        205.0,
+        203.0,
+        196.0
+      ],
+      "minFifth": [
+        26,
+        30,
+        31
+      ],
+      "maxFifth": [
+        1829,
+        1809,
+        1774
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 38,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "400개 이상 우선",
+      "bandGain": -45,
+      "gain400plus": -37,
+      "bandGainFirst125": -23,
+      "bandGainLast125": -22,
+      "gain400plusFirst125": -21,
+      "gain400plusLast125": -16,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1173
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1208
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1192
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        34,
+        36,
+        38
+      ],
+      "fifth400plus": [
+        69,
+        70,
+        72
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        34
+      ],
+      "below200": [
+        122,
+        123,
+        132
+      ],
+      "meanFifth": [
+        291.144,
+        289.728,
+        290.476
+      ],
+      "medianFifth": [
+        202.0,
+        202.0,
+        196.0
+      ],
+      "minFifth": [
+        26,
+        30,
+        31
+      ],
+      "maxFifth": [
+        1819,
+        1801,
+        1764
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 39,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제",
+      "bandGain": -46,
+      "gain400plus": -38,
+      "bandGainFirst125": -23,
+      "bandGainLast125": -23,
+      "gain400plusFirst125": -21,
+      "gain400plusLast125": -17,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1173
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1208
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1193
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        36,
+        38
+      ],
+      "fifth400plus": [
+        71,
+        70,
+        71
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        33
+      ],
+      "below200": [
+        120,
+        122,
+        130
+      ],
+      "meanFifth": [
+        291.82,
+        290.22,
+        290.932
+      ],
+      "medianFifth": [
+        204.5,
+        204.0,
+        196.0
+      ],
+      "minFifth": [
+        32,
+        30,
+        31
+      ],
+      "maxFifth": [
+        1829,
+        1809,
+        1774
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 40,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -44,
+      "gain400plus": -37,
+      "bandGainFirst125": -23,
+      "bandGainLast125": -21,
+      "gain400plusFirst125": -21,
+      "gain400plusLast125": -16,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1173
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1208
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1212
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        26,
+        24,
+        25
+      ],
+      "fifth400plus": [
+        56,
+        53,
+        55
+      ],
+      "fifth500plus": [
+        30,
+        30,
+        30
+      ],
+      "below200": [
+        117,
+        121,
+        115
+      ],
+      "meanFifth": [
+        264.88,
+        262.288,
+        262.64
+      ],
+      "medianFifth": [
+        203.5,
+        205.0,
+        208.0
+      ],
+      "minFifth": [
+        5,
+        6,
+        8
+      ],
+      "maxFifth": [
+        1228,
+        1194,
+        1220
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 41,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -79,
+      "gain400plus": -85,
+      "bandGainFirst125": -40,
+      "bandGainLast125": -39,
+      "gain400plusFirst125": -44,
+      "gain400plusLast125": -41,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 695
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 693
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 463
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        22,
+        27
+      ],
+      "fifth400plus": [
+        56,
+        58,
+        62
+      ],
+      "fifth500plus": [
+        35,
+        36,
+        36
+      ],
+      "below200": [
+        121,
+        122,
+        122
+      ],
+      "meanFifth": [
+        282.008,
+        279.816,
+        282.48
+      ],
+      "medianFifth": [
+        206.0,
+        203.0,
+        201.0
+      ],
+      "minFifth": [
+        15,
+        11,
+        12
+      ],
+      "maxFifth": [
+        1431,
+        1405,
+        1422
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 42,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -84,
+      "gain400plus": -73,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -39,
+      "gain400plusLast125": -34,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 352
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 377
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 472
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        21,
+        26
+      ],
+      "fifth400plus": [
+        53,
+        57,
+        61
+      ],
+      "fifth500plus": [
+        34,
+        36,
+        36
+      ],
+      "below200": [
+        120,
+        120,
+        120
+      ],
+      "meanFifth": [
+        278.044,
+        280.024,
+        283.94
+      ],
+      "medianFifth": [
+        206.0,
+        203.0,
+        202.5
+      ],
+      "minFifth": [
+        15,
+        11,
+        12
+      ],
+      "maxFifth": [
+        1431,
+        1405,
+        1422
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 43,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "400개 이상 우선",
+      "bandGain": -88,
+      "gain400plus": -78,
+      "bandGainFirst125": -47,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -43,
+      "gain400plusLast125": -35,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 352
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 377
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 472
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        15,
+        14,
+        16
+      ],
+      "fifth400plus": [
+        21,
+        20,
+        22
+      ],
+      "fifth500plus": [
+        6,
+        6,
+        7
+      ],
+      "below200": [
+        61,
+        63,
+        63
+      ],
+      "meanFifth": [
+        274.236,
+        273.56,
+        273.296
+      ],
+      "medianFifth": [
+        267.0,
+        264.5,
+        262.5
+      ],
+      "minFifth": [
+        137,
+        118,
+        129
+      ],
+      "maxFifth": [
+        667,
+        676,
+        691
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        1,
+        1
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 44,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제",
+      "bandGain": -109,
+      "gain400plus": -186,
+      "bandGainFirst125": -64,
+      "bandGainLast125": -45,
+      "gain400plusFirst125": -95,
+      "gain400plusLast125": -91,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 543
+        },
+        {
+          "draw": 1086,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 184,
+          "fifth": 428
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 564
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 489
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        22,
+        26
+      ],
+      "fifth400plus": [
+        55,
+        57,
+        59
+      ],
+      "fifth500plus": [
+        34,
+        35,
+        34
+      ],
+      "below200": [
+        116,
+        118,
+        120
+      ],
+      "meanFifth": [
+        283.74,
+        282.112,
+        283.876
+      ],
+      "medianFifth": [
+        213.5,
+        206.0,
+        204.5
+      ],
+      "minFifth": [
+        15,
+        11,
+        12
+      ],
+      "maxFifth": [
+        1431,
+        1405,
+        1422
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 45,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -85,
+      "gain400plus": -78,
+      "bandGainFirst125": -46,
+      "bandGainLast125": -39,
+      "gain400plusFirst125": -41,
+      "gain400plusLast125": -37,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 352
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 377
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 472
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        15,
+        15
+      ],
+      "fifth400plus": [
+        48,
+        46,
+        46
+      ],
+      "fifth500plus": [
+        27,
+        31,
+        31
+      ],
+      "below200": [
+        105,
+        109,
+        106
+      ],
+      "meanFifth": [
+        273.628,
+        272.9,
+        274.256
+      ],
+      "medianFifth": [
+        221.0,
+        224.5,
+        226.0
+      ],
+      "minFifth": [
+        15,
+        16,
+        16
+      ],
+      "maxFifth": [
+        1764,
+        1766,
+        1774
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 46,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -103,
+      "gain400plus": -109,
+      "bandGainFirst125": -56,
+      "bandGainLast125": -47,
+      "gain400plusFirst125": -68,
+      "gain400plusLast125": -41,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 803
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 811
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 731
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        23,
+        18,
+        17
+      ],
+      "fifth400plus": [
+        53,
+        52,
+        51
+      ],
+      "fifth500plus": [
+        30,
+        35,
+        34
+      ],
+      "below200": [
+        114,
+        111,
+        108
+      ],
+      "meanFifth": [
+        274.472,
+        273.884,
+        277.672
+      ],
+      "medianFifth": [
+        224.0,
+        221.0,
+        222.0
+      ],
+      "minFifth": [
+        15,
+        18,
+        15
+      ],
+      "maxFifth": [
+        1695,
+        1704,
+        1747
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 47,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -96,
+      "gain400plus": -93,
+      "bandGainFirst125": -54,
+      "bandGainLast125": -42,
+      "gain400plusFirst125": -58,
+      "gain400plusLast125": -35,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 786
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 796
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 679
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        23,
+        18,
+        17
+      ],
+      "fifth400plus": [
+        53,
+        52,
+        51
+      ],
+      "fifth500plus": [
+        30,
+        35,
+        34
+      ],
+      "below200": [
+        114,
+        111,
+        108
+      ],
+      "meanFifth": [
+        274.572,
+        273.944,
+        277.96
+      ],
+      "medianFifth": [
+        224.0,
+        219.5,
+        222.0
+      ],
+      "minFifth": [
+        16,
+        18,
+        15
+      ],
+      "maxFifth": [
+        1695,
+        1704,
+        1747
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 48,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "400개 이상 우선",
+      "bandGain": -96,
+      "gain400plus": -93,
+      "bandGainFirst125": -54,
+      "bandGainLast125": -42,
+      "gain400plusFirst125": -58,
+      "gain400plusLast125": -35,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 786
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 796
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 679
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        17,
+        17,
+        17
+      ],
+      "fifth400plus": [
+        43,
+        46,
+        46
+      ],
+      "fifth500plus": [
+        26,
+        30,
+        29
+      ],
+      "below200": [
+        98,
+        91,
+        93
+      ],
+      "meanFifth": [
+        281.884,
+        283.996,
+        283.656
+      ],
+      "medianFifth": [
+        254.0,
+        249.0,
+        246.5
+      ],
+      "minFifth": [
+        16,
+        31,
+        24
+      ],
+      "maxFifth": [
+        1092,
+        1112,
+        1100
+      ],
+      "jackpot": [
+        0,
+        2,
+        1
+      ],
+      "jointBand": [
+        0,
+        1,
+        0
+      ],
+      "joint400plus": [
+        0,
+        2,
+        1
+      ],
+      "id": 49,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제",
+      "bandGain": -103,
+      "gain400plus": -114,
+      "bandGainFirst125": -69,
+      "bandGainLast125": -34,
+      "gain400plusFirst125": -73,
+      "gain400plusLast125": -41,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 830
+        },
+        {
+          "draw": 1086,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 184,
+          "fifth": 446
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 838
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 768
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        24,
+        20,
+        20
+      ],
+      "fifth400plus": [
+        54,
+        56,
+        54
+      ],
+      "fifth500plus": [
+        30,
+        37,
+        34
+      ],
+      "below200": [
+        111,
+        111,
+        109
+      ],
+      "meanFifth": [
+        279.492,
+        279.844,
+        279.248
+      ],
+      "medianFifth": [
+        230.0,
+        221.0,
+        221.5
+      ],
+      "minFifth": [
+        15,
+        18,
+        15
+      ],
+      "maxFifth": [
+        1695,
+        1704,
+        1747
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 50,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -90,
+      "gain400plus": -85,
+      "bandGainFirst125": -50,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -53,
+      "gain400plusLast125": -32,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 786
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 796
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 679
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        16,
+        20,
+        19
+      ],
+      "fifth400plus": [
+        51,
+        55,
+        54
+      ],
+      "fifth500plus": [
+        35,
+        35,
+        35
+      ],
+      "below200": [
+        114,
+        115,
+        114
+      ],
+      "meanFifth": [
+        295.44,
+        293.904,
+        294.352
+      ],
+      "medianFifth": [
+        210.0,
+        212.0,
+        214.0
+      ],
+      "minFifth": [
+        38,
+        41,
+        26
+      ],
+      "maxFifth": [
+        1607,
+        1593,
+        1570
+      ],
+      "jackpot": [
+        0,
+        3,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 51,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -99,
+      "gain400plus": -89,
+      "bandGainFirst125": -56,
+      "bandGainLast125": -43,
+      "gain400plusFirst125": -54,
+      "gain400plusLast125": -35,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 2,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 986
+        },
+        {
+          "draw": 1068,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 76,
+          "fifth": 89
+        },
+        {
+          "draw": 1086,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 184,
+          "fifth": 283
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 989
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1019
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        15,
+        17,
+        21
+      ],
+      "fifth400plus": [
+        52,
+        54,
+        58
+      ],
+      "fifth500plus": [
+        37,
+        37,
+        37
+      ],
+      "below200": [
+        122,
+        121,
+        125
+      ],
+      "meanFifth": [
+        291.424,
+        289.984,
+        291.448
+      ],
+      "medianFifth": [
+        207.5,
+        207.0,
+        201.0
+      ],
+      "minFifth": [
+        24,
+        26,
+        28
+      ],
+      "maxFifth": [
+        1614,
+        1587,
+        1570
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 52,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -101,
+      "gain400plus": -85,
+      "bandGainFirst125": -55,
+      "bandGainLast125": -46,
+      "gain400plusFirst125": -53,
+      "gain400plusLast125": -32,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1000
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1014
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1053
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        24,
+        25
+      ],
+      "fifth400plus": [
+        55,
+        59,
+        60
+      ],
+      "fifth500plus": [
+        35,
+        35,
+        35
+      ],
+      "below200": [
+        127,
+        126,
+        125
+      ],
+      "meanFifth": [
+        291.52,
+        291.288,
+        291.8
+      ],
+      "medianFifth": [
+        196.5,
+        197.5,
+        199.5
+      ],
+      "minFifth": [
+        24,
+        26,
+        28
+      ],
+      "maxFifth": [
+        1614,
+        1587,
+        1570
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 53,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "400개 이상 우선",
+      "bandGain": -85,
+      "gain400plus": -75,
+      "bandGainFirst125": -52,
+      "bandGainLast125": -33,
+      "gain400plusFirst125": -50,
+      "gain400plusLast125": -25,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1000
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1014
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1035
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        14,
+        20,
+        20
+      ],
+      "fifth400plus": [
+        47,
+        53,
+        53
+      ],
+      "fifth500plus": [
+        33,
+        33,
+        33
+      ],
+      "below200": [
+        119,
+        119,
+        119
+      ],
+      "meanFifth": [
+        289.488,
+        288.296,
+        289.24
+      ],
+      "medianFifth": [
+        207.5,
+        206.5,
+        207.0
+      ],
+      "minFifth": [
+        40,
+        47,
+        45
+      ],
+      "maxFifth": [
+        1614,
+        1587,
+        1570
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 54,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제",
+      "bandGain": -100,
+      "gain400plus": -96,
+      "bandGainFirst125": -55,
+      "bandGainLast125": -45,
+      "gain400plusFirst125": -53,
+      "gain400plusLast125": -43,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1000
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1014
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1035
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        17,
+        17,
+        23
+      ],
+      "fifth400plus": [
+        54,
+        54,
+        60
+      ],
+      "fifth500plus": [
+        37,
+        37,
+        37
+      ],
+      "below200": [
+        120,
+        118,
+        125
+      ],
+      "meanFifth": [
+        291.816,
+        290.84,
+        288.848
+      ],
+      "medianFifth": [
+        208.0,
+        208.5,
+        201.0
+      ],
+      "minFifth": [
+        24,
+        26,
+        28
+      ],
+      "maxFifth": [
+        1614,
+        1587,
+        1570
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 55,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -97,
+      "gain400plus": -81,
+      "bandGainFirst125": -49,
+      "bandGainLast125": -48,
+      "gain400plusFirst125": -47,
+      "gain400plusLast125": -34,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1064
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1073
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1053
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        37,
+        32,
+        36
+      ],
+      "fifth400plus": [
+        69,
+        64,
+        68
+      ],
+      "fifth500plus": [
+        32,
+        32,
+        32
+      ],
+      "below200": [
+        119,
+        124,
+        124
+      ],
+      "meanFifth": [
+        294.904,
+        292.892,
+        294.368
+      ],
+      "medianFifth": [
+        203.5,
+        200.0,
+        202.0
+      ],
+      "minFifth": [
+        30,
+        30,
+        25
+      ],
+      "maxFifth": [
+        1856,
+        1834,
+        1796
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 56,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -49,
+      "gain400plus": -48,
+      "bandGainFirst125": -33,
+      "bandGainLast125": -16,
+      "gain400plusFirst125": -31,
+      "gain400plusLast125": -17,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1160
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1185
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1188
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        38,
+        40,
+        37
+      ],
+      "fifth400plus": [
+        73,
+        74,
+        72
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        35
+      ],
+      "below200": [
+        122,
+        124,
+        126
+      ],
+      "meanFifth": [
+        295.656,
+        293.48,
+        294.724
+      ],
+      "medianFifth": [
+        201.5,
+        200.0,
+        198.0
+      ],
+      "minFifth": [
+        27,
+        33,
+        25
+      ],
+      "maxFifth": [
+        1861,
+        1834,
+        1805
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 57,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -39,
+      "gain400plus": -30,
+      "bandGainFirst125": -24,
+      "bandGainLast125": -15,
+      "gain400plusFirst125": -20,
+      "gain400plusLast125": -10,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1205
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1228
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1203
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        38,
+        38,
+        36
+      ],
+      "fifth400plus": [
+        73,
+        72,
+        71
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        35
+      ],
+      "below200": [
+        123,
+        127,
+        125
+      ],
+      "meanFifth": [
+        295.316,
+        294.476,
+        294.86
+      ],
+      "medianFifth": [
+        201.0,
+        198.5,
+        199.5
+      ],
+      "minFifth": [
+        27,
+        33,
+        25
+      ],
+      "maxFifth": [
+        1861,
+        1834,
+        1805
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 58,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "400개 이상 우선",
+      "bandGain": -42,
+      "gain400plus": -33,
+      "bandGainFirst125": -27,
+      "bandGainLast125": -15,
+      "gain400plusFirst125": -23,
+      "gain400plusLast125": -10,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1205
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1228
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1184
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        39,
+        35,
+        35
+      ],
+      "fifth400plus": [
+        73,
+        69,
+        70
+      ],
+      "fifth500plus": [
+        34,
+        34,
+        35
+      ],
+      "below200": [
+        122,
+        129,
+        125
+      ],
+      "meanFifth": [
+        296.44,
+        293.98,
+        295.732
+      ],
+      "medianFifth": [
+        202.0,
+        197.0,
+        199.0
+      ],
+      "minFifth": [
+        27,
+        33,
+        25
+      ],
+      "maxFifth": [
+        1861,
+        1834,
+        1805
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 59,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제",
+      "bandGain": -45,
+      "gain400plus": -37,
+      "bandGainFirst125": -31,
+      "bandGainLast125": -14,
+      "gain400plusFirst125": -28,
+      "gain400plusLast125": -9,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1160
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1186
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1187
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        38,
+        40,
+        37
+      ],
+      "fifth400plus": [
+        73,
+        74,
+        72
+      ],
+      "fifth500plus": [
+        35,
+        34,
+        35
+      ],
+      "below200": [
+        122,
+        124,
+        126
+      ],
+      "meanFifth": [
+        295.568,
+        293.46,
+        294.732
+      ],
+      "medianFifth": [
+        201.5,
+        200.0,
+        198.0
+      ],
+      "minFifth": [
+        27,
+        33,
+        25
+      ],
+      "maxFifth": [
+        1861,
+        1834,
+        1805
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 60,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -39,
+      "gain400plus": -30,
+      "bandGainFirst125": -24,
+      "bandGainLast125": -15,
+      "gain400plusFirst125": -20,
+      "gain400plusLast125": -10,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1205
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1228
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1203
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        30,
+        27,
+        21
+      ],
+      "fifth400plus": [
+        59,
+        55,
+        52
+      ],
+      "fifth500plus": [
+        29,
+        28,
+        31
+      ],
+      "below200": [
+        121,
+        118,
+        121
+      ],
+      "meanFifth": [
+        267.536,
+        266.724,
+        268.056
+      ],
+      "medianFifth": [
+        206.5,
+        206.5,
+        207.0
+      ],
+      "minFifth": [
+        4,
+        9,
+        10
+      ],
+      "maxFifth": [
+        1128,
+        1125,
+        1175
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 61,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -76,
+      "gain400plus": -83,
+      "bandGainFirst125": -42,
+      "bandGainLast125": -34,
+      "gain400plusFirst125": -60,
+      "gain400plusLast125": -23,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 371
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 405
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 681
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        19,
+        20
+      ],
+      "fifth400plus": [
+        58,
+        54,
+        55
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        35
+      ],
+      "below200": [
+        128,
+        127,
+        129
+      ],
+      "meanFifth": [
+        270.572,
+        268.788,
+        270.352
+      ],
+      "medianFifth": [
+        191.5,
+        197.5,
+        194.0
+      ],
+      "minFifth": [
+        11,
+        13,
+        16
+      ],
+      "maxFifth": [
+        1115,
+        1121,
+        1164
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 62,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -93,
+      "gain400plus": -82,
+      "bandGainFirst125": -49,
+      "bandGainLast125": -44,
+      "gain400plusFirst125": -46,
+      "gain400plusLast125": -36,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 690
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 716
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 680
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        19,
+        20
+      ],
+      "fifth400plus": [
+        58,
+        54,
+        55
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        35
+      ],
+      "below200": [
+        128,
+        127,
+        128
+      ],
+      "meanFifth": [
+        270.644,
+        268.636,
+        270.356
+      ],
+      "medianFifth": [
+        191.5,
+        197.5,
+        194.0
+      ],
+      "minFifth": [
+        16,
+        13,
+        16
+      ],
+      "maxFifth": [
+        1115,
+        1111,
+        1164
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 63,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "400개 이상 우선",
+      "bandGain": -93,
+      "gain400plus": -82,
+      "bandGainFirst125": -49,
+      "bandGainLast125": -44,
+      "gain400plusFirst125": -46,
+      "gain400plusLast125": -36,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 690
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 716
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 680
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        21,
+        15
+      ],
+      "fifth400plus": [
+        25,
+        25,
+        20
+      ],
+      "fifth500plus": [
+        4,
+        4,
+        5
+      ],
+      "below200": [
+        52,
+        52,
+        48
+      ],
+      "meanFifth": [
+        277.484,
+        278.388,
+        278.424
+      ],
+      "medianFifth": [
+        262.5,
+        266.0,
+        261.0
+      ],
+      "minFifth": [
+        142,
+        145,
+        149
+      ],
+      "maxFifth": [
+        708,
+        735,
+        773
+      ],
+      "jackpot": [
+        0,
+        0,
+        3
+      ],
+      "jointBand": [
+        0,
+        0,
+        1
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 64,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제",
+      "bandGain": -97,
+      "gain400plus": -179,
+      "bandGainFirst125": -56,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -93,
+      "gain400plusLast125": -86,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 2,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 475
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 517
+        },
+        {
+          "draw": 1007,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 66,
+          "fifth": 230
+        },
+        {
+          "draw": 1100,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 57,
+          "fifth": 247
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 453
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        19,
+        20
+      ],
+      "fifth400plus": [
+        58,
+        54,
+        55
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        35
+      ],
+      "below200": [
+        128,
+        127,
+        129
+      ],
+      "meanFifth": [
+        270.572,
+        268.788,
+        270.352
+      ],
+      "medianFifth": [
+        191.5,
+        197.5,
+        194.0
+      ],
+      "minFifth": [
+        11,
+        13,
+        16
+      ],
+      "maxFifth": [
+        1115,
+        1121,
+        1164
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 65,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -93,
+      "gain400plus": -82,
+      "bandGainFirst125": -49,
+      "bandGainLast125": -44,
+      "gain400plusFirst125": -46,
+      "gain400plusLast125": -36,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 690
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 716
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 680
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        25,
+        22,
+        22
+      ],
+      "fifth400plus": [
+        55,
+        51,
+        52
+      ],
+      "fifth500plus": [
+        30,
+        30,
+        30
+      ],
+      "below200": [
+        98,
+        109,
+        104
+      ],
+      "meanFifth": [
+        285.644,
+        279.068,
+        282.316
+      ],
+      "medianFifth": [
+        234.0,
+        239.5,
+        225.5
+      ],
+      "minFifth": [
+        18,
+        18,
+        16
+      ],
+      "maxFifth": [
+        1167,
+        1180,
+        1265
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 66,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -85,
+      "gain400plus": -91,
+      "bandGainFirst125": -47,
+      "bandGainLast125": -38,
+      "gain400plusFirst125": -54,
+      "gain400plusLast125": -37,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 764
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 788
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 737
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        18,
+        19
+      ],
+      "fifth400plus": [
+        50,
+        49,
+        50
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        114,
+        116,
+        114
+      ],
+      "meanFifth": [
+        274.376,
+        270.908,
+        272.008
+      ],
+      "medianFifth": [
+        217.5,
+        224.0,
+        214.5
+      ],
+      "minFifth": [
+        18,
+        16,
+        17
+      ],
+      "maxFifth": [
+        1731,
+        1739,
+        1729
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 67,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -98,
+      "gain400plus": -100,
+      "bandGainFirst125": -50,
+      "bandGainLast125": -48,
+      "gain400plusFirst125": -60,
+      "gain400plusLast125": -40,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 745
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 769
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 917
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        18,
+        18
+      ],
+      "fifth400plus": [
+        50,
+        49,
+        49
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        114,
+        116,
+        114
+      ],
+      "meanFifth": [
+        273.836,
+        270.836,
+        271.336
+      ],
+      "medianFifth": [
+        217.5,
+        224.0,
+        214.5
+      ],
+      "minFifth": [
+        18,
+        16,
+        17
+      ],
+      "maxFifth": [
+        1731,
+        1739,
+        1729
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 68,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "400개 이상 우선",
+      "bandGain": -99,
+      "gain400plus": -101,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -48,
+      "gain400plusFirst125": -61,
+      "gain400plusLast125": -40,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 745
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 769
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 917
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        24,
+        33,
+        28
+      ],
+      "fifth400plus": [
+        43,
+        48,
+        47
+      ],
+      "fifth500plus": [
+        19,
+        16,
+        20
+      ],
+      "below200": [
+        84,
+        89,
+        86
+      ],
+      "meanFifth": [
+        281.316,
+        283.268,
+        282.484
+      ],
+      "medianFifth": [
+        248.0,
+        252.0,
+        238.0
+      ],
+      "minFifth": [
+        39,
+        83,
+        38
+      ],
+      "maxFifth": [
+        1168,
+        1182,
+        1163
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 69,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제",
+      "bandGain": -69,
+      "gain400plus": -111,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -25,
+      "gain400plusFirst125": -61,
+      "gain400plusLast125": -50,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 745
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 769
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 740
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        17,
+        20
+      ],
+      "fifth400plus": [
+        54,
+        53,
+        53
+      ],
+      "fifth500plus": [
+        34,
+        36,
+        33
+      ],
+      "below200": [
+        117,
+        117,
+        114
+      ],
+      "meanFifth": [
+        279.02,
+        280.668,
+        276.472
+      ],
+      "medianFifth": [
+        212.5,
+        224.0,
+        216.0
+      ],
+      "minFifth": [
+        18,
+        16,
+        17
+      ],
+      "maxFifth": [
+        1731,
+        1739,
+        1729
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 70,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -97,
+      "gain400plus": -89,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -46,
+      "gain400plusFirst125": -52,
+      "gain400plusLast125": -37,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 921
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 922
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 917
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        20,
+        20
+      ],
+      "fifth400plus": [
+        52,
+        52,
+        52
+      ],
+      "fifth500plus": [
+        32,
+        32,
+        32
+      ],
+      "below200": [
+        118,
+        120,
+        117
+      ],
+      "meanFifth": [
+        288.768,
+        287.916,
+        288.584
+      ],
+      "medianFifth": [
+        216.5,
+        208.0,
+        209.0
+      ],
+      "minFifth": [
+        47,
+        39,
+        50
+      ],
+      "maxFifth": [
+        1722,
+        1716,
+        1689
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 71,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -94,
+      "gain400plus": -93,
+      "bandGainFirst125": -58,
+      "bandGainLast125": -36,
+      "gain400plusFirst125": -56,
+      "gain400plusLast125": -37,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1064
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1082
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1064
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        18,
+        22
+      ],
+      "fifth400plus": [
+        51,
+        49,
+        53
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        118,
+        119,
+        119
+      ],
+      "meanFifth": [
+        286.968,
+        283.288,
+        286.028
+      ],
+      "medianFifth": [
+        207.0,
+        203.5,
+        206.5
+      ],
+      "minFifth": [
+        43,
+        47,
+        46
+      ],
+      "maxFifth": [
+        1752,
+        1736,
+        1699
+      ],
+      "jackpot": [
+        0,
+        2,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 72,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -94,
+      "gain400plus": -96,
+      "bandGainFirst125": -56,
+      "bandGainLast125": -38,
+      "gain400plusFirst125": -57,
+      "gain400plusLast125": -39,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1067
+        },
+        {
+          "draw": 1061,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 257
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1086
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1072
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        16,
+        20,
+        19
+      ],
+      "fifth400plus": [
+        49,
+        53,
+        52
+      ],
+      "fifth500plus": [
+        33,
+        33,
+        33
+      ],
+      "below200": [
+        119,
+        119,
+        121
+      ],
+      "meanFifth": [
+        286.952,
+        287.452,
+        286.064
+      ],
+      "medianFifth": [
+        204.5,
+        202.5,
+        203.0
+      ],
+      "minFifth": [
+        30,
+        47,
+        31
+      ],
+      "maxFifth": [
+        1752,
+        1736,
+        1699
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 73,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "400개 이상 우선",
+      "bandGain": -99,
+      "gain400plus": -95,
+      "bandGainFirst125": -58,
+      "bandGainLast125": -41,
+      "gain400plusFirst125": -56,
+      "gain400plusLast125": -39,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1067
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1086
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1072
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        16,
+        18,
+        19
+      ],
+      "fifth400plus": [
+        48,
+        50,
+        51
+      ],
+      "fifth500plus": [
+        32,
+        32,
+        32
+      ],
+      "below200": [
+        117,
+        118,
+        119
+      ],
+      "meanFifth": [
+        287.492,
+        285.452,
+        286.564
+      ],
+      "medianFifth": [
+        205.5,
+        203.5,
+        205.5
+      ],
+      "minFifth": [
+        43,
+        53,
+        53
+      ],
+      "maxFifth": [
+        1752,
+        1736,
+        1699
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 74,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제",
+      "bandGain": -101,
+      "gain400plus": -100,
+      "bandGainFirst125": -59,
+      "bandGainLast125": -42,
+      "gain400plusFirst125": -57,
+      "gain400plusLast125": -43,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1067
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1086
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1072
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        17,
+        18,
+        21
+      ],
+      "fifth400plus": [
+        48,
+        49,
+        52
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        116,
+        116,
+        116
+      ],
+      "meanFifth": [
+        285.664,
+        284.192,
+        285.596
+      ],
+      "medianFifth": [
+        207.5,
+        206.0,
+        209.5
+      ],
+      "minFifth": [
+        43,
+        47,
+        46
+      ],
+      "maxFifth": [
+        1752,
+        1736,
+        1699
+      ],
+      "jackpot": [
+        0,
+        2,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 75,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -98,
+      "gain400plus": -100,
+      "bandGainFirst125": -58,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -59,
+      "gain400plusLast125": -41,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1067
+        },
+        {
+          "draw": 1061,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 257
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1086
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1072
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        38,
+        38,
+        40
+      ],
+      "fifth400plus": [
+        70,
+        69,
+        71
+      ],
+      "fifth500plus": [
+        32,
+        31,
+        31
+      ],
+      "below200": [
+        124,
+        122,
+        130
+      ],
+      "meanFifth": [
+        290.544,
+        289.364,
+        289.812
+      ],
+      "medianFifth": [
+        200.0,
+        200.5,
+        196.5
+      ],
+      "minFifth": [
+        26,
+        29,
+        36
+      ],
+      "maxFifth": [
+        1937,
+        1931,
+        1882
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 76,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -38,
+      "gain400plus": -39,
+      "bandGainFirst125": -25,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -25,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1207
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1230
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1227
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        35,
+        38,
+        40
+      ],
+      "fifth400plus": [
+        66,
+        69,
+        71
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        124,
+        120,
+        128
+      ],
+      "meanFifth": [
+        291.268,
+        289.048,
+        290.232
+      ],
+      "medianFifth": [
+        200.0,
+        201.5,
+        198.5
+      ],
+      "minFifth": [
+        23,
+        32,
+        34
+      ],
+      "maxFifth": [
+        1935,
+        1931,
+        1872
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 77,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -41,
+      "gain400plus": -43,
+      "bandGainFirst125": -29,
+      "bandGainLast125": -12,
+      "gain400plusFirst125": -30,
+      "gain400plusLast125": -13,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1213
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1230
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1230
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        35,
+        36,
+        40
+      ],
+      "fifth400plus": [
+        67,
+        67,
+        71
+      ],
+      "fifth500plus": [
+        32,
+        31,
+        31
+      ],
+      "below200": [
+        125,
+        121,
+        130
+      ],
+      "meanFifth": [
+        290.548,
+        289.136,
+        289.988
+      ],
+      "medianFifth": [
+        199.5,
+        201.0,
+        197.0
+      ],
+      "minFifth": [
+        23,
+        32,
+        34
+      ],
+      "maxFifth": [
+        1935,
+        1931,
+        1872
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 78,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "400개 이상 우선",
+      "bandGain": -43,
+      "gain400plus": -44,
+      "bandGainFirst125": -30,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -30,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1213
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1230
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1230
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        37,
+        40
+      ],
+      "fifth400plus": [
+        68,
+        68,
+        71
+      ],
+      "fifth500plus": [
+        32,
+        31,
+        31
+      ],
+      "below200": [
+        124,
+        120,
+        129
+      ],
+      "meanFifth": [
+        290.792,
+        289.372,
+        290.192
+      ],
+      "medianFifth": [
+        200.0,
+        201.5,
+        197.5
+      ],
+      "minFifth": [
+        23,
+        32,
+        34
+      ],
+      "maxFifth": [
+        1935,
+        1931,
+        1872
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 79,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제",
+      "bandGain": -41,
+      "gain400plus": -42,
+      "bandGainFirst125": -28,
+      "bandGainLast125": -13,
+      "gain400plusFirst125": -28,
+      "gain400plusLast125": -14,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1213
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1230
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1226
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        35,
+        38,
+        40
+      ],
+      "fifth400plus": [
+        66,
+        69,
+        71
+      ],
+      "fifth500plus": [
+        31,
+        31,
+        31
+      ],
+      "below200": [
+        124,
+        120,
+        128
+      ],
+      "meanFifth": [
+        291.288,
+        289.02,
+        290.264
+      ],
+      "medianFifth": [
+        200.0,
+        201.5,
+        198.5
+      ],
+      "minFifth": [
+        23,
+        32,
+        34
+      ],
+      "maxFifth": [
+        1935,
+        1931,
+        1872
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 80,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -41,
+      "gain400plus": -43,
+      "bandGainFirst125": -29,
+      "bandGainLast125": -12,
+      "gain400plusFirst125": -30,
+      "gain400plusLast125": -13,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1213
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1230
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1230
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        18,
+        21
+      ],
+      "fifth400plus": [
+        56,
+        53,
+        55
+      ],
+      "fifth500plus": [
+        34,
+        35,
+        34
+      ],
+      "below200": [
+        123,
+        126,
+        125
+      ],
+      "meanFifth": [
+        273.392,
+        274.012,
+        272.804
+      ],
+      "medianFifth": [
+        203.0,
+        198.5,
+        199.5
+      ],
+      "minFifth": [
+        4,
+        9,
+        10
+      ],
+      "maxFifth": [
+        1357,
+        1360,
+        1346
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 81,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 25,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -93,
+      "gain400plus": -85,
+      "bandGainFirst125": -50,
+      "bandGainLast125": -43,
+      "gain400plusFirst125": -47,
+      "gain400plusLast125": -38,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 993
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 989
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 706
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        15,
+        19
+      ],
+      "fifth400plus": [
+        53,
+        50,
+        53
+      ],
+      "fifth500plus": [
+        34,
+        35,
+        34
+      ],
+      "below200": [
+        124,
+        126,
+        124
+      ],
+      "meanFifth": [
+        272.752,
+        273.936,
+        273.3
+      ],
+      "medianFifth": [
+        204.0,
+        198.0,
+        200.5
+      ],
+      "minFifth": [
+        7,
+        11,
+        16
+      ],
+      "maxFifth": [
+        1349,
+        1342,
+        1352
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 82,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 25,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -101,
+      "gain400plus": -93,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -50,
+      "gain400plusFirst125": -48,
+      "gain400plusLast125": -45,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 999
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 974
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 712
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        15,
+        19
+      ],
+      "fifth400plus": [
+        53,
+        50,
+        53
+      ],
+      "fifth500plus": [
+        34,
+        35,
+        34
+      ],
+      "below200": [
+        124,
+        126,
+        124
+      ],
+      "meanFifth": [
+        272.752,
+        273.936,
+        273.3
+      ],
+      "medianFifth": [
+        204.0,
+        198.0,
+        200.5
+      ],
+      "minFifth": [
+        7,
+        11,
+        16
+      ],
+      "maxFifth": [
+        1349,
+        1342,
+        1352
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 83,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 25,
+      "goal": "400개 이상 우선",
+      "bandGain": -101,
+      "gain400plus": -93,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -50,
+      "gain400plusFirst125": -48,
+      "gain400plusLast125": -45,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 999
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 974
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 712
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        25,
+        20,
+        23
+      ],
+      "fifth400plus": [
+        29,
+        27,
+        29
+      ],
+      "fifth500plus": [
+        4,
+        7,
+        6
+      ],
+      "below200": [
+        49,
+        48,
+        51
+      ],
+      "meanFifth": [
+        281.984,
+        281.904,
+        281.024
+      ],
+      "medianFifth": [
+        270.0,
+        267.5,
+        262.5
+      ],
+      "minFifth": [
+        148,
+        151,
+        140
+      ],
+      "maxFifth": [
+        718,
+        720,
+        748
+      ],
+      "jackpot": [
+        1,
+        0,
+        2
+      ],
+      "jointBand": [
+        1,
+        0,
+        0
+      ],
+      "joint400plus": [
+        1,
+        0,
+        1
+      ],
+      "id": 84,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제",
+      "bandGain": -86,
+      "gain400plus": -164,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -35,
+      "gain400plusFirst125": -88,
+      "gain400plusLast125": -76,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 2,
+      "events": [
+        {
+          "draw": 1120,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 216,
+          "fifth": 427
+        },
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 563
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 567
+        },
+        {
+          "draw": 1047,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 207,
+          "fifth": 311
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 506
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        15,
+        19
+      ],
+      "fifth400plus": [
+        53,
+        50,
+        53
+      ],
+      "fifth500plus": [
+        34,
+        35,
+        34
+      ],
+      "below200": [
+        124,
+        126,
+        124
+      ],
+      "meanFifth": [
+        272.752,
+        273.936,
+        273.3
+      ],
+      "medianFifth": [
+        204.0,
+        198.0,
+        200.5
+      ],
+      "minFifth": [
+        7,
+        11,
+        16
+      ],
+      "maxFifth": [
+        1349,
+        1342,
+        1352
+      ],
+      "jackpot": [
+        0,
+        0,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        0,
+        1
+      ],
+      "id": 85,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 25,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -101,
+      "gain400plus": -93,
+      "bandGainFirst125": -51,
+      "bandGainLast125": -50,
+      "gain400plusFirst125": -48,
+      "gain400plusLast125": -45,
+      "keptBaseline": 1,
+      "keptOriginal": 1,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 0,
+          "oldFifth": 1303,
+          "fifth": 999
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 974
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 712
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        25,
+        22
+      ],
+      "fifth400plus": [
+        57,
+        57,
+        56
+      ],
+      "fifth500plus": [
+        36,
+        33,
+        34
+      ],
+      "below200": [
+        122,
+        127,
+        126
+      ],
+      "meanFifth": [
+        292.86,
+        282.156,
+        287.144
+      ],
+      "medianFifth": [
+        208.5,
+        192.5,
+        197.0
+      ],
+      "minFifth": [
+        18,
+        12,
+        13
+      ],
+      "maxFifth": [
+        2006,
+        1760,
+        2008
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 86,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 50,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -86,
+      "gain400plus": -79,
+      "bandGainFirst125": -46,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -44,
+      "gain400plusLast125": -35,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1410
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1417
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 932
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        24,
+        26
+      ],
+      "fifth400plus": [
+        58,
+        59,
+        60
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        34
+      ],
+      "below200": [
+        126,
+        124,
+        124
+      ],
+      "meanFifth": [
+        290.784,
+        290.436,
+        290.84
+      ],
+      "medianFifth": [
+        194.0,
+        204.5,
+        200.0
+      ],
+      "minFifth": [
+        18,
+        18,
+        15
+      ],
+      "maxFifth": [
+        1961,
+        1928,
+        1976
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 87,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 50,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -82,
+      "gain400plus": -72,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -38,
+      "gain400plusFirst125": -40,
+      "gain400plusLast125": -32,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1398
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1407
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 925
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        24,
+        26
+      ],
+      "fifth400plus": [
+        58,
+        59,
+        60
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        34
+      ],
+      "below200": [
+        126,
+        124,
+        124
+      ],
+      "meanFifth": [
+        290.784,
+        290.436,
+        290.84
+      ],
+      "medianFifth": [
+        194.0,
+        204.5,
+        200.0
+      ],
+      "minFifth": [
+        18,
+        18,
+        15
+      ],
+      "maxFifth": [
+        1961,
+        1928,
+        1976
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 88,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 50,
+      "goal": "400개 이상 우선",
+      "bandGain": -82,
+      "gain400plus": -72,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -38,
+      "gain400plusFirst125": -40,
+      "gain400plusLast125": -32,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1398
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1407
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 925
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        32,
+        24,
+        25
+      ],
+      "fifth400plus": [
+        53,
+        47,
+        48
+      ],
+      "fifth500plus": [
+        22,
+        24,
+        23
+      ],
+      "below200": [
+        77,
+        79,
+        74
+      ],
+      "meanFifth": [
+        289.68,
+        289.012,
+        290.768
+      ],
+      "medianFifth": [
+        252.5,
+        260.0,
+        246.5
+      ],
+      "minFifth": [
+        87,
+        90,
+        82
+      ],
+      "maxFifth": [
+        1138,
+        1167,
+        1139
+      ],
+      "jackpot": [
+        1,
+        1,
+        1
+      ],
+      "jointBand": [
+        1,
+        0,
+        0
+      ],
+      "joint400plus": [
+        1,
+        1,
+        1
+      ],
+      "id": 89,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제",
+      "bandGain": -73,
+      "gain400plus": -101,
+      "bandGainFirst125": -47,
+      "bandGainLast125": -26,
+      "gain400plusFirst125": -58,
+      "gain400plusLast125": -43,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1120,
+          "seed": 0,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 216,
+          "fifth": 435
+        },
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 796
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 801
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 734
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        22,
+        24,
+        26
+      ],
+      "fifth400plus": [
+        58,
+        59,
+        60
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        34
+      ],
+      "below200": [
+        126,
+        124,
+        124
+      ],
+      "meanFifth": [
+        290.784,
+        290.436,
+        290.84
+      ],
+      "medianFifth": [
+        194.0,
+        204.5,
+        200.0
+      ],
+      "minFifth": [
+        18,
+        18,
+        15
+      ],
+      "maxFifth": [
+        1961,
+        1928,
+        1976
+      ],
+      "jackpot": [
+        0,
+        1,
+        1
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        1
+      ],
+      "id": 90,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 50,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -82,
+      "gain400plus": -72,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -38,
+      "gain400plusFirst125": -40,
+      "gain400plusLast125": -32,
+      "keptBaseline": 2,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1398
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 0,
+          "oldFifth": 1316,
+          "fifth": 1407
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 925
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        15,
+        15
+      ],
+      "fifth400plus": [
+        58,
+        52,
+        53
+      ],
+      "fifth500plus": [
+        39,
+        37,
+        38
+      ],
+      "below200": [
+        114,
+        115,
+        117
+      ],
+      "meanFifth": [
+        293.032,
+        293.32,
+        293.94
+      ],
+      "medianFifth": [
+        209.5,
+        205.0,
+        211.5
+      ],
+      "minFifth": [
+        49,
+        48,
+        54
+      ],
+      "maxFifth": [
+        1671,
+        1676,
+        1646
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 91,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 75,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -104,
+      "gain400plus": -86,
+      "bandGainFirst125": -60,
+      "bandGainLast125": -44,
+      "gain400plusFirst125": -53,
+      "gain400plusLast125": -33,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1150
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1148
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1043
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        19,
+        24,
+        26
+      ],
+      "fifth400plus": [
+        52,
+        57,
+        61
+      ],
+      "fifth500plus": [
+        33,
+        33,
+        35
+      ],
+      "below200": [
+        118,
+        118,
+        116
+      ],
+      "meanFifth": [
+        288.088,
+        287.896,
+        288.7
+      ],
+      "medianFifth": [
+        207.5,
+        208.5,
+        206.0
+      ],
+      "minFifth": [
+        33,
+        38,
+        39
+      ],
+      "maxFifth": [
+        1644,
+        1646,
+        1611
+      ],
+      "jackpot": [
+        0,
+        2,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 92,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 75,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -85,
+      "gain400plus": -79,
+      "bandGainFirst125": -45,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -43,
+      "gain400plusLast125": -36,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1144
+        },
+        {
+          "draw": 1061,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 257
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1122
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1096
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        18,
+        19
+      ],
+      "fifth400plus": [
+        57,
+        54,
+        54
+      ],
+      "fifth500plus": [
+        36,
+        36,
+        35
+      ],
+      "below200": [
+        111,
+        113,
+        113
+      ],
+      "meanFifth": [
+        291.724,
+        290.5,
+        291.44
+      ],
+      "medianFifth": [
+        211.0,
+        207.5,
+        208.5
+      ],
+      "minFifth": [
+        60,
+        55,
+        53
+      ],
+      "maxFifth": [
+        1662,
+        1673,
+        1633
+      ],
+      "jackpot": [
+        0,
+        1,
+        3
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 93,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 75,
+      "goal": "400개 이상 우선",
+      "bandGain": -96,
+      "gain400plus": -84,
+      "bandGainFirst125": -53,
+      "bandGainLast125": -43,
+      "gain400plusFirst125": -47,
+      "gain400plusLast125": -37,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1143
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1130
+        },
+        {
+          "draw": 1047,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 207,
+          "fifth": 218
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1063
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        21,
+        18,
+        19
+      ],
+      "fifth400plus": [
+        57,
+        54,
+        54
+      ],
+      "fifth500plus": [
+        36,
+        36,
+        35
+      ],
+      "below200": [
+        111,
+        113,
+        113
+      ],
+      "meanFifth": [
+        291.724,
+        290.5,
+        291.44
+      ],
+      "medianFifth": [
+        211.0,
+        207.5,
+        208.5
+      ],
+      "minFifth": [
+        60,
+        55,
+        53
+      ],
+      "maxFifth": [
+        1662,
+        1673,
+        1633
+      ],
+      "jackpot": [
+        0,
+        1,
+        3
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 94,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제",
+      "bandGain": -96,
+      "gain400plus": -84,
+      "bandGainFirst125": -53,
+      "bandGainLast125": -43,
+      "gain400plusFirst125": -47,
+      "gain400plusLast125": -37,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1143
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1130
+        },
+        {
+          "draw": 1047,
+          "seed": 2,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 207,
+          "fifth": 218
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1063
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        20,
+        24,
+        26
+      ],
+      "fifth400plus": [
+        53,
+        57,
+        61
+      ],
+      "fifth500plus": [
+        33,
+        33,
+        35
+      ],
+      "below200": [
+        118,
+        118,
+        116
+      ],
+      "meanFifth": [
+        288.252,
+        288,
+        288.8
+      ],
+      "medianFifth": [
+        208.0,
+        208.5,
+        206.0
+      ],
+      "minFifth": [
+        33,
+        38,
+        39
+      ],
+      "maxFifth": [
+        1644,
+        1646,
+        1611
+      ],
+      "jackpot": [
+        0,
+        2,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 95,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 75,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -84,
+      "gain400plus": -78,
+      "bandGainFirst125": -44,
+      "bandGainLast125": -40,
+      "gain400plusFirst125": -42,
+      "gain400plusLast125": -36,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 1,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1144
+        },
+        {
+          "draw": 1061,
+          "seed": 1,
+          "oldFirst": 0,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 192,
+          "fifth": 257
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1122
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1096
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        40,
+        39
+      ],
+      "fifth400plus": [
+        72,
+        75,
+        74
+      ],
+      "fifth500plus": [
+        36,
+        35,
+        35
+      ],
+      "below200": [
+        124,
+        124,
+        124
+      ],
+      "meanFifth": [
+        294.812,
+        293.38,
+        294.74
+      ],
+      "medianFifth": [
+        200.0,
+        200.0,
+        200.5
+      ],
+      "minFifth": [
+        32,
+        34,
+        38
+      ],
+      "maxFifth": [
+        1902,
+        1889,
+        1843
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 96,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 90,
+      "goal": "정확구간·두 그룹",
+      "bandGain": -39,
+      "gain400plus": -28,
+      "bandGainFirst125": -21,
+      "bandGainLast125": -18,
+      "gain400plusFirst125": -16,
+      "gain400plusLast125": -12,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1267
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1271
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1204
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        39,
+        40
+      ],
+      "fifth400plus": [
+        73,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        37,
+        35,
+        35
+      ],
+      "below200": [
+        123,
+        125,
+        127
+      ],
+      "meanFifth": [
+        294.884,
+        293.564,
+        294.572
+      ],
+      "medianFifth": [
+        200.0,
+        199.5,
+        198.5
+      ],
+      "minFifth": [
+        33,
+        34,
+        36
+      ],
+      "maxFifth": [
+        1903,
+        1899,
+        1848
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 97,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 90,
+      "goal": "정확구간·세 그룹",
+      "bandGain": -39,
+      "gain400plus": -27,
+      "bandGainFirst125": -21,
+      "bandGainLast125": -18,
+      "gain400plusFirst125": -16,
+      "gain400plusLast125": -11,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1268
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1272
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1206
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        39,
+        40
+      ],
+      "fifth400plus": [
+        73,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        37,
+        35,
+        35
+      ],
+      "below200": [
+        123,
+        125,
+        127
+      ],
+      "meanFifth": [
+        294.844,
+        293.6,
+        294.604
+      ],
+      "medianFifth": [
+        200.0,
+        199.5,
+        198.5
+      ],
+      "minFifth": [
+        33,
+        34,
+        36
+      ],
+      "maxFifth": [
+        1903,
+        1899,
+        1848
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 98,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 90,
+      "goal": "400개 이상 우선",
+      "bandGain": -39,
+      "gain400plus": -27,
+      "bandGainFirst125": -21,
+      "bandGainLast125": -18,
+      "gain400plusFirst125": -16,
+      "gain400plusLast125": -11,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1268
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1272
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1206
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        38,
+        40
+      ],
+      "fifth400plus": [
+        73,
+        73,
+        75
+      ],
+      "fifth500plus": [
+        37,
+        35,
+        35
+      ],
+      "below200": [
+        123,
+        126,
+        127
+      ],
+      "meanFifth": [
+        294.876,
+        293.404,
+        294.52
+      ],
+      "medianFifth": [
+        200.0,
+        199.0,
+        198.5
+      ],
+      "minFifth": [
+        33,
+        34,
+        37
+      ],
+      "maxFifth": [
+        1903,
+        1899,
+        1848
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 99,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제",
+      "bandGain": -40,
+      "gain400plus": -28,
+      "bandGainFirst125": -21,
+      "bandGainLast125": -19,
+      "gain400plusFirst125": -16,
+      "gain400plusLast125": -12,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1268
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1272
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1206
+        }
+      ]
+    },
+    {
+      "fifth400to500": [
+        36,
+        39,
+        40
+      ],
+      "fifth400plus": [
+        73,
+        74,
+        75
+      ],
+      "fifth500plus": [
+        37,
+        35,
+        35
+      ],
+      "below200": [
+        123,
+        125,
+        127
+      ],
+      "meanFifth": [
+        294.884,
+        293.564,
+        294.572
+      ],
+      "medianFifth": [
+        200.0,
+        199.5,
+        198.5
+      ],
+      "minFifth": [
+        33,
+        34,
+        36
+      ],
+      "maxFifth": [
+        1903,
+        1899,
+        1848
+      ],
+      "jackpot": [
+        0,
+        1,
+        2
+      ],
+      "jointBand": [
+        0,
+        0,
+        0
+      ],
+      "joint400plus": [
+        0,
+        1,
+        2
+      ],
+      "id": 100,
+      "focus": "기존 핵심 7개와 비핵심 8개",
+      "retainedPct": 90,
+      "goal": "기존 원본의 1등 가정 혼합",
+      "bandGain": -39,
+      "gain400plus": -27,
+      "bandGainFirst125": -21,
+      "bandGainLast125": -18,
+      "gain400plusFirst125": -16,
+      "gain400plusLast125": -11,
+      "keptBaseline": 3,
+      "keptOriginal": 2,
+      "newFirst": 0,
+      "events": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1303,
+          "fifth": 1268
+        },
+        {
+          "draw": 1005,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 0,
+          "first": 1,
+          "oldFifth": 1316,
+          "fifth": 1272
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "oldFirst": 1,
+          "originalFirst": 1,
+          "first": 1,
+          "oldFifth": 1314,
+          "fifth": 1206
+        }
+      ]
+    }
+  ],
+  "baselineJackpots": [
+    {
+      "draw": 1005,
+      "seed": 1,
+      "fifth": 1303,
+      "originalFirst": 1
+    },
+    {
+      "draw": 1005,
+      "seed": 2,
+      "fifth": 1316,
+      "originalFirst": 0
+    },
+    {
+      "draw": 1176,
+      "seed": 2,
+      "fifth": 1314,
+      "originalFirst": 1
+    }
+  ],
+  "uniquePoolsPerDrawSeed": {
+    "min": 42,
+    "mean": 55.349333333333334,
+    "max": 64
+  },
+  "bestBand": 154,
+  "best400plus": 248,
+  "status": "complete",
+  "rawCases": 100,
+  "distinctDraws": 250,
+  "seedCount": 3,
+  "independentlyCheckedFullPools": 300,
+  "variantTicketsGraded": 900000000,
+  "seedLogHashes": [
+    "a7b4ee9278f3872d49fbd14ef51b017a665af6ec1a1a6b780e990dda41f86eda",
+    "4b1df1a6eb69e642f0edd7307acd9a2ad3eb007d1a9c1da32df4522c09c2e478",
+    "66421b2b40f74927669002604783fe9d2327acb794c75f78601a4535b655b89e"
+  ]
+}

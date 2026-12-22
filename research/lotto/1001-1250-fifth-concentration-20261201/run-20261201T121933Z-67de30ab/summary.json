@@ -1,0 +1,103 @@
+{
+  "status": "complete",
+  "draws": 250,
+  "gamesPerArmPerDraw": 12000,
+  "arms": {
+    "uniform": {
+      "mean": 268.532,
+      "median": 267.0,
+      "min": 228,
+      "max": 313,
+      "p10": 249,
+      "atLeast400": 0,
+      "from400Through500": 0,
+      "atLeast500": 0,
+      "below200": 0
+    },
+    "priorLinear": {
+      "mean": 269.316,
+      "median": 269.0,
+      "min": 189,
+      "max": 385,
+      "p10": 228,
+      "atLeast400": 0,
+      "from400Through500": 0,
+      "atLeast500": 0,
+      "below200": 3
+    },
+    "scoreFocus": {
+      "mean": 260.14,
+      "median": 229.0,
+      "min": 46,
+      "max": 940,
+      "p10": 86,
+      "atLeast400": 44,
+      "from400Through500": 17,
+      "atLeast500": 27,
+      "below200": 105
+    },
+    "blindFocus": {
+      "mean": 272.388,
+      "median": 236.0,
+      "min": 57,
+      "max": 943,
+      "p10": 121,
+      "atLeast400": 50,
+      "from400Through500": 28,
+      "atLeast500": 22,
+      "below200": 79
+    }
+  },
+  "matchedNullReplicates": 1024,
+  "randomFocus400": {
+    "expectedHitDraws": 48.734375,
+    "central95NullRangeOfHitDraws": [
+      36,
+      61
+    ],
+    "observedMinusExpected": -4.734375,
+    "monteCarloOneSidedUpperP": 0.8146341463414634
+  },
+  "randomFocus500": {
+    "expectedHitDraws": 21.2783203125,
+    "central95NullRangeOfHitDraws": [
+      13,
+      30
+    ],
+    "observedMinusExpected": 5.7216796875,
+    "monteCarloOneSidedUpperP": 0.11804878048780487
+  },
+  "nullMeanExactFifth": 269.84672265625,
+  "topMiddleBottomMainHits": [
+    475,
+    523,
+    502
+  ],
+  "topMiddleBottomMeanHits": [
+    1.9,
+    2.092,
+    2.008
+  ],
+  "scoreSignal": {
+    "draws": 250,
+    "observedTotalTop15": 475,
+    "observedMeanPerDraw": 1.9,
+    "expectedTotal": 500,
+    "expectedMeanPerDraw": 2,
+    "upperTailP": 0.9314512915640539,
+    "central95NullIntervalTotal": [
+      466,
+      534
+    ],
+    "singleDrawPmfZeroToSix": [
+      0.0729000154694993,
+      0.2624400556901975,
+      0.35328469035218896,
+      0.22680004812733118,
+      0.0729000154694993,
+      0.01106069200226886,
+      0.0006144828890149366
+    ]
+  },
+  "roundsSha256": "78f6cc365c3d524675af1543bc3abcb1d94f49f0a4f349864203b8dfcf5a0f28"
+}

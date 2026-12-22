@@ -1,0 +1,1599 @@
+{
+  "status": "complete",
+  "distinctDraws": 250,
+  "gamesPerMethodAndWeight": 2500,
+  "primaryWeight": "3.00",
+  "byWeight": {
+    "2.50": {
+      "analogue": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          66
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          64
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "paircover": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          3,
+          64
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          63
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "marginal": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          68
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          62
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "consensus": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          59
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          59
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "shape": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          62
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "native": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          54
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          57
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "representatives": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          6,
+          64
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          6,
+          49
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "random": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          1,
+          58
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          1,
+          54
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      }
+    },
+    "2.75": {
+      "analogue": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          1,
+          4,
+          62
+        ],
+        "bestGrade": 3,
+        "hitRoundsAtLeast3rd4th5th": [
+          1,
+          5,
+          60
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          1
+        ],
+        "topHits": [
+          {
+            "draw": 1176,
+            "slot": 3,
+            "grade": 3,
+            "numbers": [
+              3,
+              7,
+              11,
+              21,
+              30,
+              35
+            ]
+          }
+        ],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 1,
+            "onlyControl": 0,
+            "ppDifference": 0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 1,
+            "onlyControl": 0,
+            "ppDifference": 0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 1,
+            "onlyControl": 0,
+            "ppDifference": 0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "paircover": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          1,
+          60
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          1,
+          58
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "marginal": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          69
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          67
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "consensus": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          0,
+          53
+        ],
+        "bestGrade": 5,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          0,
+          52
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "shape": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          57
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          58
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "native": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          53
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          56
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "representatives": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          41
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "random": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          68
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          62
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      }
+    },
+    "3.00": {
+      "analogue": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          5,
+          72
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          5,
+          66
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "paircover": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          53
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          54
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "marginal": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          64
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          61
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "consensus": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          1,
+          50
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          1,
+          50
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "shape": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          34
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          36
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "native": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          66
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "representatives": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          1,
+          4,
+          72
+        ],
+        "bestGrade": 3,
+        "hitRoundsAtLeast3rd4th5th": [
+          1,
+          4,
+          49
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          1
+        ],
+        "topHits": [
+          {
+            "draw": 1168,
+            "slot": 10,
+            "grade": 3,
+            "numbers": [
+              21,
+              24,
+              26,
+              30,
+              33,
+              37
+            ]
+          }
+        ]
+      },
+      "random": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          61
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      }
+    },
+    "3.25": {
+      "analogue": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          53
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "paircover": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          7,
+          46
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          7,
+          50
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "marginal": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          3,
+          56
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          54
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "consensus": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          70
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          67
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "shape": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          1,
+          55
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          1,
+          54
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "native": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          5,
+          67
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "representatives": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          6,
+          43
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "random": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          54
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      }
+    },
+    "3.50": {
+      "analogue": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          5,
+          57
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "paircover": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          3,
+          52
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          52
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "marginal": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          6,
+          48
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          6,
+          52
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "consensus": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          51
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          53
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "shape": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          3,
+          40
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          3,
+          42
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": [],
+        "pairedThirdOrBetter": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "bonferroni15": 1.0
+          }
+        }
+      },
+      "native": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          58
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          61
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "representatives": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          4,
+          73
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          4,
+          46
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      },
+      "random": {
+        "exactGrades1Through5": [
+          0,
+          0,
+          0,
+          2,
+          74
+        ],
+        "bestGrade": 4,
+        "hitRoundsAtLeast3rd4th5th": [
+          0,
+          2,
+          62
+        ],
+        "thirdOrBetterRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "thirdOrBetterByHalf": [
+          0,
+          0
+        ],
+        "topHits": []
+      }
+    }
+  },
+  "raw3plusHitRoundsByWeight": {
+    "2.50": 71,
+    "2.75": 81,
+    "3.00": 66,
+    "3.25": 64,
+    "3.50": 59
+  },
+  "jackpot1176BestAt275": {
+    "analogue": 3,
+    "paircover": 5,
+    "marginal": 4,
+    "consensus": 5,
+    "shape": null,
+    "native": 4,
+    "representatives": 5,
+    "random": 5
+  },
+  "roundsSha256": "30ba2936e5eb026fe46013ad6fcb158b03f184769f16d909701108134320a9d2"
+}

@@ -1,0 +1,116 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "cutoff": "T-1",
+  "searchSeeds": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSeeds": [
+    2984484527988927536,
+    3730934840538483190,
+    14290417942389801278
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "6e504c05bf6f8c2581f10e56eebb3984e96e0829bed671ac986240528ab3f902",
+  "binarySha256": "753faa9cd498e917c0d1f446632fccb3449deee53012ad722ce738ad6edd7b20",
+  "priorSummarySha256": "96844bd45014f1741881cbeaa5a9bccd63f720b9bdb8ac08b31782315431fb71",
+  "cases": 64000,
+  "dimensions": {
+    "sources": [
+      "759번",
+      "405번",
+      "230번",
+      "988번",
+      "1218번",
+      "현재 앱 원본",
+      "749번",
+      "248번",
+      "242번",
+      "880번"
+    ],
+    "rankings": [
+      "균등 난수 순위",
+      "과거 5등 이상 적중",
+      "원본 간 공통 조합",
+      "원본 안의 드문 세 번호",
+      "최근 52회 상위 적중"
+    ],
+    "scopes": [
+      "34번 전후의 연속 순위",
+      "34번 주변과 원거리 순위 혼합",
+      "두 순위에서 교차 추출",
+      "전체 점수 10구간에서 추출",
+      "핵심 개수·번호 합계 구간",
+      "원본 간 공통 횟수 구간",
+      "세 번호대 구성별 구간",
+      "전체 순위를 일정 간격으로 순환"
+    ],
+    "firstSizes": [
+      40,
+      52,
+      64,
+      76,
+      88,
+      100,
+      112,
+      124
+    ],
+    "middleSizes": [
+      14,
+      16,
+      18,
+      20,
+      24,
+      28,
+      32,
+      36
+    ],
+    "starts": [
+      880,
+      960,
+      1000,
+      1016,
+      1040,
+      1064,
+      1120,
+      1240
+    ],
+    "middlePolicies": [
+      "중간 후보 양쪽 구간 교차",
+      "드문 번호와 기존 순위 혼합",
+      "자주 나온 번호와 난수 혼합",
+      "첫 조합과 가까운 번호",
+      "상위·하위 순위 교차 가중"
+    ],
+    "finalPolicies": [
+      "번호쌍 겹침과 기존 순위",
+      "세 번호 겹침과 번호 커버리지",
+      "한두 번호 공유와 과도한 중복 억제",
+      "열 구간별 무작위 한 게임"
+    ]
+  },
+  "controls": [
+    "기존 34번",
+    "기존 4893번",
+    "기존 8049번",
+    "기존 1329번",
+    "기존 14865번",
+    "기존 16829번",
+    "759번 원본 무작위 10게임",
+    "균등 무작위 10게임"
+  ],
+  "rankOrder": [
+    "distinct final first draws",
+    "final first count",
+    "final rank 1–5 sum",
+    "raw rank 1–5 mean",
+    "lower case id"
+  ],
+  "shortlist": "Overall top six, best per source, highest all-prize total, and best minimum seed all-prize total among final first winners; de-duplicate by case ID.",
+  "repeatDecision": "Paired draw-bootstrap 30000 draws of the 250 rows, including all fixed contenders and controls vs 34 and 1329, family-wise Bonferroni. Lower bound above zero, nonlower raw mean and distinct first draws, higher final total on at least two of three fresh seeds. Reused calendar draws are exploratory.",
+  "verification": "Require per-draw/seed matches for exact legacy raw pools and six historical selectors in search. Independently grade at least one full three-stage sample from every new case in search, all its top-three finishes, and every draw-seed for every new finalist in repeat. Commit pools and final tickets before official outcomes are supplied to C++."
+}

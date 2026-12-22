@@ -1,0 +1,111 @@
+{
+  "status": "complete",
+  "rounds": 250,
+  "poolSize": 12000,
+  "arms": {
+    "rising": {
+      "mean": 253.5,
+      "median": 232.5,
+      "min": 47,
+      "max": 895,
+      "p10": 78,
+      "atLeast400": 45,
+      "from400Through500": 27,
+      "atLeast500": 18,
+      "below200": 89,
+      "focusHitsMean": 1.888,
+      "atLeast3MainInFocus": 68,
+      "atLeast4MainInFocus": 18
+    },
+    "frequency": {
+      "mean": 260.14,
+      "median": 229.0,
+      "min": 46,
+      "max": 940,
+      "p10": 86,
+      "atLeast400": 44,
+      "from400Through500": 17,
+      "atLeast500": 27,
+      "below200": 105,
+      "focusHitsMean": 1.9,
+      "atLeast3MainInFocus": 75,
+      "atLeast4MainInFocus": 27
+    },
+    "blind": {
+      "mean": 272.388,
+      "median": 236.0,
+      "min": 57,
+      "max": 943,
+      "p10": 121,
+      "atLeast400": 50,
+      "from400Through500": 28,
+      "atLeast500": 22,
+      "below200": 79,
+      "focusHitsMean": 2.036,
+      "atLeast3MainInFocus": 78,
+      "atLeast4MainInFocus": 22
+    }
+  },
+  "paired400": {
+    "frequency": {
+      "risingOnly": 33,
+      "referenceOnly": 32,
+      "ties": 185,
+      "deltaPp": 0.4,
+      "exploratoryPairedBootstrap95Pp": [
+        -6.0,
+        6.8
+      ],
+      "oneSidedPairedSignP": 0.5
+    },
+    "blind": {
+      "risingOnly": 33,
+      "referenceOnly": 38,
+      "ties": 179,
+      "deltaPp": -2.0,
+      "exploratoryPairedBootstrap95Pp": [
+        -8.4,
+        4.8
+      ],
+      "oneSidedPairedSignP": 0.7616561032828623
+    }
+  },
+  "tieAtCutoffRounds": 122,
+  "matchedNullSequences": 1024,
+  "randomFocus400": {
+    "expectedHitDraws": 48.734375,
+    "central95NullRangeOfHitDraws": [
+      36,
+      61
+    ]
+  },
+  "randomFocus500": {
+    "expectedHitDraws": 21.2783203125,
+    "central95NullRangeOfHitDraws": [
+      13,
+      30
+    ]
+  },
+  "risingTop15Signal": {
+    "draws": 250,
+    "observedTotalTop15": 472,
+    "observedMeanPerDraw": 1.888,
+    "expectedTotal": 500,
+    "expectedMeanPerDraw": 2,
+    "upperTailP": 0.951809732268606,
+    "central95NullIntervalTotal": [
+      466,
+      534
+    ],
+    "singleDrawPmfZeroToSix": [
+      0.0729000154694993,
+      0.2624400556901975,
+      0.35328469035218896,
+      0.22680004812733118,
+      0.0729000154694993,
+      0.01106069200226886,
+      0.0006144828890149366
+    ]
+  },
+  "roundsSha256": "6f849ba76ce1563ff2f455525e9f6c2bc5fd241a5a599e70af7cf97c04ffbab8"
+}

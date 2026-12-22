@@ -1,0 +1,23 @@
+{
+  "scope": "retrospective design",
+  "roundsExcludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "rawCases": [
+    "2.50",
+    "2.75",
+    "3.00",
+    "3.25",
+    "3.50"
+  ],
+  "rawRun": "run-20261201T125044Z-02d19ab0",
+  "rawRoundsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "rawPrizeFileSha256": "f7cc2b0e15bae4a26e25c10bea8afbb5af98bd35a939ac3f5e78ef63623036bf",
+  "drawsSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "bridgeSha256": "13071a6b40220a652eb6a5c9b81a8ad6a9f69a5f4a1b7d565ec908fa496d549c",
+  "engineArchiveSha256": "0f76ab7cf418b24280ea0e2fd7b97480a4e7f7e727ea91743f623c2a4e553220",
+  "rawOrder": "first appearance in the original scenario RNG stream; prior raw results stored unordered pools",
+  "finalSelection": "archived direct-issue diversified precise strategy; neutral number evidence, historical middle-gap, stable descending score, selectByOverlap 20 then take first 10",
+  "historicalSettings": "empty pattern model and reservations, prior 32, no actual device issuance or purchase data"
+}

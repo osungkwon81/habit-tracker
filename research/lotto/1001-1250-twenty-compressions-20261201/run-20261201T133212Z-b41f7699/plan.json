@@ -1,0 +1,59 @@
+{
+  "purpose": "exploration; 1001..1250 already examined, excluded from independent final",
+  "rounds": [
+    1001,
+    1250
+  ],
+  "history": "as-of T-1, selectors receive 156 completed main-number masks, without target",
+  "primaryWeight": "3.00",
+  "sensitivityWeights": [
+    "2.50",
+    "2.75",
+    "3.25",
+    "3.50"
+  ],
+  "casesInWireOrder": {
+    "localLevel": "번호별 출현 추세 연장",
+    "cycle": "번호별 반복 주기",
+    "surprise": "출현 급증·급감 반반",
+    "lagLogit": "최근 출현을 이용한 로지스틱 회귀",
+    "tripletLift": "기대보다 자주 나온 세 번호",
+    "medoids": "원본 10개 군집의 대표",
+    "sliced": "여덟 투영축의 분위 구간 분산",
+    "splitPairs": "번호 절반을 공유하는 짝 구성",
+    "independentSets": "희귀 세 번호를 겹침 없이 배치",
+    "boundary": "조합 밀도의 중심과 양끝 분산",
+    "lastDigit": "끝자리 분포 재현",
+    "residue": "3·5로 나눈 나머지 패턴",
+    "rankQuantile": "정렬 위치별 백분위 대표",
+    "repeatState": "직전 회차와 겹치는 번호 수 예측",
+    "sumDynamics": "비슷한 회차 다음의 합계·범위",
+    "bootstrap": "과거 26회 묶음 재표집",
+    "tree": "동반 출현 연결망의 중심별 선택",
+    "orderedChain": "정렬한 번호 사이의 조건부 출현",
+    "tournament": "39회씩 네 단계 토너먼트",
+    "inverse": "원본에서 드문 번호에 역가중 추출"
+  },
+  "controls": {
+    "native": "기존 앱",
+    "representatives": "이전 대표 조합",
+    "analogue": "이전 과거 회차 포괄",
+    "determinant": "직전 번호 구성 분산",
+    "random": "원본 무작위"
+  },
+  "fixedSourceZipSha256": "d455fa40a225d5223ea8276d05c14f79ded363f6ad9205db20c6f0cff7f96a88",
+  "primary": "rounds that retain a 3rd-or-better in the final ten; keep ties",
+  "secondary": "raw-conditional rate, exact grades, rounds with 4th or better, any prize",
+  "chronologicalCheck": "choose one rule at 3.00 on first 125 ranked by upper-hit rounds then 4th-or-better rounds then declaration order; describe next 125 once",
+  "uncertainty": "one unit per draw; Wilson 95%; exact McNemar and Bonferroni for 20 x 5 controls at primary weight; other weights descriptive",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "rawSeed": "0x145B2 + draw * 1000003; identical ordered candidate pools to previous run",
+  "rawRowsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "rawPrizesSha256": "f7cc2b0e15bae4a26e25c10bea8afbb5af98bd35a939ac3f5e78ef63623036bf",
+  "archivedControlsSha256": "c1e80c0288dd430bda8390695c5ba86456999ef409b6fd52bfd2bb9952816de5",
+  "priorPlanSha256": "1c312c178cc2c5af50e76cb481af2428660cf83a1762907feacc9d3d8b15baa6",
+  "poolGeneratorSha256": "6e931263365b18daa107564a273656355de6d8549331db66cbf5c4abd4edaa95",
+  "upstreamRunnerSha256": "51ca4188ca3d673be25aad7c53c6096e57db87447aef48f613010a6dadc55d3e",
+  "toolSha256": "e22abc8d711dd24696306cc97ea706f00bf87fc4e28ebf753c988974c73e31da",
+  "historySettings": "archived simulation, native controls use empty pattern/reservation history"
+}

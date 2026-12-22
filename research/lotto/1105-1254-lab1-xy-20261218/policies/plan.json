@@ -1,0 +1,14 @@
+{
+ "time": 1797597293.1964931,
+ "labels": "YBCDEFGHIJKLMN",
+ "count": 840,
+ "proof": {
+  "choose": "3bee60f65d3ad2e5c65df16c64c45fab3202cca34d14cabf0fc7041734520b6a",
+  "choose.cpp": "54b7e08bc95aa9c44be0aa2cf8ee76e6c14f90c61a4fc897e24d9aec0ecbeb5e",
+  "config.py": "30cf099314b69fa95cecee70687097ec6c456819226bdf51eefc2ce76a02c856",
+  "시간조건.md": "cd7954fbc3c0fedb496c73b5f7b39b254bd8f801c5f9df7962da1b012d6c0ec3",
+  "등록.json": "e41e6aace125cfcbd2a0a1e215e6ae93564ace254f1f9fc9ccc6a6c3d9e770a7",
+  "policies/cfg.txt": "73f7d1825f73a44b33be8efb6a7541b210dafd7953abcae537c5f0a5b0770be5",
+  "결과/선발규칙.csv": "d6b647ec6e5af08dc538ae126966d83e4f8628487dd2433c22f2c0157731058b"
+ }
+}

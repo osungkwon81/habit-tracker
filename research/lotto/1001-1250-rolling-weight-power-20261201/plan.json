@@ -1,0 +1,55 @@
+{
+  "purpose": "Retrospective exploratory raw-pool comparison only",
+  "roundsExcludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "poolSizePerArm": 12000,
+  "training": "before target T use only main balls from draws 1 to T-1",
+  "windowsSizeMixPrior": [
+    [
+      16,
+      0.2,
+      32
+    ],
+    [
+      52,
+      0.25,
+      52
+    ],
+    [
+      156,
+      0.25,
+      90
+    ],
+    [
+      null,
+      0.3,
+      160
+    ]
+  ],
+  "score": "sum of mix * (count + prior * 6/45) / (size + prior); no rounding",
+  "arms": {
+    "uniform": "w=1",
+    "linear": "w=score",
+    "squared": "w=score squared"
+  },
+  "candidateSampling": "six distinct numbers, inverse-CDF draws and reject repeats; reject duplicate games within arm",
+  "scoreSumFilter": false,
+  "finalSelection": false,
+  "appRuntime": false,
+  "seedByRound": {
+    "linearAndSquared": "0x145B2 + T * 1000003",
+    "uniform": "0x16BF1 + T * 1000003"
+  },
+  "primary": "number of grade 4 or better games per pool",
+  "secondary": "number of grade 3 or better games per pool",
+  "comparison": "paired round differences, squared minus linear and squared minus uniform; linear vs uniform for context",
+  "uncertainty": "exploratory paired bootstrap, resample entire rounds, 10000 replicates, seed 20261201, nearest-rank percentiles; primary squared comparisons also use Bonferroni 97.5% intervals",
+  "inputPathRelativeToLotto": "1239-1250-design-20261130/draws.tsv",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "codeSha256": "f03f74a34a216fd860c43643158b87f0b7a8ef66aa67ef85630033d12b6dc348",
+  "sharedLoadAndGradePath": "1001-1250-frozen-score-band-20261201/replay.py",
+  "sharedLoadAndGradeSha256": "424465f938253bf7f0b124a23bb63996c95fb2bb85314e657f07cec0578b59df",
+  "python": "3.14.4"
+}

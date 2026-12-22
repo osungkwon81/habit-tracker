@@ -1,0 +1,47 @@
+{
+  "scope": "historical exploratory final round of comparisons; draws 1001..1250 previously examined",
+  "draws": [
+    1001,
+    1250
+  ],
+  "pools": {
+    "2.50": "기존 가중치 2.50배",
+    "3.50": "기존 가중치 3.50배",
+    "quota3": "핵심 번호 3개 고정",
+    "hedge": "핵심 번호 2개·5개 반반",
+    "panels": "빈도·공백·증가율 세 그룹",
+    "blockPairs": "세 기간 번호쌍 결합"
+  },
+  "selectors": {
+    "swap": "모의추첨으로 1게임씩 교체",
+    "lexicase": "과거 8구간 순서 바꿔 선발",
+    "walk": "번호쌍을 따라 이동",
+    "particles": "움직이는 핵심번호 추정",
+    "experts": "과거 구간별 양방향 배정"
+  },
+  "rawSize": 12000,
+  "finalGamesPerCell": 10,
+  "seedSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "seedPolicy": "seed 0 reproduces archived weighted sources. Two additional salts change pool AND selector RNG. Common within source comparisons. Actual draw never used for seeding.",
+  "primary": "mean over 250 draw-level proportions of the 3 seed batches retaining at least one 3rd or better (5 or 6 main hits); preserve ties",
+  "secondary": "exact grade counts separately for each seed; distinct winning rounds; scores by temporal half; retention denominator is raw pool upper hit draws for each seed",
+  "rawGoal": "exactly 3 main hits, 400..500 inclusive per pool; also >=400 and <200",
+  "controls": "archived tournament algorithm and uniform ten on identical pool for each cell and seed. 30 new factorial workflows; controls are extra.",
+  "timeCheck": "select on first 125 using high-hit counts over seeds then seeds with a hit then fourth-or-better total then declaration order; report last 125 descriptively",
+  "null": "1024 synthetic fair 250-draw sequences on frozen selected portfolios, shared across all 30 workflows and three seeds; diagnostic not future validation",
+  "inference": "paired by draw after averaging across three seeds; exact sign-randomization and 60-comparison Bonferroni; previously inspected draws not independent validation",
+  "archiveDrawsSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "rawMetadataHash": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "archivePrizeHash": "f7cc2b0e15bae4a26e25c10bea8afbb5af98bd35a939ac3f5e78ef63623036bf",
+  "archiveSourceZipHash": "90b45b9a13a8f50287c323e3aa14abaefc332a0c34d8afb3d7266ae85f5f7cb1",
+  "generatorSourceHash": "6e931263365b18daa107564a273656355de6d8549331db66cbf5c4abd4edaa95",
+  "sourceZipHash": "ecdc3f2d53a4c08bf2a72b80c61267b015aa7f1c336f136f851896d54740b8b3",
+  "selectorBinaryHash": "167d0f2be3e50b08aac51e2f5f57202d40439497c9b252c9bf02adcfe3f47673",
+  "nullBinaryHash": "8c544aae8f784d902c66adbe20f6ee92eca2042b2ce8d92c9ed5a9012338c05e",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "python": "3.14.4"
+}

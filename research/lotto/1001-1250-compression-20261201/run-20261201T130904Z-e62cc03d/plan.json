@@ -1,0 +1,32 @@
+{
+  "purpose": "retrospective exploratory comparison; no independent final evaluation, no app change",
+  "drawsExcludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "weights": [
+    "2.50",
+    "2.75",
+    "3.00",
+    "3.25",
+    "3.50"
+  ],
+  "prespecifiedReferenceWeight": "3.50",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "rawRecordsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "priorTenSha256": "82692111b5dbb28b4a12a723c2d2ad06ead586eeb47ec445275c9e6019239252",
+  "prizesSha256": "f7cc2b0e15bae4a26e25c10bea8afbb5af98bd35a939ac3f5e78ef63623036bf",
+  "toolSha256": "2a5bbc33a8013d4d6cebffbf097af717f2ae871a149ae4088d5d77226407b34d",
+  "python": "3.14.4",
+  "sources": {
+    "replay.py": "6e931263365b18daa107564a273656355de6d8549331db66cbf5c4abd4edaa95",
+    "represent.cpp": "151a3a37b2f2bb415b217e62cfa269684553b39416417ba131c7034016a2b224"
+  },
+  "originalGeneration": "identical prior-only weighted generation in original first-accepted order",
+  "representatives": "greedy maximum new raw outcomes matching >=5 balls; earliest original slot wins ties",
+  "composition": "allocate 10 slots proportional to raw counts of games containing 0..6 focus numbers via largest remainders; ties by lower count; common seeded permutation",
+  "random": "first ten from pool permutation seeded by original pool seed xor 0xC04D71",
+  "primary": "actual third-or-better prize retained in final ten, against original native selections; summarize separately by weight",
+  "secondary": "4th/5th prizes, exact number of raw targets and all possible targets within one substitution of the ten games",
+  "jackpot": "retrospective audit only; never supplied as input to any selection"
+}

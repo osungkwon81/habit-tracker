@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험실 1 · 연속 당첨과 등수 변화</title>
+<style>
+:root {color-scheme:light;--bg:#f4f7f7;--ink:#132e32;--muted:#51686c;--line:#d4dfdf;--accent:#09695e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:36px 22px 72px}header{border-top:4px solid #107a6a;padding:21px 0 16px}
+h1{margin:5px 0 10px;line-height:1.32;font-size:clamp(24px,4vw,35px);letter-spacing:-1px}
+h2{margin:30px 0 12px;font-size:20px}p{margin:5px 0 12px;color:var(--muted)}small{font-size:13px;color:var(--accent);font-weight:650}
+.filters{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+label{flex:1 1 154px;color:var(--muted);font-size:13px}
+select{appearance:auto;background:white;color:var(--ink);display:block;padding:10px 8px;margin-top:4px;width:100%;min-height:44px;border:1px solid #afc5c3;border-radius:7px;font:inherit;font-size:15px}
+select:focus-visible{outline:3px solid #0f8777;outline-offset:2px}
+.panel{background:white;border-block:1px solid var(--line);overflow:auto;max-height:65vh}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;text-align:right}
+th,td{padding:11px 15px;border-bottom:1px solid #e6eded}thead th{position:sticky;top:0;background:#e8f1f0;color:#365958;font-size:13px;z-index:1}
+tr:last-child td{border-bottom:none}td:first-child,th:first-child{text-align:left}
+td.gain{font-weight:700;color:var(--accent);background:#e1f2ee}
+td.rank{font-weight:750;color:#794415;background:#fff2d9}
+tr:hover td{background-color:#eef6f6}
+.note{font-size:13px;margin-top:13px}#empty{text-align:center;color:var(--muted);padding:24px}
+@media(max-width:570px){main{padding:18px 13px 42px}.filters{gap:8px}td,th{padding:9px}label{flex-basis:44%}body{font-size:14px}}
+</style>
+</head>
+<body><main>
+<header><small>로또 6/45　·　실험실 1　·　1105~1254회</small>
+<h1>연속 당첨과 등수 변화</h1>
+<p>시드 한 개를 골라 같은 추첨에서 두 방식의 최종 10게임을 비교합니다. 실제 구매 내역은 포함하지 않았습니다.</p>
+</header>
+<div class="filters">
+<label>실험 방식<select id="first"></select></label>
+<label>비교 방식<select id="second"></select></label>
+<label>시드<select id="seed"></select></label>
+<label>비교 기간<select id="period"><option value="0">전체 150회</option><option value="1">최근 100회</option><option value="2">최근 50회</option><option value="3">선정에 쓴 앞 100회</option></select></label>
+</div>
+<p class="note" id="explain"></p>
+<h2>기간 합계</h2>
+<div class="panel" tabindex="0"><table><thead><tr><th>방식</th><th>당첨 회차</th><th>연속 쌍</th><th>최장 연속</th><th>4등 이상</th><th>등수 상승</th><th>단독</th><th>합산</th></tr></thead><tbody id="sum"></tbody></table></div>
+<p class="note">3회 연속이면 연속 쌍은 2개입니다. 등수 상승은 직전 회차에도 당첨됐고 이번 최고 등수가 더 높을 때 셉니다. 단독은 다른 두 방식이 모두 실패한 회차입니다.</p>
+<h2>회차별 최고 등수</h2>
+<div class="filters"><label>어느 한 방식이라도 조건에 해당하는 회차<select id="filter"><option>전체</option><option>5등 이상 당첨</option><option>연속 당첨</option><option>등수 상승</option><option>4등 이상</option><option>단독 당첨</option></select></label></div>
+<p id="count" aria-live="polite"></p>
+<div class="panel" tabindex="0"><table><thead><tr><th>회차</th><th id="left"></th><th>연속</th><th>등수 상승</th><th id="right"></th><th>연속</th><th>등수 상승</th><th>다른 두 방식</th></tr></thead><tbody id="detail"></tbody></table><div id="empty" hidden>이 조건에 해당하는 회차가 없습니다.</div></div>
+<p class="note">다른 두 방식은 균형형과 실험실 2입니다. 연속 기록은 조회 기간 안에서 계산합니다. 시드 2101~2171은 기본, 3001~3010은 추가 비교용입니다. 과거 회차의 적중이 다음 회차의 당첨을 보장하지 않습니다.</p>
+</main>
+<script id="records" type="application/json">DATA_HERE</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const d=JSON.parse(el('records').textContent);
+const names=d.keys.map((key,i)=>key+(i===d.main?' · 선발 1순위':i===d.guard?' · 확률 기준':''));
+for(const id of ['first','second'])names.forEach((name,i)=>el(id).add(new Option(name,i)));
+d.seeds.forEach((n,j)=>el('seed').add(new Option(String(n),j)));
+el('first').value=d.main;el('second').value=d.ref;
+function addRow(parent,vals,cls=[]){
+ const row=parent.insertRow();
+ vals.forEach((txt,i)=>{const x=row.insertCell();x.className=cls[i]||'';x.textContent=txt;});
+}
+function render(){
+ const seed=+el('seed').value, indexes=[+el('first').value,+el('second').value];
+ const [a,b]=[[0,150],[50,150],[100,150],[0,100]][+el('period').value];
+ const flag=el('filter').selectedIndex,fix=d.fixed[seed];
+ el('sum').replaceChildren();el('detail').replaceChildren();
+ const state=indexes.map((col,j)=>{
+   const v=d.grades[seed][col],rows=[];
+   let wins=0,pairs=0,long=0,high=0,rise=0,solo=0,joint=0,streak=0;
+   for(let i=a;i<b;i++){
+     const rank=+v[i],hit=rank>0,other=+fix[i],up=hit&&streak>0&&rank>+v[i-1];
+     streak=hit?streak+1:0;long=Math.max(long,streak);
+     wins+=+hit;pairs+=+(streak>1);high+=+(rank>1);rise+=+up;solo+=+(hit&&!other);joint+=+(hit||!!other);
+     rows.push({ok:[true,hit,streak>1,up,rank>1,hit&&!other][flag],txt:[hit?String(6-rank)+'등':'–',streak>1?streak+'회':'–',up?'상승':'–'],cls:[rank>1?'rank':'',streak>1?'gain':'',up?'gain':'']});
+   }
+   el(j?'right':'left').textContent=d.keys[col];
+   addRow(el('sum'),[d.keys[col],wins,pairs,long,high,rise,solo,joint]);return rows;
+ });
+ let n=0;
+ for(let j=b-a-1;j>=0;j--){
+   const r=state[0][j],s=state[1][j];if(!r.ok&&!s.ok)continue;
+   addRow(el('detail'),[1105+j+a,...r.txt,...s.txt,+fix[j+a]?'당첨':'미당첨'],['',...r.cls,...s.cls,'']);n++;
+ }
+ el('count').textContent=(1105+a)+'~'+(1104+b)+'회 중 '+n+'회';
+ el('explain').textContent=indexes.map(i=>d.keys[i]+'　'+d.description[i]).join('　/　');
+ el('empty').hidden=n!==0;
+}
+document.querySelectorAll('select').forEach(x=>x.addEventListener('change',render));render();
+</script></body></html>

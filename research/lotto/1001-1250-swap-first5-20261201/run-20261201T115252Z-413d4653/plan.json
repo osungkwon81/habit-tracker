@@ -1,0 +1,24 @@
+{
+  "purpose": "retrospective design, first five direct recommendations, no actual purchases",
+  "roundsExcludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "targetDrawDataUsedOnlyInAssessment": true,
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "implementationZipSha256": "0f76ab7cf418b24280ea0e2fd7b97480a4e7f7e727ea91743f623c2a4e553220",
+  "archivedBundleSha256": "dfec0eaa319c2af56bd4e793502344e06b55b4b0e1271ca5c0e32ea6e9f485a3",
+  "poolSizeBeforeAndAfter": 12000,
+  "gamesPerArmPerRound": 5,
+  "model": "default empty pattern model, prior 32, historical middle-gap adjustment, no pre-reserved combos",
+  "seed": "0x145B2 + round * 1000003; swap order xor 0x5A17, uniform proposals xor 0x3D89; balanced bands xor 0x53545241",
+  "diversified": "native Kotlin frequency pool, unchanged vs 12000 unit-weight proposals, accept strict radius-one union gains; rank all and direct-issue first five of twenty on both",
+  "balanced": "native uniform pool, unchanged standard score. Top 260 vs four rank bands of 3000, Kotlin shuffle and draw 65 per band, restore rank order; same direct-issue selector in both",
+  "primary": "number of rounds with one or more 4th-or-better games among first five",
+  "secondary": "third/fifth-or-better counts and hit rounds; exact five-game coverage for third/fourth-or-better",
+  "referenceStages": {
+    "diversified": "frequency.DIVERSIFIED.neutral.full.first5",
+    "balanced": "uniform.BALANCED.standard.top.first5"
+  },
+  "historicalSettings": "not a replay of device-local historical model, purchase, seed or exclusions"
+}

@@ -1,0 +1,107 @@
+{
+  "caseCount": 80000,
+  "draws": [
+    1001,
+    1250
+  ],
+  "timeCutoff": "T-1",
+  "earlyThrough": 1175,
+  "searchSalt": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSalt": [
+    4161745971524396607,
+    13332735037989836267,
+    4375760342729539056
+  ],
+  "raw": "Case 10 unchanged for every mode",
+  "reference": [
+    "3441번",
+    "동일 원본 균등 무작위",
+    "1329번"
+  ],
+  "rawInputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "39d31e2f8d6b2fe6d50e0764e3c2730781e1ada00af904f0c916c293a8e01d3d",
+  "binarySha256": "8f319eca857fc9d60acf9a87f4f2eaab0e024fa32308c8945bce6fd3e5b535a5",
+  "ranking": [
+    "공통 후보와 과거 적중",
+    "세 기간 고른 적중",
+    "최근 적중 우선",
+    "드문 번호 세 개 우선",
+    "균등 난수 순서"
+  ],
+  "scopes": [
+    "점수 앞부분",
+    "1329 주변 순위",
+    "전체 순위에서 구간 표본",
+    "중간 순위와 다른 점수 교차",
+    "핵심 번호 수·합계 구간",
+    "원본 간 공통 횟수별",
+    "세 번호대 구성별",
+    "앞순위와 다른 점수 후반 교차",
+    "원본 전역 순환 추출",
+    "상위 2400개를 여러 구간으로 추출"
+  ],
+  "widths": [
+    36,
+    44,
+    54,
+    66,
+    76,
+    88,
+    104,
+    128,
+    160,
+    192
+  ],
+  "mid": [
+    "앞 순위",
+    "순위 구간별 무작위",
+    "앞뒤 교차",
+    "자주 쓰인 번호",
+    "드문 번호",
+    "빈도 교차",
+    "번호 합계별",
+    "중간 압축 생략"
+  ],
+  "midSizes": [
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    28,
+    32,
+    40,
+    48
+  ],
+  "finals": [
+    "앞 10개",
+    "균등 무작위",
+    "열 구간별 무작위",
+    "고정 등간격",
+    "시드 이동 등간격",
+    "앞뒤 교차",
+    "앞 5개와 구간별 5개",
+    "서로소 간격 순환",
+    "동시 당첨 결과 합 최소·첫 후보",
+    "동시 당첨 결과 합 최소·난수 시작",
+    "최대 동시 당첨 억제·첫 후보",
+    "최대 동시 당첨 억제·난수 시작",
+    "동시 당첨과 번호 커버리지·첫 후보",
+    "동시 당첨과 번호 커버리지·난수 시작",
+    "합계·최대 동시 당첨 교차·첫 후보",
+    "합계·최대 동시 당첨 교차·난수 시작",
+    "모의 추첨 커버리지·약 가중",
+    "모의 추첨 커버리지·확률 겹침 강화",
+    "모의 추첨 커버리지·강 가중",
+    "모의 추첨 커버리지·강 가중과 확률 겹침 강화"
+  ],
+  "primary": "Equal draw weight for three seeds' indicator of at least one grade 1–5 in the final ten.",
+  "secondary": "Prize counts by rank, total winning games, at least one of three seeds on a unique draw.",
+  "shortlist": "Six early leaders, six full historical leaders, top early candidate for each of five method groups, largest minimum per-seed hit count.",
+  "uncertainty": "Same historical outcomes, 30000 paired draws with multiplicity adjustment for the two fixed references."
+}

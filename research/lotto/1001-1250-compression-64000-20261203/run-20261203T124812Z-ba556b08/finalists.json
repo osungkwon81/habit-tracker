@@ -1,0 +1,1321 @@
+{
+  "finalists": [
+    {
+      "id": 1480,
+      "source": "759번",
+      "ranking": "과거 5등 이상 적중",
+      "scope": "34번 주변과 원거리 순위 혼합",
+      "config": 2,
+      "middlePolicy": "상위·하위 순위 교차 가중",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 52,
+      "middleSize": 16,
+      "start": 961,
+      "rawFirst": 9,
+      "rawMeanFifthOrBetter": 301.35333333333335,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        14,
+        198
+      ],
+      "finalWinTotal": 213,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          5,
+          66
+        ],
+        [
+          1,
+          0,
+          0,
+          8,
+          66
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          66
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          1,
+          0,
+          0,
+          6,
+          98
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          100
+        ]
+      ],
+      "winningDistinctDraws": 114,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1068,
+          "seed": 1,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                4,
+                7,
+                19,
+                26,
+                33,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5192,
+      "source": "759번",
+      "ranking": "최근 52회 상위 적중",
+      "scope": "34번 전후의 연속 순위",
+      "config": 4,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 76,
+      "middleSize": 20,
+      "start": 1017,
+      "rawFirst": 9,
+      "rawMeanFifthOrBetter": 301.35333333333335,
+      "initialFirst": 0,
+      "middleFirst": 0,
+      "finalRankCounts": [
+        0,
+        0,
+        3,
+        14,
+        255
+      ],
+      "finalWinTotal": 272,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          2,
+          5,
+          83
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          88
+        ],
+        [
+          0,
+          0,
+          1,
+          4,
+          84
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          2,
+          5,
+          119
+        ],
+        [
+          0,
+          0,
+          1,
+          9,
+          136
+        ]
+      ],
+      "winningDistinctDraws": 93,
+      "finalFirstDistinctDraws": 0,
+      "witnesses": [
+        {
+          "draw": 1003,
+          "seed": 0,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                1,
+                4,
+                13,
+                29,
+                39,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1003,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                1,
+                4,
+                12,
+                29,
+                39,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1132,
+          "seed": 0,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                6,
+                7,
+                28,
+                30,
+                34,
+                41
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9691,
+      "source": "405번",
+      "ranking": "원본 간 공통 조합",
+      "scope": "핵심 개수·번호 합계 구간",
+      "config": 5,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "한두 번호 공유와 과도한 중복 억제",
+      "initialSize": 88,
+      "middleSize": 24,
+      "start": null,
+      "rawFirst": 8,
+      "rawMeanFifthOrBetter": 293.164,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        17,
+        202
+      ],
+      "finalWinTotal": 220,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          4,
+          64
+        ],
+        [
+          1,
+          0,
+          0,
+          7,
+          74
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          64
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          1,
+          0,
+          0,
+          6,
+          95
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          107
+        ]
+      ],
+      "winningDistinctDraws": 93,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                8,
+                13,
+                18,
+                24,
+                27,
+                29
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14850,
+      "source": "230번",
+      "ranking": "과거 5등 이상 적중",
+      "scope": "핵심 개수·번호 합계 구간",
+      "config": 7,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "세 번호 겹침과 번호 커버리지",
+      "initialSize": 112,
+      "middleSize": 32,
+      "start": null,
+      "rawFirst": 8,
+      "rawMeanFifthOrBetter": 299.22,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        18,
+        204
+      ],
+      "finalWinTotal": 223,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          74
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          65
+        ],
+        [
+          1,
+          0,
+          0,
+          10,
+          65
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          6,
+          99
+        ],
+        [
+          1,
+          0,
+          0,
+          12,
+          105
+        ]
+      ],
+      "winningDistinctDraws": 100,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14852,
+      "source": "230번",
+      "ranking": "과거 5등 이상 적중",
+      "scope": "핵심 개수·번호 합계 구간",
+      "config": 7,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 112,
+      "middleSize": 32,
+      "start": null,
+      "rawFirst": 8,
+      "rawMeanFifthOrBetter": 299.22,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        17,
+        211
+      ],
+      "finalWinTotal": 229,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          4,
+          67
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          71
+        ],
+        [
+          1,
+          0,
+          0,
+          7,
+          73
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          5,
+          91
+        ],
+        [
+          1,
+          0,
+          0,
+          12,
+          120
+        ]
+      ],
+      "winningDistinctDraws": 82,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18231,
+      "source": "230번",
+      "ranking": "최근 52회 상위 적중",
+      "scope": "34번 주변과 원거리 순위 혼합",
+      "config": 8,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "한두 번호 공유와 과도한 중복 억제",
+      "initialSize": 124,
+      "middleSize": 36,
+      "start": 1241,
+      "rawFirst": 8,
+      "rawMeanFifthOrBetter": 299.22,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        1,
+        9,
+        217
+      ],
+      "finalWinTotal": 228,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          70
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          77
+        ],
+        [
+          1,
+          0,
+          1,
+          3,
+          70
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          2,
+          108
+        ],
+        [
+          1,
+          0,
+          1,
+          7,
+          109
+        ]
+      ],
+      "winningDistinctDraws": 105,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1136,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                21,
+                33,
+                34,
+                35,
+                38,
+                42
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18236,
+      "source": "230번",
+      "ranking": "최근 52회 상위 적중",
+      "scope": "34번 주변과 원거리 순위 혼합",
+      "config": 8,
+      "middlePolicy": "첫 조합과 가까운 번호",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 124,
+      "middleSize": 36,
+      "start": 1241,
+      "rawFirst": 8,
+      "rawMeanFifthOrBetter": 299.22,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        4,
+        10,
+        217
+      ],
+      "finalWinTotal": 232,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          1,
+          1,
+          87
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        [
+          1,
+          0,
+          3,
+          3,
+          64
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          2,
+          2,
+          111
+        ],
+        [
+          1,
+          0,
+          2,
+          8,
+          106
+        ]
+      ],
+      "winningDistinctDraws": 123,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1003,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                1,
+                4,
+                22,
+                29,
+                39,
+                43
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1065,
+          "seed": 0,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                3,
+                18,
+                19,
+                23,
+                38,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1136,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                21,
+                33,
+                34,
+                35,
+                38,
+                42
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1248,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                12,
+                16,
+                18,
+                27,
+                36,
+                38
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25076,
+      "source": "988번",
+      "ranking": "최근 52회 상위 적중",
+      "scope": "핵심 개수·번호 합계 구간",
+      "config": 6,
+      "middlePolicy": "첫 조합과 가까운 번호",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 100,
+      "middleSize": 28,
+      "start": null,
+      "rawFirst": 8,
+      "rawMeanFifthOrBetter": 298.70533333333333,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        17,
+        202
+      ],
+      "finalWinTotal": 220,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          7,
+          63
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          74
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          65
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          1,
+          0,
+          0,
+          6,
+          96
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          106
+        ]
+      ],
+      "winningDistinctDraws": 134,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                8,
+                13,
+                18,
+                24,
+                27,
+                29
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28251,
+      "source": "1218번",
+      "ranking": "원본 간 공통 조합",
+      "scope": "34번 전후의 연속 순위",
+      "config": 5,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "한두 번호 공유와 과도한 중복 억제",
+      "initialSize": 88,
+      "middleSize": 24,
+      "start": 1041,
+      "rawFirst": 3,
+      "rawMeanFifthOrBetter": 319.44266666666664,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        10,
+        211
+      ],
+      "finalWinTotal": 222,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          5,
+          66
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          74
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          71
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          7,
+          100
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          111
+        ]
+      ],
+      "winningDistinctDraws": 94,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32216,
+      "source": "현재 앱 원본",
+      "ranking": "균등 난수 순위",
+      "scope": "34번 주변과 원거리 순위 혼합",
+      "config": 3,
+      "middlePolicy": "첫 조합과 가까운 번호",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 64,
+      "middleSize": 18,
+      "start": 1001,
+      "rawFirst": 3,
+      "rawMeanFifthOrBetter": 314.86266666666666,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        22,
+        175
+      ],
+      "finalWinTotal": 198,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          7,
+          63
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          49
+        ],
+        [
+          1,
+          0,
+          0,
+          9,
+          63
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          1,
+          0,
+          0,
+          14,
+          82
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          93
+        ]
+      ],
+      "winningDistinctDraws": 110,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                8,
+                13,
+                18,
+                24,
+                27,
+                29
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38860,
+      "source": "749번",
+      "ranking": "균등 난수 순위",
+      "scope": "두 순위에서 교차 추출",
+      "config": 7,
+      "middlePolicy": "상위·하위 순위 교차 가중",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 112,
+      "middleSize": 32,
+      "start": null,
+      "rawFirst": 6,
+      "rawMeanFifthOrBetter": 303.98266666666666,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        1,
+        15,
+        197
+      ],
+      "finalWinTotal": 214,
+      "finalCountsBySeed": [
+        [
+          1,
+          0,
+          0,
+          5,
+          52
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          68
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          77
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          7,
+          91
+        ],
+        [
+          1,
+          0,
+          1,
+          8,
+          106
+        ]
+      ],
+      "winningDistinctDraws": 140,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1164,
+          "seed": 0,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                17,
+                18,
+                23,
+                25,
+                38,
+                39
+              ]
+            }
+          ]
+        },
+        {
+          "draw": 1179,
+          "seed": 1,
+          "top": [
+            {
+              "rank": 3,
+              "numbers": [
+                16,
+                18,
+                23,
+                24,
+                40,
+                44
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48092,
+      "source": "248번",
+      "ranking": "원본 간 공통 조합",
+      "scope": "핵심 개수·번호 합계 구간",
+      "config": 5,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 88,
+      "middleSize": 24,
+      "start": null,
+      "rawFirst": 7,
+      "rawMeanFifthOrBetter": 293.17466666666667,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        26,
+        194
+      ],
+      "finalWinTotal": 221,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          6,
+          63
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          60
+        ],
+        [
+          1,
+          0,
+          0,
+          8,
+          71
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          8,
+          83
+        ],
+        [
+          1,
+          0,
+          0,
+          18,
+          111
+        ]
+      ],
+      "winningDistinctDraws": 81,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53520,
+      "source": "242번",
+      "ranking": "과거 5등 이상 적중",
+      "scope": "세 번호대 구성별 구간",
+      "config": 4,
+      "middlePolicy": "상위·하위 순위 교차 가중",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 76,
+      "middleSize": 20,
+      "start": null,
+      "rawFirst": 6,
+      "rawMeanFifthOrBetter": 292.048,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        12,
+        190
+      ],
+      "finalWinTotal": 203,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          7,
+          59
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          68
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          63
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          7,
+          92
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          98
+        ]
+      ],
+      "winningDistinctDraws": 130,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1191,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                1,
+                4,
+                11,
+                12,
+                20,
+                41
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 61072,
+      "source": "880번",
+      "ranking": "원본 간 공통 조합",
+      "scope": "원본 간 공통 횟수 구간",
+      "config": 6,
+      "middlePolicy": "자주 나온 번호와 난수 혼합",
+      "endPolicy": "열 구간별 무작위 한 게임",
+      "initialSize": 100,
+      "middleSize": 28,
+      "start": null,
+      "rawFirst": 3,
+      "rawMeanFifthOrBetter": 316.4293333333333,
+      "initialFirst": 1,
+      "middleFirst": 1,
+      "finalRankCounts": [
+        1,
+        0,
+        0,
+        10,
+        221
+      ],
+      "finalWinTotal": 232,
+      "finalCountsBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          68
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          89
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          64
+        ]
+      ],
+      "finalCountsByHalf": [
+        [
+          0,
+          0,
+          0,
+          3,
+          108
+        ],
+        [
+          1,
+          0,
+          0,
+          7,
+          113
+        ]
+      ],
+      "winningDistinctDraws": 91,
+      "finalFirstDistinctDraws": 1,
+      "witnesses": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "top": [
+            {
+              "rank": 1,
+              "numbers": [
+                7,
+                9,
+                11,
+                21,
+                30,
+                35
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "seedLogHashes": [
+    "13e621686aba0da5ea92397522d061ff07608e1d78cfa113ad9d6c766cba38c9",
+    "d74e628ec668964dd2071efbb72311d5db08e1294d39fb653abeed988339692e",
+    "394eb6ea3ba8162e5ed1c075e111874339ae5e160fcda554ad00d4908ec6a3c9"
+  ]
+}

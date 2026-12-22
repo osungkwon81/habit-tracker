@@ -1,0 +1,31 @@
+{
+  "scope": "retrospective exploratory evaluation of previously inspected draws",
+  "excludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "python": "3.14.4",
+  "comparison": [
+    "rising",
+    "frequency",
+    "blind"
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referencePlanSha256": "388a091e93faf5fb08c1253e2f3c15119acf72a6d1a6d7b19b8852ad30e2d832",
+  "referenceSummarySha256": "aa93ed74b48b95f3d52c17e82f32e518b4e59e860d1f4dda0ecef82c8aadafde",
+  "sourceSha256": "27cfc329424cf0275f3facac494c7f8d29266fa711e393fd6931335e12e3f1c6",
+  "referenceSourceHashes": {
+    "1001-1250-fifth-concentration-20261201/replay.py": "517443563a02e49dce3849051d905d02131b0222860e4bd35844e93633b22ed2",
+    "1001-1250-fifth-concentration-20261201/null_stats.py": "ef37adcc25efa1267c9dbb8fc4ce24fc2c0839fcb241f695ace45077ce6b6d1d",
+    "1001-1250-rolling-weight-power-20261201/replay.py": "f03f74a34a216fd860c43643158b87f0b7a8ef66aa67ef85630033d12b6dc348",
+    "1001-1250-frozen-score-band-20261201/replay.py": "424465f938253bf7f0b124a23bb63996c95fb2bb85314e657f07cec0578b59df"
+  },
+  "focus": "T-16..T-1 main-ball rate minus T-52..T-17 main-ball rate, ties ascending ball; take top 15",
+  "exactIntegerRanking": "9 * recent16Count - 4 * preceding36Count; divide by 144 for rate difference",
+  "pool": "12000 unique anonymous games per round, selected 15 slots weight 3, rest weight 1; common pool and original relabeling/seed policy for all arms",
+  "seedPolicy": "0x145B2 + draw*1000003; blind number permutation xor 0x624901; null scenario samples xor 0x7135AB",
+  "primary": "draws with >=400 exact-fifth games",
+  "secondary": ">=500, <200, mean, counts with >=3 and >=4 winning main balls among focused 15",
+  "uncertainty": "paired whole-draw bootstrap 10000 replicates with seed 20261201; descriptive only",
+  "priorMatchedNull": "reuse saved 1024-sequence null mean and interval, invariant to scored labels on identical anonymous pool; do not reuse p-value for old observed statistic"
+}

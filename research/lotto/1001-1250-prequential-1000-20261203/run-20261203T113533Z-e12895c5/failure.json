@@ -1,0 +1,4 @@
+{
+  "status": "incomplete",
+  "error": "Traceback (most recent call last):\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-prequential-1000-20261203/replay.py\", line 220, in <module>\n    run(out,Path(temp))\n    ~~~^^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-prequential-1000-20261203/replay.py\", line 196, in run\n    logs=[e.result() for e in futures]\n          ~~~~~~~~^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py\", line 445, in result\n    self._condition.wait(timeout)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py\", line 369, in wait\n    waiter.acquire()\n    ~~~~~~~~~~~~~~^^\nKeyboardInterrupt\n"
+}

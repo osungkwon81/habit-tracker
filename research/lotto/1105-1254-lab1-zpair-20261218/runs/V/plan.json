@@ -1,0 +1,15 @@
+{
+ "when": 1797603979.116471,
+ "label": "f",
+ "kind": 310840,
+ "hashes": {
+  "등록.json": "f90176a6bce4a4e9172e8d1ce5a6d42f5c39dcf21a822401e46c05facedf5eda",
+  "zfocus.cpp": "65656b366d5edebb2294713bf5d81d0450f74206aae0d83e385a4ca4e510e95f",
+  "zfocus": "0e724fa00c75be95d89eee8209cbc64ae6cfa3a05ababeff5d39d0eda5904ea0",
+  "focus.py": "7217032ed1cd50a837a88f5161022e3594937645dca817d37859257e64019d63",
+  "state/재현완료.json": "ddcb5e30b71fc78d14fa996826a086b54f45c01794df7b6eba8964be3e4c23af",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-td-20261218/mix.hpp": "bfeffa78d580182dc59adc36c37fdffc444c1fde3bacb2e9cd9d054e1f1a905b",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/tally": "67a131a5adfa0e4b86735c6fe68048a5b68c27e8d0268fedc3bedb79bff54a91",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/tally.cpp": "555d7e4af1f0a2311405cb944bacc1ea3b2c8e1f0bc766be505fd7d4d04ee5ec"
+ }
+}

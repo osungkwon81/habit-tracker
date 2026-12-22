@@ -1,0 +1,6802 @@
+{
+  "status": "complete",
+  "draws": 250,
+  "gamesPerMethodAndWeight": 2500,
+  "newGamesGraded": 250000,
+  "primaryWeight": "3.00",
+  "methods": {
+    "localLevel": "번호별 출현 추세 연장",
+    "cycle": "번호별 반복 주기",
+    "surprise": "출현 급증·급감 반반",
+    "lagLogit": "최근 출현을 이용한 로지스틱 회귀",
+    "tripletLift": "기대보다 자주 나온 세 번호",
+    "medoids": "원본 10개 군집의 대표",
+    "sliced": "여덟 투영축의 분위 구간 분산",
+    "splitPairs": "번호 절반을 공유하는 짝 구성",
+    "independentSets": "희귀 세 번호를 겹침 없이 배치",
+    "boundary": "조합 밀도의 중심과 양끝 분산",
+    "lastDigit": "끝자리 분포 재현",
+    "residue": "3·5로 나눈 나머지 패턴",
+    "rankQuantile": "정렬 위치별 백분위 대표",
+    "repeatState": "직전 회차와 겹치는 번호 수 예측",
+    "sumDynamics": "비슷한 회차 다음의 합계·범위",
+    "bootstrap": "과거 26회 묶음 재표집",
+    "tree": "동반 출현 연결망의 중심별 선택",
+    "orderedChain": "정렬한 번호 사이의 조건부 출현",
+    "tournament": "39회씩 네 단계 토너먼트",
+    "inverse": "원본에서 드문 번호에 역가중 추출"
+  },
+  "controls": {
+    "native": "기존 앱",
+    "representatives": "이전 대표 조합",
+    "analogue": "이전 과거 회차 포괄",
+    "determinant": "직전 번호 구성 분산",
+    "random": "원본 무작위"
+  },
+  "byWeight": {
+    "2.50": {
+      "localLevel": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          56
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 29,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 16
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 13
+        },
+        "topGames": []
+      },
+      "cycle": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 34,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 15
+        },
+        "topGames": []
+      },
+      "surprise": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          47
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 39,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            16
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 15
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 24
+        },
+        "topGames": []
+      },
+      "lagLogit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 33,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 14
+        },
+        "topGames": []
+      },
+      "tripletLift": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          63
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 46,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 23
+        },
+        "topGames": []
+      },
+      "medoids": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          65
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 61,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 33
+        },
+        "topGames": []
+      },
+      "sliced": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 50,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 22
+        },
+        "topGames": []
+      },
+      "splitPairs": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 59,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            39
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 36
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 23
+        },
+        "topGames": []
+      },
+      "independentSets": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 53,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 21
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "boundary": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          64
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 67,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 32
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 35
+        },
+        "topGames": []
+      },
+      "lastDigit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          55
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 58,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 30
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      },
+      "residue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 50,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "rankQuantile": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          8,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 8,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            36
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 30
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            7,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 7,
+          "anyPrizeRounds": 21
+        },
+        "topGames": []
+      },
+      "repeatState": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 52,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 5,
+          "anyPrizeRounds": 31
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 21
+        },
+        "topGames": []
+      },
+      "sumDynamics": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          49
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 46,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            18
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 18
+        },
+        "topGames": []
+      },
+      "bootstrap": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 50,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "tree": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          0,
+          36
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 0,
+        "anyPrizeRounds": 32,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            17
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 14
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            19
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 18
+        },
+        "topGames": []
+      },
+      "orderedChain": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          55
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 45,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            20
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "tournament": {
+        "exact1To5": [
+          0,
+          0,
+          2,
+          6,
+          48
+        ],
+        "hitRounds3plus": 2,
+        "hitRounds4plus": 8,
+        "anyPrizeRounds": 43,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.028169014084507043,
+        "hitRoundRateWilson95": [
+          0.0021966371203094217,
+          0.02869452958320804
+        ],
+        "conditionalWilson95": [
+          0.007759263582683522,
+          0.0970150011664947
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 5,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            2,
+            1,
+            26
+          ],
+          "hitRounds3plus": 2,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 20
+        },
+        "topGames": [
+          {
+            "draw": 1176,
+            "slot": 8,
+            "numbers": [
+              3,
+              7,
+              9,
+              11,
+              21,
+              35
+            ],
+            "grade": 3
+          },
+          {
+            "draw": 1228,
+            "slot": 2,
+            "numbers": [
+              16,
+              24,
+              30,
+              31,
+              35,
+              44
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "inverse": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 56,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            23
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 34
+        },
+        "topGames": []
+      },
+      "native": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          54
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 57,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "representatives": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          64
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 49,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            42
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "analogue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          66
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 64,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 35
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "determinant": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          55
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 55,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 27
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      },
+      "random": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 54,
+        "rawHitRounds": 71,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05132795219689034
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      }
+    },
+    "2.75": {
+      "localLevel": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          54
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 33,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            19
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 15
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 18
+        },
+        "topGames": []
+      },
+      "cycle": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          71
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 44,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            43
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 20
+        },
+        "topGames": []
+      },
+      "surprise": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 45,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 18
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            36
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 27
+        },
+        "topGames": []
+      },
+      "lagLogit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          49
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 33,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 17
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            20
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 16
+        },
+        "topGames": []
+      },
+      "tripletLift": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 44,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 21
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 23
+        },
+        "topGames": []
+      },
+      "medoids": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 46,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 27
+        },
+        "topGames": []
+      },
+      "sliced": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          0,
+          55
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 0,
+        "anyPrizeRounds": 47,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 24
+        },
+        "topGames": []
+      },
+      "splitPairs": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          69
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 59,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 31
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      },
+      "independentSets": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          48
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 47,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      },
+      "boundary": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          94
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 93,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            51
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 51
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            43
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 42
+        },
+        "topGames": []
+      },
+      "lastDigit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 27
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 24
+        },
+        "topGames": []
+      },
+      "residue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          64
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 58,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 26
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "rankQuantile": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          56
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 48,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 24
+        },
+        "topGames": []
+      },
+      "repeatState": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          0,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 0,
+        "anyPrizeRounds": 52,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "sumDynamics": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 50,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "bootstrap": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 46,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 22
+        },
+        "topGames": []
+      },
+      "tree": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          65
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 56,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            40
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 36
+        },
+        "topGames": []
+      },
+      "orderedChain": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 44,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 22
+        },
+        "topGames": []
+      },
+      "tournament": {
+        "exact1To5": [
+          0,
+          0,
+          1,
+          1,
+          59
+        ],
+        "hitRounds3plus": 1,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 47,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.012345679012345678,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalWilson95": [
+          0.0021826500585387723,
+          0.06666881598048346
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 21
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            1,
+            1,
+            30
+          ],
+          "hitRounds3plus": 1,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "topGames": [
+          {
+            "draw": 1176,
+            "slot": 10,
+            "numbers": [
+              3,
+              7,
+              11,
+              21,
+              30,
+              35
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "inverse": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 50,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      },
+      "native": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 56,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "representatives": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 41,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 18
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 23
+        },
+        "topGames": []
+      },
+      "analogue": {
+        "exact1To5": [
+          0,
+          0,
+          1,
+          4,
+          62
+        ],
+        "hitRounds3plus": 1,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 60,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.012345679012345678,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalWilson95": [
+          0.0021826500585387723,
+          0.06666881598048346
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 27
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            1,
+            2,
+            37
+          ],
+          "hitRounds3plus": 1,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 33
+        },
+        "topGames": [
+          {
+            "draw": 1176,
+            "slot": 3,
+            "numbers": [
+              3,
+              7,
+              11,
+              21,
+              30,
+              35
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "determinant": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 58,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 32
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "random": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          68
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 62,
+        "rawHitRounds": 81,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.045278085432415204
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 33
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      }
+    },
+    "3.00": {
+      "localLevel": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          60
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 36,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 18
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            36
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 18
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "cycle": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          7,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 42,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 20
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "surprise": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          47
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 42,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            23
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 20
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "lagLogit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          52
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 35,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 21
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 14
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "tripletLift": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          74
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 52,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            36
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            38
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 30
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "medoids": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 57,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 30
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 27
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "sliced": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          7,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 7,
+        "anyPrizeRounds": 53,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            6,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 6,
+          "anyPrizeRounds": 31
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "splitPairs": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          75
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 66,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 30
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            43
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 36
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "independentSets": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          69
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 63,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 34
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "boundary": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          52
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 54,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 31
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "lastDigit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          74
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 66,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 32
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 34
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "residue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 48,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 24
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "rankQuantile": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 53,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 24
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "repeatState": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          47
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 45,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            23
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 23
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "sumDynamics": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          52
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 47,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 26
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 21
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "bootstrap": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 22
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "tree": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          49
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 38,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 19
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "orderedChain": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            42
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 29
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 43,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 18
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 25
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "inverse": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 55,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 25
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 30
+        },
+        "topGames": [],
+        "paired": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "determinant": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor100": 1.0
+          }
+        }
+      },
+      "native": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 66,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            36
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 36
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 30
+        },
+        "topGames": []
+      },
+      "representatives": {
+        "exact1To5": [
+          0,
+          0,
+          1,
+          4,
+          72
+        ],
+        "hitRounds3plus": 1,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 49,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.015151515151515152,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalWilson95": [
+          0.0026796405439821064,
+          0.08095920262066399
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            1,
+            3,
+            37
+          ],
+          "hitRounds3plus": 1,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 26
+        },
+        "topGames": [
+          {
+            "draw": 1168,
+            "slot": 10,
+            "numbers": [
+              21,
+              24,
+              26,
+              30,
+              33,
+              37
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "analogue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          72
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 66,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            40
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 37
+        },
+        "topGames": []
+      },
+      "determinant": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          7,
+          61
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 7,
+        "anyPrizeRounds": 65,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 36
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "random": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 61,
+        "rawHitRounds": 66,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05500255701354129
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 31
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 30
+        },
+        "topGames": []
+      }
+    },
+    "3.25": {
+      "localLevel": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          63
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 36,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 16
+        },
+        "topGames": []
+      },
+      "cycle": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 38,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 21
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            23
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 17
+        },
+        "topGames": []
+      },
+      "surprise": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          55
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 41,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 22
+        },
+        "topGames": []
+      },
+      "lagLogit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          49
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 34,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 18
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 16
+        },
+        "topGames": []
+      },
+      "tripletLift": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 49,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "medoids": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          62
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 57,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            25
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 25
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "sliced": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          50
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 47,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 21
+        },
+        "topGames": []
+      },
+      "splitPairs": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          46
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 45,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            19
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 19
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "independentSets": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 55,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 30
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 25
+        },
+        "topGames": []
+      },
+      "boundary": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          52
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 54,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "lastDigit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          7,
+          64
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 7,
+        "anyPrizeRounds": 61,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "residue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          64
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 58,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 30
+        },
+        "topGames": []
+      },
+      "rankQuantile": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          62
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 56,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 27
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "repeatState": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          46
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 41,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            22
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 21
+        },
+        "topGames": []
+      },
+      "sumDynamics": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          7,
+          71
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 7,
+        "anyPrizeRounds": 61,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 33
+        },
+        "topGames": []
+      },
+      "bootstrap": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          0,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 0,
+        "anyPrizeRounds": 45,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            23
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 25
+        },
+        "topGames": []
+      },
+      "tree": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          44
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 42,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            17
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 16
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "orderedChain": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          73
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 49,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            42
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "tournament": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          55
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 40,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 17
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 23
+        },
+        "topGames": []
+      },
+      "inverse": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          54
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 52,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 25
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 27
+        },
+        "topGames": []
+      },
+      "native": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 67,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 27
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            43
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 40
+        },
+        "topGames": []
+      },
+      "representatives": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 43,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            39
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 5,
+          "anyPrizeRounds": 20
+        },
+        "topGames": []
+      },
+      "analogue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 53,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 30
+        },
+        "topGames": []
+      },
+      "determinant": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 57,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      },
+      "random": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 54,
+        "rawHitRounds": 64,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.05662405979280534
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      }
+    },
+    "3.50": {
+      "localLevel": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          57
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 33,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 16
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 17
+        },
+        "topGames": []
+      },
+      "cycle": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          1,
+          62
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 1,
+        "anyPrizeRounds": 30,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            38
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 14
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 16
+        },
+        "topGames": []
+      },
+      "surprise": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          53
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 37,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 17
+        },
+        "topGames": []
+      },
+      "lagLogit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          64
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 37,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 21
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 16
+        },
+        "topGames": []
+      },
+      "tripletLift": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 40,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            29
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 22
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 18
+        },
+        "topGames": []
+      },
+      "medoids": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          70
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 60,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 27
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            39
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 33
+        },
+        "topGames": []
+      },
+      "sliced": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          63
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 54,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 25
+        },
+        "topGames": []
+      },
+      "splitPairs": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          71
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 64,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            38
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 33
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 31
+        },
+        "topGames": []
+      },
+      "independentSets": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          8,
+          59
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 8,
+        "anyPrizeRounds": 55,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 26
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            5,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 5,
+          "anyPrizeRounds": 29
+        },
+        "topGames": []
+      },
+      "boundary": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          6,
+          69
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 6,
+        "anyPrizeRounds": 61,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            36
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 33
+        },
+        "topGames": []
+      },
+      "lastDigit": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          49
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 43,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            26
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            23
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 19
+        },
+        "topGames": []
+      },
+      "residue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 25
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "rankQuantile": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 53,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 27
+        },
+        "topGames": []
+      },
+      "repeatState": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 3,
+        "anyPrizeRounds": 50,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 25
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 25
+        },
+        "topGames": []
+      },
+      "sumDynamics": {
+        "exact1To5": [
+          0,
+          0,
+          1,
+          1,
+          70
+        ],
+        "hitRounds3plus": 1,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 63,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.01694915254237288,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalWilson95": [
+          0.0029982339183556445,
+          0.08995725964142297
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            1,
+            0,
+            32
+          ],
+          "hitRounds3plus": 1,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            38
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 34
+        },
+        "topGames": [
+          {
+            "draw": 1062,
+            "slot": 10,
+            "numbers": [
+              16,
+              20,
+              31,
+              32,
+              40,
+              45
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "bootstrap": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          66
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 46,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 23
+        },
+        "topGames": []
+      },
+      "tree": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 42,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            27
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 17
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            31
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 25
+        },
+        "topGames": []
+      },
+      "orderedChain": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          74
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 54,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 28
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            41
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "tournament": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          3,
+          72
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            37
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 24
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            35
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 27
+        },
+        "topGames": []
+      },
+      "inverse": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          56
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 51,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            32
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 30
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            24
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 21
+        },
+        "topGames": []
+      },
+      "native": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          58
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 61,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            1,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 1,
+          "anyPrizeRounds": 29
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            30
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 32
+        },
+        "topGames": []
+      },
+      "representatives": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          4,
+          73
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 4,
+        "anyPrizeRounds": 46,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            34
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 20
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            39
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 26
+        },
+        "topGames": []
+      },
+      "analogue": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 5,
+        "anyPrizeRounds": 57,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            39
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 32
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            3,
+            28
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 3,
+          "anyPrizeRounds": 25
+        },
+        "topGames": []
+      },
+      "determinant": {
+        "exact1To5": [
+          0,
+          0,
+          1,
+          7,
+          49
+        ],
+        "hitRounds3plus": 1,
+        "hitRounds4plus": 8,
+        "anyPrizeRounds": 53,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.01694915254237288,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalWilson95": [
+          0.0029982339183556445,
+          0.08995725964142297
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            4,
+            21
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 23
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            1,
+            3,
+            28
+          ],
+          "hitRounds3plus": 1,
+          "hitRounds4plus": 4,
+          "anyPrizeRounds": 30
+        },
+        "topGames": [
+          {
+            "draw": 1228,
+            "slot": 4,
+            "numbers": [
+              24,
+              30,
+              31,
+              35,
+              44,
+              45
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "random": {
+        "exact1To5": [
+          0,
+          0,
+          0,
+          2,
+          74
+        ],
+        "hitRounds3plus": 0,
+        "hitRounds4plus": 2,
+        "anyPrizeRounds": 62,
+        "rawHitRounds": 59,
+        "conditionalRate": 0.0,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalWilson95": [
+          0,
+          0.061129370526788386
+        ],
+        "first125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            0,
+            41
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 0,
+          "anyPrizeRounds": 34
+        },
+        "last125": {
+          "exact1To5": [
+            0,
+            0,
+            0,
+            2,
+            33
+          ],
+          "hitRounds3plus": 0,
+          "hitRounds4plus": 2,
+          "anyPrizeRounds": 28
+        },
+        "topGames": []
+      }
+    }
+  },
+  "earlyLeader": "cycle",
+  "earlyLeaderLast125": {
+    "exact1To5": [
+      0,
+      0,
+      0,
+      2,
+      21
+    ],
+    "hitRounds3plus": 0,
+    "hitRounds4plus": 2,
+    "anyPrizeRounds": 20
+  },
+  "expectedUpperGamesFromRandom10At3": 0.0875,
+  "jackpot1176At275Best": {
+    "localLevel": 5,
+    "cycle": 5,
+    "surprise": null,
+    "lagLogit": 5,
+    "tripletLift": 5,
+    "medoids": 5,
+    "sliced": null,
+    "splitPairs": null,
+    "independentSets": null,
+    "boundary": 5,
+    "lastDigit": 5,
+    "residue": null,
+    "rankQuantile": 4,
+    "repeatState": null,
+    "sumDynamics": null,
+    "bootstrap": 5,
+    "tree": 5,
+    "orderedChain": 5,
+    "tournament": 3,
+    "inverse": null,
+    "native": 4,
+    "representatives": 5,
+    "analogue": 3,
+    "determinant": null,
+    "random": 5
+  },
+  "roundsSha256": "a08f6dc169314fcf0bb31fc5a2f37907778eb569e2215b3be19ed63a49721c09"
+}

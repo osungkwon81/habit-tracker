@@ -1,0 +1,1773 @@
+{
+  "status": "complete",
+  "caseCount": 80000,
+  "searchBatches": 60000000,
+  "repeatBatches": 10500,
+  "auditedCases": 80000,
+  "finalistsSha256": "8448ade3b905a2c0c2041043d3dfe02f422bc0aee6e2e9a6a916a57d7c5a6acb",
+  "sourceSha256": "39d31e2f8d6b2fe6d50e0764e3c2730781e1ada00af904f0c916c293a8e01d3d",
+  "logs": {
+    "search": [
+      "3447d334b58422c12e7ee0a7e62ffa5922aec23a2cf43a7cb2852c0a296f3ce1",
+      "21f9a8f875d48525a3cc0e4d992ca8acb20d825adcacdc1b882e1e660b357fb4",
+      "b60af9318fcea381d09fa4624c8fc557fe3a89a056730c867b44d3c678a192d7"
+    ],
+    "repeat": [
+      "4c9a46589ef154f651cbc8c25ccd854361928996067dbc635081f54c11557385",
+      "b581871948506f28a65598a8b29d5a130caa4326575bc63e3ea44435bb0d1f89",
+      "ae90eb98c382fb982ad10f2904113059e3a344988ca3e0800cbb5722f66940f4"
+    ]
+  },
+  "search": {
+    "rawAvg": 319.88933333333335,
+    "rawCounts": [
+      3,
+      8,
+      361,
+      15296,
+      224249
+    ],
+    "baseline": {
+      "3441번": {
+        "counts": [
+          0,
+          0,
+          1,
+          19,
+          243
+        ],
+        "hitBatches": 154,
+        "hitRate": 0.20533333333333334,
+        "winningDraws": 83,
+        "hitsBySeed": [
+          50,
+          57,
+          47
+        ],
+        "earlyHits": 105,
+        "total": 263,
+        "firstEvents": []
+      },
+      "동일 원본 균등 무작위": {
+        "counts": [
+          0,
+          0,
+          0,
+          17,
+          190
+        ],
+        "hitBatches": 160,
+        "hitRate": 0.21333333333333335,
+        "winningDraws": 118,
+        "hitsBySeed": [
+          57,
+          46,
+          57
+        ],
+        "earlyHits": 103,
+        "total": 207,
+        "firstEvents": []
+      },
+      "1329번": {
+        "counts": [
+          0,
+          0,
+          0,
+          12,
+          232
+        ],
+        "hitBatches": 157,
+        "hitRate": 0.20933333333333334,
+        "winningDraws": 91,
+        "hitsBySeed": [
+          49,
+          49,
+          59
+        ],
+        "earlyHits": 105,
+        "total": 244,
+        "firstEvents": []
+      }
+    },
+    "unique": {
+      "min": 68197,
+      "avg": 68758.61066666666,
+      "max": 69419
+    },
+    "leaders": [
+      {
+        "id": 47355,
+        "rank": "최근 적중 우선",
+        "scope": "상위 2400개를 여러 구간으로 추출",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          15,
+          223
+        ],
+        "total": 238,
+        "hitBatches": 222,
+        "hitRate": 0.296,
+        "hitsBySeed": [
+          81,
+          72,
+          69
+        ],
+        "hitsByPeriod": [
+          155,
+          67
+        ],
+        "winningDraws": 151,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 30115,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          7,
+          234
+        ],
+        "total": 241,
+        "hitBatches": 216,
+        "hitRate": 0.288,
+        "hitsBySeed": [
+          81,
+          61,
+          74
+        ],
+        "hitsByPeriod": [
+          149,
+          67
+        ],
+        "winningDraws": 156,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 47351,
+        "rank": "최근 적중 우선",
+        "scope": "상위 2400개를 여러 구간으로 추출",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          0,
+          13,
+          217
+        ],
+        "total": 230,
+        "hitBatches": 213,
+        "hitRate": 0.284,
+        "hitsBySeed": [
+          68,
+          79,
+          66
+        ],
+        "hitsByPeriod": [
+          148,
+          65
+        ],
+        "winningDraws": 147,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 12155,
+        "rank": "공통 후보와 과거 적중",
+        "scope": "앞순위와 다른 점수 후반 교차",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          17,
+          209
+        ],
+        "total": 226,
+        "hitBatches": 212,
+        "hitRate": 0.2826666666666667,
+        "hitsBySeed": [
+          62,
+          77,
+          73
+        ],
+        "hitsByPeriod": [
+          143,
+          69
+        ],
+        "winningDraws": 156,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 40958,
+        "rank": "최근 적중 우선",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "모의 추첨 커버리지·확률 겹침 강화",
+        "finalPolicyId": 17,
+        "counts": [
+          0,
+          0,
+          0,
+          15,
+          213
+        ],
+        "total": 228,
+        "hitBatches": 211,
+        "hitRate": 0.2813333333333333,
+        "hitsBySeed": [
+          69,
+          82,
+          60
+        ],
+        "hitsByPeriod": [
+          137,
+          74
+        ],
+        "winningDraws": 156,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 22111,
+        "rank": "세 기간 고른 적중",
+        "scope": "중간 순위와 다른 점수 교차",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          0,
+          12,
+          224
+        ],
+        "total": 236,
+        "hitBatches": 211,
+        "hitRate": 0.2813333333333333,
+        "hitsBySeed": [
+          71,
+          65,
+          75
+        ],
+        "hitsByPeriod": [
+          141,
+          70
+        ],
+        "winningDraws": 145,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 18730,
+        "rank": "세 기간 고른 적중",
+        "scope": "1329 주변 순위",
+        "firstSize": 128,
+        "midPolicy": "앞 순위",
+        "midSize": 32,
+        "finalPolicy": "동시 당첨 결과 합 최소·난수 시작",
+        "finalPolicyId": 9,
+        "counts": [
+          0,
+          0,
+          0,
+          14,
+          216
+        ],
+        "total": 230,
+        "hitBatches": 211,
+        "hitRate": 0.2813333333333333,
+        "hitsBySeed": [
+          62,
+          66,
+          83
+        ],
+        "hitsByPeriod": [
+          139,
+          72
+        ],
+        "winningDraws": 139,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 24410,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 54,
+        "midPolicy": "드문 번호",
+        "midSize": 18,
+        "finalPolicy": "동시 당첨 결과 합 최소·난수 시작",
+        "finalPolicyId": 9,
+        "counts": [
+          0,
+          0,
+          1,
+          12,
+          208
+        ],
+        "total": 221,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          59,
+          73,
+          78
+        ],
+        "hitsByPeriod": [
+          147,
+          63
+        ],
+        "winningDraws": 162,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1028,
+            "seed": 2,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 63449,
+        "rank": "드문 번호 세 개 우선",
+        "scope": "상위 2400개를 여러 구간으로 추출",
+        "firstSize": 104,
+        "midPolicy": "드문 번호",
+        "midSize": 28,
+        "finalPolicy": "동시 당첨 결과 합 최소·첫 후보",
+        "finalPolicyId": 8,
+        "counts": [
+          0,
+          0,
+          1,
+          10,
+          212
+        ],
+        "total": 223,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          71,
+          70,
+          69
+        ],
+        "hitsByPeriod": [
+          141,
+          69
+        ],
+        "winningDraws": 158,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1113,
+            "seed": 1,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 25271,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 128,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 128,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          2,
+          15,
+          197
+        ],
+        "total": 214,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          66,
+          74,
+          70
+        ],
+        "hitsByPeriod": [
+          141,
+          69
+        ],
+        "winningDraws": 158,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1079,
+            "seed": 2,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "draw": 1192,
+            "seed": 1,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 30111,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          0,
+          7,
+          221
+        ],
+        "total": 228,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          66,
+          70,
+          74
+        ],
+        "hitsByPeriod": [
+          151,
+          59
+        ],
+        "winningDraws": 153,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 18660,
+        "rank": "세 기간 고른 적중",
+        "scope": "1329 주변 순위",
+        "firstSize": 104,
+        "midPolicy": "드문 번호",
+        "midSize": 28,
+        "finalPolicy": "모의 추첨 커버리지·강 가중과 확률 겹침 강화",
+        "finalPolicyId": 19,
+        "counts": [
+          0,
+          0,
+          0,
+          13,
+          218
+        ],
+        "total": 231,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          74,
+          68,
+          68
+        ],
+        "hitsByPeriod": [
+          146,
+          64
+        ],
+        "winningDraws": 152,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 17598,
+        "rank": "세 기간 고른 적중",
+        "scope": "점수 앞부분",
+        "firstSize": 192,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 192,
+        "finalPolicy": "모의 추첨 커버리지·확률 겹침 강화",
+        "finalPolicyId": 17,
+        "counts": [
+          0,
+          0,
+          0,
+          9,
+          222
+        ],
+        "total": 231,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          62,
+          70,
+          78
+        ],
+        "hitsByPeriod": [
+          141,
+          69
+        ],
+        "winningDraws": 148,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 73150,
+        "rank": "균등 난수 순서",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 128,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 32,
+        "finalPolicy": "동시 당첨 결과 합 최소·난수 시작",
+        "finalPolicyId": 9,
+        "counts": [
+          0,
+          0,
+          0,
+          16,
+          210
+        ],
+        "total": 226,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          63,
+          76,
+          71
+        ],
+        "hitsByPeriod": [
+          147,
+          63
+        ],
+        "winningDraws": 145,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 73151,
+        "rank": "균등 난수 순서",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 128,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 32,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          0,
+          20,
+          207
+        ],
+        "total": 227,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          66,
+          69,
+          75
+        ],
+        "hitsByPeriod": [
+          145,
+          65
+        ],
+        "winningDraws": 140,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 36951,
+        "rank": "최근 적중 우선",
+        "scope": "중간 순위와 다른 점수 교차",
+        "firstSize": 36,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 36,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          1,
+          17,
+          209
+        ],
+        "total": 227,
+        "hitBatches": 210,
+        "hitRate": 0.28,
+        "hitsBySeed": [
+          67,
+          73,
+          70
+        ],
+        "hitsByPeriod": [
+          140,
+          70
+        ],
+        "winningDraws": 139,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1005,
+            "seed": 0,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 30110,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "동시 당첨 결과 합 최소·난수 시작",
+        "finalPolicyId": 9,
+        "counts": [
+          0,
+          0,
+          0,
+          9,
+          217
+        ],
+        "total": 226,
+        "hitBatches": 209,
+        "hitRate": 0.2786666666666667,
+        "hitsBySeed": [
+          72,
+          63,
+          74
+        ],
+        "hitsByPeriod": [
+          147,
+          62
+        ],
+        "winningDraws": 155,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 30235,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 160,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 160,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          9,
+          208
+        ],
+        "total": 217,
+        "hitBatches": 209,
+        "hitRate": 0.2786666666666667,
+        "hitsBySeed": [
+          67,
+          74,
+          68
+        ],
+        "hitsByPeriod": [
+          144,
+          65
+        ],
+        "winningDraws": 154,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 28791,
+        "rank": "세 기간 고른 적중",
+        "scope": "앞순위와 다른 점수 후반 교차",
+        "firstSize": 192,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 192,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          1,
+          15,
+          204
+        ],
+        "total": 220,
+        "hitBatches": 209,
+        "hitRate": 0.2786666666666667,
+        "hitsBySeed": [
+          73,
+          65,
+          71
+        ],
+        "hitsByPeriod": [
+          144,
+          65
+        ],
+        "winningDraws": 153,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1168,
+            "seed": 1,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 18657,
+        "rank": "세 기간 고른 적중",
+        "scope": "1329 주변 순위",
+        "firstSize": 104,
+        "midPolicy": "드문 번호",
+        "midSize": 28,
+        "finalPolicy": "모의 추첨 커버리지·약 가중",
+        "finalPolicyId": 16,
+        "counts": [
+          0,
+          0,
+          0,
+          14,
+          212
+        ],
+        "total": 226,
+        "hitBatches": 209,
+        "hitRate": 0.2786666666666667,
+        "hitsBySeed": [
+          74,
+          69,
+          66
+        ],
+        "hitsByPeriod": [
+          145,
+          64
+        ],
+        "winningDraws": 152,
+        "firstDistinctDraws": 0,
+        "top": []
+      }
+    ],
+    "highestTotal": {
+      "id": 32708,
+      "rank": "최근 적중 우선",
+      "scope": "점수 앞부분",
+      "firstSize": 76,
+      "midPolicy": "자주 쓰인 번호",
+      "midSize": 22,
+      "finalPolicy": "서로소 간격 순환",
+      "finalPolicyId": 7,
+      "counts": [
+        0,
+        0,
+        0,
+        23,
+        266
+      ],
+      "total": 289,
+      "hitBatches": 137,
+      "hitRate": 0.18266666666666667,
+      "hitsBySeed": [
+        44,
+        51,
+        42
+      ],
+      "hitsByPeriod": [
+        92,
+        45
+      ],
+      "winningDraws": 73,
+      "firstDistinctDraws": 0,
+      "top": []
+    },
+    "betterThanBoth": 49030
+  },
+  "repeat": {
+    "rawAvg": 319.20533333333333,
+    "rawCounts": [
+      0,
+      14,
+      373,
+      15328,
+      223689
+    ],
+    "givenBaseline": {
+      "3441번": {
+        "counts": [
+          0,
+          0,
+          2,
+          21,
+          207
+        ],
+        "hitBatches": 131,
+        "hitRate": 0.17466666666666666,
+        "winningDraws": 81,
+        "hitsBySeed": [
+          44,
+          49,
+          38
+        ],
+        "earlyHits": 86,
+        "total": 230,
+        "firstEvents": []
+      },
+      "동일 원본 균등 무작위": {
+        "counts": [
+          0,
+          0,
+          0,
+          18,
+          187
+        ],
+        "hitBatches": 165,
+        "hitRate": 0.22,
+        "winningDraws": 114,
+        "hitsBySeed": [
+          61,
+          48,
+          56
+        ],
+        "earlyHits": 108,
+        "total": 205,
+        "firstEvents": []
+      },
+      "1329번": {
+        "counts": [
+          0,
+          0,
+          1,
+          11,
+          204
+        ],
+        "hitBatches": 145,
+        "hitRate": 0.19333333333333333,
+        "winningDraws": 94,
+        "hitsBySeed": [
+          48,
+          45,
+          52
+        ],
+        "earlyHits": 93,
+        "total": 216,
+        "firstEvents": []
+      }
+    },
+    "cases": [
+      {
+        "id": 3013,
+        "rank": "공통 후보와 과거 적중",
+        "scope": "1329 주변 순위",
+        "firstSize": 160,
+        "midPolicy": "번호 합계별",
+        "midSize": 40,
+        "finalPolicy": "동시 당첨과 번호 커버리지·첫 후보",
+        "finalPolicyId": 12,
+        "counts": [
+          0,
+          0,
+          1,
+          10,
+          177
+        ],
+        "total": 188,
+        "hitBatches": 175,
+        "hitRate": 0.23333333333333334,
+        "hitsBySeed": [
+          64,
+          63,
+          48
+        ],
+        "hitsByPeriod": [
+          118,
+          57
+        ],
+        "winningDraws": 129,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1148,
+            "seed": 0,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 6375,
+        "rank": "공통 후보와 과거 적중",
+        "scope": "중간 순위와 다른 점수 교차",
+        "firstSize": 192,
+        "midPolicy": "번호 합계별",
+        "midSize": 48,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          1,
+          13,
+          162
+        ],
+        "total": 176,
+        "hitBatches": 169,
+        "hitRate": 0.22533333333333333,
+        "hitsBySeed": [
+          54,
+          62,
+          53
+        ],
+        "hitsByPeriod": [
+          124,
+          45
+        ],
+        "winningDraws": 126,
+        "firstDistinctDraws": 0,
+        "top": [
+          {
+            "draw": 1148,
+            "seed": 0,
+            "top": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 12155,
+        "rank": "공통 후보와 과거 적중",
+        "scope": "앞순위와 다른 점수 후반 교차",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          18,
+          193
+        ],
+        "total": 211,
+        "hitBatches": 198,
+        "hitRate": 0.264,
+        "hitsBySeed": [
+          69,
+          66,
+          63
+        ],
+        "hitsByPeriod": [
+          145,
+          53
+        ],
+        "winningDraws": 146,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 18752,
+        "rank": "세 기간 고른 적중",
+        "scope": "1329 주변 순위",
+        "firstSize": 128,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 32,
+        "finalPolicy": "최대 동시 당첨 억제·난수 시작",
+        "finalPolicyId": 11,
+        "counts": [
+          0,
+          0,
+          0,
+          14,
+          185
+        ],
+        "total": 199,
+        "hitBatches": 181,
+        "hitRate": 0.24133333333333334,
+        "hitsBySeed": [
+          63,
+          52,
+          66
+        ],
+        "hitsByPeriod": [
+          123,
+          58
+        ],
+        "winningDraws": 131,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 22111,
+        "rank": "세 기간 고른 적중",
+        "scope": "중간 순위와 다른 점수 교차",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          0,
+          8,
+          169
+        ],
+        "total": 177,
+        "hitBatches": 161,
+        "hitRate": 0.21466666666666667,
+        "hitsBySeed": [
+          58,
+          54,
+          49
+        ],
+        "hitsByPeriod": [
+          105,
+          56
+        ],
+        "winningDraws": 120,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 24404,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 54,
+        "midPolicy": "드문 번호",
+        "midSize": 18,
+        "finalPolicy": "고정 등간격",
+        "finalPolicyId": 3,
+        "counts": [
+          0,
+          0,
+          0,
+          17,
+          175
+        ],
+        "total": 192,
+        "hitBatches": 166,
+        "hitRate": 0.22133333333333333,
+        "hitsBySeed": [
+          57,
+          47,
+          62
+        ],
+        "hitsByPeriod": [
+          108,
+          58
+        ],
+        "winningDraws": 140,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 24405,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 54,
+        "midPolicy": "드문 번호",
+        "midSize": 18,
+        "finalPolicy": "시드 이동 등간격",
+        "finalPolicyId": 4,
+        "counts": [
+          0,
+          0,
+          0,
+          18,
+          195
+        ],
+        "total": 213,
+        "hitBatches": 188,
+        "hitRate": 0.25066666666666665,
+        "hitsBySeed": [
+          63,
+          61,
+          64
+        ],
+        "hitsByPeriod": [
+          126,
+          62
+        ],
+        "winningDraws": 141,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 30115,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          5,
+          178
+        ],
+        "total": 183,
+        "hitBatches": 173,
+        "hitRate": 0.23066666666666666,
+        "hitsBySeed": [
+          57,
+          57,
+          59
+        ],
+        "hitsByPeriod": [
+          112,
+          61
+        ],
+        "winningDraws": 126,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 30116,
+        "rank": "세 기간 고른 적중",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 160,
+        "midPolicy": "순위 구간별 무작위",
+        "midSize": 40,
+        "finalPolicy": "합계·최대 동시 당첨 교차·난수 시작",
+        "finalPolicyId": 15,
+        "counts": [
+          0,
+          0,
+          0,
+          10,
+          178
+        ],
+        "total": 188,
+        "hitBatches": 175,
+        "hitRate": 0.23333333333333334,
+        "hitsBySeed": [
+          57,
+          62,
+          56
+        ],
+        "hitsByPeriod": [
+          108,
+          67
+        ],
+        "winningDraws": 132,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 40579,
+        "rank": "최근 적중 우선",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 66,
+        "midPolicy": "드문 번호",
+        "midSize": 20,
+        "finalPolicy": "모의 추첨 커버리지·강 가중",
+        "finalPolicyId": 18,
+        "counts": [
+          0,
+          0,
+          0,
+          7,
+          163
+        ],
+        "total": 170,
+        "hitBatches": 158,
+        "hitRate": 0.21066666666666667,
+        "hitsBySeed": [
+          55,
+          51,
+          52
+        ],
+        "hitsByPeriod": [
+          115,
+          43
+        ],
+        "winningDraws": 126,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 40958,
+        "rank": "최근 적중 우선",
+        "scope": "원본 간 공통 횟수별",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "모의 추첨 커버리지·확률 겹침 강화",
+        "finalPolicyId": 17,
+        "counts": [
+          0,
+          0,
+          0,
+          12,
+          166
+        ],
+        "total": 178,
+        "hitBatches": 169,
+        "hitRate": 0.22533333333333333,
+        "hitsBySeed": [
+          62,
+          56,
+          51
+        ],
+        "hitsByPeriod": [
+          118,
+          51
+        ],
+        "winningDraws": 137,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 45432,
+        "rank": "최근 적중 우선",
+        "scope": "원본 전역 순환 추출",
+        "firstSize": 66,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 66,
+        "finalPolicy": "최대 동시 당첨 억제·난수 시작",
+        "finalPolicyId": 11,
+        "counts": [
+          0,
+          0,
+          0,
+          12,
+          185
+        ],
+        "total": 197,
+        "hitBatches": 184,
+        "hitRate": 0.24533333333333332,
+        "hitsBySeed": [
+          75,
+          48,
+          61
+        ],
+        "hitsByPeriod": [
+          136,
+          48
+        ],
+        "winningDraws": 138,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 47351,
+        "rank": "최근 적중 우선",
+        "scope": "상위 2400개를 여러 구간으로 추출",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "최대 동시 당첨 억제·첫 후보",
+        "finalPolicyId": 10,
+        "counts": [
+          0,
+          0,
+          0,
+          9,
+          183
+        ],
+        "total": 192,
+        "hitBatches": 179,
+        "hitRate": 0.23866666666666667,
+        "hitsBySeed": [
+          63,
+          53,
+          63
+        ],
+        "hitsByPeriod": [
+          116,
+          63
+        ],
+        "winningDraws": 134,
+        "firstDistinctDraws": 0,
+        "top": []
+      },
+      {
+        "id": 47355,
+        "rank": "최근 적중 우선",
+        "scope": "상위 2400개를 여러 구간으로 추출",
+        "firstSize": 88,
+        "midPolicy": "중간 압축 생략",
+        "midSize": 88,
+        "finalPolicy": "합계·최대 동시 당첨 교차·첫 후보",
+        "finalPolicyId": 14,
+        "counts": [
+          0,
+          0,
+          0,
+          6,
+          164
+        ],
+        "total": 170,
+        "hitBatches": 156,
+        "hitRate": 0.208,
+        "hitsBySeed": [
+          55,
+          52,
+          49
+        ],
+        "hitsByPeriod": [
+          104,
+          52
+        ],
+        "winningDraws": 120,
+        "firstDistinctDraws": 0,
+        "top": []
+      }
+    ],
+    "unique": {
+      "min": 13,
+      "avg": 13.888,
+      "max": 14
+    }
+  },
+  "paired": [
+    {
+      "baseline": "3441번",
+      "id": 3013,
+      "hitChange": 0.05866666666666666,
+      "hitChangeBySeed": [
+        20,
+        14,
+        10
+      ],
+      "adjustedInterval": [
+        -0.006666666666666672,
+        0.12399999999999997
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 6375,
+      "hitChange": 0.05066666666666666,
+      "hitChangeBySeed": [
+        10,
+        13,
+        15
+      ],
+      "adjustedInterval": [
+        -0.016000000000000004,
+        0.1159999999999999
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 12155,
+      "hitChange": 0.08933333333333333,
+      "hitChangeBySeed": [
+        25,
+        17,
+        25
+      ],
+      "adjustedInterval": [
+        0.025046428571428563,
+        0.15333333333333346
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 18752,
+      "hitChange": 0.06666666666666665,
+      "hitChangeBySeed": [
+        19,
+        3,
+        28
+      ],
+      "adjustedInterval": [
+        0.006666666666666669,
+        0.1253333333333333
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 22111,
+      "hitChange": 0.04,
+      "hitChangeBySeed": [
+        14,
+        5,
+        11
+      ],
+      "adjustedInterval": [
+        -0.021333333333333333,
+        0.09895357142857393
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 24404,
+      "hitChange": 0.046666666666666655,
+      "hitChangeBySeed": [
+        13,
+        -2,
+        24
+      ],
+      "adjustedInterval": [
+        -0.025333333333333305,
+        0.11628690476190726
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 24405,
+      "hitChange": 0.076,
+      "hitChangeBySeed": [
+        19,
+        12,
+        26
+      ],
+      "adjustedInterval": [
+        0.0066666666666666645,
+        0.14695357142857393
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 30115,
+      "hitChange": 0.056,
+      "hitChangeBySeed": [
+        13,
+        8,
+        21
+      ],
+      "adjustedInterval": [
+        -0.009333333333333327,
+        0.1173333333333333
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 30116,
+      "hitChange": 0.05866666666666666,
+      "hitChangeBySeed": [
+        13,
+        13,
+        18
+      ],
+      "adjustedInterval": [
+        -0.0002869047619047683,
+        0.11466666666666665
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 40579,
+      "hitChange": 0.036,
+      "hitChangeBySeed": [
+        11,
+        2,
+        14
+      ],
+      "adjustedInterval": [
+        -0.03228690476190477,
+        0.10533333333333333
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 40958,
+      "hitChange": 0.05066666666666666,
+      "hitChangeBySeed": [
+        18,
+        7,
+        13
+      ],
+      "adjustedInterval": [
+        -0.016286904761904777,
+        0.11599999999999998
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 45432,
+      "hitChange": 0.07066666666666667,
+      "hitChangeBySeed": [
+        31,
+        -1,
+        23
+      ],
+      "adjustedInterval": [
+        0.001046428571428561,
+        0.13600000000000004
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 47351,
+      "hitChange": 0.064,
+      "hitChangeBySeed": [
+        19,
+        4,
+        25
+      ],
+      "adjustedInterval": [
+        -0.005333333333333339,
+        0.13199999999999998
+      ]
+    },
+    {
+      "baseline": "3441번",
+      "id": 47355,
+      "hitChange": 0.033333333333333326,
+      "hitChangeBySeed": [
+        11,
+        3,
+        11
+      ],
+      "adjustedInterval": [
+        -0.030953571428571424,
+        0.09495357142857393
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 3013,
+      "hitChange": 0.013333333333333334,
+      "hitChangeBySeed": [
+        3,
+        15,
+        -8
+      ],
+      "adjustedInterval": [
+        -0.053620238095238096,
+        0.07999999999999999
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 6375,
+      "hitChange": 0.005333333333333329,
+      "hitChangeBySeed": [
+        -7,
+        14,
+        -3
+      ],
+      "adjustedInterval": [
+        -0.06399999999999999,
+        0.07466666666666669
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 12155,
+      "hitChange": 0.04399999999999999,
+      "hitChangeBySeed": [
+        8,
+        18,
+        7
+      ],
+      "adjustedInterval": [
+        -0.025333333333333336,
+        0.11333333333333334
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 18752,
+      "hitChange": 0.021333333333333333,
+      "hitChangeBySeed": [
+        2,
+        4,
+        10
+      ],
+      "adjustedInterval": [
+        -0.04,
+        0.08028690476190728
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 22111,
+      "hitChange": -0.005333333333333332,
+      "hitChangeBySeed": [
+        -3,
+        6,
+        -7
+      ],
+      "adjustedInterval": [
+        -0.06266666666666666,
+        0.05466666666666666
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 24404,
+      "hitChange": 0.0013333333333333305,
+      "hitChangeBySeed": [
+        -4,
+        -1,
+        6
+      ],
+      "adjustedInterval": [
+        -0.0656202380952381,
+        0.06400000000000002
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 24405,
+      "hitChange": 0.03066666666666666,
+      "hitChangeBySeed": [
+        2,
+        13,
+        8
+      ],
+      "adjustedInterval": [
+        -0.037333333333333336,
+        0.09866666666666665
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 30115,
+      "hitChange": 0.010666666666666666,
+      "hitChangeBySeed": [
+        -4,
+        9,
+        3
+      ],
+      "adjustedInterval": [
+        -0.052,
+        0.07200000000000002
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 30116,
+      "hitChange": 0.013333333333333332,
+      "hitChangeBySeed": [
+        -4,
+        14,
+        0
+      ],
+      "adjustedInterval": [
+        -0.05066666666666665,
+        0.0736202380952406
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 40579,
+      "hitChange": -0.009333333333333336,
+      "hitChangeBySeed": [
+        -6,
+        3,
+        -4
+      ],
+      "adjustedInterval": [
+        -0.07762023809523809,
+        0.05600000000000001
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 40958,
+      "hitChange": 0.005333333333333331,
+      "hitChangeBySeed": [
+        1,
+        8,
+        -5
+      ],
+      "adjustedInterval": [
+        -0.05999999999999999,
+        0.06828690476190727
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 45432,
+      "hitChange": 0.02533333333333334,
+      "hitChangeBySeed": [
+        14,
+        0,
+        5
+      ],
+      "adjustedInterval": [
+        -0.045333333333333316,
+        0.09466666666666664
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 47351,
+      "hitChange": 0.018666666666666665,
+      "hitChangeBySeed": [
+        2,
+        5,
+        7
+      ],
+      "adjustedInterval": [
+        -0.04666666666666667,
+        0.08133333333333334
+      ]
+    },
+    {
+      "baseline": "동일 원본 균등 무작위",
+      "id": 47355,
+      "hitChange": -0.012,
+      "hitChangeBySeed": [
+        -6,
+        4,
+        -7
+      ],
+      "adjustedInterval": [
+        -0.07733333333333332,
+        0.05066666666666667
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "start": 1797947736,
+ "end": 1797972936,
+ "kst": [
+  "2026-12-22T22:55:36+09:00",
+  "2026-12-23T05:55:36+09:00"
+ ],
+ "files": {
+  "base/inputs.json": "89084d1ce7094ca107ade564d2c9c3842b0cb9598aee6b12befa291e8482661d",
+  "r5.cpp": "8ef875be5ad7db89de7411ba166daf8454cdbb3b5d5b9ee4ec5a5511f877da10",
+  "r5": "45006d063cb51939c14196b58db20b34e57f0e41ec45753957dda22ff31bfcd9",
+  "study.py": "3e69bf76c7abf8acfa25b3fdb5f704fe6da6089b96207e7eccfcbb9668852adf",
+  "records/reference.json": "768181df34b2f99010db7e403e05799d86b791b0c8f0dcb633774b42555b9e7b"
+ }
+}

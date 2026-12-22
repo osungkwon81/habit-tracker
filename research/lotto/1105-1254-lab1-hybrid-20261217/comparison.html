@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험실 1 결합 실험 · 확률과 적중</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f8;color:#142b34;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:32px 22px 64px;margin:auto}h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.045em;margin:6px 0 12px}
+h2{font-size:20px;letter-spacing:-.025em;margin:28px 0 10px}p{margin:6px 0 14px}small,.note{font-size:13px;color:#526670}
+strong,a{color:#086f69}.eyebrow{color:#096c67;font-size:13px;font-weight:700;letter-spacing:.08em}
+.controls,.grid,.links{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.controls{padding:15px 0;border-top:1px solid #c8d5d4;border-bottom:1px solid #c8d5d4}
+label{font-size:13px;color:#526670;font-weight:600}select{display:block;max-width:100%;font:inherit;font-size:15px;color:#112f34;background:white;border:1px solid #b2c5c4;border-radius:8px;padding:8px;margin-top:3px}
+.table{overflow:auto;background:#fff;border:1px solid #d9e4e5;border-radius:10px}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px;text-align:right}
+th,td{padding:10px 13px;border-bottom:1px solid #e6ebeb}th{font-size:13px;color:#455e68;background:#ecf2f3}tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{position:sticky;left:0;text-align:left;font-weight:650;background:white}th:first-child{background:#ecf2f3}
+tr.hi td{color:#006a61;background:#e0f3ee;font-weight:650}.grid{align-items:stretch;margin:15px 0}.metric{min-width:185px;flex:1;background:#fff;border:1px solid #dce6e5;border-radius:10px;padding:12px 16px}.big{font-size:25px;letter-spacing:-.035em;display:block}
+.plot{width:100%;background:white;border-radius:10px;border:1px solid #dae3e3;overflow:auto}.plot svg{min-width:620px;width:100%;display:block}.tag{font-weight:600;padding:6px 0}.links{margin-top:24px}details{margin:20px 0}summary{cursor:pointer;font-weight:650}
+#solo{max-height:260px;overflow:auto;padding:4px 12px;border-left:3px solid #1e827a}button{font:inherit;background:none;border:0;color:#00675e;cursor:pointer;text-decoration:underline}
+</style>
+<main>
+<div class="eyebrow">로또 6/45　·　1105~1254회　·　탐색 실험</div>
+<h1>실험실 1을 바꾸면 얼마나 더 맞힐까?</h1>
+<p>균형형 G6 + I09-03과 실험실 2 R5-F52-6A의 20게임을 고정했습니다. 실험실 1의 10게임과 세 방식의 30게임에서 <b>5등 이상이 하나라도 나오는 경우</b>를 비교합니다.</p>
+<p><strong>주 실험 결과</strong>　51개 후보 중 매회 확률이 상승한 후보는 없었습니다. R32의 10게임 확률은 1,375번 상승하고 9,204번 유지됐습니다. 30게임 확률은 5,223번 하락했습니다. 과거 합산 적중률 1위는 MS입니다.</p>
+<div class="controls">
+<label>결합 후보<select id="method"></select></label>
+<label>시드 묶음<select id="group"><option value="0">주 실험 71개</option><option value="1">추가 확인 10개</option></select></label>
+<label>관측 기간<select id="time"><option>최근150</option><option>최근100</option><option>최근50</option><option>중간50</option><option>초기50</option></select></label>
+</div>
+<div class="grid" id="cards"></div>
+<p id="description"></p>
+<h2>실제 계산한 당첨 확률</h2>
+<p class="note">10게임이 5등 이상으로 덮는 결과 수를 가능한 본번호 8,145,060개로 나눴습니다. 세 구간은 겹치지 않습니다. 상승·유지·하락은 각 시드별로 149번을 비교한 총횟수입니다.</p>
+<div id="theory" class="table"></div>
+<div class="controls" style="border:none"><label>그래프 범위<select id="scale"><option>자체</option><option>합산</option></select></label><span id="legend" class="note"></span></div>
+<div class="plot" id="chart"></div>
+<p class="note">회차별 시드 평균을 표시합니다. 그래프의 세로축은 비교 범위에 맞춰 조정되며, 확률의 증감 횟수는 개별 시드에서 계산합니다.</p>
+<h2 id="historyTitle">관측된 과거 적중률</h2>
+<div class="table" id="history"></div>
+<p class="note">단독은 균형형과 실험실 2가 모두 빗나간 경우 실험실 1만 적중한 횟수입니다. 평균 회차는 단독 적중 전체를 시드 수로 나눕니다. 추가 시드도 같은 추첨 150회를 사용했습니다.</p>
+<h2>실험실 1의 등수별 당첨 게임 수</h2><div class="table" id="grade"></div>
+<h2>단독으로 적중한 회차</h2>
+<label>시드 번호<select id="seed"></select></label><div id="solo"></div>
+<h2>이전 배치를 기억한 효과</h2>
+<p class="note">추가 시드 10개에서 같은 회차의 번호 배치를 매번 초기화하는 조건과 비교했습니다. 차이는 누적 방식에서 초기화 방식을 뺀 값입니다. 계산 확률의 차이를 나타냅니다.</p>
+<div class="table" id="memory"></div>
+<p class="note">별도로 주 실험에서 5개 간격으로 고른 15개 시드에서도 R32의 150회 평균은 모두 같은 방향이었습니다. 누적 배치를 사용하면 자체 확률은 평균 0.01345%p 높았고 합산 확률은 0.03047%p 낮았습니다. <a href="누적효과_15시드확인.csv">15개 시드 확인 표</a></p>
+<details><summary>전체 51개 결합 후보와 기준 3개</summary>
+<label>정렬 기준<select id="sort"><option value="union">합산 계산 확률</option><option value="own">자체 계산 확률</option><option value="jp">관측 합산 적중률</option><option value="p">관측 자체 적중률</option></select></label>
+<div id="index" class="table" style="max-height:420px"></div></details>
+<p class="note">설계와 검토에 사용한 과거 자료입니다. 시드를 바꿔 만든 묶음은 독립 추첨이 아닙니다. 1등 확률은 서로 다른 10게임이면 10 / 8,145,060으로 같습니다. 앱에는 적용하지 않았습니다.</p>
+<div class="links"><a href="결과.md">상세 보고서</a><a href="전체비교.csv">전체 비교 CSV</a><a href="단독당첨회차.csv">단독 회차 CSV</a><a href="누적대초기화.csv">초기화 비교 CSV</a></div>
+</main>
+<script>
+const study=__DATA__;
+const el=id=>document.getElementById(id), num=(n,d=2)=>Number(n).toFixed(d), pct=(n,d=2)=>num(n,d)+'%', delta=(n,d=5)=>(n>0?'+':'')+num(n,d)+'%p', count=n=>Number(n).toLocaleString('ko-KR');
+const known=['기존','G-fit','D-V'],colors=['#5d6772','#995d1a','#5557ab','#00796d'],tabs=['초기50','중간50','최근50'],span={'초기50':[1105,1154],'중간50':[1155,1204],'최근50':[1205,1254],'최근100':[1155,1254],'최근150':[1105,1254]};
+function options(id,list){el(id).innerHTML=list.map(k=>'<option>'+k+'</option>').join('')}
+options('method',study.names.slice(3));el('method').value=study.pick;
+const now=()=>study.panels[+el('group').value], chosen=()=>el('method').value;
+function showTable(id,head,rows){el(id).innerHTML='<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(row[0]===chosen()?'hi':'')+'">'+row.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function setSeed(){options('seed',now().seq)}
+function solo(){const a=now(),m=chosen(),p=el('seed').value,[l,h]=span[el('time').value];el('solo').innerHTML=[...known,m].map(k=>{const w=a.solo[k][p].filter(x=>x>=l&&x<=h);return '<p><b>'+k+' · '+w.length+'회</b>　'+(w.join(', ')||'없음')+'</p>'}).join('')}
+function plot(keys,mode){
+const n=now(),sets=keys.map(k=>n.series[k][mode==='자체'?0:1]),mini=Math.min(...sets.flat()),maxi=Math.max(...sets.flat()),pad=(maxi-mini)*.12+.0001,lo=mini-pad,hi=maxi+pad;
+const x=i=>88+i*930/149,y=v=>20+(hi-v)*210/(hi-lo);
+let svg='<svg viewBox="0 0 1050 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="회차별 계산 확률">';
+for(let i=0;i<=4;i++){let a=lo+(hi-lo)*i/4;svg+='<path d="M88 '+y(a)+'H1018" stroke="#dfe7e8"/><text x="78" y="'+(y(a)+5)+'" font-size="13" fill="#536771" text-anchor="end">'+pct(a,3)+'</text>'}
+for(let t of [0,25,50,75,100,125,149])svg+='<text x="'+x(t)+'" y="255" text-anchor="middle" font-size="14" fill="#536771">'+(1105+t)+'</text>';
+sets.forEach((v,j)=>{svg+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="'+(j===3?2.7:1.5)+'" opacity="'+(j===3?1:.75)+'" points="'+v.map((p,i)=>x(i)+','+y(p)).join(' ')+'"/>'});
+el('chart').innerHTML=svg+'</svg>';el('legend').innerHTML=keys.map((k,i)=>'<span style="color:'+colors[i]+'">━ '+k+'</span>').join('　　 ')}
+function render(){
+const m=chosen(),a=now(),b=a.data,keys=[...known,m],mode=el('scale').value,p=el('time').value,from=span[p],v=k=>b[k].periods[p],d=v(m),st=k=>b[k].trace[mode];
+const cards=[['자체 계산 확률',pct(d.own,4),'G-fit 대비 '+delta(d.own-v('G-fit').own,4)],['합산 계산 확률',pct(d.union,4),'D-V 대비 '+delta(d.union-v('D-V').union,4)],['관측 단독 적중',num(d.solo)+'회','시드당 평균 · 총 '+count(d.b)+'건'],['관측 합산 적중률',pct(d.jp),'기존 대비 '+delta(d.jp-v('기존').jp,2)]];
+el('cards').innerHTML=cards.map(c=>'<div class="metric"><small>'+c[0]+'</small><strong class="big">'+c[1]+'</strong><small>'+c[2]+'</small></div>').join('');
+el('description').textContent=m+' · '+study.tips[m];
+showTable('theory',['방식',mode+' 초기 50회','중간 50회','최근 50회','상승','유지','하락','첫 회→마지막 변화'],keys.map(k=>[k,...st(k).segments.map(x=>pct(x,5)),count(st(k).up),count(st(k).flat),count(st(k).down),delta(st(k).end-st(k).start,6)]));plot(keys,mode);
+el('historyTitle').textContent=from.join('~')+'회 과거 적중 결과';
+showTable('history',['방식','자체 적중률','단독 횟수 / 두 방식 실패','단독 시드 평균','실패 중 구제율','합산 적중률'],keys.map(k=>{const r=v(k);return[k,pct(r.p),count(r.b)+' / '+count(r.miss),num(r.solo)+'회',pct(r.conditional),pct(r.jp)]}));
+showTable('grade',['방식','5등','4등','3등','2등','1등'],keys.map(k=>[k,...v(k).grade.map(count)]));
+showTable('memory',['방식','누적 자체','초기화 자체','차이','누적 합산','초기화 합산','차이'],keys.map(k=>{const r=study.memory[k][p];return[k,pct(r[0],5),pct(r[1],5),delta(r[2]),pct(r[6],5),pct(r[7],5),delta(r[8])]}));solo();
+const field=el('sort').value,order=[...study.names].sort((x,y)=>v(y)[field]-v(x)[field]);
+showTable('index',['방식','자체 계산','합산 계산','관측 자체','단독 평균','관측 합산','전체 자체 하락 횟수'],order.map(k=>[k,pct(v(k).own,5),pct(v(k).union,5),pct(v(k).p),num(v(k).solo),pct(v(k).jp),count(b[k].trace['자체'].down)]));
+}
+el('group').onchange=()=>{setSeed();render()};el('seed').onchange=solo;for(const id of ['method','time','scale','sort'])el(id).onchange=render;setSeed();render();
+</script></html>

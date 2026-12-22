@@ -1,0 +1,284 @@
+{
+  "status": "complete",
+  "drawCount": 250,
+  "rawGamesPerCase": 3000000,
+  "ranking": [
+    "3.50",
+    "3.25",
+    "3.00",
+    "2.75",
+    "2.50"
+  ],
+  "full": {
+    "2.50": {
+      "mean": 281.22,
+      "median": 248.5,
+      "min": 72,
+      "max": 1004,
+      "p10": 134,
+      "atLeast400": 38,
+      "from400Through500": 7,
+      "atLeast500": 31,
+      "below200": 86
+    },
+    "2.75": {
+      "mean": 283.612,
+      "median": 243.5,
+      "min": 71,
+      "max": 1140,
+      "p10": 127,
+      "atLeast400": 46,
+      "from400Through500": 15,
+      "atLeast500": 31,
+      "below200": 85
+    },
+    "3.00": {
+      "mean": 284.776,
+      "median": 237.0,
+      "min": 55,
+      "max": 1255,
+      "p10": 118,
+      "atLeast400": 57,
+      "from400Through500": 26,
+      "atLeast500": 31,
+      "below200": 86
+    },
+    "3.25": {
+      "mean": 285.528,
+      "median": 233.0,
+      "min": 41,
+      "max": 1328,
+      "p10": 107,
+      "atLeast400": 58,
+      "from400Through500": 27,
+      "atLeast500": 31,
+      "below200": 86
+    },
+    "3.50": {
+      "mean": 289.956,
+      "median": 226.5,
+      "min": 42,
+      "max": 1413,
+      "p10": 100,
+      "atLeast400": 74,
+      "from400Through500": 43,
+      "atLeast500": 31,
+      "below200": 85
+    }
+  },
+  "first125": {
+    "2.50": {
+      "mean": 282.376,
+      "median": 251,
+      "min": 84,
+      "max": 784,
+      "p10": 139,
+      "atLeast400": 17,
+      "from400Through500": 3,
+      "atLeast500": 14,
+      "below200": 39
+    },
+    "2.75": {
+      "mean": 283.744,
+      "median": 244,
+      "min": 73,
+      "max": 885,
+      "p10": 129,
+      "atLeast400": 21,
+      "from400Through500": 7,
+      "atLeast500": 14,
+      "below200": 38
+    },
+    "3.00": {
+      "mean": 285.32,
+      "median": 241,
+      "min": 59,
+      "max": 957,
+      "p10": 123,
+      "atLeast400": 28,
+      "from400Through500": 14,
+      "atLeast500": 14,
+      "below200": 38
+    },
+    "3.25": {
+      "mean": 284.528,
+      "median": 233,
+      "min": 41,
+      "max": 976,
+      "p10": 107,
+      "atLeast400": 30,
+      "from400Through500": 16,
+      "atLeast500": 14,
+      "below200": 39
+    },
+    "3.50": {
+      "mean": 292.392,
+      "median": 231,
+      "min": 42,
+      "max": 1100,
+      "p10": 106,
+      "atLeast400": 39,
+      "from400Through500": 25,
+      "atLeast500": 14,
+      "below200": 38
+    }
+  },
+  "last125": {
+    "2.50": {
+      "mean": 280.064,
+      "median": 245,
+      "min": 72,
+      "max": 1004,
+      "p10": 130,
+      "atLeast400": 21,
+      "from400Through500": 4,
+      "atLeast500": 17,
+      "below200": 47
+    },
+    "2.75": {
+      "mean": 283.48,
+      "median": 241,
+      "min": 71,
+      "max": 1140,
+      "p10": 125,
+      "atLeast400": 25,
+      "from400Through500": 8,
+      "atLeast500": 17,
+      "below200": 47
+    },
+    "3.00": {
+      "mean": 284.232,
+      "median": 233,
+      "min": 55,
+      "max": 1255,
+      "p10": 110,
+      "atLeast400": 29,
+      "from400Through500": 12,
+      "atLeast500": 17,
+      "below200": 48
+    },
+    "3.25": {
+      "mean": 286.528,
+      "median": 231,
+      "min": 50,
+      "max": 1328,
+      "p10": 110,
+      "atLeast400": 28,
+      "from400Through500": 11,
+      "atLeast500": 17,
+      "below200": 47
+    },
+    "3.50": {
+      "mean": 287.52,
+      "median": 222,
+      "min": 43,
+      "max": 1413,
+      "p10": 98,
+      "atLeast400": 35,
+      "from400Through500": 18,
+      "atLeast500": 17,
+      "below200": 47
+    }
+  },
+  "first125Winner": "3.50",
+  "pairedVs3Full": {
+    "2.50": {
+      "armOnly": 3,
+      "referenceOnly": 22,
+      "deltaPp": -7.6,
+      "descriptivePairedBootstrap95Pp": [
+        -11.6,
+        -4.0
+      ]
+    },
+    "2.75": {
+      "armOnly": 6,
+      "referenceOnly": 17,
+      "deltaPp": -4.4,
+      "descriptivePairedBootstrap95Pp": [
+        -8.0,
+        -0.8
+      ]
+    },
+    "3.25": {
+      "armOnly": 12,
+      "referenceOnly": 11,
+      "deltaPp": 0.4,
+      "descriptivePairedBootstrap95Pp": [
+        -3.2,
+        4.0
+      ]
+    },
+    "3.50": {
+      "armOnly": 21,
+      "referenceOnly": 4,
+      "deltaPp": 6.8,
+      "descriptivePairedBootstrap95Pp": [
+        3.2,
+        10.8
+      ]
+    }
+  },
+  "earlyWinnerVs3InLater125": {
+    "armOnly": 8,
+    "referenceOnly": 2,
+    "deltaPp": 4.8,
+    "descriptivePairedBootstrap95Pp": [
+      0.0,
+      9.6
+    ]
+  },
+  "matchedNullByWeight": {
+    "2.50": {
+      "meanHitRounds": 29.46875,
+      "observedMinusMean": 8.53125,
+      "central95NullRange": [
+        20,
+        39
+      ],
+      "oneSidedP": 0.054634146341463415,
+      "adjustedForFive": 0.2731707317073171
+    },
+    "2.75": {
+      "meanHitRounds": 38.4921875,
+      "observedMinusMean": 7.5078125,
+      "central95NullRange": [
+        28,
+        51
+      ],
+      "oneSidedP": 0.10341463414634146,
+      "adjustedForFive": 0.5170731707317073
+    },
+    "3.00": {
+      "meanHitRounds": 48.734375,
+      "observedMinusMean": 8.265625,
+      "central95NullRange": [
+        36,
+        61
+      ],
+      "oneSidedP": 0.11414634146341464,
+      "adjustedForFive": 0.5707317073170732
+    },
+    "3.25": {
+      "meanHitRounds": 57.7568359375,
+      "observedMinusMean": 0.2431640625,
+      "central95NullRange": [
+        45,
+        71
+      ],
+      "oneSidedP": 0.5170731707317073,
+      "adjustedForFive": 1
+    },
+    "3.50": {
+      "meanHitRounds": 64.384765625,
+      "observedMinusMean": 9.615234375,
+      "central95NullRange": [
+        51,
+        77
+      ],
+      "oneSidedP": 0.08682926829268292,
+      "adjustedForFive": 0.4341463414634146
+    }
+  },
+  "roundsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb"
+}

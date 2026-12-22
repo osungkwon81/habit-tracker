@@ -1,0 +1,4 @@
+{
+  "status": "incomplete",
+  "exception": "Traceback (most recent call last):\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-final-factorial-20261201/replay.py\", line 214, in <module>\n    run(out,Path(tmp))\n    ~~~^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-final-factorial-20261201/replay.py\", line 169, in run\n    inputs,anchor=get_inputs()\n                  ~~~~~~~~~~^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-final-factorial-20261201/replay.py\", line 124, in get_inputs\n    assert sha(raw/\"rounds.jsonl\")==anchor[\"rawRowsSha256\"] and sha(raw/\"prizes.json\")==anchor[\"rawPrizesSha256\"]\n                                                                                        ~~~~~~^^^^^^^^^^^^^^^^^^^\nKeyError: 'rawPrizesSha256'\n"
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "100 new historical workflows, 1001..1250 previously examined, not independent final evaluation",
+  "draws": [
+    1001,
+    1250
+  ],
+  "sources": {
+    "2.50": "기존 가중치 2.50배",
+    "3.50": "기존 가중치 3.50배",
+    "quota3": "핵심 번호 3개 고정",
+    "hedge": "핵심 번호 2개·5개 반반",
+    "panels": "빈도·공백·증가율 세 그룹",
+    "blockPairs": "세 기간 번호쌍 결합",
+    "mix05": "핵심 번호 0개·5개를 9대1로 혼합",
+    "panel222": "세 구역에서 2개씩 추출",
+    "neighbours": "과거 본번호 4개 유지·2개 교체",
+    "far39": "직전 39회 각각과 2개 이하 겹침"
+  },
+  "methods": {
+    "cover4": "네 번호 조합 포괄",
+    "entropy": "모의추첨을 구분하는 10게임",
+    "partition": "세 구역별 역할 배분",
+    "bits": "과거 패턴 희소도 10분위",
+    "calendar": "시차별 반복 신호",
+    "jackknife": "한 구간을 빼도 유지되는 점수",
+    "neighbourTime": "3회 흐름이 비슷한 과거 이웃",
+    "columns": "정렬 위치가 대조되는 다섯 쌍",
+    "race": "10게임 묶음 단계별 선발",
+    "balance": "여러 크기의 번호 구간 균형"
+  },
+  "preDrawHistory": "only 156 most recent main results through T-1; archived focus/pool metadata through T-1",
+  "primary": "exactly six main numbers: raw pool contains jackpot and final ten retain it. Compare each source and seed with raw jackpot opportunities. No jackpot winner declared from lower prizes.",
+  "secondary": "2nd, 3rd, 4th, 5th and raw 400..500 exact fifths (inclusive); report seed dependence and different dates",
+  "primaryTimeCheck": "choose maximal number of seed-hit draws for grade 1 on first 125, keep all ties, no candidate if zero; describe latter 125 only",
+  "controls": "archived tournament and same-pool uniform ten, additional to the 100; baseline choices and raw hashes reverified for all 6 previous sources in all 3 seeds",
+  "upperInference": "paired first-prize comparisons using independent draw as unit, sign-randomization and Bonferroni for 200 comparisons",
+  "fairReference": "fixed 10-ticket fair jackpot chance=10/C(45,6); compute exact distinct coverage and frozen-portfolio probability using unions over all 100 cases and 3 seeds, excluding controls",
+  "salts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "poolSeedSchedule": "seed 0 reproduces archived weighted sources. Two additional salts change pool AND selector RNG. Common within source comparisons. Actual draw never used for seeding.",
+  "sharedPool": 12000,
+  "selected": 10,
+  "mix05Design": "two components from focus-count 0..6 and fractions in 5% increments; selected without historical target results by maximizing fair mass with conditional expected exact fifths in 415..485, minimizing mass below 200 as first tiebreak",
+  "mix05ExpectedFifthsByWinningFocusCount": [
+    736.2788935202728,
+    418.34028040924596,
+    204.40065681444992,
+    103.31186055323987,
+    108.42490842490844,
+    189.81018981018983,
+    287.7122877122877
+  ],
+  "historicalDrawsHash": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "previousPlanHash": "64001fdf5023edc6ff30928d665cf21347a52b6a47cf8366468acc3734a561cd",
+  "previousSourceHash": "ecdc3f2d53a4c08bf2a72b80c61267b015aa7f1c336f136f851896d54740b8b3",
+  "previousThreeSeedHashes": [
+    "7325f283e3d9a612b0e0b82327847689de3ea12f80b25af37ded80293580b4d0",
+    "536d8729504df736c1a095412fe06b1f5a748396f87df62a8d599c88e735848a",
+    "9b73d03a15e6556fbefbf2f4d75d0aeac5b5dd755389b49a7024532e58ddf424"
+  ],
+  "upstreamGeneratorSourceHash": "6e931263365b18daa107564a273656355de6d8549331db66cbf5c4abd4edaa95",
+  "sourceHash": "45188c492390c6a8e60a9a1dcb21b251d34e4e47e51938727b1afbc285aa8a8a",
+  "executableHash": "fb7477fbba9be15612539431b2706140e9720c73e0309aaccdd46f6a258580d2",
+  "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "python": "3.14.4"
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "retrospective design on previously examined draws",
+  "excludeFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referenceRowsSha256": "a4757967739a2f8098cb02d5cada84639d8a424020213cb294c2cdcb3305d39c",
+  "referencePlanSha256": "4681e6d1d71ff67948b9e1f889dbaffa91797748f05345aa45daccd2a737cc24",
+  "sourceSha256": "7a0fa630f94bc4c66b4c6f0f94becad5c04c494a43e06094c9ebaa1457b69ea5",
+  "runtimeSourceHashes": {
+    "1001-1250-five-focus-20261201/rules.py": "1bd80e04ba798363e48c81493bc6654c73ec95a19f901968de7a237fe50652d8",
+    "1001-1250-five-focus-20261201/replay.py": "e0370e95d90c7882cb772e351949affbc7276bb63c3359785bee7c76aa55f27a",
+    "1001-1250-fifth-trend-20261201/replay.py": "27cfc329424cf0275f3facac494c7f8d29266fa711e393fd6931335e12e3f1c6",
+    "1001-1250-fifth-concentration-20261201/replay.py": "517443563a02e49dce3849051d905d02131b0222860e4bd35844e93633b22ed2",
+    "1001-1250-fifth-concentration-20261201/null_stats.py": "ef37adcc25efa1267c9dbb8fc4ce24fc2c0839fcb241f695ace45077ce6b6d1d",
+    "1001-1250-rolling-weight-power-20261201/replay.py": "f03f74a34a216fd860c43643158b87f0b7a8ef66aa67ef85630033d12b6dc348",
+    "1001-1250-frozen-score-band-20261201/replay.py": "424465f938253bf7f0b124a23bb63996c95fb2bb85314e657f07cec0578b59df"
+  },
+  "python": "3.14.4",
+  "poolSizePerCasePerDraw": 12000,
+  "focusRule": "prior joint rule unchanged: last 156 main draws; cover triples, one strictly improving four-hit swap",
+  "focusWeights": [
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5
+  ],
+  "other30Weight": 1,
+  "poolSeed": "0x145B2 + draw * 1000003 for each case",
+  "nullSeed": "pool seed xor 0x7135AB: same 1024 sequences of uniform winning slots across five cases",
+  "primary": "rounds with >=400 exact fifth (exactly 3 main hits); ties: fewer rounds below 200, closest to prior 3, then lower weight",
+  "secondary": ">=500, inclusive 400..500, mean, median, below 200, matched-null expectation at each weight",
+  "selection": "rank all 250, also choose by first 125 then describe last 125; not independent confirmation",
+  "uncertainty": "paired per-round comparison to 3.00, and one-sided matched null add-one MC p, Bonferroni over 5 weights; previously selected focus rule on this data"
+}

@@ -1,0 +1,5807 @@
+{
+  "status": "complete",
+  "gradesIndex": "0=no prize, 1..5=grade",
+  "summary": {
+    "draws": 250,
+    "gamesPerArm": 3000000,
+    "baselineGrades": [
+      2928642,
+      0,
+      2,
+      102,
+      4112,
+      67142
+    ],
+    "bandGrades": [
+      2928559,
+      0,
+      2,
+      95,
+      4113,
+      67231
+    ],
+    "grade4OrBetter": {
+      "baselineTotal": 4216,
+      "bandTotal": 4210,
+      "bandMinusBaseline": -6,
+      "meanDeltaPerDraw": -0.024,
+      "meanDeltaPerDrawPairedBootstrap95": [
+        -0.404,
+        0.332
+      ],
+      "bandAhead": 122,
+      "tie": 38,
+      "bandBehind": 90,
+      "drawsWithAtLeastOneBaseline": 250,
+      "drawsWithAtLeastOneBand": 250
+    },
+    "grade3OrBetter": {
+      "baselineTotal": 104,
+      "bandTotal": 97,
+      "bandMinusBaseline": -7,
+      "meanDeltaPerDraw": -0.028,
+      "meanDeltaPerDrawPairedBootstrap95": [
+        -0.068,
+        0.004
+      ],
+      "bandAhead": 4,
+      "tie": 237,
+      "bandBehind": 9,
+      "drawsWithAtLeastOneBaseline": 85,
+      "drawsWithAtLeastOneBand": 82
+    },
+    "totalCommonGames": 2655098
+  },
+  "byRound": [
+    {
+      "draw": 1001,
+      "seed": 1001086381,
+      "commonGames": 10629,
+      "distinctCandidatesSeen": 13557,
+      "rawAttempts": 13567,
+      "baselineGrades": [
+        11711,
+        0,
+        0,
+        3,
+        12,
+        274
+      ],
+      "bandGrades": [
+        11693,
+        0,
+        0,
+        3,
+        19,
+        285
+      ]
+    },
+    {
+      "draw": 1002,
+      "seed": 1002086384,
+      "commonGames": 10579,
+      "distinctCandidatesSeen": 13595,
+      "rawAttempts": 13607,
+      "baselineGrades": [
+        11735,
+        0,
+        0,
+        0,
+        21,
+        244
+      ],
+      "bandGrades": [
+        11715,
+        0,
+        0,
+        0,
+        22,
+        263
+      ]
+    },
+    {
+      "draw": 1003,
+      "seed": 1003086387,
+      "commonGames": 10632,
+      "distinctCandidatesSeen": 13539,
+      "rawAttempts": 13555,
+      "baselineGrades": [
+        11708,
+        0,
+        0,
+        0,
+        23,
+        269
+      ],
+      "bandGrades": [
+        11698,
+        0,
+        0,
+        0,
+        24,
+        278
+      ]
+    },
+    {
+      "draw": 1004,
+      "seed": 1004086390,
+      "commonGames": 10574,
+      "distinctCandidatesSeen": 13611,
+      "rawAttempts": 13623,
+      "baselineGrades": [
+        11672,
+        0,
+        0,
+        0,
+        18,
+        310
+      ],
+      "bandGrades": [
+        11653,
+        0,
+        0,
+        0,
+        21,
+        326
+      ]
+    },
+    {
+      "draw": 1005,
+      "seed": 1005086393,
+      "commonGames": 10568,
+      "distinctCandidatesSeen": 13625,
+      "rawAttempts": 13642,
+      "baselineGrades": [
+        11666,
+        0,
+        0,
+        1,
+        16,
+        317
+      ],
+      "bandGrades": [
+        11721,
+        0,
+        0,
+        1,
+        14,
+        264
+      ]
+    },
+    {
+      "draw": 1006,
+      "seed": 1006086396,
+      "commonGames": 10622,
+      "distinctCandidatesSeen": 13569,
+      "rawAttempts": 13581,
+      "baselineGrades": [
+        11730,
+        0,
+        0,
+        0,
+        19,
+        251
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        0,
+        19,
+        269
+      ]
+    },
+    {
+      "draw": 1007,
+      "seed": 1007086399,
+      "commonGames": 10605,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13588,
+      "baselineGrades": [
+        11760,
+        0,
+        1,
+        0,
+        13,
+        226
+      ],
+      "bandGrades": [
+        11750,
+        0,
+        1,
+        0,
+        14,
+        235
+      ]
+    },
+    {
+      "draw": 1008,
+      "seed": 1008086402,
+      "commonGames": 10581,
+      "distinctCandidatesSeen": 13633,
+      "rawAttempts": 13639,
+      "baselineGrades": [
+        11731,
+        0,
+        0,
+        0,
+        18,
+        251
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        0,
+        19,
+        262
+      ]
+    },
+    {
+      "draw": 1009,
+      "seed": 1009086405,
+      "commonGames": 10652,
+      "distinctCandidatesSeen": 13490,
+      "rawAttempts": 13497,
+      "baselineGrades": [
+        11711,
+        0,
+        0,
+        3,
+        12,
+        274
+      ],
+      "bandGrades": [
+        11697,
+        0,
+        0,
+        3,
+        12,
+        288
+      ]
+    },
+    {
+      "draw": 1010,
+      "seed": 1010086408,
+      "commonGames": 10595,
+      "distinctCandidatesSeen": 13562,
+      "rawAttempts": 13579,
+      "baselineGrades": [
+        11740,
+        0,
+        0,
+        0,
+        12,
+        248
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        0,
+        10,
+        262
+      ]
+    },
+    {
+      "draw": 1011,
+      "seed": 1011086411,
+      "commonGames": 10617,
+      "distinctCandidatesSeen": 13549,
+      "rawAttempts": 13562,
+      "baselineGrades": [
+        11726,
+        0,
+        0,
+        2,
+        20,
+        252
+      ],
+      "bandGrades": [
+        11718,
+        0,
+        0,
+        2,
+        22,
+        258
+      ]
+    },
+    {
+      "draw": 1012,
+      "seed": 1012086414,
+      "commonGames": 10660,
+      "distinctCandidatesSeen": 13487,
+      "rawAttempts": 13500,
+      "baselineGrades": [
+        11740,
+        0,
+        0,
+        0,
+        19,
+        241
+      ],
+      "bandGrades": [
+        11746,
+        0,
+        0,
+        0,
+        19,
+        235
+      ]
+    },
+    {
+      "draw": 1013,
+      "seed": 1013086417,
+      "commonGames": 10650,
+      "distinctCandidatesSeen": 13541,
+      "rawAttempts": 13550,
+      "baselineGrades": [
+        11693,
+        0,
+        0,
+        1,
+        17,
+        289
+      ],
+      "bandGrades": [
+        11670,
+        0,
+        0,
+        1,
+        17,
+        312
+      ]
+    },
+    {
+      "draw": 1014,
+      "seed": 1014086420,
+      "commonGames": 10657,
+      "distinctCandidatesSeen": 13504,
+      "rawAttempts": 13518,
+      "baselineGrades": [
+        11698,
+        0,
+        0,
+        0,
+        18,
+        284
+      ],
+      "bandGrades": [
+        11690,
+        0,
+        0,
+        0,
+        17,
+        293
+      ]
+    },
+    {
+      "draw": 1015,
+      "seed": 1015086423,
+      "commonGames": 10653,
+      "distinctCandidatesSeen": 13496,
+      "rawAttempts": 13501,
+      "baselineGrades": [
+        11725,
+        0,
+        0,
+        0,
+        20,
+        255
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        0,
+        22,
+        262
+      ]
+    },
+    {
+      "draw": 1016,
+      "seed": 1016086426,
+      "commonGames": 10620,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13586,
+      "baselineGrades": [
+        11709,
+        0,
+        0,
+        2,
+        11,
+        278
+      ],
+      "bandGrades": [
+        11699,
+        0,
+        0,
+        2,
+        12,
+        287
+      ]
+    },
+    {
+      "draw": 1017,
+      "seed": 1017086429,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13579,
+      "rawAttempts": 13586,
+      "baselineGrades": [
+        11720,
+        0,
+        0,
+        0,
+        14,
+        266
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        0,
+        13,
+        268
+      ]
+    },
+    {
+      "draw": 1018,
+      "seed": 1018086432,
+      "commonGames": 10669,
+      "distinctCandidatesSeen": 13508,
+      "rawAttempts": 13520,
+      "baselineGrades": [
+        11733,
+        0,
+        0,
+        0,
+        14,
+        253
+      ],
+      "bandGrades": [
+        11722,
+        0,
+        0,
+        0,
+        14,
+        264
+      ]
+    },
+    {
+      "draw": 1019,
+      "seed": 1019086435,
+      "commonGames": 10670,
+      "distinctCandidatesSeen": 13502,
+      "rawAttempts": 13512,
+      "baselineGrades": [
+        11660,
+        0,
+        0,
+        0,
+        12,
+        328
+      ],
+      "bandGrades": [
+        11730,
+        0,
+        0,
+        0,
+        7,
+        263
+      ]
+    },
+    {
+      "draw": 1020,
+      "seed": 1020086438,
+      "commonGames": 10597,
+      "distinctCandidatesSeen": 13557,
+      "rawAttempts": 13568,
+      "baselineGrades": [
+        11764,
+        0,
+        0,
+        0,
+        7,
+        229
+      ],
+      "bandGrades": [
+        11736,
+        0,
+        0,
+        0,
+        7,
+        257
+      ]
+    },
+    {
+      "draw": 1021,
+      "seed": 1021086441,
+      "commonGames": 10618,
+      "distinctCandidatesSeen": 13564,
+      "rawAttempts": 13573,
+      "baselineGrades": [
+        11694,
+        0,
+        0,
+        0,
+        16,
+        290
+      ],
+      "bandGrades": [
+        11695,
+        0,
+        0,
+        0,
+        17,
+        288
+      ]
+    },
+    {
+      "draw": 1022,
+      "seed": 1022086444,
+      "commonGames": 10681,
+      "distinctCandidatesSeen": 13518,
+      "rawAttempts": 13537,
+      "baselineGrades": [
+        11738,
+        0,
+        0,
+        0,
+        15,
+        247
+      ],
+      "bandGrades": [
+        11745,
+        0,
+        0,
+        0,
+        12,
+        243
+      ]
+    },
+    {
+      "draw": 1023,
+      "seed": 1023086447,
+      "commonGames": 10578,
+      "distinctCandidatesSeen": 13640,
+      "rawAttempts": 13651,
+      "baselineGrades": [
+        11685,
+        0,
+        0,
+        1,
+        16,
+        298
+      ],
+      "bandGrades": [
+        11717,
+        0,
+        0,
+        1,
+        16,
+        266
+      ]
+    },
+    {
+      "draw": 1024,
+      "seed": 1024086450,
+      "commonGames": 10601,
+      "distinctCandidatesSeen": 13568,
+      "rawAttempts": 13593,
+      "baselineGrades": [
+        11679,
+        0,
+        0,
+        0,
+        12,
+        309
+      ],
+      "bandGrades": [
+        11673,
+        0,
+        0,
+        0,
+        15,
+        312
+      ]
+    },
+    {
+      "draw": 1025,
+      "seed": 1025086453,
+      "commonGames": 10610,
+      "distinctCandidatesSeen": 13574,
+      "rawAttempts": 13581,
+      "baselineGrades": [
+        11759,
+        0,
+        0,
+        0,
+        15,
+        226
+      ],
+      "bandGrades": [
+        11743,
+        0,
+        0,
+        0,
+        16,
+        241
+      ]
+    },
+    {
+      "draw": 1026,
+      "seed": 1026086456,
+      "commonGames": 10608,
+      "distinctCandidatesSeen": 13570,
+      "rawAttempts": 13579,
+      "baselineGrades": [
+        11757,
+        0,
+        0,
+        0,
+        12,
+        231
+      ],
+      "bandGrades": [
+        11749,
+        0,
+        0,
+        0,
+        15,
+        236
+      ]
+    },
+    {
+      "draw": 1027,
+      "seed": 1027086459,
+      "commonGames": 10663,
+      "distinctCandidatesSeen": 13482,
+      "rawAttempts": 13488,
+      "baselineGrades": [
+        11701,
+        0,
+        0,
+        2,
+        24,
+        273
+      ],
+      "bandGrades": [
+        11699,
+        0,
+        0,
+        2,
+        25,
+        274
+      ]
+    },
+    {
+      "draw": 1028,
+      "seed": 1028086462,
+      "commonGames": 10645,
+      "distinctCandidatesSeen": 13539,
+      "rawAttempts": 13544,
+      "baselineGrades": [
+        11728,
+        0,
+        0,
+        0,
+        12,
+        260
+      ],
+      "bandGrades": [
+        11737,
+        0,
+        0,
+        0,
+        12,
+        251
+      ]
+    },
+    {
+      "draw": 1029,
+      "seed": 1029086465,
+      "commonGames": 10697,
+      "distinctCandidatesSeen": 13478,
+      "rawAttempts": 13496,
+      "baselineGrades": [
+        11751,
+        0,
+        0,
+        1,
+        19,
+        229
+      ],
+      "bandGrades": [
+        11738,
+        0,
+        0,
+        1,
+        20,
+        241
+      ]
+    },
+    {
+      "draw": 1030,
+      "seed": 1030086468,
+      "commonGames": 10660,
+      "distinctCandidatesSeen": 13514,
+      "rawAttempts": 13528,
+      "baselineGrades": [
+        11684,
+        0,
+        0,
+        0,
+        21,
+        295
+      ],
+      "bandGrades": [
+        11706,
+        0,
+        0,
+        0,
+        21,
+        273
+      ]
+    },
+    {
+      "draw": 1031,
+      "seed": 1031086471,
+      "commonGames": 10632,
+      "distinctCandidatesSeen": 13574,
+      "rawAttempts": 13587,
+      "baselineGrades": [
+        11730,
+        0,
+        0,
+        0,
+        18,
+        252
+      ],
+      "bandGrades": [
+        11717,
+        0,
+        0,
+        0,
+        17,
+        266
+      ]
+    },
+    {
+      "draw": 1032,
+      "seed": 1032086474,
+      "commonGames": 10672,
+      "distinctCandidatesSeen": 13492,
+      "rawAttempts": 13507,
+      "baselineGrades": [
+        11695,
+        0,
+        0,
+        0,
+        20,
+        285
+      ],
+      "bandGrades": [
+        11686,
+        0,
+        0,
+        0,
+        22,
+        292
+      ]
+    },
+    {
+      "draw": 1033,
+      "seed": 1033086477,
+      "commonGames": 10624,
+      "distinctCandidatesSeen": 13551,
+      "rawAttempts": 13564,
+      "baselineGrades": [
+        11700,
+        0,
+        0,
+        0,
+        14,
+        286
+      ],
+      "bandGrades": [
+        11685,
+        0,
+        0,
+        0,
+        15,
+        300
+      ]
+    },
+    {
+      "draw": 1034,
+      "seed": 1034086480,
+      "commonGames": 10621,
+      "distinctCandidatesSeen": 13556,
+      "rawAttempts": 13574,
+      "baselineGrades": [
+        11756,
+        0,
+        0,
+        0,
+        13,
+        231
+      ],
+      "bandGrades": [
+        11752,
+        0,
+        0,
+        0,
+        15,
+        233
+      ]
+    },
+    {
+      "draw": 1035,
+      "seed": 1035086483,
+      "commonGames": 10642,
+      "distinctCandidatesSeen": 13520,
+      "rawAttempts": 13530,
+      "baselineGrades": [
+        11717,
+        0,
+        0,
+        1,
+        18,
+        264
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        1,
+        21,
+        275
+      ]
+    },
+    {
+      "draw": 1036,
+      "seed": 1036086486,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13629,
+      "rawAttempts": 13645,
+      "baselineGrades": [
+        11731,
+        0,
+        0,
+        0,
+        13,
+        256
+      ],
+      "bandGrades": [
+        11737,
+        0,
+        0,
+        0,
+        12,
+        251
+      ]
+    },
+    {
+      "draw": 1037,
+      "seed": 1037086489,
+      "commonGames": 10647,
+      "distinctCandidatesSeen": 13527,
+      "rawAttempts": 13536,
+      "baselineGrades": [
+        11713,
+        0,
+        0,
+        1,
+        17,
+        269
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        1,
+        15,
+        268
+      ]
+    },
+    {
+      "draw": 1038,
+      "seed": 1038086492,
+      "commonGames": 10627,
+      "distinctCandidatesSeen": 13530,
+      "rawAttempts": 13540,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        0,
+        20,
+        264
+      ],
+      "bandGrades": [
+        11743,
+        0,
+        0,
+        0,
+        14,
+        243
+      ]
+    },
+    {
+      "draw": 1039,
+      "seed": 1039086495,
+      "commonGames": 10622,
+      "distinctCandidatesSeen": 13567,
+      "rawAttempts": 13581,
+      "baselineGrades": [
+        11692,
+        0,
+        0,
+        0,
+        15,
+        293
+      ],
+      "bandGrades": [
+        11698,
+        0,
+        0,
+        0,
+        14,
+        288
+      ]
+    },
+    {
+      "draw": 1040,
+      "seed": 1040086498,
+      "commonGames": 10611,
+      "distinctCandidatesSeen": 13562,
+      "rawAttempts": 13574,
+      "baselineGrades": [
+        11723,
+        0,
+        0,
+        0,
+        19,
+        258
+      ],
+      "bandGrades": [
+        11702,
+        0,
+        0,
+        0,
+        25,
+        273
+      ]
+    },
+    {
+      "draw": 1041,
+      "seed": 1041086501,
+      "commonGames": 10658,
+      "distinctCandidatesSeen": 13518,
+      "rawAttempts": 13532,
+      "baselineGrades": [
+        11711,
+        0,
+        0,
+        0,
+        17,
+        272
+      ],
+      "bandGrades": [
+        11694,
+        0,
+        0,
+        0,
+        18,
+        288
+      ]
+    },
+    {
+      "draw": 1042,
+      "seed": 1042086504,
+      "commonGames": 10612,
+      "distinctCandidatesSeen": 13561,
+      "rawAttempts": 13572,
+      "baselineGrades": [
+        11766,
+        0,
+        0,
+        1,
+        8,
+        225
+      ],
+      "bandGrades": [
+        11776,
+        0,
+        0,
+        1,
+        7,
+        216
+      ]
+    },
+    {
+      "draw": 1043,
+      "seed": 1043086507,
+      "commonGames": 10639,
+      "distinctCandidatesSeen": 13561,
+      "rawAttempts": 13569,
+      "baselineGrades": [
+        11763,
+        0,
+        0,
+        0,
+        16,
+        221
+      ],
+      "bandGrades": [
+        11760,
+        0,
+        0,
+        0,
+        15,
+        225
+      ]
+    },
+    {
+      "draw": 1044,
+      "seed": 1044086510,
+      "commonGames": 10638,
+      "distinctCandidatesSeen": 13551,
+      "rawAttempts": 13567,
+      "baselineGrades": [
+        11729,
+        0,
+        0,
+        0,
+        17,
+        254
+      ],
+      "bandGrades": [
+        11707,
+        0,
+        0,
+        0,
+        19,
+        274
+      ]
+    },
+    {
+      "draw": 1045,
+      "seed": 1045086513,
+      "commonGames": 10666,
+      "distinctCandidatesSeen": 13513,
+      "rawAttempts": 13523,
+      "baselineGrades": [
+        11714,
+        0,
+        0,
+        0,
+        23,
+        263
+      ],
+      "bandGrades": [
+        11708,
+        0,
+        0,
+        0,
+        22,
+        270
+      ]
+    },
+    {
+      "draw": 1046,
+      "seed": 1046086516,
+      "commonGames": 10553,
+      "distinctCandidatesSeen": 13642,
+      "rawAttempts": 13656,
+      "baselineGrades": [
+        11734,
+        0,
+        0,
+        0,
+        10,
+        256
+      ],
+      "bandGrades": [
+        11708,
+        0,
+        0,
+        0,
+        13,
+        279
+      ]
+    },
+    {
+      "draw": 1047,
+      "seed": 1047086519,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13576,
+      "rawAttempts": 13585,
+      "baselineGrades": [
+        11668,
+        0,
+        0,
+        0,
+        21,
+        311
+      ],
+      "bandGrades": [
+        11701,
+        0,
+        0,
+        0,
+        16,
+        283
+      ]
+    },
+    {
+      "draw": 1048,
+      "seed": 1048086522,
+      "commonGames": 10663,
+      "distinctCandidatesSeen": 13503,
+      "rawAttempts": 13518,
+      "baselineGrades": [
+        11718,
+        0,
+        0,
+        0,
+        15,
+        267
+      ],
+      "bandGrades": [
+        11708,
+        0,
+        0,
+        0,
+        18,
+        274
+      ]
+    },
+    {
+      "draw": 1049,
+      "seed": 1049086525,
+      "commonGames": 10646,
+      "distinctCandidatesSeen": 13505,
+      "rawAttempts": 13517,
+      "baselineGrades": [
+        11709,
+        0,
+        0,
+        1,
+        18,
+        272
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        2,
+        22,
+        260
+      ]
+    },
+    {
+      "draw": 1050,
+      "seed": 1050086528,
+      "commonGames": 10579,
+      "distinctCandidatesSeen": 13607,
+      "rawAttempts": 13622,
+      "baselineGrades": [
+        11740,
+        0,
+        0,
+        0,
+        12,
+        248
+      ],
+      "bandGrades": [
+        11715,
+        0,
+        0,
+        0,
+        13,
+        272
+      ]
+    },
+    {
+      "draw": 1051,
+      "seed": 1051086531,
+      "commonGames": 10611,
+      "distinctCandidatesSeen": 13587,
+      "rawAttempts": 13596,
+      "baselineGrades": [
+        11730,
+        0,
+        0,
+        0,
+        13,
+        257
+      ],
+      "bandGrades": [
+        11726,
+        0,
+        0,
+        0,
+        12,
+        262
+      ]
+    },
+    {
+      "draw": 1052,
+      "seed": 1052086534,
+      "commonGames": 10643,
+      "distinctCandidatesSeen": 13512,
+      "rawAttempts": 13528,
+      "baselineGrades": [
+        11740,
+        0,
+        0,
+        0,
+        13,
+        247
+      ],
+      "bandGrades": [
+        11743,
+        0,
+        0,
+        0,
+        10,
+        247
+      ]
+    },
+    {
+      "draw": 1053,
+      "seed": 1053086537,
+      "commonGames": 10578,
+      "distinctCandidatesSeen": 13591,
+      "rawAttempts": 13606,
+      "baselineGrades": [
+        11733,
+        0,
+        0,
+        0,
+        17,
+        250
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        0,
+        18,
+        270
+      ]
+    },
+    {
+      "draw": 1054,
+      "seed": 1054086540,
+      "commonGames": 10634,
+      "distinctCandidatesSeen": 13536,
+      "rawAttempts": 13548,
+      "baselineGrades": [
+        11767,
+        0,
+        0,
+        1,
+        11,
+        221
+      ],
+      "bandGrades": [
+        11757,
+        0,
+        0,
+        1,
+        9,
+        233
+      ]
+    },
+    {
+      "draw": 1055,
+      "seed": 1055086543,
+      "commonGames": 10604,
+      "distinctCandidatesSeen": 13566,
+      "rawAttempts": 13577,
+      "baselineGrades": [
+        11708,
+        0,
+        0,
+        0,
+        19,
+        273
+      ],
+      "bandGrades": [
+        11702,
+        0,
+        0,
+        0,
+        23,
+        275
+      ]
+    },
+    {
+      "draw": 1056,
+      "seed": 1056086546,
+      "commonGames": 10572,
+      "distinctCandidatesSeen": 13591,
+      "rawAttempts": 13605,
+      "baselineGrades": [
+        11703,
+        0,
+        0,
+        2,
+        16,
+        279
+      ],
+      "bandGrades": [
+        11696,
+        0,
+        0,
+        2,
+        17,
+        285
+      ]
+    },
+    {
+      "draw": 1057,
+      "seed": 1057086549,
+      "commonGames": 10669,
+      "distinctCandidatesSeen": 13481,
+      "rawAttempts": 13491,
+      "baselineGrades": [
+        11764,
+        0,
+        0,
+        1,
+        13,
+        222
+      ],
+      "bandGrades": [
+        11757,
+        0,
+        0,
+        1,
+        11,
+        231
+      ]
+    },
+    {
+      "draw": 1058,
+      "seed": 1058086552,
+      "commonGames": 10629,
+      "distinctCandidatesSeen": 13547,
+      "rawAttempts": 13561,
+      "baselineGrades": [
+        11771,
+        0,
+        0,
+        0,
+        13,
+        216
+      ],
+      "bandGrades": [
+        11771,
+        0,
+        0,
+        0,
+        8,
+        221
+      ]
+    },
+    {
+      "draw": 1059,
+      "seed": 1059086555,
+      "commonGames": 10588,
+      "distinctCandidatesSeen": 13589,
+      "rawAttempts": 13604,
+      "baselineGrades": [
+        11745,
+        0,
+        0,
+        1,
+        16,
+        238
+      ],
+      "bandGrades": [
+        11754,
+        0,
+        0,
+        1,
+        11,
+        234
+      ]
+    },
+    {
+      "draw": 1060,
+      "seed": 1060086558,
+      "commonGames": 10627,
+      "distinctCandidatesSeen": 13542,
+      "rawAttempts": 13555,
+      "baselineGrades": [
+        11719,
+        0,
+        0,
+        0,
+        14,
+        267
+      ],
+      "bandGrades": [
+        11711,
+        0,
+        0,
+        0,
+        20,
+        269
+      ]
+    },
+    {
+      "draw": 1061,
+      "seed": 1061086561,
+      "commonGames": 10633,
+      "distinctCandidatesSeen": 13550,
+      "rawAttempts": 13563,
+      "baselineGrades": [
+        11691,
+        0,
+        0,
+        0,
+        13,
+        296
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        0,
+        14,
+        282
+      ]
+    },
+    {
+      "draw": 1062,
+      "seed": 1062086564,
+      "commonGames": 10680,
+      "distinctCandidatesSeen": 13492,
+      "rawAttempts": 13499,
+      "baselineGrades": [
+        11724,
+        0,
+        0,
+        0,
+        4,
+        272
+      ],
+      "bandGrades": [
+        11710,
+        0,
+        0,
+        0,
+        6,
+        284
+      ]
+    },
+    {
+      "draw": 1063,
+      "seed": 1063086567,
+      "commonGames": 10633,
+      "distinctCandidatesSeen": 13524,
+      "rawAttempts": 13534,
+      "baselineGrades": [
+        11710,
+        0,
+        0,
+        0,
+        15,
+        275
+      ],
+      "bandGrades": [
+        11689,
+        0,
+        0,
+        0,
+        16,
+        295
+      ]
+    },
+    {
+      "draw": 1064,
+      "seed": 1064086570,
+      "commonGames": 10627,
+      "distinctCandidatesSeen": 13555,
+      "rawAttempts": 13570,
+      "baselineGrades": [
+        11702,
+        0,
+        0,
+        0,
+        19,
+        279
+      ],
+      "bandGrades": [
+        11697,
+        0,
+        0,
+        0,
+        24,
+        279
+      ]
+    },
+    {
+      "draw": 1065,
+      "seed": 1065086573,
+      "commonGames": 10587,
+      "distinctCandidatesSeen": 13590,
+      "rawAttempts": 13606,
+      "baselineGrades": [
+        11692,
+        0,
+        0,
+        1,
+        14,
+        293
+      ],
+      "bandGrades": [
+        11705,
+        0,
+        0,
+        1,
+        15,
+        279
+      ]
+    },
+    {
+      "draw": 1066,
+      "seed": 1066086576,
+      "commonGames": 10634,
+      "distinctCandidatesSeen": 13558,
+      "rawAttempts": 13566,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        0,
+        12,
+        272
+      ],
+      "bandGrades": [
+        11729,
+        0,
+        0,
+        0,
+        14,
+        257
+      ]
+    },
+    {
+      "draw": 1067,
+      "seed": 1067086579,
+      "commonGames": 10599,
+      "distinctCandidatesSeen": 13577,
+      "rawAttempts": 13588,
+      "baselineGrades": [
+        11748,
+        0,
+        0,
+        0,
+        16,
+        236
+      ],
+      "bandGrades": [
+        11730,
+        0,
+        0,
+        0,
+        18,
+        252
+      ]
+    },
+    {
+      "draw": 1068,
+      "seed": 1068086582,
+      "commonGames": 10599,
+      "distinctCandidatesSeen": 13571,
+      "rawAttempts": 13582,
+      "baselineGrades": [
+        11741,
+        0,
+        0,
+        0,
+        16,
+        243
+      ],
+      "bandGrades": [
+        11738,
+        0,
+        0,
+        0,
+        15,
+        247
+      ]
+    },
+    {
+      "draw": 1069,
+      "seed": 1069086585,
+      "commonGames": 10537,
+      "distinctCandidatesSeen": 13651,
+      "rawAttempts": 13672,
+      "baselineGrades": [
+        11693,
+        0,
+        0,
+        0,
+        24,
+        283
+      ],
+      "bandGrades": [
+        11702,
+        0,
+        0,
+        0,
+        21,
+        277
+      ]
+    },
+    {
+      "draw": 1070,
+      "seed": 1070086588,
+      "commonGames": 10624,
+      "distinctCandidatesSeen": 13566,
+      "rawAttempts": 13579,
+      "baselineGrades": [
+        11730,
+        0,
+        0,
+        0,
+        18,
+        252
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        20,
+        277
+      ]
+    },
+    {
+      "draw": 1071,
+      "seed": 1071086591,
+      "commonGames": 10575,
+      "distinctCandidatesSeen": 13621,
+      "rawAttempts": 13628,
+      "baselineGrades": [
+        11677,
+        0,
+        0,
+        0,
+        21,
+        302
+      ],
+      "bandGrades": [
+        11709,
+        0,
+        0,
+        0,
+        21,
+        270
+      ]
+    },
+    {
+      "draw": 1072,
+      "seed": 1072086594,
+      "commonGames": 10617,
+      "distinctCandidatesSeen": 13561,
+      "rawAttempts": 13571,
+      "baselineGrades": [
+        11712,
+        0,
+        0,
+        0,
+        19,
+        269
+      ],
+      "bandGrades": [
+        11708,
+        0,
+        0,
+        0,
+        18,
+        274
+      ]
+    },
+    {
+      "draw": 1073,
+      "seed": 1073086597,
+      "commonGames": 10623,
+      "distinctCandidatesSeen": 13552,
+      "rawAttempts": 13567,
+      "baselineGrades": [
+        11720,
+        0,
+        0,
+        0,
+        11,
+        269
+      ],
+      "bandGrades": [
+        11698,
+        0,
+        0,
+        0,
+        12,
+        290
+      ]
+    },
+    {
+      "draw": 1074,
+      "seed": 1074086600,
+      "commonGames": 10635,
+      "distinctCandidatesSeen": 13555,
+      "rawAttempts": 13565,
+      "baselineGrades": [
+        11728,
+        0,
+        0,
+        0,
+        15,
+        257
+      ],
+      "bandGrades": [
+        11690,
+        0,
+        0,
+        0,
+        17,
+        293
+      ]
+    },
+    {
+      "draw": 1075,
+      "seed": 1075086603,
+      "commonGames": 10617,
+      "distinctCandidatesSeen": 13580,
+      "rawAttempts": 13603,
+      "baselineGrades": [
+        11658,
+        0,
+        0,
+        2,
+        23,
+        317
+      ],
+      "bandGrades": [
+        11678,
+        0,
+        0,
+        1,
+        21,
+        300
+      ]
+    },
+    {
+      "draw": 1076,
+      "seed": 1076086606,
+      "commonGames": 10658,
+      "distinctCandidatesSeen": 13512,
+      "rawAttempts": 13524,
+      "baselineGrades": [
+        11723,
+        0,
+        0,
+        1,
+        15,
+        261
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        1,
+        16,
+        280
+      ]
+    },
+    {
+      "draw": 1077,
+      "seed": 1077086609,
+      "commonGames": 10660,
+      "distinctCandidatesSeen": 13500,
+      "rawAttempts": 13516,
+      "baselineGrades": [
+        11735,
+        0,
+        0,
+        0,
+        14,
+        251
+      ],
+      "bandGrades": [
+        11718,
+        0,
+        0,
+        0,
+        15,
+        267
+      ]
+    },
+    {
+      "draw": 1078,
+      "seed": 1078086612,
+      "commonGames": 10606,
+      "distinctCandidatesSeen": 13571,
+      "rawAttempts": 13582,
+      "baselineGrades": [
+        11723,
+        0,
+        0,
+        0,
+        15,
+        262
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        0,
+        16,
+        272
+      ]
+    },
+    {
+      "draw": 1079,
+      "seed": 1079086615,
+      "commonGames": 10631,
+      "distinctCandidatesSeen": 13518,
+      "rawAttempts": 13526,
+      "baselineGrades": [
+        11682,
+        0,
+        0,
+        0,
+        14,
+        304
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        0,
+        13,
+        259
+      ]
+    },
+    {
+      "draw": 1080,
+      "seed": 1080086618,
+      "commonGames": 10567,
+      "distinctCandidatesSeen": 13602,
+      "rawAttempts": 13616,
+      "baselineGrades": [
+        11701,
+        0,
+        0,
+        1,
+        15,
+        283
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        1,
+        12,
+        275
+      ]
+    },
+    {
+      "draw": 1081,
+      "seed": 1081086621,
+      "commonGames": 10631,
+      "distinctCandidatesSeen": 13530,
+      "rawAttempts": 13543,
+      "baselineGrades": [
+        11695,
+        0,
+        0,
+        0,
+        21,
+        284
+      ],
+      "bandGrades": [
+        11709,
+        0,
+        0,
+        0,
+        22,
+        269
+      ]
+    },
+    {
+      "draw": 1082,
+      "seed": 1082086624,
+      "commonGames": 10640,
+      "distinctCandidatesSeen": 13509,
+      "rawAttempts": 13518,
+      "baselineGrades": [
+        11729,
+        0,
+        0,
+        2,
+        24,
+        245
+      ],
+      "bandGrades": [
+        11730,
+        0,
+        0,
+        2,
+        24,
+        244
+      ]
+    },
+    {
+      "draw": 1083,
+      "seed": 1083086627,
+      "commonGames": 10642,
+      "distinctCandidatesSeen": 13531,
+      "rawAttempts": 13545,
+      "baselineGrades": [
+        11698,
+        0,
+        0,
+        0,
+        18,
+        284
+      ],
+      "bandGrades": [
+        11679,
+        0,
+        0,
+        0,
+        18,
+        303
+      ]
+    },
+    {
+      "draw": 1084,
+      "seed": 1084086630,
+      "commonGames": 10548,
+      "distinctCandidatesSeen": 13650,
+      "rawAttempts": 13664,
+      "baselineGrades": [
+        11721,
+        0,
+        0,
+        0,
+        15,
+        264
+      ],
+      "bandGrades": [
+        11724,
+        0,
+        0,
+        0,
+        17,
+        259
+      ]
+    },
+    {
+      "draw": 1085,
+      "seed": 1085086633,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13595,
+      "rawAttempts": 13607,
+      "baselineGrades": [
+        11657,
+        0,
+        0,
+        1,
+        22,
+        320
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        1,
+        20,
+        275
+      ]
+    },
+    {
+      "draw": 1086,
+      "seed": 1086086636,
+      "commonGames": 10669,
+      "distinctCandidatesSeen": 13514,
+      "rawAttempts": 13525,
+      "baselineGrades": [
+        11715,
+        0,
+        1,
+        0,
+        15,
+        269
+      ],
+      "bandGrades": [
+        11705,
+        0,
+        1,
+        0,
+        15,
+        279
+      ]
+    },
+    {
+      "draw": 1087,
+      "seed": 1087086639,
+      "commonGames": 10625,
+      "distinctCandidatesSeen": 13574,
+      "rawAttempts": 13587,
+      "baselineGrades": [
+        11647,
+        0,
+        0,
+        1,
+        22,
+        330
+      ],
+      "bandGrades": [
+        11729,
+        0,
+        0,
+        0,
+        8,
+        263
+      ]
+    },
+    {
+      "draw": 1088,
+      "seed": 1088086642,
+      "commonGames": 10625,
+      "distinctCandidatesSeen": 13544,
+      "rawAttempts": 13560,
+      "baselineGrades": [
+        11684,
+        0,
+        0,
+        1,
+        18,
+        297
+      ],
+      "bandGrades": [
+        11686,
+        0,
+        0,
+        1,
+        17,
+        296
+      ]
+    },
+    {
+      "draw": 1089,
+      "seed": 1089086645,
+      "commonGames": 10566,
+      "distinctCandidatesSeen": 13612,
+      "rawAttempts": 13630,
+      "baselineGrades": [
+        11646,
+        0,
+        0,
+        0,
+        24,
+        330
+      ],
+      "bandGrades": [
+        11715,
+        0,
+        0,
+        0,
+        15,
+        270
+      ]
+    },
+    {
+      "draw": 1090,
+      "seed": 1090086648,
+      "commonGames": 10577,
+      "distinctCandidatesSeen": 13595,
+      "rawAttempts": 13604,
+      "baselineGrades": [
+        11766,
+        0,
+        0,
+        0,
+        8,
+        226
+      ],
+      "bandGrades": [
+        11749,
+        0,
+        0,
+        0,
+        7,
+        244
+      ]
+    },
+    {
+      "draw": 1091,
+      "seed": 1091086651,
+      "commonGames": 10617,
+      "distinctCandidatesSeen": 13557,
+      "rawAttempts": 13574,
+      "baselineGrades": [
+        11725,
+        0,
+        0,
+        0,
+        16,
+        259
+      ],
+      "bandGrades": [
+        11702,
+        0,
+        0,
+        0,
+        16,
+        282
+      ]
+    },
+    {
+      "draw": 1092,
+      "seed": 1092086654,
+      "commonGames": 10661,
+      "distinctCandidatesSeen": 13523,
+      "rawAttempts": 13534,
+      "baselineGrades": [
+        11731,
+        0,
+        0,
+        1,
+        19,
+        249
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        1,
+        19,
+        252
+      ]
+    },
+    {
+      "draw": 1093,
+      "seed": 1093086657,
+      "commonGames": 10624,
+      "distinctCandidatesSeen": 13541,
+      "rawAttempts": 13557,
+      "baselineGrades": [
+        11753,
+        0,
+        0,
+        2,
+        15,
+        230
+      ],
+      "bandGrades": [
+        11755,
+        0,
+        0,
+        1,
+        14,
+        230
+      ]
+    },
+    {
+      "draw": 1094,
+      "seed": 1094086660,
+      "commonGames": 10553,
+      "distinctCandidatesSeen": 13646,
+      "rawAttempts": 13667,
+      "baselineGrades": [
+        11760,
+        0,
+        0,
+        1,
+        16,
+        223
+      ],
+      "bandGrades": [
+        11739,
+        0,
+        0,
+        1,
+        19,
+        241
+      ]
+    },
+    {
+      "draw": 1095,
+      "seed": 1095086663,
+      "commonGames": 10582,
+      "distinctCandidatesSeen": 13582,
+      "rawAttempts": 13599,
+      "baselineGrades": [
+        11738,
+        0,
+        0,
+        0,
+        17,
+        245
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        0,
+        15,
+        257
+      ]
+    },
+    {
+      "draw": 1096,
+      "seed": 1096086666,
+      "commonGames": 10635,
+      "distinctCandidatesSeen": 13535,
+      "rawAttempts": 13544,
+      "baselineGrades": [
+        11719,
+        0,
+        0,
+        1,
+        18,
+        262
+      ],
+      "bandGrades": [
+        11701,
+        0,
+        0,
+        1,
+        20,
+        278
+      ]
+    },
+    {
+      "draw": 1097,
+      "seed": 1097086669,
+      "commonGames": 10568,
+      "distinctCandidatesSeen": 13612,
+      "rawAttempts": 13625,
+      "baselineGrades": [
+        11706,
+        0,
+        0,
+        1,
+        23,
+        270
+      ],
+      "bandGrades": [
+        11687,
+        0,
+        0,
+        1,
+        25,
+        287
+      ]
+    },
+    {
+      "draw": 1098,
+      "seed": 1098086672,
+      "commonGames": 10659,
+      "distinctCandidatesSeen": 13521,
+      "rawAttempts": 13533,
+      "baselineGrades": [
+        11669,
+        0,
+        0,
+        0,
+        11,
+        320
+      ],
+      "bandGrades": [
+        11676,
+        0,
+        0,
+        1,
+        11,
+        312
+      ]
+    },
+    {
+      "draw": 1099,
+      "seed": 1099086675,
+      "commonGames": 10627,
+      "distinctCandidatesSeen": 13535,
+      "rawAttempts": 13544,
+      "baselineGrades": [
+        11742,
+        0,
+        0,
+        0,
+        18,
+        240
+      ],
+      "bandGrades": [
+        11721,
+        0,
+        0,
+        0,
+        17,
+        262
+      ]
+    },
+    {
+      "draw": 1100,
+      "seed": 1100086678,
+      "commonGames": 10590,
+      "distinctCandidatesSeen": 13584,
+      "rawAttempts": 13601,
+      "baselineGrades": [
+        11734,
+        0,
+        0,
+        0,
+        3,
+        263
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        0,
+        4,
+        268
+      ]
+    },
+    {
+      "draw": 1101,
+      "seed": 1101086681,
+      "commonGames": 10636,
+      "distinctCandidatesSeen": 13555,
+      "rawAttempts": 13568,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        1,
+        14,
+        269
+      ],
+      "bandGrades": [
+        11710,
+        0,
+        0,
+        1,
+        13,
+        276
+      ]
+    },
+    {
+      "draw": 1102,
+      "seed": 1102086684,
+      "commonGames": 10603,
+      "distinctCandidatesSeen": 13568,
+      "rawAttempts": 13583,
+      "baselineGrades": [
+        11693,
+        0,
+        0,
+        1,
+        25,
+        281
+      ],
+      "bandGrades": [
+        11692,
+        0,
+        0,
+        1,
+        25,
+        282
+      ]
+    },
+    {
+      "draw": 1103,
+      "seed": 1103086687,
+      "commonGames": 10599,
+      "distinctCandidatesSeen": 13574,
+      "rawAttempts": 13581,
+      "baselineGrades": [
+        11744,
+        0,
+        0,
+        2,
+        14,
+        240
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        2,
+        16,
+        263
+      ]
+    },
+    {
+      "draw": 1104,
+      "seed": 1104086690,
+      "commonGames": 10638,
+      "distinctCandidatesSeen": 13563,
+      "rawAttempts": 13573,
+      "baselineGrades": [
+        11710,
+        0,
+        0,
+        1,
+        21,
+        268
+      ],
+      "bandGrades": [
+        11697,
+        0,
+        0,
+        1,
+        23,
+        279
+      ]
+    },
+    {
+      "draw": 1105,
+      "seed": 1105086693,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13607,
+      "rawAttempts": 13617,
+      "baselineGrades": [
+        11723,
+        0,
+        0,
+        0,
+        15,
+        262
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        16,
+        281
+      ]
+    },
+    {
+      "draw": 1106,
+      "seed": 1106086696,
+      "commonGames": 10626,
+      "distinctCandidatesSeen": 13559,
+      "rawAttempts": 13565,
+      "baselineGrades": [
+        11689,
+        0,
+        0,
+        0,
+        10,
+        301
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        0,
+        11,
+        277
+      ]
+    },
+    {
+      "draw": 1107,
+      "seed": 1107086699,
+      "commonGames": 10641,
+      "distinctCandidatesSeen": 13549,
+      "rawAttempts": 13555,
+      "baselineGrades": [
+        11758,
+        0,
+        0,
+        0,
+        15,
+        227
+      ],
+      "bandGrades": [
+        11737,
+        0,
+        0,
+        0,
+        16,
+        247
+      ]
+    },
+    {
+      "draw": 1108,
+      "seed": 1108086702,
+      "commonGames": 10696,
+      "distinctCandidatesSeen": 13461,
+      "rawAttempts": 13468,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        0,
+        19,
+        265
+      ],
+      "bandGrades": [
+        11709,
+        0,
+        0,
+        0,
+        22,
+        269
+      ]
+    },
+    {
+      "draw": 1109,
+      "seed": 1109086705,
+      "commonGames": 10604,
+      "distinctCandidatesSeen": 13553,
+      "rawAttempts": 13567,
+      "baselineGrades": [
+        11725,
+        0,
+        0,
+        0,
+        13,
+        262
+      ],
+      "bandGrades": [
+        11710,
+        0,
+        0,
+        0,
+        11,
+        279
+      ]
+    },
+    {
+      "draw": 1110,
+      "seed": 1110086708,
+      "commonGames": 10551,
+      "distinctCandidatesSeen": 13648,
+      "rawAttempts": 13659,
+      "baselineGrades": [
+        11737,
+        0,
+        0,
+        0,
+        12,
+        251
+      ],
+      "bandGrades": [
+        11722,
+        0,
+        0,
+        0,
+        17,
+        261
+      ]
+    },
+    {
+      "draw": 1111,
+      "seed": 1111086711,
+      "commonGames": 10669,
+      "distinctCandidatesSeen": 13494,
+      "rawAttempts": 13503,
+      "baselineGrades": [
+        11729,
+        0,
+        0,
+        1,
+        19,
+        251
+      ],
+      "bandGrades": [
+        11721,
+        0,
+        0,
+        1,
+        20,
+        258
+      ]
+    },
+    {
+      "draw": 1112,
+      "seed": 1112086714,
+      "commonGames": 10640,
+      "distinctCandidatesSeen": 13548,
+      "rawAttempts": 13562,
+      "baselineGrades": [
+        11679,
+        0,
+        0,
+        1,
+        20,
+        300
+      ],
+      "bandGrades": [
+        11687,
+        0,
+        0,
+        1,
+        20,
+        292
+      ]
+    },
+    {
+      "draw": 1113,
+      "seed": 1113086717,
+      "commonGames": 10607,
+      "distinctCandidatesSeen": 13567,
+      "rawAttempts": 13583,
+      "baselineGrades": [
+        11702,
+        0,
+        0,
+        1,
+        16,
+        281
+      ],
+      "bandGrades": [
+        11718,
+        0,
+        0,
+        1,
+        14,
+        267
+      ]
+    },
+    {
+      "draw": 1114,
+      "seed": 1114086720,
+      "commonGames": 10587,
+      "distinctCandidatesSeen": 13598,
+      "rawAttempts": 13613,
+      "baselineGrades": [
+        11735,
+        0,
+        0,
+        0,
+        9,
+        256
+      ],
+      "bandGrades": [
+        11734,
+        0,
+        0,
+        0,
+        8,
+        258
+      ]
+    },
+    {
+      "draw": 1115,
+      "seed": 1115086723,
+      "commonGames": 10670,
+      "distinctCandidatesSeen": 13506,
+      "rawAttempts": 13511,
+      "baselineGrades": [
+        11742,
+        0,
+        0,
+        1,
+        16,
+        241
+      ],
+      "bandGrades": [
+        11722,
+        0,
+        0,
+        1,
+        19,
+        258
+      ]
+    },
+    {
+      "draw": 1116,
+      "seed": 1116086726,
+      "commonGames": 10583,
+      "distinctCandidatesSeen": 13590,
+      "rawAttempts": 13595,
+      "baselineGrades": [
+        11726,
+        0,
+        0,
+        0,
+        12,
+        262
+      ],
+      "bandGrades": [
+        11724,
+        0,
+        0,
+        0,
+        14,
+        262
+      ]
+    },
+    {
+      "draw": 1117,
+      "seed": 1117086729,
+      "commonGames": 10613,
+      "distinctCandidatesSeen": 13588,
+      "rawAttempts": 13599,
+      "baselineGrades": [
+        11724,
+        0,
+        0,
+        1,
+        11,
+        264
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        1,
+        10,
+        277
+      ]
+    },
+    {
+      "draw": 1118,
+      "seed": 1118086732,
+      "commonGames": 10627,
+      "distinctCandidatesSeen": 13543,
+      "rawAttempts": 13551,
+      "baselineGrades": [
+        11697,
+        0,
+        0,
+        0,
+        19,
+        284
+      ],
+      "bandGrades": [
+        11697,
+        0,
+        0,
+        0,
+        19,
+        284
+      ]
+    },
+    {
+      "draw": 1119,
+      "seed": 1119086735,
+      "commonGames": 10658,
+      "distinctCandidatesSeen": 13531,
+      "rawAttempts": 13543,
+      "baselineGrades": [
+        11705,
+        0,
+        0,
+        0,
+        14,
+        281
+      ],
+      "bandGrades": [
+        11690,
+        0,
+        0,
+        0,
+        16,
+        294
+      ]
+    },
+    {
+      "draw": 1120,
+      "seed": 1120086738,
+      "commonGames": 10637,
+      "distinctCandidatesSeen": 13528,
+      "rawAttempts": 13540,
+      "baselineGrades": [
+        11715,
+        0,
+        0,
+        0,
+        11,
+        274
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        0,
+        12,
+        272
+      ]
+    },
+    {
+      "draw": 1121,
+      "seed": 1121086741,
+      "commonGames": 10661,
+      "distinctCandidatesSeen": 13496,
+      "rawAttempts": 13505,
+      "baselineGrades": [
+        11661,
+        0,
+        0,
+        1,
+        26,
+        312
+      ],
+      "bandGrades": [
+        11656,
+        0,
+        0,
+        1,
+        27,
+        316
+      ]
+    },
+    {
+      "draw": 1122,
+      "seed": 1122086744,
+      "commonGames": 10606,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13585,
+      "baselineGrades": [
+        11700,
+        0,
+        0,
+        0,
+        22,
+        278
+      ],
+      "bandGrades": [
+        11677,
+        0,
+        0,
+        0,
+        22,
+        301
+      ]
+    },
+    {
+      "draw": 1123,
+      "seed": 1123086747,
+      "commonGames": 10620,
+      "distinctCandidatesSeen": 13550,
+      "rawAttempts": 13559,
+      "baselineGrades": [
+        11701,
+        0,
+        0,
+        0,
+        17,
+        282
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        18,
+        279
+      ]
+    },
+    {
+      "draw": 1124,
+      "seed": 1124086750,
+      "commonGames": 10601,
+      "distinctCandidatesSeen": 13584,
+      "rawAttempts": 13594,
+      "baselineGrades": [
+        11753,
+        0,
+        0,
+        1,
+        10,
+        236
+      ],
+      "bandGrades": [
+        11732,
+        0,
+        0,
+        1,
+        11,
+        256
+      ]
+    },
+    {
+      "draw": 1125,
+      "seed": 1125086753,
+      "commonGames": 10562,
+      "distinctCandidatesSeen": 13611,
+      "rawAttempts": 13625,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        0,
+        22,
+        262
+      ],
+      "bandGrades": [
+        11696,
+        0,
+        0,
+        0,
+        23,
+        281
+      ]
+    },
+    {
+      "draw": 1126,
+      "seed": 1126086756,
+      "commonGames": 10657,
+      "distinctCandidatesSeen": 13539,
+      "rawAttempts": 13552,
+      "baselineGrades": [
+        11728,
+        0,
+        0,
+        0,
+        14,
+        258
+      ],
+      "bandGrades": [
+        11741,
+        0,
+        0,
+        0,
+        12,
+        247
+      ]
+    },
+    {
+      "draw": 1127,
+      "seed": 1127086759,
+      "commonGames": 10624,
+      "distinctCandidatesSeen": 13555,
+      "rawAttempts": 13565,
+      "baselineGrades": [
+        11717,
+        0,
+        0,
+        0,
+        13,
+        270
+      ],
+      "bandGrades": [
+        11701,
+        0,
+        0,
+        0,
+        14,
+        285
+      ]
+    },
+    {
+      "draw": 1128,
+      "seed": 1128086762,
+      "commonGames": 10584,
+      "distinctCandidatesSeen": 13609,
+      "rawAttempts": 13614,
+      "baselineGrades": [
+        11743,
+        0,
+        0,
+        1,
+        7,
+        249
+      ],
+      "bandGrades": [
+        11734,
+        0,
+        0,
+        1,
+        8,
+        257
+      ]
+    },
+    {
+      "draw": 1129,
+      "seed": 1129086765,
+      "commonGames": 10676,
+      "distinctCandidatesSeen": 13477,
+      "rawAttempts": 13494,
+      "baselineGrades": [
+        11753,
+        0,
+        0,
+        0,
+        9,
+        238
+      ],
+      "bandGrades": [
+        11773,
+        0,
+        0,
+        0,
+        8,
+        219
+      ]
+    },
+    {
+      "draw": 1130,
+      "seed": 1130086768,
+      "commonGames": 10598,
+      "distinctCandidatesSeen": 13574,
+      "rawAttempts": 13581,
+      "baselineGrades": [
+        11733,
+        0,
+        0,
+        0,
+        14,
+        253
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        0,
+        13,
+        275
+      ]
+    },
+    {
+      "draw": 1131,
+      "seed": 1131086771,
+      "commonGames": 10653,
+      "distinctCandidatesSeen": 13556,
+      "rawAttempts": 13570,
+      "baselineGrades": [
+        11695,
+        0,
+        0,
+        0,
+        25,
+        280
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        0,
+        24,
+        257
+      ]
+    },
+    {
+      "draw": 1132,
+      "seed": 1132086774,
+      "commonGames": 10586,
+      "distinctCandidatesSeen": 13600,
+      "rawAttempts": 13608,
+      "baselineGrades": [
+        11770,
+        0,
+        0,
+        0,
+        12,
+        218
+      ],
+      "bandGrades": [
+        11749,
+        0,
+        0,
+        0,
+        14,
+        237
+      ]
+    },
+    {
+      "draw": 1133,
+      "seed": 1133086777,
+      "commonGames": 10597,
+      "distinctCandidatesSeen": 13584,
+      "rawAttempts": 13597,
+      "baselineGrades": [
+        11663,
+        0,
+        0,
+        0,
+        17,
+        320
+      ],
+      "bandGrades": [
+        11669,
+        0,
+        0,
+        0,
+        18,
+        313
+      ]
+    },
+    {
+      "draw": 1134,
+      "seed": 1134086780,
+      "commonGames": 10645,
+      "distinctCandidatesSeen": 13528,
+      "rawAttempts": 13535,
+      "baselineGrades": [
+        11733,
+        0,
+        0,
+        1,
+        9,
+        257
+      ],
+      "bandGrades": [
+        11740,
+        0,
+        0,
+        1,
+        8,
+        251
+      ]
+    },
+    {
+      "draw": 1135,
+      "seed": 1135086783,
+      "commonGames": 10647,
+      "distinctCandidatesSeen": 13484,
+      "rawAttempts": 13494,
+      "baselineGrades": [
+        11702,
+        0,
+        0,
+        0,
+        19,
+        279
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        0,
+        17,
+        267
+      ]
+    },
+    {
+      "draw": 1136,
+      "seed": 1136086786,
+      "commonGames": 10633,
+      "distinctCandidatesSeen": 13547,
+      "rawAttempts": 13556,
+      "baselineGrades": [
+        11714,
+        0,
+        0,
+        0,
+        26,
+        260
+      ],
+      "bandGrades": [
+        11713,
+        0,
+        0,
+        0,
+        27,
+        260
+      ]
+    },
+    {
+      "draw": 1137,
+      "seed": 1137086789,
+      "commonGames": 10636,
+      "distinctCandidatesSeen": 13539,
+      "rawAttempts": 13549,
+      "baselineGrades": [
+        11724,
+        0,
+        0,
+        0,
+        12,
+        264
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        13,
+        284
+      ]
+    },
+    {
+      "draw": 1138,
+      "seed": 1138086792,
+      "commonGames": 10555,
+      "distinctCandidatesSeen": 13638,
+      "rawAttempts": 13649,
+      "baselineGrades": [
+        11699,
+        0,
+        0,
+        0,
+        14,
+        287
+      ],
+      "bandGrades": [
+        11690,
+        0,
+        0,
+        0,
+        15,
+        295
+      ]
+    },
+    {
+      "draw": 1139,
+      "seed": 1139086795,
+      "commonGames": 10669,
+      "distinctCandidatesSeen": 13507,
+      "rawAttempts": 13521,
+      "baselineGrades": [
+        11765,
+        0,
+        0,
+        0,
+        10,
+        225
+      ],
+      "bandGrades": [
+        11789,
+        0,
+        0,
+        0,
+        9,
+        202
+      ]
+    },
+    {
+      "draw": 1140,
+      "seed": 1140086798,
+      "commonGames": 10596,
+      "distinctCandidatesSeen": 13592,
+      "rawAttempts": 13606,
+      "baselineGrades": [
+        11738,
+        0,
+        0,
+        0,
+        12,
+        250
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        0,
+        13,
+        268
+      ]
+    },
+    {
+      "draw": 1141,
+      "seed": 1141086801,
+      "commonGames": 10590,
+      "distinctCandidatesSeen": 13585,
+      "rawAttempts": 13601,
+      "baselineGrades": [
+        11732,
+        0,
+        0,
+        0,
+        24,
+        244
+      ],
+      "bandGrades": [
+        11713,
+        0,
+        0,
+        0,
+        24,
+        263
+      ]
+    },
+    {
+      "draw": 1142,
+      "seed": 1142086804,
+      "commonGames": 10666,
+      "distinctCandidatesSeen": 13504,
+      "rawAttempts": 13518,
+      "baselineGrades": [
+        11722,
+        0,
+        0,
+        0,
+        20,
+        258
+      ],
+      "bandGrades": [
+        11698,
+        0,
+        0,
+        0,
+        17,
+        285
+      ]
+    },
+    {
+      "draw": 1143,
+      "seed": 1143086807,
+      "commonGames": 10653,
+      "distinctCandidatesSeen": 13507,
+      "rawAttempts": 13520,
+      "baselineGrades": [
+        11704,
+        0,
+        0,
+        1,
+        23,
+        272
+      ],
+      "bandGrades": [
+        11690,
+        0,
+        0,
+        1,
+        26,
+        283
+      ]
+    },
+    {
+      "draw": 1144,
+      "seed": 1144086810,
+      "commonGames": 10606,
+      "distinctCandidatesSeen": 13572,
+      "rawAttempts": 13588,
+      "baselineGrades": [
+        11703,
+        0,
+        0,
+        0,
+        15,
+        282
+      ],
+      "bandGrades": [
+        11676,
+        0,
+        0,
+        0,
+        17,
+        307
+      ]
+    },
+    {
+      "draw": 1145,
+      "seed": 1145086813,
+      "commonGames": 10585,
+      "distinctCandidatesSeen": 13624,
+      "rawAttempts": 13631,
+      "baselineGrades": [
+        11679,
+        0,
+        0,
+        1,
+        23,
+        297
+      ],
+      "bandGrades": [
+        11690,
+        0,
+        0,
+        1,
+        25,
+        284
+      ]
+    },
+    {
+      "draw": 1146,
+      "seed": 1146086816,
+      "commonGames": 10599,
+      "distinctCandidatesSeen": 13597,
+      "rawAttempts": 13608,
+      "baselineGrades": [
+        11766,
+        0,
+        0,
+        0,
+        10,
+        224
+      ],
+      "bandGrades": [
+        11780,
+        0,
+        0,
+        0,
+        7,
+        213
+      ]
+    },
+    {
+      "draw": 1147,
+      "seed": 1147086819,
+      "commonGames": 10573,
+      "distinctCandidatesSeen": 13585,
+      "rawAttempts": 13595,
+      "baselineGrades": [
+        11726,
+        0,
+        0,
+        0,
+        13,
+        261
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        0,
+        18,
+        278
+      ]
+    },
+    {
+      "draw": 1148,
+      "seed": 1148086822,
+      "commonGames": 10643,
+      "distinctCandidatesSeen": 13516,
+      "rawAttempts": 13532,
+      "baselineGrades": [
+        11674,
+        0,
+        0,
+        1,
+        20,
+        305
+      ],
+      "bandGrades": [
+        11665,
+        0,
+        0,
+        0,
+        24,
+        311
+      ]
+    },
+    {
+      "draw": 1149,
+      "seed": 1149086825,
+      "commonGames": 10609,
+      "distinctCandidatesSeen": 13562,
+      "rawAttempts": 13572,
+      "baselineGrades": [
+        11733,
+        0,
+        0,
+        1,
+        18,
+        248
+      ],
+      "bandGrades": [
+        11753,
+        0,
+        0,
+        1,
+        14,
+        232
+      ]
+    },
+    {
+      "draw": 1150,
+      "seed": 1150086828,
+      "commonGames": 10592,
+      "distinctCandidatesSeen": 13579,
+      "rawAttempts": 13601,
+      "baselineGrades": [
+        11726,
+        0,
+        0,
+        1,
+        17,
+        256
+      ],
+      "bandGrades": [
+        11721,
+        0,
+        0,
+        1,
+        21,
+        257
+      ]
+    },
+    {
+      "draw": 1151,
+      "seed": 1151086831,
+      "commonGames": 10616,
+      "distinctCandidatesSeen": 13577,
+      "rawAttempts": 13591,
+      "baselineGrades": [
+        11689,
+        0,
+        0,
+        0,
+        15,
+        296
+      ],
+      "bandGrades": [
+        11709,
+        0,
+        0,
+        0,
+        15,
+        276
+      ]
+    },
+    {
+      "draw": 1152,
+      "seed": 1152086834,
+      "commonGames": 10631,
+      "distinctCandidatesSeen": 13540,
+      "rawAttempts": 13550,
+      "baselineGrades": [
+        11746,
+        0,
+        0,
+        1,
+        11,
+        242
+      ],
+      "bandGrades": [
+        11741,
+        0,
+        0,
+        1,
+        14,
+        244
+      ]
+    },
+    {
+      "draw": 1153,
+      "seed": 1153086837,
+      "commonGames": 10625,
+      "distinctCandidatesSeen": 13558,
+      "rawAttempts": 13565,
+      "baselineGrades": [
+        11715,
+        0,
+        0,
+        0,
+        16,
+        269
+      ],
+      "bandGrades": [
+        11723,
+        0,
+        0,
+        0,
+        16,
+        261
+      ]
+    },
+    {
+      "draw": 1154,
+      "seed": 1154086840,
+      "commonGames": 10630,
+      "distinctCandidatesSeen": 13516,
+      "rawAttempts": 13528,
+      "baselineGrades": [
+        11737,
+        0,
+        0,
+        1,
+        15,
+        247
+      ],
+      "bandGrades": [
+        11738,
+        0,
+        0,
+        1,
+        14,
+        247
+      ]
+    },
+    {
+      "draw": 1155,
+      "seed": 1155086843,
+      "commonGames": 10660,
+      "distinctCandidatesSeen": 13519,
+      "rawAttempts": 13530,
+      "baselineGrades": [
+        11717,
+        0,
+        0,
+        1,
+        19,
+        263
+      ],
+      "bandGrades": [
+        11712,
+        0,
+        0,
+        1,
+        20,
+        267
+      ]
+    },
+    {
+      "draw": 1156,
+      "seed": 1156086846,
+      "commonGames": 10672,
+      "distinctCandidatesSeen": 13489,
+      "rawAttempts": 13499,
+      "baselineGrades": [
+        11717,
+        0,
+        0,
+        0,
+        14,
+        269
+      ],
+      "bandGrades": [
+        11701,
+        0,
+        0,
+        0,
+        14,
+        285
+      ]
+    },
+    {
+      "draw": 1157,
+      "seed": 1157086849,
+      "commonGames": 10567,
+      "distinctCandidatesSeen": 13626,
+      "rawAttempts": 13634,
+      "baselineGrades": [
+        11746,
+        0,
+        0,
+        0,
+        15,
+        239
+      ],
+      "bandGrades": [
+        11762,
+        0,
+        0,
+        0,
+        10,
+        228
+      ]
+    },
+    {
+      "draw": 1158,
+      "seed": 1158086852,
+      "commonGames": 10626,
+      "distinctCandidatesSeen": 13505,
+      "rawAttempts": 13512,
+      "baselineGrades": [
+        11724,
+        0,
+        0,
+        0,
+        18,
+        258
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        19,
+        278
+      ]
+    },
+    {
+      "draw": 1159,
+      "seed": 1159086855,
+      "commonGames": 10606,
+      "distinctCandidatesSeen": 13577,
+      "rawAttempts": 13588,
+      "baselineGrades": [
+        11722,
+        0,
+        0,
+        0,
+        20,
+        258
+      ],
+      "bandGrades": [
+        11702,
+        0,
+        0,
+        0,
+        24,
+        274
+      ]
+    },
+    {
+      "draw": 1160,
+      "seed": 1160086858,
+      "commonGames": 10667,
+      "distinctCandidatesSeen": 13522,
+      "rawAttempts": 13535,
+      "baselineGrades": [
+        11676,
+        0,
+        0,
+        0,
+        19,
+        305
+      ],
+      "bandGrades": [
+        11702,
+        0,
+        0,
+        0,
+        17,
+        281
+      ]
+    },
+    {
+      "draw": 1161,
+      "seed": 1161086861,
+      "commonGames": 10603,
+      "distinctCandidatesSeen": 13580,
+      "rawAttempts": 13593,
+      "baselineGrades": [
+        11682,
+        0,
+        0,
+        2,
+        15,
+        301
+      ],
+      "bandGrades": [
+        11731,
+        0,
+        0,
+        1,
+        13,
+        255
+      ]
+    },
+    {
+      "draw": 1162,
+      "seed": 1162086864,
+      "commonGames": 10642,
+      "distinctCandidatesSeen": 13479,
+      "rawAttempts": 13488,
+      "baselineGrades": [
+        11695,
+        0,
+        0,
+        1,
+        23,
+        281
+      ],
+      "bandGrades": [
+        11663,
+        0,
+        0,
+        1,
+        24,
+        312
+      ]
+    },
+    {
+      "draw": 1163,
+      "seed": 1163086867,
+      "commonGames": 10551,
+      "distinctCandidatesSeen": 13666,
+      "rawAttempts": 13675,
+      "baselineGrades": [
+        11640,
+        0,
+        0,
+        2,
+        21,
+        337
+      ],
+      "bandGrades": [
+        11692,
+        0,
+        0,
+        1,
+        14,
+        293
+      ]
+    },
+    {
+      "draw": 1164,
+      "seed": 1164086870,
+      "commonGames": 10564,
+      "distinctCandidatesSeen": 13631,
+      "rawAttempts": 13640,
+      "baselineGrades": [
+        11672,
+        0,
+        0,
+        0,
+        22,
+        306
+      ],
+      "bandGrades": [
+        11680,
+        0,
+        0,
+        0,
+        19,
+        301
+      ]
+    },
+    {
+      "draw": 1165,
+      "seed": 1165086873,
+      "commonGames": 10669,
+      "distinctCandidatesSeen": 13498,
+      "rawAttempts": 13504,
+      "baselineGrades": [
+        11740,
+        0,
+        0,
+        0,
+        11,
+        249
+      ],
+      "bandGrades": [
+        11711,
+        0,
+        0,
+        0,
+        13,
+        276
+      ]
+    },
+    {
+      "draw": 1166,
+      "seed": 1166086876,
+      "commonGames": 10615,
+      "distinctCandidatesSeen": 13559,
+      "rawAttempts": 13570,
+      "baselineGrades": [
+        11708,
+        0,
+        0,
+        0,
+        10,
+        282
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        0,
+        12,
+        284
+      ]
+    },
+    {
+      "draw": 1167,
+      "seed": 1167086879,
+      "commonGames": 10598,
+      "distinctCandidatesSeen": 13569,
+      "rawAttempts": 13579,
+      "baselineGrades": [
+        11745,
+        0,
+        0,
+        2,
+        22,
+        231
+      ],
+      "bandGrades": [
+        11727,
+        0,
+        0,
+        2,
+        22,
+        249
+      ]
+    },
+    {
+      "draw": 1168,
+      "seed": 1168086882,
+      "commonGames": 10581,
+      "distinctCandidatesSeen": 13596,
+      "rawAttempts": 13603,
+      "baselineGrades": [
+        11663,
+        0,
+        0,
+        0,
+        19,
+        318
+      ],
+      "bandGrades": [
+        11675,
+        0,
+        0,
+        0,
+        20,
+        305
+      ]
+    },
+    {
+      "draw": 1169,
+      "seed": 1169086885,
+      "commonGames": 10654,
+      "distinctCandidatesSeen": 13502,
+      "rawAttempts": 13518,
+      "baselineGrades": [
+        11713,
+        0,
+        0,
+        0,
+        14,
+        273
+      ],
+      "bandGrades": [
+        11720,
+        0,
+        0,
+        0,
+        14,
+        266
+      ]
+    },
+    {
+      "draw": 1170,
+      "seed": 1170086888,
+      "commonGames": 10584,
+      "distinctCandidatesSeen": 13583,
+      "rawAttempts": 13593,
+      "baselineGrades": [
+        11691,
+        0,
+        0,
+        1,
+        19,
+        289
+      ],
+      "bandGrades": [
+        11687,
+        0,
+        0,
+        1,
+        17,
+        295
+      ]
+    },
+    {
+      "draw": 1171,
+      "seed": 1171086891,
+      "commonGames": 10611,
+      "distinctCandidatesSeen": 13573,
+      "rawAttempts": 13580,
+      "baselineGrades": [
+        11720,
+        0,
+        0,
+        0,
+        13,
+        267
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        0,
+        13,
+        283
+      ]
+    },
+    {
+      "draw": 1172,
+      "seed": 1172086894,
+      "commonGames": 10691,
+      "distinctCandidatesSeen": 13478,
+      "rawAttempts": 13488,
+      "baselineGrades": [
+        11659,
+        0,
+        0,
+        0,
+        18,
+        323
+      ],
+      "bandGrades": [
+        11685,
+        0,
+        0,
+        0,
+        20,
+        295
+      ]
+    },
+    {
+      "draw": 1173,
+      "seed": 1173086897,
+      "commonGames": 10725,
+      "distinctCandidatesSeen": 13425,
+      "rawAttempts": 13436,
+      "baselineGrades": [
+        11714,
+        0,
+        0,
+        0,
+        22,
+        264
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        0,
+        20,
+        252
+      ]
+    },
+    {
+      "draw": 1174,
+      "seed": 1174086900,
+      "commonGames": 10614,
+      "distinctCandidatesSeen": 13559,
+      "rawAttempts": 13581,
+      "baselineGrades": [
+        11709,
+        0,
+        0,
+        1,
+        18,
+        272
+      ],
+      "bandGrades": [
+        11700,
+        0,
+        0,
+        1,
+        18,
+        281
+      ]
+    },
+    {
+      "draw": 1175,
+      "seed": 1175086903,
+      "commonGames": 10591,
+      "distinctCandidatesSeen": 13588,
+      "rawAttempts": 13600,
+      "baselineGrades": [
+        11717,
+        0,
+        0,
+        0,
+        14,
+        269
+      ],
+      "bandGrades": [
+        11721,
+        0,
+        0,
+        0,
+        14,
+        265
+      ]
+    },
+    {
+      "draw": 1176,
+      "seed": 1176086906,
+      "commonGames": 10561,
+      "distinctCandidatesSeen": 13643,
+      "rawAttempts": 13650,
+      "baselineGrades": [
+        11740,
+        0,
+        0,
+        0,
+        17,
+        243
+      ],
+      "bandGrades": [
+        11740,
+        0,
+        0,
+        0,
+        15,
+        245
+      ]
+    },
+    {
+      "draw": 1177,
+      "seed": 1177086909,
+      "commonGames": 10610,
+      "distinctCandidatesSeen": 13579,
+      "rawAttempts": 13590,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        0,
+        16,
+        268
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        0,
+        19,
+        277
+      ]
+    },
+    {
+      "draw": 1178,
+      "seed": 1178086912,
+      "commonGames": 10552,
+      "distinctCandidatesSeen": 13628,
+      "rawAttempts": 13644,
+      "baselineGrades": [
+        11773,
+        0,
+        0,
+        0,
+        10,
+        217
+      ],
+      "bandGrades": [
+        11769,
+        0,
+        0,
+        0,
+        9,
+        222
+      ]
+    },
+    {
+      "draw": 1179,
+      "seed": 1179086915,
+      "commonGames": 10591,
+      "distinctCandidatesSeen": 13586,
+      "rawAttempts": 13596,
+      "baselineGrades": [
+        11650,
+        0,
+        0,
+        0,
+        18,
+        332
+      ],
+      "bandGrades": [
+        11714,
+        0,
+        0,
+        0,
+        10,
+        276
+      ]
+    },
+    {
+      "draw": 1180,
+      "seed": 1180086918,
+      "commonGames": 10623,
+      "distinctCandidatesSeen": 13543,
+      "rawAttempts": 13554,
+      "baselineGrades": [
+        11738,
+        0,
+        0,
+        0,
+        20,
+        242
+      ],
+      "bandGrades": [
+        11725,
+        0,
+        0,
+        0,
+        22,
+        253
+      ]
+    },
+    {
+      "draw": 1181,
+      "seed": 1181086921,
+      "commonGames": 10522,
+      "distinctCandidatesSeen": 13667,
+      "rawAttempts": 13681,
+      "baselineGrades": [
+        11718,
+        0,
+        0,
+        1,
+        19,
+        262
+      ],
+      "bandGrades": [
+        11714,
+        0,
+        0,
+        1,
+        21,
+        264
+      ]
+    },
+    {
+      "draw": 1182,
+      "seed": 1182086924,
+      "commonGames": 10627,
+      "distinctCandidatesSeen": 13560,
+      "rawAttempts": 13573,
+      "baselineGrades": [
+        11682,
+        0,
+        0,
+        0,
+        18,
+        300
+      ],
+      "bandGrades": [
+        11687,
+        0,
+        0,
+        0,
+        19,
+        294
+      ]
+    },
+    {
+      "draw": 1183,
+      "seed": 1183086927,
+      "commonGames": 10727,
+      "distinctCandidatesSeen": 13431,
+      "rawAttempts": 13444,
+      "baselineGrades": [
+        11736,
+        0,
+        0,
+        0,
+        12,
+        252
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        0,
+        20,
+        261
+      ]
+    },
+    {
+      "draw": 1184,
+      "seed": 1184086930,
+      "commonGames": 10586,
+      "distinctCandidatesSeen": 13588,
+      "rawAttempts": 13602,
+      "baselineGrades": [
+        11677,
+        0,
+        0,
+        1,
+        17,
+        305
+      ],
+      "bandGrades": [
+        11652,
+        0,
+        0,
+        1,
+        16,
+        331
+      ]
+    },
+    {
+      "draw": 1185,
+      "seed": 1185086933,
+      "commonGames": 10624,
+      "distinctCandidatesSeen": 13565,
+      "rawAttempts": 13577,
+      "baselineGrades": [
+        11753,
+        0,
+        0,
+        0,
+        12,
+        235
+      ],
+      "bandGrades": [
+        11722,
+        0,
+        0,
+        0,
+        14,
+        264
+      ]
+    },
+    {
+      "draw": 1186,
+      "seed": 1186086936,
+      "commonGames": 10618,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13583,
+      "baselineGrades": [
+        11662,
+        0,
+        0,
+        0,
+        26,
+        312
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        0,
+        21,
+        263
+      ]
+    },
+    {
+      "draw": 1187,
+      "seed": 1187086939,
+      "commonGames": 10637,
+      "distinctCandidatesSeen": 13526,
+      "rawAttempts": 13535,
+      "baselineGrades": [
+        11749,
+        0,
+        0,
+        0,
+        12,
+        239
+      ],
+      "bandGrades": [
+        11759,
+        0,
+        0,
+        0,
+        12,
+        229
+      ]
+    },
+    {
+      "draw": 1188,
+      "seed": 1188086942,
+      "commonGames": 10623,
+      "distinctCandidatesSeen": 13577,
+      "rawAttempts": 13586,
+      "baselineGrades": [
+        11722,
+        0,
+        0,
+        0,
+        18,
+        260
+      ],
+      "bandGrades": [
+        11713,
+        0,
+        0,
+        0,
+        19,
+        268
+      ]
+    },
+    {
+      "draw": 1189,
+      "seed": 1189086945,
+      "commonGames": 10599,
+      "distinctCandidatesSeen": 13585,
+      "rawAttempts": 13596,
+      "baselineGrades": [
+        11796,
+        0,
+        0,
+        1,
+        9,
+        194
+      ],
+      "bandGrades": [
+        11792,
+        0,
+        0,
+        1,
+        9,
+        198
+      ]
+    },
+    {
+      "draw": 1190,
+      "seed": 1190086948,
+      "commonGames": 10588,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13591,
+      "baselineGrades": [
+        11731,
+        0,
+        0,
+        0,
+        23,
+        246
+      ],
+      "bandGrades": [
+        11733,
+        0,
+        0,
+        0,
+        21,
+        246
+      ]
+    },
+    {
+      "draw": 1191,
+      "seed": 1191086951,
+      "commonGames": 10616,
+      "distinctCandidatesSeen": 13557,
+      "rawAttempts": 13569,
+      "baselineGrades": [
+        11692,
+        0,
+        0,
+        0,
+        19,
+        289
+      ],
+      "bandGrades": [
+        11675,
+        0,
+        0,
+        0,
+        23,
+        302
+      ]
+    },
+    {
+      "draw": 1192,
+      "seed": 1192086954,
+      "commonGames": 10644,
+      "distinctCandidatesSeen": 13516,
+      "rawAttempts": 13524,
+      "baselineGrades": [
+        11707,
+        0,
+        0,
+        0,
+        25,
+        268
+      ],
+      "bandGrades": [
+        11700,
+        0,
+        0,
+        0,
+        27,
+        273
+      ]
+    },
+    {
+      "draw": 1193,
+      "seed": 1193086957,
+      "commonGames": 10623,
+      "distinctCandidatesSeen": 13561,
+      "rawAttempts": 13575,
+      "baselineGrades": [
+        11725,
+        0,
+        0,
+        0,
+        16,
+        259
+      ],
+      "bandGrades": [
+        11727,
+        0,
+        0,
+        0,
+        14,
+        259
+      ]
+    },
+    {
+      "draw": 1194,
+      "seed": 1194086960,
+      "commonGames": 10646,
+      "distinctCandidatesSeen": 13523,
+      "rawAttempts": 13536,
+      "baselineGrades": [
+        11679,
+        0,
+        0,
+        0,
+        15,
+        306
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        0,
+        14,
+        282
+      ]
+    },
+    {
+      "draw": 1195,
+      "seed": 1195086963,
+      "commonGames": 10609,
+      "distinctCandidatesSeen": 13555,
+      "rawAttempts": 13565,
+      "baselineGrades": [
+        11727,
+        0,
+        0,
+        1,
+        12,
+        260
+      ],
+      "bandGrades": [
+        11716,
+        0,
+        0,
+        1,
+        15,
+        268
+      ]
+    },
+    {
+      "draw": 1196,
+      "seed": 1196086966,
+      "commonGames": 10611,
+      "distinctCandidatesSeen": 13568,
+      "rawAttempts": 13584,
+      "baselineGrades": [
+        11720,
+        0,
+        0,
+        0,
+        12,
+        268
+      ],
+      "bandGrades": [
+        11718,
+        0,
+        0,
+        0,
+        11,
+        271
+      ]
+    },
+    {
+      "draw": 1197,
+      "seed": 1197086969,
+      "commonGames": 10614,
+      "distinctCandidatesSeen": 13580,
+      "rawAttempts": 13595,
+      "baselineGrades": [
+        11761,
+        0,
+        0,
+        0,
+        17,
+        222
+      ],
+      "bandGrades": [
+        11756,
+        0,
+        0,
+        0,
+        15,
+        229
+      ]
+    },
+    {
+      "draw": 1198,
+      "seed": 1198086972,
+      "commonGames": 10586,
+      "distinctCandidatesSeen": 13611,
+      "rawAttempts": 13624,
+      "baselineGrades": [
+        11727,
+        0,
+        0,
+        0,
+        18,
+        255
+      ],
+      "bandGrades": [
+        11710,
+        0,
+        0,
+        0,
+        19,
+        271
+      ]
+    },
+    {
+      "draw": 1199,
+      "seed": 1199086975,
+      "commonGames": 10616,
+      "distinctCandidatesSeen": 13565,
+      "rawAttempts": 13583,
+      "baselineGrades": [
+        11745,
+        0,
+        0,
+        0,
+        14,
+        241
+      ],
+      "bandGrades": [
+        11729,
+        0,
+        0,
+        0,
+        16,
+        255
+      ]
+    },
+    {
+      "draw": 1200,
+      "seed": 1200086978,
+      "commonGames": 10619,
+      "distinctCandidatesSeen": 13543,
+      "rawAttempts": 13558,
+      "baselineGrades": [
+        11665,
+        0,
+        0,
+        1,
+        27,
+        307
+      ],
+      "bandGrades": [
+        11719,
+        0,
+        0,
+        1,
+        19,
+        261
+      ]
+    },
+    {
+      "draw": 1201,
+      "seed": 1201086981,
+      "commonGames": 10613,
+      "distinctCandidatesSeen": 13571,
+      "rawAttempts": 13588,
+      "baselineGrades": [
+        11700,
+        0,
+        0,
+        1,
+        18,
+        281
+      ],
+      "bandGrades": [
+        11682,
+        0,
+        0,
+        1,
+        18,
+        299
+      ]
+    },
+    {
+      "draw": 1202,
+      "seed": 1202086984,
+      "commonGames": 10656,
+      "distinctCandidatesSeen": 13501,
+      "rawAttempts": 13512,
+      "baselineGrades": [
+        11710,
+        0,
+        0,
+        0,
+        11,
+        279
+      ],
+      "bandGrades": [
+        11708,
+        0,
+        0,
+        0,
+        13,
+        279
+      ]
+    },
+    {
+      "draw": 1203,
+      "seed": 1203086987,
+      "commonGames": 10622,
+      "distinctCandidatesSeen": 13567,
+      "rawAttempts": 13580,
+      "baselineGrades": [
+        11688,
+        0,
+        0,
+        0,
+        25,
+        287
+      ],
+      "bandGrades": [
+        11677,
+        0,
+        0,
+        0,
+        27,
+        296
+      ]
+    },
+    {
+      "draw": 1204,
+      "seed": 1204086990,
+      "commonGames": 10624,
+      "distinctCandidatesSeen": 13568,
+      "rawAttempts": 13579,
+      "baselineGrades": [
+        11733,
+        0,
+        0,
+        1,
+        15,
+        251
+      ],
+      "bandGrades": [
+        11708,
+        0,
+        0,
+        1,
+        20,
+        271
+      ]
+    },
+    {
+      "draw": 1205,
+      "seed": 1205086993,
+      "commonGames": 10591,
+      "distinctCandidatesSeen": 13617,
+      "rawAttempts": 13630,
+      "baselineGrades": [
+        11706,
+        0,
+        0,
+        0,
+        22,
+        272
+      ],
+      "bandGrades": [
+        11740,
+        0,
+        0,
+        0,
+        18,
+        242
+      ]
+    },
+    {
+      "draw": 1206,
+      "seed": 1206086996,
+      "commonGames": 10637,
+      "distinctCandidatesSeen": 13526,
+      "rawAttempts": 13537,
+      "baselineGrades": [
+        11697,
+        0,
+        0,
+        1,
+        15,
+        287
+      ],
+      "bandGrades": [
+        11704,
+        0,
+        0,
+        1,
+        15,
+        280
+      ]
+    },
+    {
+      "draw": 1207,
+      "seed": 1207086999,
+      "commonGames": 10686,
+      "distinctCandidatesSeen": 13460,
+      "rawAttempts": 13472,
+      "baselineGrades": [
+        11690,
+        0,
+        0,
+        0,
+        21,
+        289
+      ],
+      "bandGrades": [
+        11672,
+        0,
+        0,
+        0,
+        23,
+        305
+      ]
+    },
+    {
+      "draw": 1208,
+      "seed": 1208087002,
+      "commonGames": 10648,
+      "distinctCandidatesSeen": 13526,
+      "rawAttempts": 13534,
+      "baselineGrades": [
+        11742,
+        0,
+        0,
+        1,
+        10,
+        247
+      ],
+      "bandGrades": [
+        11736,
+        0,
+        0,
+        2,
+        14,
+        248
+      ]
+    },
+    {
+      "draw": 1209,
+      "seed": 1209087005,
+      "commonGames": 10577,
+      "distinctCandidatesSeen": 13622,
+      "rawAttempts": 13637,
+      "baselineGrades": [
+        11688,
+        0,
+        0,
+        0,
+        25,
+        287
+      ],
+      "bandGrades": [
+        11717,
+        0,
+        0,
+        0,
+        23,
+        260
+      ]
+    },
+    {
+      "draw": 1210,
+      "seed": 1210087008,
+      "commonGames": 10619,
+      "distinctCandidatesSeen": 13562,
+      "rawAttempts": 13570,
+      "baselineGrades": [
+        11719,
+        0,
+        0,
+        1,
+        17,
+        263
+      ],
+      "bandGrades": [
+        11706,
+        0,
+        0,
+        1,
+        18,
+        275
+      ]
+    },
+    {
+      "draw": 1211,
+      "seed": 1211087011,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13618,
+      "rawAttempts": 13627,
+      "baselineGrades": [
+        11750,
+        0,
+        0,
+        0,
+        14,
+        236
+      ],
+      "bandGrades": [
+        11736,
+        0,
+        0,
+        0,
+        17,
+        247
+      ]
+    },
+    {
+      "draw": 1212,
+      "seed": 1212087014,
+      "commonGames": 10652,
+      "distinctCandidatesSeen": 13492,
+      "rawAttempts": 13507,
+      "baselineGrades": [
+        11734,
+        0,
+        0,
+        0,
+        11,
+        255
+      ],
+      "bandGrades": [
+        11738,
+        0,
+        0,
+        0,
+        10,
+        252
+      ]
+    },
+    {
+      "draw": 1213,
+      "seed": 1213087017,
+      "commonGames": 10706,
+      "distinctCandidatesSeen": 13453,
+      "rawAttempts": 13470,
+      "baselineGrades": [
+        11768,
+        0,
+        0,
+        0,
+        11,
+        221
+      ],
+      "bandGrades": [
+        11787,
+        0,
+        0,
+        0,
+        6,
+        207
+      ]
+    },
+    {
+      "draw": 1214,
+      "seed": 1214087020,
+      "commonGames": 10605,
+      "distinctCandidatesSeen": 13558,
+      "rawAttempts": 13566,
+      "baselineGrades": [
+        11715,
+        0,
+        0,
+        0,
+        14,
+        271
+      ],
+      "bandGrades": [
+        11715,
+        0,
+        0,
+        0,
+        13,
+        272
+      ]
+    },
+    {
+      "draw": 1215,
+      "seed": 1215087023,
+      "commonGames": 10609,
+      "distinctCandidatesSeen": 13597,
+      "rawAttempts": 13610,
+      "baselineGrades": [
+        11736,
+        0,
+        0,
+        0,
+        17,
+        247
+      ],
+      "bandGrades": [
+        11741,
+        0,
+        0,
+        0,
+        16,
+        243
+      ]
+    },
+    {
+      "draw": 1216,
+      "seed": 1216087026,
+      "commonGames": 10632,
+      "distinctCandidatesSeen": 13563,
+      "rawAttempts": 13577,
+      "baselineGrades": [
+        11701,
+        0,
+        0,
+        1,
+        15,
+        283
+      ],
+      "bandGrades": [
+        11693,
+        0,
+        0,
+        2,
+        16,
+        289
+      ]
+    },
+    {
+      "draw": 1217,
+      "seed": 1217087029,
+      "commonGames": 10626,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13586,
+      "baselineGrades": [
+        11744,
+        0,
+        0,
+        0,
+        9,
+        247
+      ],
+      "bandGrades": [
+        11731,
+        0,
+        0,
+        0,
+        9,
+        260
+      ]
+    },
+    {
+      "draw": 1218,
+      "seed": 1218087032,
+      "commonGames": 10635,
+      "distinctCandidatesSeen": 13531,
+      "rawAttempts": 13546,
+      "baselineGrades": [
+        11715,
+        0,
+        0,
+        0,
+        12,
+        273
+      ],
+      "bandGrades": [
+        11697,
+        0,
+        0,
+        0,
+        16,
+        287
+      ]
+    },
+    {
+      "draw": 1219,
+      "seed": 1219087035,
+      "commonGames": 10589,
+      "distinctCandidatesSeen": 13575,
+      "rawAttempts": 13593,
+      "baselineGrades": [
+        11671,
+        0,
+        0,
+        0,
+        23,
+        306
+      ],
+      "bandGrades": [
+        11696,
+        0,
+        0,
+        0,
+        17,
+        287
+      ]
+    },
+    {
+      "draw": 1220,
+      "seed": 1220087038,
+      "commonGames": 10626,
+      "distinctCandidatesSeen": 13547,
+      "rawAttempts": 13558,
+      "baselineGrades": [
+        11676,
+        0,
+        0,
+        1,
+        11,
+        312
+      ],
+      "bandGrades": [
+        11670,
+        0,
+        0,
+        1,
+        15,
+        314
+      ]
+    },
+    {
+      "draw": 1221,
+      "seed": 1221087041,
+      "commonGames": 10657,
+      "distinctCandidatesSeen": 13504,
+      "rawAttempts": 13521,
+      "baselineGrades": [
+        11714,
+        0,
+        0,
+        0,
+        22,
+        264
+      ],
+      "bandGrades": [
+        11714,
+        0,
+        0,
+        0,
+        23,
+        263
+      ]
+    },
+    {
+      "draw": 1222,
+      "seed": 1222087044,
+      "commonGames": 10573,
+      "distinctCandidatesSeen": 13607,
+      "rawAttempts": 13612,
+      "baselineGrades": [
+        11712,
+        0,
+        0,
+        0,
+        14,
+        274
+      ],
+      "bandGrades": [
+        11691,
+        0,
+        0,
+        0,
+        16,
+        293
+      ]
+    },
+    {
+      "draw": 1223,
+      "seed": 1223087047,
+      "commonGames": 10653,
+      "distinctCandidatesSeen": 13521,
+      "rawAttempts": 13534,
+      "baselineGrades": [
+        11704,
+        0,
+        0,
+        2,
+        22,
+        272
+      ],
+      "bandGrades": [
+        11724,
+        0,
+        0,
+        1,
+        21,
+        254
+      ]
+    },
+    {
+      "draw": 1224,
+      "seed": 1224087050,
+      "commonGames": 10673,
+      "distinctCandidatesSeen": 13492,
+      "rawAttempts": 13505,
+      "baselineGrades": [
+        11701,
+        0,
+        0,
+        0,
+        14,
+        285
+      ],
+      "bandGrades": [
+        11707,
+        0,
+        0,
+        0,
+        13,
+        280
+      ]
+    },
+    {
+      "draw": 1225,
+      "seed": 1225087053,
+      "commonGames": 10651,
+      "distinctCandidatesSeen": 13526,
+      "rawAttempts": 13540,
+      "baselineGrades": [
+        11730,
+        0,
+        0,
+        1,
+        15,
+        254
+      ],
+      "bandGrades": [
+        11720,
+        0,
+        0,
+        1,
+        17,
+        262
+      ]
+    },
+    {
+      "draw": 1226,
+      "seed": 1226087056,
+      "commonGames": 10646,
+      "distinctCandidatesSeen": 13515,
+      "rawAttempts": 13527,
+      "baselineGrades": [
+        11707,
+        0,
+        0,
+        1,
+        21,
+        271
+      ],
+      "bandGrades": [
+        11731,
+        0,
+        0,
+        1,
+        18,
+        250
+      ]
+    },
+    {
+      "draw": 1227,
+      "seed": 1227087059,
+      "commonGames": 10679,
+      "distinctCandidatesSeen": 13497,
+      "rawAttempts": 13507,
+      "baselineGrades": [
+        11655,
+        0,
+        0,
+        1,
+        25,
+        319
+      ],
+      "bandGrades": [
+        11687,
+        0,
+        0,
+        1,
+        19,
+        293
+      ]
+    },
+    {
+      "draw": 1228,
+      "seed": 1228087062,
+      "commonGames": 10582,
+      "distinctCandidatesSeen": 13610,
+      "rawAttempts": 13618,
+      "baselineGrades": [
+        11655,
+        0,
+        0,
+        0,
+        16,
+        329
+      ],
+      "bandGrades": [
+        11661,
+        0,
+        0,
+        0,
+        17,
+        322
+      ]
+    },
+    {
+      "draw": 1229,
+      "seed": 1229087065,
+      "commonGames": 10634,
+      "distinctCandidatesSeen": 13561,
+      "rawAttempts": 13571,
+      "baselineGrades": [
+        11702,
+        0,
+        0,
+        0,
+        21,
+        277
+      ],
+      "bandGrades": [
+        11714,
+        0,
+        0,
+        0,
+        21,
+        265
+      ]
+    },
+    {
+      "draw": 1230,
+      "seed": 1230087068,
+      "commonGames": 10591,
+      "distinctCandidatesSeen": 13585,
+      "rawAttempts": 13602,
+      "baselineGrades": [
+        11716,
+        0,
+        0,
+        1,
+        18,
+        265
+      ],
+      "bandGrades": [
+        11699,
+        0,
+        0,
+        1,
+        21,
+        279
+      ]
+    },
+    {
+      "draw": 1231,
+      "seed": 1231087071,
+      "commonGames": 10644,
+      "distinctCandidatesSeen": 13563,
+      "rawAttempts": 13577,
+      "baselineGrades": [
+        11655,
+        0,
+        0,
+        3,
+        25,
+        317
+      ],
+      "bandGrades": [
+        11734,
+        0,
+        0,
+        0,
+        13,
+        253
+      ]
+    },
+    {
+      "draw": 1232,
+      "seed": 1232087074,
+      "commonGames": 10594,
+      "distinctCandidatesSeen": 13587,
+      "rawAttempts": 13605,
+      "baselineGrades": [
+        11729,
+        0,
+        0,
+        1,
+        13,
+        257
+      ],
+      "bandGrades": [
+        11737,
+        0,
+        0,
+        1,
+        14,
+        248
+      ]
+    },
+    {
+      "draw": 1233,
+      "seed": 1233087077,
+      "commonGames": 10633,
+      "distinctCandidatesSeen": 13552,
+      "rawAttempts": 13567,
+      "baselineGrades": [
+        11707,
+        0,
+        0,
+        1,
+        18,
+        274
+      ],
+      "bandGrades": [
+        11695,
+        0,
+        0,
+        1,
+        19,
+        285
+      ]
+    },
+    {
+      "draw": 1234,
+      "seed": 1234087080,
+      "commonGames": 10649,
+      "distinctCandidatesSeen": 13542,
+      "rawAttempts": 13555,
+      "baselineGrades": [
+        11738,
+        0,
+        0,
+        0,
+        15,
+        247
+      ],
+      "bandGrades": [
+        11734,
+        0,
+        0,
+        0,
+        14,
+        252
+      ]
+    },
+    {
+      "draw": 1235,
+      "seed": 1235087083,
+      "commonGames": 10646,
+      "distinctCandidatesSeen": 13499,
+      "rawAttempts": 13506,
+      "baselineGrades": [
+        11723,
+        0,
+        0,
+        0,
+        12,
+        265
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        12,
+        285
+      ]
+    },
+    {
+      "draw": 1236,
+      "seed": 1236087086,
+      "commonGames": 10618,
+      "distinctCandidatesSeen": 13562,
+      "rawAttempts": 13577,
+      "baselineGrades": [
+        11680,
+        0,
+        0,
+        2,
+        21,
+        297
+      ],
+      "bandGrades": [
+        11684,
+        0,
+        0,
+        2,
+        21,
+        293
+      ]
+    },
+    {
+      "draw": 1237,
+      "seed": 1237087089,
+      "commonGames": 10632,
+      "distinctCandidatesSeen": 13545,
+      "rawAttempts": 13559,
+      "baselineGrades": [
+        11748,
+        0,
+        0,
+        0,
+        10,
+        242
+      ],
+      "bandGrades": [
+        11722,
+        0,
+        0,
+        0,
+        12,
+        266
+      ]
+    },
+    {
+      "draw": 1238,
+      "seed": 1238087092,
+      "commonGames": 10632,
+      "distinctCandidatesSeen": 13543,
+      "rawAttempts": 13553,
+      "baselineGrades": [
+        11653,
+        0,
+        0,
+        0,
+        21,
+        326
+      ],
+      "bandGrades": [
+        11750,
+        0,
+        0,
+        0,
+        9,
+        241
+      ]
+    },
+    {
+      "draw": 1239,
+      "seed": 1239087095,
+      "commonGames": 10602,
+      "distinctCandidatesSeen": 13594,
+      "rawAttempts": 13612,
+      "baselineGrades": [
+        11714,
+        0,
+        0,
+        0,
+        22,
+        264
+      ],
+      "bandGrades": [
+        11711,
+        0,
+        0,
+        0,
+        21,
+        268
+      ]
+    },
+    {
+      "draw": 1240,
+      "seed": 1240087098,
+      "commonGames": 10604,
+      "distinctCandidatesSeen": 13577,
+      "rawAttempts": 13592,
+      "baselineGrades": [
+        11734,
+        0,
+        0,
+        1,
+        12,
+        253
+      ],
+      "bandGrades": [
+        11730,
+        0,
+        0,
+        1,
+        15,
+        254
+      ]
+    },
+    {
+      "draw": 1241,
+      "seed": 1241087101,
+      "commonGames": 10557,
+      "distinctCandidatesSeen": 13642,
+      "rawAttempts": 13655,
+      "baselineGrades": [
+        11671,
+        0,
+        0,
+        0,
+        28,
+        301
+      ],
+      "bandGrades": [
+        11697,
+        0,
+        0,
+        0,
+        25,
+        278
+      ]
+    },
+    {
+      "draw": 1242,
+      "seed": 1242087104,
+      "commonGames": 10566,
+      "distinctCandidatesSeen": 13626,
+      "rawAttempts": 13634,
+      "baselineGrades": [
+        11653,
+        0,
+        0,
+        1,
+        23,
+        323
+      ],
+      "bandGrades": [
+        11700,
+        0,
+        0,
+        1,
+        22,
+        277
+      ]
+    },
+    {
+      "draw": 1243,
+      "seed": 1243087107,
+      "commonGames": 10672,
+      "distinctCandidatesSeen": 13486,
+      "rawAttempts": 13504,
+      "baselineGrades": [
+        11694,
+        0,
+        0,
+        0,
+        15,
+        291
+      ],
+      "bandGrades": [
+        11707,
+        0,
+        0,
+        0,
+        14,
+        279
+      ]
+    },
+    {
+      "draw": 1244,
+      "seed": 1244087110,
+      "commonGames": 10670,
+      "distinctCandidatesSeen": 13468,
+      "rawAttempts": 13478,
+      "baselineGrades": [
+        11671,
+        0,
+        0,
+        1,
+        17,
+        311
+      ],
+      "bandGrades": [
+        11707,
+        0,
+        0,
+        0,
+        14,
+        279
+      ]
+    },
+    {
+      "draw": 1245,
+      "seed": 1245087113,
+      "commonGames": 10638,
+      "distinctCandidatesSeen": 13508,
+      "rawAttempts": 13522,
+      "baselineGrades": [
+        11746,
+        0,
+        0,
+        0,
+        19,
+        235
+      ],
+      "bandGrades": [
+        11748,
+        0,
+        0,
+        0,
+        19,
+        233
+      ]
+    },
+    {
+      "draw": 1246,
+      "seed": 1246087116,
+      "commonGames": 10537,
+      "distinctCandidatesSeen": 13652,
+      "rawAttempts": 13664,
+      "baselineGrades": [
+        11702,
+        0,
+        0,
+        0,
+        17,
+        281
+      ],
+      "bandGrades": [
+        11703,
+        0,
+        0,
+        0,
+        15,
+        282
+      ]
+    },
+    {
+      "draw": 1247,
+      "seed": 1247087119,
+      "commonGames": 10634,
+      "distinctCandidatesSeen": 13549,
+      "rawAttempts": 13565,
+      "baselineGrades": [
+        11714,
+        0,
+        0,
+        1,
+        17,
+        268
+      ],
+      "bandGrades": [
+        11709,
+        0,
+        0,
+        1,
+        18,
+        272
+      ]
+    },
+    {
+      "draw": 1248,
+      "seed": 1248087122,
+      "commonGames": 10602,
+      "distinctCandidatesSeen": 13589,
+      "rawAttempts": 13598,
+      "baselineGrades": [
+        11652,
+        0,
+        0,
+        0,
+        19,
+        329
+      ],
+      "bandGrades": [
+        11694,
+        0,
+        0,
+        0,
+        9,
+        297
+      ]
+    },
+    {
+      "draw": 1249,
+      "seed": 1249087125,
+      "commonGames": 10569,
+      "distinctCandidatesSeen": 13619,
+      "rawAttempts": 13625,
+      "baselineGrades": [
+        11731,
+        0,
+        0,
+        0,
+        24,
+        245
+      ],
+      "bandGrades": [
+        11723,
+        0,
+        0,
+        0,
+        26,
+        251
+      ]
+    },
+    {
+      "draw": 1250,
+      "seed": 1250087128,
+      "commonGames": 10622,
+      "distinctCandidatesSeen": 13568,
+      "rawAttempts": 13578,
+      "baselineGrades": [
+        11708,
+        0,
+        0,
+        1,
+        14,
+        277
+      ],
+      "bandGrades": [
+        11728,
+        0,
+        0,
+        1,
+        14,
+        257
+      ]
+    }
+  ]
+}

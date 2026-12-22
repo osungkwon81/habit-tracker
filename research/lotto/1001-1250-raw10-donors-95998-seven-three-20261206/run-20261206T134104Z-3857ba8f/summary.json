@@ -1,0 +1,700 @@
+{
+  "status": "complete",
+  "caseCount": 5,
+  "drawCount": 250,
+  "caseBatches": 1500,
+  "totalBatches": 7500,
+  "sourceSha256": "1ddb4cf6bf48aeed2833f5fb36a7256449ea81b1724a5921f958119b88eb78f2",
+  "logHashes": [
+    "15d5a2260c35bc351356d4fc28697a276b12bee767d895c818c6398f8a55384b",
+    "d8097efd9a3ab66e94bf4527ce30ac23f0038c8bce3c6fcd7100c9dc8853745a",
+    "4b056058eb0c9dde6f7c2ab10b8b79cb34661bc57e05d31d07bb6600a1760d87",
+    "f901ee4f5234263f48c6f0707bddbd80c87b32f60ae70ea0c5a11d443e101620",
+    "31c90613ca99a9047fe134c1010fc926fc654231b7c4151f46a57fe728f5aa57",
+    "afa752c97055611f4239ae24a1171caca714b96fd3331dd081ae02e614d7eb12"
+  ],
+  "combined": {
+    "batches": 1500,
+    "cases": [
+      {
+        "id": 1,
+        "name": "설치 기준 759번+1329번",
+        "rawAverage": 302.126,
+        "rawCounts": [
+          11,
+          19,
+          605,
+          27973,
+          424581
+        ],
+        "rawBatches400to500": 58,
+        "finalCounts": [
+          1,
+          0,
+          1,
+          32,
+          410
+        ],
+        "hitBatches": 284,
+        "hitRate": 0.18933333333333333,
+        "winningDraws": 114,
+        "hitsBySeed": [
+          46,
+          49,
+          55,
+          48,
+          41,
+          45
+        ],
+        "rareEvents": [
+          [
+            1005,
+            1,
+            1,
+            1
+          ],
+          [
+            1038,
+            3,
+            3,
+            1
+          ]
+        ],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 2,
+        "name": "10번+95998번",
+        "rawAverage": 319.952,
+        "rawCounts": [
+          5,
+          29,
+          700,
+          30689,
+          448505
+        ],
+        "rawBatches400to500": 146,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          21,
+          382
+        ],
+        "hitBatches": 377,
+        "hitRate": 0.25133333333333335,
+        "winningDraws": 199,
+        "hitsBySeed": [
+          68,
+          75,
+          75,
+          56,
+          53,
+          50
+        ],
+        "rareEvents": [],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 3,
+        "name": "원본 보강만",
+        "rawAverage": 316.32466666666664,
+        "rawCounts": [
+          6,
+          28,
+          684,
+          30199,
+          443570
+        ],
+        "rawBatches400to500": 170,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          22,
+          350
+        ],
+        "hitBatches": 347,
+        "hitRate": 0.23133333333333334,
+        "winningDraws": 181,
+        "hitsBySeed": [
+          65,
+          62,
+          68,
+          52,
+          49,
+          51
+        ],
+        "rareEvents": [],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 4,
+        "name": "7+3 선택만",
+        "rawAverage": 319.952,
+        "rawCounts": [
+          5,
+          29,
+          700,
+          30689,
+          448505
+        ],
+        "rawBatches400to500": 146,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          26,
+          390
+        ],
+        "hitBatches": 365,
+        "hitRate": 0.24333333333333335,
+        "winningDraws": 193,
+        "hitsBySeed": [
+          58,
+          68,
+          73,
+          48,
+          57,
+          61
+        ],
+        "rareEvents": [],
+        "directCounts": [
+          0,
+          0,
+          0,
+          10,
+          114
+        ],
+        "directOutsideMiddle": 4491
+      },
+      {
+        "id": 5,
+        "name": "원본 보강+7+3",
+        "rawAverage": 316.32466666666664,
+        "rawCounts": [
+          6,
+          28,
+          684,
+          30199,
+          443570
+        ],
+        "rawBatches400to500": 170,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          25,
+          368
+        ],
+        "hitBatches": 353,
+        "hitRate": 0.23533333333333334,
+        "winningDraws": 185,
+        "hitsBySeed": [
+          60,
+          59,
+          67,
+          53,
+          58,
+          56
+        ],
+        "rareEvents": [],
+        "directCounts": [
+          0,
+          0,
+          0,
+          8,
+          123
+        ],
+        "directOutsideMiddle": 4489
+      }
+    ],
+    "donorCounts": [
+      1,
+      3,
+      48,
+      2476,
+      39793
+    ],
+    "removedCounts": [
+      0,
+      4,
+      64,
+      2966,
+      44728
+    ]
+  },
+  "reference": {
+    "batches": 750,
+    "cases": [
+      {
+        "id": 1,
+        "name": "설치 기준 759번+1329번",
+        "rawAverage": 301.35333333333335,
+        "rawCounts": [
+          9,
+          9,
+          329,
+          14019,
+          211649
+        ],
+        "rawBatches400to500": 29,
+        "finalCounts": [
+          1,
+          0,
+          0,
+          16,
+          221
+        ],
+        "hitBatches": 150,
+        "hitRate": 0.2,
+        "winningDraws": 92,
+        "hitsBySeed": [
+          46,
+          49,
+          55
+        ],
+        "rareEvents": [
+          [
+            1005,
+            1,
+            1,
+            1
+          ]
+        ],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 2,
+        "name": "10번+95998번",
+        "rawAverage": 319.88933333333335,
+        "rawCounts": [
+          3,
+          8,
+          361,
+          15296,
+          224249
+        ],
+        "rawBatches400to500": 73,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          10,
+          223
+        ],
+        "hitBatches": 218,
+        "hitRate": 0.2906666666666667,
+        "winningDraws": 156,
+        "hitsBySeed": [
+          68,
+          75,
+          75
+        ],
+        "rareEvents": [],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 3,
+        "name": "원본 보강만",
+        "rawAverage": 316.24133333333333,
+        "rawCounts": [
+          4,
+          7,
+          349,
+          15105,
+          221716
+        ],
+        "rawBatches400to500": 86,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          13,
+          193
+        ],
+        "hitBatches": 195,
+        "hitRate": 0.26,
+        "winningDraws": 144,
+        "hitsBySeed": [
+          65,
+          62,
+          68
+        ],
+        "rareEvents": [],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 4,
+        "name": "7+3 선택만",
+        "rawAverage": 319.88933333333335,
+        "rawCounts": [
+          3,
+          8,
+          361,
+          15296,
+          224249
+        ],
+        "rawBatches400to500": 73,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          10,
+          219
+        ],
+        "hitBatches": 199,
+        "hitRate": 0.2653333333333333,
+        "winningDraws": 143,
+        "hitsBySeed": [
+          58,
+          68,
+          73
+        ],
+        "rareEvents": [],
+        "directCounts": [
+          0,
+          0,
+          0,
+          3,
+          61
+        ],
+        "directOutsideMiddle": 2244
+      },
+      {
+        "id": 5,
+        "name": "원본 보강+7+3",
+        "rawAverage": 316.24133333333333,
+        "rawCounts": [
+          4,
+          7,
+          349,
+          15105,
+          221716
+        ],
+        "rawBatches400to500": 86,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          12,
+          195
+        ],
+        "hitBatches": 186,
+        "hitRate": 0.248,
+        "winningDraws": 133,
+        "hitsBySeed": [
+          60,
+          59,
+          67
+        ],
+        "rareEvents": [],
+        "directCounts": [
+          0,
+          0,
+          0,
+          2,
+          62
+        ],
+        "directOutsideMiddle": 2245
+      }
+    ],
+    "donorCounts": [
+      1,
+      1,
+      25,
+      1266,
+      19862
+    ],
+    "removedCounts": [
+      0,
+      2,
+      37,
+      1457,
+      22395
+    ]
+  },
+  "fresh": {
+    "batches": 750,
+    "cases": [
+      {
+        "id": 1,
+        "name": "설치 기준 759번+1329번",
+        "rawAverage": 302.89866666666666,
+        "rawCounts": [
+          2,
+          10,
+          276,
+          13954,
+          212932
+        ],
+        "rawBatches400to500": 29,
+        "finalCounts": [
+          0,
+          0,
+          1,
+          16,
+          189
+        ],
+        "hitBatches": 134,
+        "hitRate": 0.17866666666666667,
+        "winningDraws": 82,
+        "hitsBySeed": [
+          48,
+          41,
+          45
+        ],
+        "rareEvents": [
+          [
+            1038,
+            0,
+            3,
+            1
+          ]
+        ],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 2,
+        "name": "10번+95998번",
+        "rawAverage": 320.01466666666664,
+        "rawCounts": [
+          2,
+          21,
+          339,
+          15393,
+          224256
+        ],
+        "rawBatches400to500": 73,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          11,
+          159
+        ],
+        "hitBatches": 159,
+        "hitRate": 0.212,
+        "winningDraws": 129,
+        "hitsBySeed": [
+          56,
+          53,
+          50
+        ],
+        "rareEvents": [],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 3,
+        "name": "원본 보강만",
+        "rawAverage": 316.408,
+        "rawCounts": [
+          2,
+          21,
+          335,
+          15094,
+          221854
+        ],
+        "rawBatches400to500": 84,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          9,
+          157
+        ],
+        "hitBatches": 152,
+        "hitRate": 0.20266666666666666,
+        "winningDraws": 116,
+        "hitsBySeed": [
+          52,
+          49,
+          51
+        ],
+        "rareEvents": [],
+        "directCounts": null,
+        "directOutsideMiddle": null
+      },
+      {
+        "id": 4,
+        "name": "7+3 선택만",
+        "rawAverage": 320.01466666666664,
+        "rawCounts": [
+          2,
+          21,
+          339,
+          15393,
+          224256
+        ],
+        "rawBatches400to500": 73,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          16,
+          171
+        ],
+        "hitBatches": 166,
+        "hitRate": 0.22133333333333333,
+        "winningDraws": 130,
+        "hitsBySeed": [
+          48,
+          57,
+          61
+        ],
+        "rareEvents": [],
+        "directCounts": [
+          0,
+          0,
+          0,
+          7,
+          53
+        ],
+        "directOutsideMiddle": 2247
+      },
+      {
+        "id": 5,
+        "name": "원본 보강+7+3",
+        "rawAverage": 316.408,
+        "rawCounts": [
+          2,
+          21,
+          335,
+          15094,
+          221854
+        ],
+        "rawBatches400to500": 84,
+        "finalCounts": [
+          0,
+          0,
+          0,
+          13,
+          173
+        ],
+        "hitBatches": 167,
+        "hitRate": 0.22266666666666668,
+        "winningDraws": 122,
+        "hitsBySeed": [
+          53,
+          58,
+          56
+        ],
+        "rareEvents": [],
+        "directCounts": [
+          0,
+          0,
+          0,
+          6,
+          61
+        ],
+        "directOutsideMiddle": 2244
+      }
+    ],
+    "donorCounts": [
+      0,
+      2,
+      23,
+      1210,
+      19931
+    ],
+    "removedCounts": [
+      0,
+      2,
+      27,
+      1509,
+      22333
+    ]
+  },
+  "paired": [
+    {
+      "case": 3,
+      "baseline": 1,
+      "metric": "hitRate",
+      "delta": 0.042,
+      "adjustedInterval": [
+        -0.0033333333333333335,
+        0.08733333333333332
+      ]
+    },
+    {
+      "case": 4,
+      "baseline": 1,
+      "metric": "hitRate",
+      "delta": 0.054,
+      "adjustedInterval": [
+        0.012666666666666666,
+        0.09533333333333335
+      ]
+    },
+    {
+      "case": 5,
+      "baseline": 1,
+      "metric": "hitRate",
+      "delta": 0.046,
+      "adjustedInterval": [
+        0.0033333333333333314,
+        0.09066666666666666
+      ]
+    },
+    {
+      "case": 3,
+      "baseline": 2,
+      "metric": "hitRate",
+      "delta": -0.02,
+      "adjustedInterval": [
+        -0.05999999999999998,
+        0.02066666666666667
+      ]
+    },
+    {
+      "case": 4,
+      "baseline": 2,
+      "metric": "hitRate",
+      "delta": -0.007999999999999998,
+      "adjustedInterval": [
+        -0.029333333333333333,
+        0.014
+      ]
+    },
+    {
+      "case": 5,
+      "baseline": 2,
+      "metric": "hitRate",
+      "delta": -0.016,
+      "adjustedInterval": [
+        -0.055333333333333304,
+        0.02333333333333333
+      ]
+    },
+    {
+      "case": 3,
+      "baseline": 1,
+      "metric": "rawAverage",
+      "delta": 14.19866666666667,
+      "adjustedInterval": [
+        -9.201222916666673,
+        38.90768541666661
+      ]
+    },
+    {
+      "case": 3,
+      "baseline": 2,
+      "metric": "rawAverage",
+      "delta": -3.627333333333334,
+      "adjustedInterval": [
+        -11.53572083333333,
+        3.8648770833333237
+      ]
+    }
+  ],
+  "reusedFreshRun": "run-20261206T133940Z-2b576a99",
+  "reportSha256": "5aad37c32d60e9d27b3fe5cf53a0a29029386884e1184901d9fc6eb120cc44ab"
+}

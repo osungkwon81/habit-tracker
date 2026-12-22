@@ -1,0 +1,1736 @@
+{
+  "status": "complete",
+  "denominator": 8145060,
+  "metadata": {
+    "drawsSha256": "5d45fe6576f444f05511daaa6683f9974f9f822d8fad2446d25e9f07c8b1bbed",
+    "sourceHashes": {
+      "LottoNumberGenerator.kt": "dd89fa38dd04028b3354250f5cf59e0717bac0afc167d0c6f9961b50b0a7f090",
+      "LottoHedgePool.kt": "85edd11b6db5d7a35b0546bd896f188cbffeec1d950e49e5bbf8ace5a77416cf",
+      "LottoLaboratoryPool.kt": "67da5062be27c1f2836befa62afdc7054300196d7151eea534b549c8d8a1355d",
+      "LottoRoundPortfolio.kt": "36251ad9599719f1280c9504ca2fa1e7f0e9580efbd98fdb81ad6ea8fa8d20d9",
+      "LotteryPrizeDiagnostics.kt": "bdb5bd7b7e38f01f0be0d2c14c6aada8c6846efae91abea23dd1f2c815feeba0",
+      "LottoDesignRecordJson.kt": "2d66de5036e95ec172a7510fe5da3dd466cecd119544aed1e8d0e4381ea9e26b",
+      "Replay.kt": "c060d72586c89fbf85a7f0c991e9f6dc63c2b12f64ab48b01debe3fd1f7e8d6a",
+      "LotteryPatternEvolution.kt": "24d80001968fc542695043ede0eadc338b36e78f0ab71f2ea7022e847a2ca64c",
+      "MiddleFrequencyGapComparison.kt": "164f8df9cc4ae16c7db9c00ef0f0e28fe04cc76408f085199eb3650d03250dca",
+      "plan.md": "f30c4913e71a999b2f0e01d81ce85c69f0591450f31704dad8b372ef3b129053",
+      "run.py": "81f720d4e83596ba488b6a4aa7f73087be7e95c3b7fc0186a2ba29c8d19564e6",
+      "coverage.cpp": "ac9353bdf802ec888acd87db990ac5f7f8c6feac1826ec76c498ca763d6a3652",
+      "optimizer.cpp": "158de09b90bd3aa7c48e26b83fc648da1d8216aab33b19ae317cd029e5d5eb05"
+    },
+    "compiledSha256": "0790cbd48c8697621741746745ab5dc932c362458a744de04b235b6e12e7ff60",
+    "supportSha256": "8fb7e50f0fb5e7fe30f16634df1a9057b76de4ea5f5b3f9ce75554c1aa694a98",
+    "stdlibSha256": "8836ccffd3585fadda9901244b20d42901d2f3cd581058d8434e2ffabcf3a3e7",
+    "jsonRuntimeSha256": "fa1a4be14b234ba759b595acecb3fa2adee6f5243ae7b036cd31f31b70b1b4c9",
+    "addedDraws": [
+      [
+        1251,
+        14,
+        18,
+        19,
+        29,
+        40,
+        45,
+        1
+      ],
+      [
+        1252,
+        9,
+        19,
+        23,
+        28,
+        33,
+        44,
+        43
+      ],
+      [
+        1253,
+        6,
+        12,
+        16,
+        20,
+        32,
+        41,
+        18
+      ]
+    ],
+    "source1253": "https://www.yna.co.kr/view/AKR20261205051300002",
+    "first": 1001,
+    "last": 1253,
+    "throughModelRound": 0,
+    "balancedPrior": 32,
+    "archiveSha256": "6d61b2a16119823aeb92da065119f80381119eb4c1e51f1f7fa9e139e85815cc",
+    "roundsSha256": "96ee07092e408e241614fa9748ad6a5eec6e9901ff9c518809968e4cfb7cef54",
+    "reportSha256": "8ae845f344764a824f141159640a040060be88e24e0a1e9c0c453b15fb2b823c"
+  },
+  "panels": {
+    "0": {
+      "1001-1253": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 75,
+            "rate": 29.644269,
+            "grade5to1": [
+              71,
+              5,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 455785393,
+            "exactCoveragePercent": 22.117987,
+            "firstFiveHits": 34,
+            "extraHitRoundsFromLastFive": 41
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 54,
+            "rate": 21.343874,
+            "grade5to1": [
+              60,
+              4,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 445543975,
+            "exactCoveragePercent": 21.620999,
+            "firstFiveHits": 34,
+            "extraHitRoundsFromLastFive": 20
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 51,
+            "rate": 20.158103,
+            "grade5to1": [
+              52,
+              5,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 441125020,
+            "exactCoveragePercent": 21.40656,
+            "firstFiveHits": 24,
+            "extraHitRoundsFromLastFive": 27
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 66,
+            "rate": 26.086957,
+            "grade5to1": [
+              62,
+              4,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 473402253,
+            "exactCoveragePercent": 22.972884,
+            "firstFiveHits": 34,
+            "extraHitRoundsFromLastFive": 32
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 36,
+            "secondOnly": 15,
+            "differencePp": 8.300395256916996,
+            "paired95": [
+              2.767,
+              13.834
+            ],
+            "simultaneous95Bonferroni": [
+              1.186,
+              15.415
+            ],
+            "pairedExactMcNemarP": 0.0046013097117665325,
+            "pairedPBonferroni": 0.027607858270599195
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 63,
+            "secondOnly": 39,
+            "differencePp": 9.486166007905139,
+            "paired95": [
+              1.581,
+              16.996
+            ],
+            "simultaneous95Bonferroni": [
+              -0.791,
+              19.763
+            ],
+            "pairedExactMcNemarP": 0.022297661824692932,
+            "pairedPBonferroni": 0.13378597094815758
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 33,
+            "secondOnly": 24,
+            "differencePp": 3.5573122529644268,
+            "paired95": [
+              -2.372,
+              9.091
+            ],
+            "simultaneous95Bonferroni": [
+              -4.348,
+              11.462
+            ],
+            "pairedExactMcNemarP": 0.2892437471090205,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 43,
+            "secondOnly": 40,
+            "differencePp": 1.1857707509881423,
+            "paired95": [
+              -5.929,
+              8.3
+            ],
+            "simultaneous95Bonferroni": [
+              -8.3,
+              10.672
+            ],
+            "pairedExactMcNemarP": 0.8264047244491933,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 19,
+            "secondOnly": 31,
+            "differencePp": -4.743083003952569,
+            "paired95": [
+              -10.277,
+              0.791
+            ],
+            "simultaneous95Bonferroni": [
+              -11.991,
+              2.372
+            ],
+            "pairedExactMcNemarP": 0.11892045255943628,
+            "pairedPBonferroni": 0.7135227153566177
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 38,
+            "secondOnly": 53,
+            "differencePp": -5.928853754940712,
+            "paired95": [
+              -13.043,
+              1.581
+            ],
+            "simultaneous95Bonferroni": [
+              -15.81,
+              4.348
+            ],
+            "pairedExactMcNemarP": 0.14179337454474722,
+            "pairedPBonferroni": 0.8507602472684833
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 315.2648221343874,
+            "top260HitMean": 7.482213438735178,
+            "samePoolRandom260HitExpectedMean": 6.830737812911726,
+            "uniformRawHitMean": 285.80632411067194
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 314.8300395256917,
+            "top260HitMean": 7.490118577075099,
+            "samePoolRandom260HitExpectedMean": 6.821317523056654,
+            "uniformRawHitMean": 286.3201581027668
+          }
+        ]
+      },
+      "1001-1200": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 62,
+            "rate": 31.0,
+            "grade5to1": [
+              58,
+              5,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 360867884,
+            "exactCoveragePercent": 22.152561,
+            "firstFiveHits": 28,
+            "extraHitRoundsFromLastFive": 34
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 38,
+            "rate": 19.0,
+            "grade5to1": [
+              42,
+              4,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 352112979,
+            "exactCoveragePercent": 21.615125,
+            "firstFiveHits": 28,
+            "extraHitRoundsFromLastFive": 10
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 39,
+            "rate": 19.5,
+            "grade5to1": [
+              39,
+              5,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 348674203,
+            "exactCoveragePercent": 21.404029,
+            "firstFiveHits": 21,
+            "extraHitRoundsFromLastFive": 18
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 52,
+            "rate": 26.0,
+            "grade5to1": [
+              48,
+              4,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 374319078,
+            "exactCoveragePercent": 22.978289,
+            "firstFiveHits": 28,
+            "extraHitRoundsFromLastFive": 24
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 31,
+            "secondOnly": 7,
+            "differencePp": 12.0,
+            "paired95": [
+              6.5,
+              18.0
+            ],
+            "simultaneous95Bonferroni": [
+              4.5,
+              20.0
+            ],
+            "pairedExactMcNemarP": 0.00011616700794547796,
+            "pairedPBonferroni": 0.0006970020476728678
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 52,
+            "secondOnly": 29,
+            "differencePp": 11.5,
+            "paired95": [
+              3.0,
+              20.0
+            ],
+            "simultaneous95Bonferroni": [
+              0.0,
+              23.0
+            ],
+            "pairedExactMcNemarP": 0.013999473719986943,
+            "pairedPBonferroni": 0.08399684231992166
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 26,
+            "secondOnly": 16,
+            "differencePp": 5.0,
+            "paired95": [
+              -1.5,
+              11.5
+            ],
+            "simultaneous95Bonferroni": [
+              -3.5,
+              13.5
+            ],
+            "pairedExactMcNemarP": 0.16414940178310644,
+            "pairedPBonferroni": 0.9848964106986386
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 33,
+            "secondOnly": 34,
+            "differencePp": -0.5,
+            "paired95": [
+              -9.0,
+              7.5
+            ],
+            "simultaneous95Bonferroni": [
+              -11.5,
+              10.169
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 10,
+            "secondOnly": 24,
+            "differencePp": -7.0,
+            "paired95": [
+              -12.5,
+              -1.5
+            ],
+            "simultaneous95Bonferroni": [
+              -14.5,
+              0.5
+            ],
+            "pairedExactMcNemarP": 0.024306510109454393,
+            "pairedPBonferroni": 0.14583906065672636
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 30,
+            "secondOnly": 43,
+            "differencePp": -6.5,
+            "paired95": [
+              -15.0,
+              2.0
+            ],
+            "simultaneous95Bonferroni": [
+              -17.5,
+              5.0
+            ],
+            "pairedExactMcNemarP": 0.15971168311801956,
+            "pairedPBonferroni": 0.9582700987081174
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 310.155,
+            "top260HitMean": 7.21,
+            "samePoolRandom260HitExpectedMean": 6.720024999999999,
+            "uniformRawHitMean": 286.025
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 310.925,
+            "top260HitMean": 7.235,
+            "samePoolRandom260HitExpectedMean": 6.7367083333333335,
+            "uniformRawHitMean": 286.415
+          }
+        ]
+      },
+      "1201-1253": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 53,
+            "games": 530,
+            "hits": 13,
+            "rate": 24.528302,
+            "grade5to1": [
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 94917509,
+            "exactCoveragePercent": 21.987516,
+            "firstFiveHits": 6,
+            "extraHitRoundsFromLastFive": 7
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 53,
+            "games": 530,
+            "hits": 16,
+            "rate": 30.188679,
+            "grade5to1": [
+              18,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 93430996,
+            "exactCoveragePercent": 21.643168,
+            "firstFiveHits": 6,
+            "extraHitRoundsFromLastFive": 10
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 53,
+            "games": 530,
+            "hits": 12,
+            "rate": 22.641509,
+            "grade5to1": [
+              13,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 92450817,
+            "exactCoveragePercent": 21.41611,
+            "firstFiveHits": 3,
+            "extraHitRoundsFromLastFive": 9
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 53,
+            "games": 530,
+            "hits": 14,
+            "rate": 26.415094,
+            "grade5to1": [
+              14,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 99083175,
+            "exactCoveragePercent": 22.952487,
+            "firstFiveHits": 6,
+            "extraHitRoundsFromLastFive": 8
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 5,
+            "secondOnly": 8,
+            "differencePp": -5.660377358490566,
+            "paired95": [
+              -18.868,
+              7.547
+            ],
+            "simultaneous95Bonferroni": [
+              -23.278,
+              11.958
+            ],
+            "pairedExactMcNemarP": 0.5810546875,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 11,
+            "secondOnly": 10,
+            "differencePp": 1.8867924528301887,
+            "paired95": [
+              -15.094,
+              18.868
+            ],
+            "simultaneous95Bonferroni": [
+              -20.755,
+              24.528
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 7,
+            "secondOnly": 8,
+            "differencePp": -1.8867924528301887,
+            "paired95": [
+              -16.981,
+              13.208
+            ],
+            "simultaneous95Bonferroni": [
+              -20.755,
+              16.981
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 10,
+            "secondOnly": 6,
+            "differencePp": 7.547169811320755,
+            "paired95": [
+              -7.547,
+              22.642
+            ],
+            "simultaneous95Bonferroni": [
+              -11.321,
+              26.415
+            ],
+            "pairedExactMcNemarP": 0.454498291015625,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 9,
+            "secondOnly": 7,
+            "differencePp": 3.7735849056603774,
+            "paired95": [
+              -11.321,
+              18.868
+            ],
+            "simultaneous95Bonferroni": [
+              -15.094,
+              22.642
+            ],
+            "pairedExactMcNemarP": 0.803619384765625,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 8,
+            "secondOnly": 10,
+            "differencePp": -3.7735849056603774,
+            "paired95": [
+              -18.868,
+              11.321
+            ],
+            "simultaneous95Bonferroni": [
+              -24.528,
+              16.981
+            ],
+            "pairedExactMcNemarP": 0.8145294189453125,
+            "pairedPBonferroni": 1
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 334.54716981132077,
+            "top260HitMean": 8.50943396226415,
+            "samePoolRandom260HitExpectedMean": 7.248522012578617,
+            "uniformRawHitMean": 284.9811320754717
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 329.5660377358491,
+            "top260HitMean": 8.452830188679245,
+            "samePoolRandom260HitExpectedMean": 7.14059748427673,
+            "uniformRawHitMean": 285.9622641509434
+          }
+        ]
+      },
+      "1235-1253": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 19,
+            "games": 190,
+            "hits": 3,
+            "rate": 15.789474,
+            "grade5to1": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 34154962,
+            "exactCoveragePercent": 22.070182,
+            "firstFiveHits": 3,
+            "extraHitRoundsFromLastFive": 0
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 19,
+            "games": 190,
+            "hits": 6,
+            "rate": 31.578947,
+            "grade5to1": [
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 33469752,
+            "exactCoveragePercent": 21.627415,
+            "firstFiveHits": 3,
+            "extraHitRoundsFromLastFive": 3
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 19,
+            "games": 190,
+            "hits": 8,
+            "rate": 42.105263,
+            "grade5to1": [
+              9,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 33089057,
+            "exactCoveragePercent": 21.381418,
+            "firstFiveHits": 2,
+            "extraHitRoundsFromLastFive": 6
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 19,
+            "games": 190,
+            "hits": 6,
+            "rate": 31.578947,
+            "grade5to1": [
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 35546709,
+            "exactCoveragePercent": 22.969498,
+            "firstFiveHits": 3,
+            "extraHitRoundsFromLastFive": 3
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 0,
+            "secondOnly": 3,
+            "differencePp": -15.789473684210526,
+            "paired95": [
+              -31.579,
+              0.0
+            ],
+            "simultaneous95Bonferroni": [
+              -42.105,
+              0.0
+            ],
+            "pairedExactMcNemarP": 0.25,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 1,
+            "secondOnly": 6,
+            "differencePp": -26.31578947368421,
+            "paired95": [
+              -52.632,
+              0.0
+            ],
+            "simultaneous95Bonferroni": [
+              -57.895,
+              5.263
+            ],
+            "pairedExactMcNemarP": 0.125,
+            "pairedPBonferroni": 0.75
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 0,
+            "secondOnly": 3,
+            "differencePp": -15.789473684210526,
+            "paired95": [
+              -31.579,
+              0.0
+            ],
+            "simultaneous95Bonferroni": [
+              -42.105,
+              0.0
+            ],
+            "pairedExactMcNemarP": 0.25,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 2,
+            "secondOnly": 4,
+            "differencePp": -10.526315789473685,
+            "paired95": [
+              -36.842,
+              15.789
+            ],
+            "simultaneous95Bonferroni": [
+              -42.105,
+              21.053
+            ],
+            "pairedExactMcNemarP": 0.6875,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 3,
+            "secondOnly": 3,
+            "differencePp": 0.0,
+            "paired95": [
+              -26.316,
+              26.316
+            ],
+            "simultaneous95Bonferroni": [
+              -36.842,
+              31.579
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 5,
+            "secondOnly": 3,
+            "differencePp": 10.526315789473685,
+            "paired95": [
+              -15.789,
+              36.842
+            ],
+            "simultaneous95Bonferroni": [
+              -26.316,
+              47.368
+            ],
+            "pairedExactMcNemarP": 0.7265625,
+            "pairedPBonferroni": 1
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 423.1578947368421,
+            "top260HitMean": 11.578947368421053,
+            "samePoolRandom260HitExpectedMean": 9.16842105263158,
+            "uniformRawHitMean": 285.94736842105266
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 415.1578947368421,
+            "top260HitMean": 10.368421052631579,
+            "samePoolRandom260HitExpectedMean": 8.995087719298246,
+            "uniformRawHitMean": 288.63157894736844
+          }
+        ]
+      }
+    },
+    "1": {
+      "1001-1253": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 64,
+            "rate": 25.296443,
+            "grade5to1": [
+              55,
+              14,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 455795370,
+            "exactCoveragePercent": 22.118471,
+            "firstFiveHits": 31,
+            "extraHitRoundsFromLastFive": 33
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 55,
+            "rate": 21.73913,
+            "grade5to1": [
+              55,
+              6,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 445343944,
+            "exactCoveragePercent": 21.611293,
+            "firstFiveHits": 31,
+            "extraHitRoundsFromLastFive": 24
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 56,
+            "rate": 22.134387,
+            "grade5to1": [
+              53,
+              8,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 440428850,
+            "exactCoveragePercent": 21.372777,
+            "firstFiveHits": 32,
+            "extraHitRoundsFromLastFive": 24
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 253,
+            "games": 2530,
+            "hits": 59,
+            "rate": 23.320158,
+            "grade5to1": [
+              52,
+              7,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 473260544,
+            "exactCoveragePercent": 22.966007,
+            "firstFiveHits": 31,
+            "extraHitRoundsFromLastFive": 28
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 27,
+            "secondOnly": 18,
+            "differencePp": 3.5573122529644268,
+            "paired95": [
+              -1.581,
+              8.696
+            ],
+            "simultaneous95Bonferroni": [
+              -3.557,
+              10.672
+            ],
+            "pairedExactMcNemarP": 0.23269319190831084,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 49,
+            "secondOnly": 41,
+            "differencePp": 3.1620553359683794,
+            "paired95": [
+              -4.348,
+              10.672
+            ],
+            "simultaneous95Bonferroni": [
+              -6.324,
+              13.043
+            ],
+            "pairedExactMcNemarP": 0.46079247271897156,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 31,
+            "secondOnly": 26,
+            "differencePp": 1.976284584980237,
+            "paired95": [
+              -3.953,
+              7.905
+            ],
+            "simultaneous95Bonferroni": [
+              -5.929,
+              9.881
+            ],
+            "pairedExactMcNemarP": 0.5966417603730826,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 40,
+            "secondOnly": 41,
+            "differencePp": -0.3952569169960474,
+            "paired95": [
+              -7.51,
+              6.719
+            ],
+            "simultaneous95Bonferroni": [
+              -9.486,
+              9.091
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 23,
+            "secondOnly": 27,
+            "differencePp": -1.5810276679841897,
+            "paired95": [
+              -7.115,
+              3.953
+            ],
+            "simultaneous95Bonferroni": [
+              -8.696,
+              5.929
+            ],
+            "pairedExactMcNemarP": 0.6718110337653656,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 42,
+            "secondOnly": 45,
+            "differencePp": -1.1857707509881423,
+            "paired95": [
+              -8.3,
+              5.929
+            ],
+            "simultaneous95Bonferroni": [
+              -10.672,
+              8.3
+            ],
+            "pairedExactMcNemarP": 0.8303730096857538,
+            "pairedPBonferroni": 1
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 315.57312252964425,
+            "top260HitMean": 7.454545454545454,
+            "samePoolRandom260HitExpectedMean": 6.8374176548089585,
+            "uniformRawHitMean": 286.74308300395256
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 312.3833992094862,
+            "top260HitMean": 7.561264822134388,
+            "samePoolRandom260HitExpectedMean": 6.768306982872201,
+            "uniformRawHitMean": 287.0355731225296
+          }
+        ]
+      },
+      "1001-1200": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 51,
+            "rate": 25.5,
+            "grade5to1": [
+              44,
+              11,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 360788176,
+            "exactCoveragePercent": 22.147668,
+            "firstFiveHits": 24,
+            "extraHitRoundsFromLastFive": 27
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 41,
+            "rate": 20.5,
+            "grade5to1": [
+              40,
+              5,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 352170644,
+            "exactCoveragePercent": 21.618665,
+            "firstFiveHits": 24,
+            "extraHitRoundsFromLastFive": 17
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 44,
+            "rate": 22.0,
+            "grade5to1": [
+              44,
+              5,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 348345750,
+            "exactCoveragePercent": 21.383866,
+            "firstFiveHits": 25,
+            "extraHitRoundsFromLastFive": 19
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 200,
+            "games": 2000,
+            "hits": 46,
+            "rate": 23.0,
+            "grade5to1": [
+              40,
+              6,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 374196355,
+            "exactCoveragePercent": 22.970755,
+            "firstFiveHits": 24,
+            "extraHitRoundsFromLastFive": 22
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 22,
+            "secondOnly": 12,
+            "differencePp": 5.0,
+            "paired95": [
+              -0.512,
+              10.5
+            ],
+            "simultaneous95Bonferroni": [
+              -2.5,
+              13.0
+            ],
+            "pairedExactMcNemarP": 0.12144948495551944,
+            "pairedPBonferroni": 0.7286969097331166
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 42,
+            "secondOnly": 35,
+            "differencePp": 3.5,
+            "paired95": [
+              -5.0,
+              12.0
+            ],
+            "simultaneous95Bonferroni": [
+              -8.0,
+              15.0
+            ],
+            "pairedExactMcNemarP": 0.49438227369550003,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 25,
+            "secondOnly": 20,
+            "differencePp": 2.5,
+            "paired95": [
+              -4.0,
+              9.0
+            ],
+            "simultaneous95Bonferroni": [
+              -6.5,
+              11.5
+            ],
+            "pairedExactMcNemarP": 0.5514843298025198,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 30,
+            "secondOnly": 33,
+            "differencePp": -1.5,
+            "paired95": [
+              -9.5,
+              6.5
+            ],
+            "simultaneous95Bonferroni": [
+              -12.0,
+              9.0
+            ],
+            "pairedExactMcNemarP": 0.8013064925040662,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 17,
+            "secondOnly": 22,
+            "differencePp": -2.5,
+            "paired95": [
+              -8.5,
+              3.5
+            ],
+            "simultaneous95Bonferroni": [
+              -10.5,
+              5.5
+            ],
+            "pairedExactMcNemarP": 0.5223973804968409,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 34,
+            "secondOnly": 36,
+            "differencePp": -1.0,
+            "paired95": [
+              -9.5,
+              7.0
+            ],
+            "simultaneous95Bonferroni": [
+              -12.0,
+              10.5
+            ],
+            "pairedExactMcNemarP": 0.9049745264594623,
+            "pairedPBonferroni": 1
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 311.695,
+            "top260HitMean": 7.19,
+            "samePoolRandom260HitExpectedMean": 6.7533916666666665,
+            "uniformRawHitMean": 286.385
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 308.21,
+            "top260HitMean": 7.4,
+            "samePoolRandom260HitExpectedMean": 6.677883333333333,
+            "uniformRawHitMean": 287.405
+          }
+        ]
+      },
+      "1201-1253": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 53,
+            "games": 530,
+            "hits": 13,
+            "rate": 24.528302,
+            "grade5to1": [
+              11,
+              3,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 95007194,
+            "exactCoveragePercent": 22.008292,
+            "firstFiveHits": 7,
+            "extraHitRoundsFromLastFive": 6
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 53,
+            "games": 530,
+            "hits": 14,
+            "rate": 26.415094,
+            "grade5to1": [
+              15,
+              1,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 93173300,
+            "exactCoveragePercent": 21.583473,
+            "firstFiveHits": 7,
+            "extraHitRoundsFromLastFive": 7
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 53,
+            "games": 530,
+            "hits": 12,
+            "rate": 22.641509,
+            "grade5to1": [
+              9,
+              3,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 92083100,
+            "exactCoveragePercent": 21.330929,
+            "firstFiveHits": 7,
+            "extraHitRoundsFromLastFive": 5
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 53,
+            "games": 530,
+            "hits": 13,
+            "rate": 24.528302,
+            "grade5to1": [
+              12,
+              1,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 99064189,
+            "exactCoveragePercent": 22.948089,
+            "firstFiveHits": 7,
+            "extraHitRoundsFromLastFive": 6
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 5,
+            "secondOnly": 6,
+            "differencePp": -1.8867924528301887,
+            "paired95": [
+              -15.094,
+              9.434
+            ],
+            "simultaneous95Bonferroni": [
+              -18.868,
+              13.208
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 7,
+            "secondOnly": 6,
+            "differencePp": 1.8867924528301887,
+            "paired95": [
+              -11.321,
+              15.094
+            ],
+            "simultaneous95Bonferroni": [
+              -15.094,
+              18.868
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 6,
+            "secondOnly": 6,
+            "differencePp": 0.0,
+            "paired95": [
+              -13.208,
+              13.208
+            ],
+            "simultaneous95Bonferroni": [
+              -16.981,
+              16.981
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 10,
+            "secondOnly": 8,
+            "differencePp": 3.7735849056603774,
+            "paired95": [
+              -11.321,
+              18.868
+            ],
+            "simultaneous95Bonferroni": [
+              -16.981,
+              24.528
+            ],
+            "pairedExactMcNemarP": 0.8145294189453125,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 6,
+            "secondOnly": 5,
+            "differencePp": 1.8867924528301887,
+            "paired95": [
+              -9.434,
+              15.094
+            ],
+            "simultaneous95Bonferroni": [
+              -13.208,
+              18.868
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 8,
+            "secondOnly": 9,
+            "differencePp": -1.8867924528301887,
+            "paired95": [
+              -16.981,
+              13.208
+            ],
+            "simultaneous95Bonferroni": [
+              -22.642,
+              18.868
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 330.20754716981133,
+            "top260HitMean": 8.452830188679245,
+            "samePoolRandom260HitExpectedMean": 7.154496855345912,
+            "uniformRawHitMean": 288.0943396226415
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 328.1320754716981,
+            "top260HitMean": 8.169811320754716,
+            "samePoolRandom260HitExpectedMean": 7.109528301886792,
+            "uniformRawHitMean": 285.64150943396226
+          }
+        ]
+      },
+      "1235-1253": {
+        "arms": [
+          {
+            "label": "균형형 10",
+            "rounds": 19,
+            "games": 190,
+            "hits": 5,
+            "rate": 26.315789,
+            "grade5to1": [
+              5,
+              1,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 34243274,
+            "exactCoveragePercent": 22.127247,
+            "firstFiveHits": 4,
+            "extraHitRoundsFromLastFive": 1
+          },
+          {
+            "label": "균형형 5 + 분산형 5",
+            "rounds": 19,
+            "games": 190,
+            "hits": 5,
+            "rate": 26.315789,
+            "grade5to1": [
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 33518464,
+            "exactCoveragePercent": 21.658891,
+            "firstFiveHits": 4,
+            "extraHitRoundsFromLastFive": 1
+          },
+          {
+            "label": "균등 무작위 10",
+            "rounds": 19,
+            "games": 190,
+            "hits": 5,
+            "rate": 26.315789,
+            "grade5to1": [
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 32841643,
+            "exactCoveragePercent": 21.221544,
+            "firstFiveHits": 3,
+            "extraHitRoundsFromLastFive": 2
+          },
+          {
+            "label": "균형형 5 + 겹침을 함께 줄인 분산형 5",
+            "rounds": 19,
+            "games": 190,
+            "hits": 7,
+            "rate": 36.842105,
+            "grade5to1": [
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            "coveredOutcomes": 35530866,
+            "exactCoveragePercent": 22.959261,
+            "firstFiveHits": 4,
+            "extraHitRoundsFromLastFive": 3
+          }
+        ],
+        "paired": [
+          {
+            "arms": [
+              0,
+              1
+            ],
+            "firstOnly": 1,
+            "secondOnly": 1,
+            "differencePp": 0.0,
+            "paired95": [
+              -15.789,
+              15.789
+            ],
+            "simultaneous95Bonferroni": [
+              -21.053,
+              21.053
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              2
+            ],
+            "firstOnly": 3,
+            "secondOnly": 3,
+            "differencePp": 0.0,
+            "paired95": [
+              -26.316,
+              26.316
+            ],
+            "simultaneous95Bonferroni": [
+              -31.579,
+              31.579
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              0,
+              3
+            ],
+            "firstOnly": 1,
+            "secondOnly": 3,
+            "differencePp": -10.526315789473685,
+            "paired95": [
+              -31.579,
+              10.526
+            ],
+            "simultaneous95Bonferroni": [
+              -36.842,
+              15.789
+            ],
+            "pairedExactMcNemarP": 0.625,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              2
+            ],
+            "firstOnly": 2,
+            "secondOnly": 2,
+            "differencePp": 0.0,
+            "paired95": [
+              -21.053,
+              21.053
+            ],
+            "simultaneous95Bonferroni": [
+              -26.316,
+              26.316
+            ],
+            "pairedExactMcNemarP": 1,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              1,
+              3
+            ],
+            "firstOnly": 1,
+            "secondOnly": 3,
+            "differencePp": -10.526315789473685,
+            "paired95": [
+              -31.579,
+              10.526
+            ],
+            "simultaneous95Bonferroni": [
+              -36.842,
+              15.789
+            ],
+            "pairedExactMcNemarP": 0.625,
+            "pairedPBonferroni": 1
+          },
+          {
+            "arms": [
+              2,
+              3
+            ],
+            "firstOnly": 3,
+            "secondOnly": 5,
+            "differencePp": -10.526315789473685,
+            "paired95": [
+              -36.842,
+              15.789
+            ],
+            "simultaneous95Bonferroni": [
+              -47.368,
+              26.316
+            ],
+            "pairedExactMcNemarP": 0.7265625,
+            "pairedPBonferroni": 1
+          }
+        ],
+        "pools": [
+          {
+            "strategy": "균형형",
+            "rawHitMean": 413.3157894736842,
+            "top260HitMean": 11.473684210526315,
+            "samePoolRandom260HitExpectedMean": 8.955175438596491,
+            "uniformRawHitMean": 282
+          },
+          {
+            "strategy": "분산형",
+            "rawHitMean": 416.2105263157895,
+            "top260HitMean": 11.421052631578947,
+            "samePoolRandom260HitExpectedMean": 9.017894736842106,
+            "uniformRawHitMean": 292.2105263157895
+          }
+        ]
+      }
+    }
+  }
+}

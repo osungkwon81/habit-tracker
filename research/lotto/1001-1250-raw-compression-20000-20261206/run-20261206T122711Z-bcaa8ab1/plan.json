@@ -1,0 +1,111 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "trainThrough": "T-1",
+  "earlyThrough": 1175,
+  "searchSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSalts": [
+    4787706268888185046,
+    816384775452895642,
+    13947133079564835011
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "ba9085c610edbcedec8f65c5545798daf4dc45c1afe00bb6b5a63f5f541336ce",
+  "binarySha256": "cb4719fbc91b726058bcfa7f3b682e5e15e732bbcbb2907d52ffbbdf51a6b758",
+  "caseCount": 20000,
+  "rawFamilies": [
+    "759 기반 장기·공통 보강",
+    "1218 기반 기간별 적중 보강",
+    "880 기반 공통 조합 감점",
+    "230 기반 핵심 3개와 장기 적중",
+    "앱 원본 기반 핵심 쏠림·공통 가중",
+    "10번과 균등 보충",
+    "10번과 759계열 보충",
+    "10번과 23계열 보충",
+    "10번의 핵심 번호 구성 완화",
+    "23번과 10·759계열 보충"
+  ],
+  "retainedCounts": [
+    [
+      7200,
+      8400,
+      9600,
+      10800,
+      11400
+    ],
+    [
+      6600,
+      7800,
+      9000,
+      10200,
+      11400
+    ]
+  ],
+  "firstScopes": [
+    "8858번의 두 순위 교차",
+    "두 순위 중간 구간 이동",
+    "두 순위 뒤쪽 교차",
+    "홀수 개수와 합계별 추출",
+    "전체 순위 등간격 표본",
+    "세 순위 조합 교차",
+    "전 구간에서 176개",
+    "핵심 개수와 합계별 순환",
+    "원본 무작위 구간 512개",
+    "원본 무작위 구간 768개"
+  ],
+  "firstSizes": [
+    88,
+    88,
+    88,
+    88,
+    88,
+    112,
+    176,
+    264,
+    512,
+    768
+  ],
+  "referenceCases": {
+    "original8858": 8858,
+    "reproduced8858": 8802,
+    "raw10With8858": 3602
+  },
+  "midModes": [
+    "중간 압축 생략",
+    "8개 순위 구간 표본",
+    "전체 순위 등간격 압축",
+    "드문 번호와 기간 균형",
+    "번호 합계 12구간 순환"
+  ],
+  "midSizes": [
+    768,
+    24,
+    40,
+    64,
+    128
+  ],
+  "finalModes": [
+    "무작위 10개",
+    "열 구간별 한 게임",
+    "반복 번호쌍과 순위 보정",
+    "최대 겹침과 번호 커버리지",
+    "한두 번호 공유 및 과도한 겹침 억제",
+    "번호쌍 분산 5개와 번호 커버리지 5개",
+    "세 번호 겹침 및 앞뒤 순위 교차",
+    "등간격 순위 고정"
+  ],
+  "primary": [
+    "final first distinct draws",
+    "final first count",
+    "all final prizes",
+    "raw mean"
+  ],
+  "selection": "First 175 historical rounds top 6, best of each raw family, best all-prize total, best raw average's best candidate; full-window exploration top 4. All fixed before new seeds.",
+  "inference": "Same historical outcomes. Paired bootstrap on the draw rows, not the repeated seeds or individual tickets."
+}

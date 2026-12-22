@@ -1,0 +1,1232 @@
+{
+  "purpose": "200 genuine new replacement pools using four retention orders, five rates and ten donor structures",
+  "draws": [
+    1001,
+    1250
+  ],
+  "cutoff": "T-1 inclusive",
+  "seedSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "references": [
+    "currently deployed policy replayed in original C++ research RNG",
+    "previous case 51, most historical first prizes"
+  ],
+  "probes": "168 hypothetical draws, 24 in each old-focus stratum weighted by combinatorial share, plus 32 from reference pool at uniform weights for conditional metrics",
+  "candidate fitting": "exact existing retained matches on probes plus theoretical donor match counts, before target outcome",
+  "ranking": "400..500 primary, >=400, existing jackpot retention and joint, <200 and all ranks reported separately",
+  "comparisons": "200 paired draw-level exploratory tests per 5th metric against app baseline; temporal half results descriptive",
+  "cases": [
+    {
+      "id": 1,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 2,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 3,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 4,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 5,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 6,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 7,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 8,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 9,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 10,
+      "retention": "무작위 유지",
+      "retainedPct": 30,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 11,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 12,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 13,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 14,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 15,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 16,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 17,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 18,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 19,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 20,
+      "retention": "무작위 유지",
+      "retainedPct": 45,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 21,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 22,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 23,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 24,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 25,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 26,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 27,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 28,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 29,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 30,
+      "retention": "무작위 유지",
+      "retainedPct": 60,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 31,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 32,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 33,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 34,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 35,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 36,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 37,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 38,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 39,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 40,
+      "retention": "무작위 유지",
+      "retainedPct": 75,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 41,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 42,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 43,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 44,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 45,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 46,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 47,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 48,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 49,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 50,
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 51,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 52,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 53,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 54,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 55,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 56,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 57,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 58,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 59,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 60,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 30,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 61,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 62,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 63,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 64,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 65,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 66,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 67,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 68,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 69,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 70,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 45,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 71,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 72,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 73,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 74,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 75,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 76,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 77,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 78,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 79,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 80,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 60,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 81,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 82,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 83,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 84,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 85,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 86,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 87,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 88,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 89,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 90,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 75,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 91,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 92,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 93,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 94,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 95,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 96,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 97,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 98,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 99,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 100,
+      "retention": "초기 원본 조합 우선",
+      "retainedPct": 85,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 101,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 102,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 103,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 104,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 105,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 106,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 107,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 108,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 109,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 110,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 30,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 111,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 112,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 113,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 114,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 115,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 116,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 117,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 118,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 119,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 120,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 45,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 121,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 122,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 123,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 124,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 125,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 126,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 127,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 128,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 129,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 130,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 60,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 131,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 132,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 133,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 134,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 135,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 136,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 137,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 138,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 139,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 140,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 75,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 141,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 142,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 143,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 144,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 145,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 146,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 147,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 148,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 149,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 150,
+      "retention": "312회 핵심 포함 우선",
+      "retainedPct": 85,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 151,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 152,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 153,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 154,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 155,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 156,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 157,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 158,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 159,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 160,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 30,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 161,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 162,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 163,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 164,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 165,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 166,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 167,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 168,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 169,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 170,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 45,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 171,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 172,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 173,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 174,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 175,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 176,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 177,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 178,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 179,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 180,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 60,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 181,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 182,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 183,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 184,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 185,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 186,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 187,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 188,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 189,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 190,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 75,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    },
+    {
+      "id": 191,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심 15개"
+    },
+    {
+      "id": 192,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개"
+    },
+    {
+      "id": 193,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 18개"
+    },
+    {
+      "id": 194,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 21개"
+    },
+    {
+      "id": 195,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 24개"
+    },
+    {
+      "id": 196,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 60:40"
+    },
+    {
+      "id": 197,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·312회 80:20 및 400개 우선"
+    },
+    {
+      "id": 198,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "기존 핵심·52회 60:40 및 200개 미만 억제"
+    },
+    {
+      "id": 199,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "기존·52회·312회 60:20:20 및 1등 동시 조건"
+    },
+    {
+      "id": 200,
+      "retention": "원본 안에서 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "기존·312회·확장 핵심 60:20:20 및 400개·하한 우선"
+    }
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referenceSha256": "2577a393afbf4cbeda48910327b12d42f54e4304dc541b68a9bdbe3778d5d4b4",
+  "referenceLogs": [
+    "a8e88e1bc7620f2de388ab9b71ef6fcb1b0d447a07545eaa87d7e25e6fcba665",
+    "d324c00315af3ee95dee0017fee18596ed43f0722e8216f675f8cff60de90904",
+    "1d22871009591f7618fd8c25741b27b4df1f0f4c7548e7e3f4a156adc06ebe8d"
+  ],
+  "sourceSha256": "9131bcd9b8c5bb19769056088c7fdde8c11b4bb49086a8a57fc3bf559d97b5cc",
+  "binarySha256": "f3cfab15b4fe783520400548902702979fde9e1074e8987f36bfbae40884b050"
+}

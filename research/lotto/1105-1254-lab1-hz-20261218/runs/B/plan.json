@@ -1,0 +1,15 @@
+{
+ "when": 1797602739.311569,
+ "label": "B",
+ "kind": 171,
+ "hashes": {
+  "등록.json": "8d1ca7303a9f761f6fbe72e0a02ba49a94eca19a87071b0273510c40b42d3778",
+  "mix.cpp": "4ea2ba0ed9c99fc845561b2e2793a924e1a7c835c5d70c34d839530e9af6b550",
+  "mix": "4e820eeb60cb81e0c0dc0f0158cd70c08bd3d7967bb19e5f4ab4b37b7fff2d8c",
+  "generate.py": "c4591949847d07d38c7724e73aea4d4d29ef51739afe2e32f2a0183c9849ceba",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-td-20261218/mix.hpp": "bfeffa78d580182dc59adc36c37fdffc444c1fde3bacb2e9cd9d054e1f1a905b",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-td-20261218/frontier.hpp": "2effa8c934c0a978b4f45c7ebd5309ef1a4611d9409b4d6dee27d8db5c76e256",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/tally": "67a131a5adfa0e4b86735c6fe68048a5b68c27e8d0268fedc3bedb79bff54a91",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/tally.cpp": "555d7e4af1f0a2311405cb944bacc1ea3b2c8e1f0bc766be505fd7d4d04ee5ec"
+ }
+}

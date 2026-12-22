@@ -1,0 +1,4 @@
+{
+  "cause": "Traceback (most recent call last):\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-joint-final10-20261201/replay.py\", line 193, in <module>\n    replay(out, Path(tmp))\n    ~~~~~~^^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-joint-final10-20261201/replay.py\", line 162, in replay\n    assert [batch_counts[i] for i in range(6)] == engine[\"grade\"](selected[case], actual)\n                                                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-frozen-score-band-20261201/replay.py\", line 92, in grade\n    assert sum(counts) == POOL_SIZE\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "status": "incomplete"
+}

@@ -1,0 +1,7226 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "cutoff": "T-1",
+  "seedSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "sourceSha256": "df339276e92f9a9a85a30e4ba3bd1acab17ec4e0d802556a9980984e99d60fa8",
+  "binarySha256": "9abc8cd10cfec807f0e4a1841f82ce360dc8cab22bc740e093f3ed3c6afd0e0c",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referenceHashes": {
+    "run-20261202T131737Z-c3e0b54d": "2577a393afbf4cbeda48910327b12d42f54e4304dc541b68a9bdbe3778d5d4b4",
+    "run-20261202T132458Z-003d1f3b": "156eb07f2cd032e6429d25755fe1ac336bdc845addf7d8ae724c2dba04960e0c",
+    "run-20261202T133221Z-9eb526b5": "6b36aa40dff5bfcd23e49029364c790d6ecd4677e8ab546e09bb1b55869b41d0",
+    "run-20261201T142143Z-045217db": "2edbe00188564e602f9db94cfe00dd11a269c8cd02dc69f67f2e8d0635f7e277",
+    "run-20261202T134110Z-047e2d0d": "287a59e60115222a470595696a5c3c84ddb045bd2ef8dbcf9f56f17b0d3f6ccc"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 2,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 3,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 4,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 5,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 6,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 7,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 8,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 9,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 10,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 11,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 12,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 13,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 14,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 15,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 16,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 17,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 18,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 19,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 20,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 21,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 22,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 23,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 24,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 25,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 26,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 27,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 28,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 29,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 30,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 31,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 32,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 33,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 34,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 35,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 36,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 37,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 38,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 39,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 40,
+      "pair": "242번+248번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 41,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 42,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 43,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 44,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 45,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 46,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 47,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 48,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 49,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 50,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 51,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 52,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 53,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 54,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 55,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 56,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 57,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 58,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 59,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 60,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 61,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 62,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 63,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 64,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 65,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 66,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 67,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 68,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 69,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 70,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 71,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 72,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 73,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 74,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 75,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 76,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 77,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 78,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 79,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 80,
+      "pair": "242번+248번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 81,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 82,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 83,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 84,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 85,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 86,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 87,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 88,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 89,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 90,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 91,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 92,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 93,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 94,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 95,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 96,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 97,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 98,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 99,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 100,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 101,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 102,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 103,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 104,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 105,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 106,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 107,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 108,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 109,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 110,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 111,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 112,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 113,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 114,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 115,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 116,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 117,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 118,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 119,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 120,
+      "pair": "242번+248번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 121,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 122,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 123,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 124,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 125,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 126,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 127,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 128,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 129,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 130,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 131,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 132,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 133,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 134,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 135,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 136,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 137,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 138,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 139,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 140,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 141,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 142,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 143,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 144,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 145,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 146,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 147,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 148,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 149,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 150,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 151,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 152,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 153,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 154,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 155,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 156,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 157,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 158,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 159,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 160,
+      "pair": "242번+248번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 161,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 162,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 163,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 164,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 165,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 166,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 167,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 168,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 169,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 170,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 171,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 172,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 173,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 174,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 175,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 176,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 177,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 178,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 179,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 180,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 181,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 182,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 183,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 184,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 185,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 186,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 187,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 188,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 189,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 190,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 191,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 192,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 193,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 194,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 195,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 196,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 197,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 198,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 199,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 200,
+      "pair": "242번+248번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 201,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 202,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 203,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 204,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 205,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 206,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 207,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 208,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 209,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 210,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 211,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 212,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 213,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 214,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 215,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 216,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 217,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 218,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 219,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 220,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 221,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 222,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 223,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 224,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 225,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 226,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 227,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 228,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 229,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 230,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 231,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 232,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 233,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 234,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 235,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 236,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 237,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 238,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 239,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 240,
+      "pair": "242번+51번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 241,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 242,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 243,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 244,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 245,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 246,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 247,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 248,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 249,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 250,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 251,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 252,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 253,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 254,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 255,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 256,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 257,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 258,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 259,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 260,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 261,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 262,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 263,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 264,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 265,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 266,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 267,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 268,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 269,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 270,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 271,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 272,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 273,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 274,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 275,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 276,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 277,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 278,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 279,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 280,
+      "pair": "242번+51번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 281,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 282,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 283,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 284,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 285,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 286,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 287,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 288,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 289,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 290,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 291,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 292,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 293,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 294,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 295,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 296,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 297,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 298,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 299,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 300,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 301,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 302,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 303,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 304,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 305,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 306,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 307,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 308,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 309,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 310,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 311,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 312,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 313,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 314,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 315,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 316,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 317,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 318,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 319,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 320,
+      "pair": "242번+51번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 321,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 322,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 323,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 324,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 325,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 326,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 327,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 328,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 329,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 330,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 331,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 332,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 333,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 334,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 335,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 336,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 337,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 338,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 339,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 340,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 341,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 342,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 343,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 344,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 345,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 346,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 347,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 348,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 349,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 350,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 351,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 352,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 353,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 354,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 355,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 356,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 357,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 358,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 359,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 360,
+      "pair": "242번+51번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 361,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 362,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 363,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 364,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 365,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 366,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 367,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 368,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 369,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 370,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 371,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 372,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 373,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 374,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 375,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 376,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 377,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 378,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 379,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 380,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 381,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 382,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 383,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 384,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 385,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 386,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 387,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 388,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 389,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 390,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 391,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 392,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 393,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 394,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 395,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 396,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 397,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 398,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 399,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 400,
+      "pair": "242번+51번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 401,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 402,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 403,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 404,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 405,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 406,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 407,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 408,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 409,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 410,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 411,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 412,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 413,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 414,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 415,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 416,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 417,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 418,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 419,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 420,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 421,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 422,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 423,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 424,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 425,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 426,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 427,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 428,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 429,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 430,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 431,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 432,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 433,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 434,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 435,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 436,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 437,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 438,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 439,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 440,
+      "pair": "248번+52번",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 441,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 442,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 443,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 444,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 445,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 446,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 447,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 448,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 449,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 450,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 451,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 452,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 453,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 454,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 455,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 456,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 457,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 458,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 459,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 460,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 461,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 462,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 463,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 464,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 465,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 466,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 467,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 468,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 469,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 470,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 471,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 472,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 473,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 474,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 475,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 476,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 477,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 478,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 479,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 480,
+      "pair": "248번+52번",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 481,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 482,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 483,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 484,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 485,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 486,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 487,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 488,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 489,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 490,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 491,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 492,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 493,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 494,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 495,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 496,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 497,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 498,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 499,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 500,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 501,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 502,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 503,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 504,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 505,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 506,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 507,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 508,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 509,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 510,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 511,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 512,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 513,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 514,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 515,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 516,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 517,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 518,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 519,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 520,
+      "pair": "248번+52번",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 521,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 522,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 523,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 524,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 525,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 526,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 527,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 528,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 529,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 530,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 531,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 532,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 533,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 534,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 535,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 536,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 537,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 538,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 539,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 540,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 541,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 542,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 543,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 544,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 545,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 546,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 547,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 548,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 549,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 550,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 551,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 552,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 553,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 554,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 555,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 556,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 557,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 558,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 559,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 560,
+      "pair": "248번+52번",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 561,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 562,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 563,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 564,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 565,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 566,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 567,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 568,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 569,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 570,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 571,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 572,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 573,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 574,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 575,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 576,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 577,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 578,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 579,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 580,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 581,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 582,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 583,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 584,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 585,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 586,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 587,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 588,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 589,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 590,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 591,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 592,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 593,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 594,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 595,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 596,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 597,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 598,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 599,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 600,
+      "pair": "248번+52번",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 601,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 602,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 603,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 604,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 605,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 606,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 607,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 608,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 609,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 610,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 611,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 612,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 613,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 614,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 615,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 616,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 617,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 618,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 619,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 620,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 621,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 622,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 623,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 624,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 625,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 626,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 627,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 628,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 629,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 630,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 631,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 632,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 633,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 634,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 635,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 636,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 637,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 638,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 639,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 640,
+      "pair": "242번+앱 원본",
+      "sharedPct": 80,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 641,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 642,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 643,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 644,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 645,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 646,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 647,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 648,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 649,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 650,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 651,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 652,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 653,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 654,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 655,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 656,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 657,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 658,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 659,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 660,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 661,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 662,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 663,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 664,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 665,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 666,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 667,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 668,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 669,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 670,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 671,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 672,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 673,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 674,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 675,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 676,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 677,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 678,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 679,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 680,
+      "pair": "242번+앱 원본",
+      "sharedPct": 90,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 681,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 682,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 683,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 684,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 685,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 686,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 687,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 688,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 689,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 690,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 691,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 692,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 693,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 694,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 695,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 696,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 697,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 698,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 699,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 700,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 701,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 702,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 703,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 704,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 705,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 706,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 707,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 708,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 709,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 710,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 711,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 712,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 713,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 714,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 715,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 716,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 717,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 718,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 719,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 720,
+      "pair": "242번+앱 원본",
+      "sharedPct": 95,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 721,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 722,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 723,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 724,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 725,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 726,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 727,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 728,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 729,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 730,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 731,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 732,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 733,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 734,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 735,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 736,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 737,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 738,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 739,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 740,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 741,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 742,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 743,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 744,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 745,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 746,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 747,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 748,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 749,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 750,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 751,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 752,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 753,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 754,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 755,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 756,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 757,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 758,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 759,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 760,
+      "pair": "242번+앱 원본",
+      "sharedPct": 98,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 761,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 762,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 763,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 764,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 765,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 766,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 767,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 768,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 769,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 770,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 90,
+      "rightExclusivePct": 5,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 771,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 772,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 773,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 774,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 775,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 776,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 777,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 778,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 779,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 780,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 72,
+      "rightExclusivePct": 23,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 781,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 782,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 783,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 784,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 785,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 786,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 787,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 788,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 789,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 790,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 50,
+      "rightExclusivePct": 45,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 791,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "무작위"
+    },
+    {
+      "id": 792,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "균등",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 793,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "무작위"
+    },
+    {
+      "id": 794,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "공통 조합 번호 1개 교체",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 795,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "무작위"
+    },
+    {
+      "id": 796,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "양쪽 전용 조합 번호 섞기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 797,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "무작위"
+    },
+    {
+      "id": 798,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "기존 여섯 원본에서 가져오기",
+      "choice": "5등 목표·낮은 회차 보정"
+    },
+    {
+      "id": 799,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "무작위"
+    },
+    {
+      "id": 800,
+      "pair": "242번+앱 원본",
+      "sharedPct": 100,
+      "leftExclusivePct": 25,
+      "rightExclusivePct": 70,
+      "bank": "핵심 12·15개 기준 보충",
+      "choice": "5등 목표·낮은 회차 보정"
+    }
+  ],
+  "design": "Restore prior comparison pools by hash. Partition each pair into intersection and two exclusive sets; take seeded prefixes by quota; fill strictly outside the union. Commit all pools before receiving actual targets.",
+  "metrics": "Fifth exact band, 400 and above, under 200, first/second/third, prior jackpots retained and same-pool joint metrics. Prior-used historical range; splits descriptive."
+}

@@ -1,0 +1,679 @@
+{
+  "status": "complete",
+  "drawRange": [
+    1001,
+    1250
+  ],
+  "drawCount": 250,
+  "batches": 1500,
+  "outcomes": 8145060,
+  "poolSize": 12000,
+  "referenceSeeds": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "freshSeeds": [
+    8904239743381246185,
+    3471242138608764258,
+    13435858401195553942
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "rowsSha256": "f0afa7d07e27d27d52caede88bc19f7e96e732734b5e918b323f2d7583e8f16e",
+  "priorSourceSha256": "1ddb4cf6bf48aeed2833f5fb36a7256449ea81b1724a5921f958119b88eb78f2",
+  "optimizerSha256": "158de09b90bd3aa7c48e26b83fc648da1d8216aab33b19ae317cd029e5d5eb05",
+  "sourceHashes": {
+    "pools.cpp": "c1455fc3f9717c43a94735cf42f553444f23a5201f054c2fd73b39b15cf90279",
+    "setup.py": "f0a6728c0be00f8f53e78d09243b9a6beb145795f3a4d9e7854482ee47c7e933",
+    "plan.md": "f4b531aed9c9663b4712cb3d2bdb0555cee8c9eff9e1e2d8d26b9057b2d037d7",
+    "run.py": "743b842dc57dfa711b78ff22aa3d8cc960d31785b968e21ac43782c243648c04",
+    "report.py": "d3003d9f4da7c430f40b3d0b5718cb5a3ff832d29bff457a006c990e274d019f"
+  },
+  "rawAverage": 319.952,
+  "rawGrade1to5": [
+    5,
+    29,
+    700,
+    30689,
+    448505
+  ],
+  "strictlyImproved": 1500,
+  "steps": {
+    "mean": 5.867333333333334,
+    "min": 2,
+    "max": 12,
+    "histogram": {
+      "2": 2,
+      "3": 28,
+      "4": 201,
+      "5": 410,
+      "6": 417,
+      "7": 248,
+      "8": 146,
+      "9": 32,
+      "10": 12,
+      "11": 3,
+      "12": 1
+    }
+  },
+  "directEnumeration": {
+    "draws": [
+      1001,
+      1250
+    ],
+    "panels": [
+      "reference-0",
+      "reference-1",
+      "reference-2",
+      "fresh-0",
+      "fresh-1",
+      "fresh-2"
+    ],
+    "setsPerPanel": 4
+  },
+  "grouped": {
+    "combined": {
+      "baseline": {
+        "n": 1500,
+        "coveredSum": 2729049916,
+        "coveredMean": 1819366.6106666666,
+        "exactPercent": 22.337055966029308,
+        "coveredMin": 1698843,
+        "coveredMax": 1867584,
+        "hitBatches": 377,
+        "hitPercent": 25.133333333333333,
+        "anySeedWinningDraws": 199,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          21,
+          382
+        ]
+      },
+      "oneSwap": {
+        "n": 1500,
+        "coveredSum": 2767061701,
+        "coveredMean": 1844707.8006666666,
+        "exactPercent": 22.648179395445418,
+        "coveredMin": 1761488,
+        "coveredMax": 1874056,
+        "hitBatches": 381,
+        "hitPercent": 25.4,
+        "anySeedWinningDraws": 200,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          21,
+          381
+        ]
+      },
+      "converged": {
+        "n": 1500,
+        "coveredSum": 2811591875,
+        "coveredMean": 1874394.5833333333,
+        "exactPercent": 23.01265531909321,
+        "coveredMin": 1874056,
+        "coveredMax": 1874815,
+        "hitBatches": 354,
+        "hitPercent": 23.6,
+        "anySeedWinningDraws": 189,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          15,
+          358
+        ]
+      },
+      "paired": {
+        "both": 213,
+        "newOnly": 141,
+        "oldOnly": 164,
+        "neither": 982,
+        "differencePp": -1.5333333333333332,
+        "exploratoryRoundBootstrap95Pp": [
+          -3.8,
+          0.7333333333333333
+        ]
+      }
+    },
+    "reference": {
+      "baseline": {
+        "n": 750,
+        "coveredSum": 1364371973,
+        "coveredMean": 1819162.6306666667,
+        "exactPercent": 22.334551625975337,
+        "coveredMin": 1698843,
+        "coveredMax": 1864284,
+        "hitBatches": 218,
+        "hitPercent": 29.066666666666666,
+        "anySeedWinningDraws": 156,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          10,
+          223
+        ]
+      },
+      "oneSwap": {
+        "n": 750,
+        "coveredSum": 1383492900,
+        "coveredMean": 1844657.2,
+        "exactPercent": 22.647558151812262,
+        "coveredMin": 1761488,
+        "coveredMax": 1870948,
+        "hitBatches": 224,
+        "hitPercent": 29.866666666666667,
+        "anySeedWinningDraws": 163,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          10,
+          228
+        ]
+      },
+      "converged": {
+        "n": 750,
+        "coveredSum": 1405797747,
+        "coveredMean": 1874396.996,
+        "exactPercent": 23.012684940319655,
+        "coveredMin": 1874056,
+        "coveredMax": 1874815,
+        "hitBatches": 193,
+        "hitPercent": 25.733333333333334,
+        "anySeedWinningDraws": 141,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          8,
+          200
+        ]
+      },
+      "paired": {
+        "both": 129,
+        "newOnly": 64,
+        "oldOnly": 89,
+        "neither": 468,
+        "differencePp": -3.3333333333333326,
+        "exploratoryRoundBootstrap95Pp": [
+          -6.533333333333332,
+          -0.13333333333333366
+        ]
+      }
+    },
+    "fresh": {
+      "baseline": {
+        "n": 750,
+        "coveredSum": 1364677943,
+        "coveredMean": 1819570.5906666666,
+        "exactPercent": 22.33956030608328,
+        "coveredMin": 1704243,
+        "coveredMax": 1867584,
+        "hitBatches": 159,
+        "hitPercent": 21.2,
+        "anySeedWinningDraws": 129,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          11,
+          159
+        ]
+      },
+      "oneSwap": {
+        "n": 750,
+        "coveredSum": 1383568801,
+        "coveredMean": 1844758.4013333332,
+        "exactPercent": 22.648800639078573,
+        "coveredMin": 1767276,
+        "coveredMax": 1874056,
+        "hitBatches": 157,
+        "hitPercent": 20.933333333333334,
+        "anySeedWinningDraws": 129,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          11,
+          153
+        ]
+      },
+      "converged": {
+        "n": 750,
+        "coveredSum": 1405794128,
+        "coveredMean": 1874392.1706666667,
+        "exactPercent": 23.012625697866763,
+        "coveredMin": 1874056,
+        "coveredMax": 1874815,
+        "hitBatches": 161,
+        "hitPercent": 21.466666666666665,
+        "anySeedWinningDraws": 133,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          7,
+          158
+        ]
+      },
+      "paired": {
+        "both": 84,
+        "newOnly": 77,
+        "oldOnly": 75,
+        "neither": 514,
+        "differencePp": 0.2666666666666668,
+        "exploratoryRoundBootstrap95Pp": [
+          -2.8000000000000003,
+          3.3333333333333335
+        ]
+      }
+    },
+    "reference-0": {
+      "baseline": {
+        "n": 250,
+        "coveredSum": 455004470,
+        "coveredMean": 1820017.88,
+        "exactPercent": 22.34505184737743,
+        "coveredMin": 1732404,
+        "coveredMax": 1864284,
+        "hitBatches": 68,
+        "hitPercent": 27.2,
+        "anySeedWinningDraws": 68,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          5,
+          66
+        ]
+      },
+      "oneSwap": {
+        "n": 250,
+        "coveredSum": 461309797,
+        "coveredMean": 1845239.188,
+        "exactPercent": 22.65470343987644,
+        "coveredMin": 1767595,
+        "coveredMax": 1870948,
+        "hitBatches": 68,
+        "hitPercent": 27.2,
+        "anySeedWinningDraws": 68,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          5,
+          65
+        ]
+      },
+      "converged": {
+        "n": 250,
+        "coveredSum": 468597944,
+        "coveredMean": 1874391.776,
+        "exactPercent": 23.012620852393965,
+        "coveredMin": 1874119,
+        "coveredMax": 1874690,
+        "hitBatches": 59,
+        "hitPercent": 23.6,
+        "anySeedWinningDraws": 59,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          4,
+          60
+        ]
+      },
+      "paired": {
+        "both": 41,
+        "newOnly": 18,
+        "oldOnly": 27,
+        "neither": 164,
+        "differencePp": -3.5999999999999996,
+        "exploratoryRoundBootstrap95Pp": [
+          -8.799999999999999,
+          1.6
+        ]
+      }
+    },
+    "reference-1": {
+      "baseline": {
+        "n": 250,
+        "coveredSum": 455076817,
+        "coveredMean": 1820307.268,
+        "exactPercent": 22.348604773936593,
+        "coveredMin": 1723480,
+        "coveredMax": 1857876,
+        "hitBatches": 75,
+        "hitPercent": 30.0,
+        "anySeedWinningDraws": 75,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          3,
+          77
+        ]
+      },
+      "oneSwap": {
+        "n": 250,
+        "coveredSum": 461338720,
+        "coveredMean": 1845354.88,
+        "exactPercent": 22.656123834569666,
+        "coveredMin": 1779570,
+        "coveredMax": 1870755,
+        "hitBatches": 76,
+        "hitPercent": 30.4,
+        "anySeedWinningDraws": 76,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          3,
+          79
+        ]
+      },
+      "converged": {
+        "n": 250,
+        "coveredSum": 468600357,
+        "coveredMean": 1874401.428,
+        "exactPercent": 23.012739353669588,
+        "coveredMin": 1874120,
+        "coveredMax": 1874690,
+        "hitBatches": 63,
+        "hitPercent": 25.2,
+        "anySeedWinningDraws": 63,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          2,
+          66
+        ]
+      },
+      "paired": {
+        "both": 43,
+        "newOnly": 20,
+        "oldOnly": 32,
+        "neither": 155,
+        "differencePp": -4.8,
+        "exploratoryRoundBootstrap95Pp": [
+          -10.4,
+          0.8
+        ]
+      }
+    },
+    "reference-2": {
+      "baseline": {
+        "n": 250,
+        "coveredSum": 454290686,
+        "coveredMean": 1817162.744,
+        "exactPercent": 22.309998256611983,
+        "coveredMin": 1698843,
+        "coveredMax": 1861111,
+        "hitBatches": 75,
+        "hitPercent": 30.0,
+        "anySeedWinningDraws": 75,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          2,
+          80
+        ]
+      },
+      "oneSwap": {
+        "n": 250,
+        "coveredSum": 460844383,
+        "coveredMean": 1843377.532,
+        "exactPercent": 22.631847180990686,
+        "coveredMin": 1761488,
+        "coveredMax": 1870884,
+        "hitBatches": 80,
+        "hitPercent": 32.0,
+        "anySeedWinningDraws": 80,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          2,
+          84
+        ]
+      },
+      "converged": {
+        "n": 250,
+        "coveredSum": 468599446,
+        "coveredMean": 1874397.784,
+        "exactPercent": 23.01269461489541,
+        "coveredMin": 1874056,
+        "coveredMax": 1874815,
+        "hitBatches": 71,
+        "hitPercent": 28.4,
+        "anySeedWinningDraws": 71,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          2,
+          74
+        ]
+      },
+      "paired": {
+        "both": 45,
+        "newOnly": 26,
+        "oldOnly": 30,
+        "neither": 149,
+        "differencePp": -1.6,
+        "exploratoryRoundBootstrap95Pp": [
+          -7.6,
+          4.3999999999999995
+        ]
+      }
+    },
+    "fresh-0": {
+      "baseline": {
+        "n": 250,
+        "coveredSum": 454516103,
+        "coveredMean": 1818064.412,
+        "exactPercent": 22.321068377642398,
+        "coveredMin": 1722671,
+        "coveredMax": 1867584,
+        "hitBatches": 56,
+        "hitPercent": 22.4,
+        "anySeedWinningDraws": 56,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          4,
+          56
+        ]
+      },
+      "oneSwap": {
+        "n": 250,
+        "coveredSum": 460965863,
+        "coveredMean": 1843863.452,
+        "exactPercent": 22.637813005674605,
+        "coveredMin": 1770927,
+        "coveredMax": 1874056,
+        "hitBatches": 53,
+        "hitPercent": 21.2,
+        "anySeedWinningDraws": 53,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          3,
+          52
+        ]
+      },
+      "converged": {
+        "n": 250,
+        "coveredSum": 468598753,
+        "coveredMean": 1874395.012,
+        "exactPercent": 23.01266058199694,
+        "coveredMin": 1874056,
+        "coveredMax": 1874815,
+        "hitBatches": 46,
+        "hitPercent": 18.4,
+        "anySeedWinningDraws": 46,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          1,
+          47
+        ]
+      },
+      "paired": {
+        "both": 23,
+        "newOnly": 23,
+        "oldOnly": 33,
+        "neither": 171,
+        "differencePp": -4.0,
+        "exploratoryRoundBootstrap95Pp": [
+          -10.0,
+          2.0
+        ]
+      }
+    },
+    "fresh-1": {
+      "baseline": {
+        "n": 250,
+        "coveredSum": 455178772,
+        "coveredMean": 1820715.088,
+        "exactPercent": 22.35361173521128,
+        "coveredMin": 1715579,
+        "coveredMax": 1867456,
+        "hitBatches": 53,
+        "hitPercent": 21.2,
+        "anySeedWinningDraws": 53,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          3,
+          50
+        ]
+      },
+      "oneSwap": {
+        "n": 250,
+        "coveredSum": 461373070,
+        "coveredMean": 1845492.28,
+        "exactPercent": 22.65781074663661,
+        "coveredMin": 1769606,
+        "coveredMax": 1873992,
+        "hitBatches": 55,
+        "hitPercent": 22.0,
+        "anySeedWinningDraws": 55,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          4,
+          51
+        ]
+      },
+      "converged": {
+        "n": 250,
+        "coveredSum": 468595158,
+        "coveredMean": 1874380.632,
+        "exactPercent": 23.01248403326679,
+        "coveredMin": 1874056,
+        "coveredMax": 1874690,
+        "hitBatches": 59,
+        "hitPercent": 23.6,
+        "anySeedWinningDraws": 59,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          4,
+          55
+        ]
+      },
+      "paired": {
+        "both": 34,
+        "newOnly": 25,
+        "oldOnly": 19,
+        "neither": 172,
+        "differencePp": 2.4,
+        "exploratoryRoundBootstrap95Pp": [
+          -2.8000000000000003,
+          7.6
+        ]
+      }
+    },
+    "fresh-2": {
+      "baseline": {
+        "n": 250,
+        "coveredSum": 454983068,
+        "coveredMean": 1819932.272,
+        "exactPercent": 22.344000805396153,
+        "coveredMin": 1704243,
+        "coveredMax": 1860920,
+        "hitBatches": 50,
+        "hitPercent": 20.0,
+        "anySeedWinningDraws": 50,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          4,
+          53
+        ]
+      },
+      "oneSwap": {
+        "n": 250,
+        "coveredSum": 461229868,
+        "coveredMean": 1844919.472,
+        "exactPercent": 22.650778164924507,
+        "coveredMin": 1767276,
+        "coveredMax": 1870692,
+        "hitBatches": 49,
+        "hitPercent": 19.6,
+        "anySeedWinningDraws": 49,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          4,
+          50
+        ]
+      },
+      "converged": {
+        "n": 250,
+        "coveredSum": 468600217,
+        "coveredMean": 1874400.868,
+        "exactPercent": 23.012732478336563,
+        "coveredMin": 1874056,
+        "coveredMax": 1874815,
+        "hitBatches": 56,
+        "hitPercent": 22.4,
+        "anySeedWinningDraws": 56,
+        "grade1to5": [
+          0,
+          0,
+          0,
+          2,
+          56
+        ]
+      },
+      "paired": {
+        "both": 27,
+        "newOnly": 29,
+        "oldOnly": 23,
+        "neither": 171,
+        "differencePp": 2.4,
+        "exploratoryRoundBootstrap95Pp": [
+          -3.2,
+          8.0
+        ]
+      }
+    }
+  }
+}

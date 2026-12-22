@@ -1,0 +1,4 @@
+{
+  "status": "incomplete",
+  "error": "Traceback (most recent call last):\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-case10-95998-320000-20261206/replay.py\", line 318, in <module>\n    run(output,Path(tmp))\n    ~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-case10-95998-320000-20261206/replay.py\", line 255, in run\n    older=prior[\"prior\"][\"prior\"][\"previous\"][\"previous\"][\"previous\"][\"previous\"][\"old\"]\n          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nKeyError: 'previous'\n"
+}

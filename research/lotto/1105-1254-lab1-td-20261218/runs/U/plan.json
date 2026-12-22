@@ -1,0 +1,27 @@
+{
+ "tag": "U",
+ "num": 150,
+ "exe": "sources",
+ "width": 96,
+ "start": 1797600870.040938,
+ "files": {
+  "등록.json": "206f3d0ba69932585fbc2b49018b5b27dbfb7c32af5c0c2412f346115af0cf44",
+  "td.py": "c135309303c63c544bd4f40fce1666cbea2bdbc3012e7c0086d445afd37f3af8",
+  "produce.py": "22b4cf3e68c8bf651bc7a4189e65b62ed0f3e45fd365f282a2ca80673a0db755",
+  "mix.hpp": "bfeffa78d580182dc59adc36c37fdffc444c1fde3bacb2e9cd9d054e1f1a905b",
+  "sources": "fd43be027ad292edd3883e137a5290d02852981d1bb8e3971c28a362b165b1c0",
+  "sources.cpp": "8fc47cb8e1ebed857db952381f5bd3ad90caefbcaad737bf01ba55bdb7746cbd",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/tally": "67a131a5adfa0e4b86735c6fe68048a5b68c27e8d0268fedc3bedb79bff54a91",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/tally.cpp": "555d7e4af1f0a2311405cb944bacc1ea3b2c8e1f0bc766be505fd7d4d04ee5ec",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/검증기록.json": "fe25c983528e5b8d1fca715b2335e4079d9531d796aa2887d6a5671d0a07a642",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/moves.hpp": "66540a26f42fc39ae4b95f933d9304597c1c8d4413259276f44a063b8f985757",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/study.hpp": "b6dfe5bc386c6c8db62080077b9f193b3bc8cd3507b412c9e4a2e111de66fe57",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/families.hpp": "9138ea8933f1f1fb5356288aba81724e9fdb57cd3c103f64f66661bde1fe571e",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/fill.hpp": "0da215385b3bfb6e5ff3b9797b28ad606390703dc8878990def655bc79df8204",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/adapt.hpp": "fdf2b664987468380e5a174a186dd51f751103afc53f62ee83ad3068e71dea8c",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-xy-20261218/evolve.hpp": "17b5d96c588aa58be69683e0cb0ffa53cd7b534e4c04f2bc8467fb05a2f09936",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-pool-20261218/bank.hpp": "9da848095ec61fe6622cc5cb9a4cae8a1f70a24b2164a9e95e2f4d8b8e94ad16",
+  "../1105-1254-lab1-coverage-20261217/pool.hpp": "8a9fc609cc3adc4de6581562848fef339fd3c4e7fa34feebc17c8ca331937483",
+  "../1105-1254-lab1-coverage-20261217/common.hpp": "d827112ccae4e9b3c4f96f3e90213b394db9c46ce4fef21854f40995667884f4"
+ }
+}

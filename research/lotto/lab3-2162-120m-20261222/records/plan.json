@@ -1,0 +1,15 @@
+{
+ "start": 1797939652,
+ "end": 1797946852,
+ "kst": [
+  "2026-12-22T20:40:52+09:00",
+  "2026-12-22T22:40:52+09:00"
+ ],
+ "files": {
+  "base/protocol.json": "f7327ca7934cb1eccb40b74b373bdedf948ef8b2623330478340dca32e236815",
+  "focus.cpp": "136d96ded49b413db435ada9b623a7c3b84cd91fe24dbd4095ae08a032d499ba",
+  "focus": "368d5efe2a53ffcbb190e6d05ac3d141db3a696d7aef5183c8084c92ed622e2e",
+  "study.py": "34eb50e9fb7285a5b06855ab37867278fb98ca826f364e612a8bf743228d8e70",
+  "records/reference.json": "a538b8bb77d57cb455032553f67ded59af68b8e8be16c1c51bf4cd37a781c868"
+ }
+}

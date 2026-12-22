@@ -1,0 +1,59 @@
+{
+  "purpose": "Explore exact fifths in full 12000-ticket pools descended from ten previously observed raw jackpot source families; no final-ten compression",
+  "parents": {
+    "3.50": "기존 가중치 3.50배",
+    "quota3": "핵심 번호 3개 고정",
+    "hedge": "핵심 번호 2개·5개 반반",
+    "panels": "빈도·공백·증가율 세 그룹",
+    "blockPairs": "세 기간 번호쌍 결합",
+    "panel222": "세 구역에서 2개씩 추출",
+    "neighbours": "과거 본번호 4개 유지·2개 교체",
+    "far39": "직전 39회 각각과 2개 이하 겹침",
+    "2.75": "기존 가중치 2.75배",
+    "uniform": "균등 원본"
+  },
+  "recipes": {
+    "40_fixed": "40% 유지 · 핵심 0개·5개를 9:1로 보충",
+    "40_fair": "40% 유지 · 전체 조합 기준 보충 비율 조정",
+    "40_conditional": "40% 유지 · 기존 원본 기준 보충 비율 조정",
+    "40_shell": "40% 유지 · 원본 중심과 세 번호를 공유",
+    "40_calibrated": "40% 유지 · 가상 1등 12개로 보충 블록 선택",
+    "75_fixed": "75% 유지 · 핵심 0개·5개를 9:1로 보충",
+    "75_fair": "75% 유지 · 전체 조합 기준 보충 비율 조정",
+    "75_conditional": "75% 유지 · 기존 원본 기준 보충 비율 조정",
+    "75_shell": "75% 유지 · 원본 중심과 세 번호를 공유",
+    "75_calibrated": "75% 유지 · 가상 1등 12개로 보충 블록 선택"
+  },
+  "sourcesChosenPostHoc": "eight in the last 100-case study, plus 2.75x and uniform with documented earlier jackpot; source choice conditions on past results, no target numbers or winning slots given to the generators",
+  "draws": [
+    1001,
+    1250
+  ],
+  "prefix": "draw T uses only prior data, latest 156 completed main draws, precomputed top15 from source history",
+  "seeds": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "retention": "one outcome-independent permutation per parent draw/seed; 40% and 75% prefixes nested and shared by all five recipes; regenerate to exactly 12000 distinct tickets; unprotected parents may re-enter",
+  "primary": "frequency of 400..500 inclusive exact fifth games; rank across three within-date seeds, alongside the unchanged parent and subset of variants retaining every observed old jackpot",
+  "joint": "count the old jackpots retained, lost and newly gained, and jackpots with 400..500 fifths in the very same pool/draw/seed; conditional-on-jackpot view is descriptive",
+  "secondary": "mean, median, >=400, >=500, below200 exact fifths; original-versus-variant counts at parent jackpot opportunities",
+  "uncertainty": "exact round-level sign-flip and Bonferroni for 100 comparisons vs matched parents, 95% per-pair interval; pick largest paired gain in first125 then describe last125, both previously inspected",
+  "outcomeRelease": "all 100 candidate-pool hashes read before passing that draw's winning masks into scoring process",
+  "verification": "each method/seed independently regraded on a predetermined draw (300 full pools); parent SHA against all last-study source rows, uniform earlier reference seed; 2.75 original verified with archived outcomes and source generator",
+  "previousEvidence": {
+    "lastSummary": "2964f633e640fbd811def04bfcaadf3ef85a4dcbd06aa53bb4036cc5ec9ac136",
+    "lastSource": "45188c492390c6a8e60a9a1dcb21b251d34e4e47e51938727b1afbc285aa8a8a",
+    "priorSeedLogs": [
+      "f2ca1097e2902f1b98044fd9acce8c15153ff86bd8572da8cf944e37d19698c9",
+      "ba0aa02da5ae2fb977609775c5177545380c49f2e32ea42576d0eaf4d08fc556",
+      "628941d8252a097f1adf9185058aafe7db2a2bd4109b7fe21f30c8d3c40ca681"
+    ],
+    "uniformArchive": "90b45b9a13a8f50287c323e3aa14abaefc332a0c34d8afb3d7266ae85f5f7cb1",
+    "draws": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3"
+  },
+  "runtime": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "sourceSha256": "57af890f198858b988b56fc889544b8364074384ee2e19e52b6286f70c3d7ea7",
+  "binarySha256": "33b3e4a962cda3e9607a97d4508e84a651755e7b260b3ff4666a29b9b94dc66f"
+}

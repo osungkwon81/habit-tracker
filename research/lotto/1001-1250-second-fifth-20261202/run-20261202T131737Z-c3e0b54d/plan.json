@@ -1,0 +1,622 @@
+{
+  "history": "1001..1250, strict T-1 cut-off; previously examined",
+  "reference": "yesterday hedge/40_fair, reconstructed and matched by hash and rank counts on all three seeds",
+  "cases": [
+    {
+      "id": 1,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 2,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 3,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 4,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 5,
+      "focus": "기존 핵심15",
+      "retainedPct": 25,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 6,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 7,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 8,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 9,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 10,
+      "focus": "기존 핵심15",
+      "retainedPct": 50,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 11,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 12,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 13,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 14,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 15,
+      "focus": "기존 핵심15",
+      "retainedPct": 75,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 16,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 17,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 18,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 19,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 20,
+      "focus": "기존 핵심15",
+      "retainedPct": 90,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 21,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 22,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 23,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 24,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 25,
+      "focus": "최근52회 조합",
+      "retainedPct": 25,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 26,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 27,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 28,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 29,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 30,
+      "focus": "최근52회 조합",
+      "retainedPct": 50,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 31,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 32,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 33,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 34,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 35,
+      "focus": "최근52회 조합",
+      "retainedPct": 75,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 36,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 37,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 38,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 39,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 40,
+      "focus": "최근52회 조합",
+      "retainedPct": 90,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 41,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 42,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 43,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 44,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 45,
+      "focus": "최근312회 조합",
+      "retainedPct": 25,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 46,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 47,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 48,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 49,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 50,
+      "focus": "최근312회 조합",
+      "retainedPct": 50,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 51,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 52,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 53,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 54,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 55,
+      "focus": "최근312회 조합",
+      "retainedPct": 75,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 56,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 57,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 58,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 59,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 60,
+      "focus": "최근312회 조합",
+      "retainedPct": 90,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 61,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 62,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 63,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 64,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 65,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 25,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 66,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 67,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 68,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 69,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 70,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 50,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 71,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 72,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 73,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 74,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 75,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 75,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 76,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 77,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 78,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 79,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 80,
+      "focus": "52·312회 빈도차",
+      "retainedPct": 90,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 81,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 25,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 82,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 25,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 83,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 25,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 84,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 25,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 85,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 25,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 86,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 50,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 87,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 50,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 88,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 50,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 89,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 50,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 90,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 50,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 91,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 75,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 92,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 75,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 93,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 75,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 94,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 75,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 95,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 75,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    },
+    {
+      "id": 96,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 90,
+      "goal": "정확구간·최대 두 그룹"
+    },
+    {
+      "id": 97,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 90,
+      "goal": "정확구간·최소 비중 5~10%"
+    },
+    {
+      "id": 98,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 90,
+      "goal": "400개 이상·최소 비중 15%"
+    },
+    {
+      "id": 99,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 90,
+      "goal": "200개 미만 억제·최소 비중 20%"
+    },
+    {
+      "id": 100,
+      "focus": "기존 핵심 5개와 비핵심 10개",
+      "retainedPct": 90,
+      "goal": "기존 원본 1등 가정 혼합·최소 비중 25~30%"
+    }
+  ],
+  "construction": "One common nested outcome-blind permutation of today's reference. Fit exact expected fifth counts from combinatorial hypergeometric strata, donor mixes in 5% increments, then sample distinct sets. Disjoint feasible mix families and distinct focus panels; assert 100 distinct pool hashes each round/seed.",
+  "metrics": "Report held prior jackpots, exact 400..500 (primary for historical comparison), >=400, <200, means and jackpots with >=400 or exact 400..500 on the same pool. Conditional calibration weights winning strata under a hypothetical jackpot in the reference, with fair and recent shrinkage.",
+  "seeds": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referenceSha256": "2edbe00188564e602f9db94cfe00dd11a269c8cd02dc69f67f2e8d0635f7e277",
+  "referenceLogs": [
+    "bc612cce231e037653d2aa845e8fd83dd56efdacb4fe0fdae1855de9cff5e8ff",
+    "371d5b460bf5e8faf5ad67f1a0cb3c048114ce063f7ca0d55c25d11ed409d6a0",
+    "d5173ecc8ee99a667593c0e98e34ebbf4f22fe2a0cb72a4746463e5080fee1a1"
+  ],
+  "binarySha256": "0682186116a64d874bfd40081b5b9b92d49c46dab05f4744ce81cc43e237fd26",
+  "sourceSha256": "917059cd8112b207c9176b3de28b78bae8e00c32aece80a1c234ffc270e1333e"
+}

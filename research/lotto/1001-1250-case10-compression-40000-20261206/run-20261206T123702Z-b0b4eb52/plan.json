@@ -1,0 +1,112 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "inputCutoff": "T-1",
+  "earlyThrough": 1175,
+  "caseCount": 40000,
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "2fbd483ac8cb5b6ae6551734112bb15b792e93ef1cfd7feb0c65bbe681bd82d4",
+  "binarySha256": "fa37da529ea11eb296faddfee01654e3ca65f0b5d55a14710c4b7bc63e22677f",
+  "searchSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSalts": [
+    7319258671346564130,
+    9506328679452109776,
+    7994553634014796660
+  ],
+  "raw": "20,000-case experiment raw 10, retain 11400 from base 1218",
+  "retainedComparison": "10번 원본 + 기존 1329번 압축",
+  "currentComparison": "759번 원본 + 기존 1329번 압축",
+  "dimensions": {
+    "rankings": [
+      "공통 후보와 과거 적중",
+      "세 기간 고른 적중",
+      "최근 적중 우선",
+      "드문 번호 세 개 우선",
+      "균등 난수 순서"
+    ],
+    "scopes": [
+      "기존 1329 주변 연속 순위",
+      "1329 주변과 먼 순위 교차",
+      "전체 구간 표본",
+      "상위와 1329 주변 혼합",
+      "핵심 번호 개수·합계 구간",
+      "원본 간 공통 출현별 순환",
+      "세 번호대 구성별 순환",
+      "중간과 후반 순위 혼합",
+      "전체 순위 일정 간격으로 순환",
+      "상위 3000에서 구간 추출"
+    ],
+    "widths": [
+      40,
+      52,
+      64,
+      76,
+      88,
+      104,
+      128,
+      160,
+      208,
+      272
+    ],
+    "offsets": [
+      760,
+      880,
+      960,
+      1016,
+      1040,
+      1072,
+      1136,
+      1240,
+      1440,
+      1720
+    ],
+    "middleTrims": [
+      14,
+      16,
+      18,
+      20,
+      24,
+      28,
+      36,
+      44,
+      54,
+      62
+    ],
+    "middle": [
+      "자주 쓰인 번호와 시드",
+      "드문 번호 우선",
+      "앞뒤 양끝 교차",
+      "순위별 구간 추출",
+      "세 기간 적중",
+      "첫 후보에 가까운 쪽과 끝 후보에 먼 쪽",
+      "중간 압축 생략",
+      "앞쪽 절반과 뒤쪽 무작위"
+    ],
+    "final": [
+      "중간 후보 앞 10개",
+      "전체에서 무작위",
+      "열 구간별 한 게임",
+      "시드 이동 후 등간격",
+      "최대 번호 겹침 억제",
+      "번호쌍·세 번호 반복 억제",
+      "한두 번호 공유 및 과도한 겹침 억제",
+      "앞 4개 고정 후 번호 커버리지",
+      "최대 겹침·번호 커버리지 교차",
+      "앞쪽·뒤쪽 구간 번갈아 한 게임"
+    ]
+  },
+  "shortlist": "Early top six, all-round top six, early highest prize totals, all-round highest prize totals, early top per rank and early top without middle compression.",
+  "ordering": [
+    "final first distinct draws",
+    "final first count",
+    "total final prizes",
+    "case id"
+  ],
+  "uncertainty": "Repeated historical outcomes. 30000 paired bootstrap draws with family-wise correction for all frozen comparisons."
+}

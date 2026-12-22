@@ -1,0 +1,121 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "inputCutoff": "T-1",
+  "earlyThrough": 1175,
+  "caseCount": 40000,
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "a883323f05e78a358b187767c9ac051f16126056fc2b57aa9e7798055be729a9",
+  "binarySha256": "471c8a1e998e2667ba2bec219df7f9d74502e9cef08e7195e302b7e3cc79d518",
+  "searchSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSalts": [
+    18317668377730944186,
+    5152432427181617432,
+    2053059919569093899
+  ],
+  "targetRawMean": [
+    400,
+    500
+  ],
+  "expectedRawForFairDraw": 286.0089428438833,
+  "controls": [
+    "759번+1329번",
+    "10번+1329번",
+    "10번+3441번",
+    "균등 무작위"
+  ],
+  "dimensions": {
+    "rawFamilies": [
+      "균등 무작위 보충",
+      "최근 자주 나온 번호쌍",
+      "직전 당첨 조합을 1~4개 변형",
+      "저빈도 핵심 번호",
+      "세 기간 적중을 크게 가중",
+      "고빈도 18개 중 4~6개 집중",
+      "과거 드문 번호쌍",
+      "홀짝·번호합·번호대 구간",
+      "서로 다른 시기 당첨번호 섞기",
+      "세 기간 적중 편차 억제"
+    ],
+    "kept": [
+      0,
+      2400,
+      6000,
+      9600,
+      11400
+    ],
+    "scopes": [
+      "1329번 주변 연속 순위",
+      "핵심 번호 개수와 합계 구간",
+      "전체 점수 순위 구간 표본",
+      "높은 점수부터 선택",
+      "원본 무작위 88개",
+      "상위 5,000게임 구간 표본",
+      "상위 점수와 원본 무작위 교차",
+      "1329번 주변과 원본 뒤쪽 교차",
+      "세 번호대 구성별 순환",
+      "원본 무작위 480개"
+    ],
+    "firstSizes": [
+      88,
+      76,
+      128,
+      120,
+      88,
+      192,
+      260,
+      64,
+      320,
+      480
+    ],
+    "middleTrims": [
+      24,
+      20,
+      32,
+      48,
+      64,
+      32,
+      24,
+      40,
+      80,
+      480
+    ],
+    "middle": [
+      "번호 빈도 점수 상위 24개",
+      "번호 빈도 점수 상위 20개",
+      "앞뒤 끝에서 번갈아 추출",
+      "드문 번호 우선",
+      "순위 앞부분 유지",
+      "전체 순위 구간별 추출",
+      "자주·드물게 쓰인 번호 혼합",
+      "균등 무작위",
+      "번호 합계별 순환",
+      "중간 압축 생략"
+    ],
+    "final": [
+      "처음 10게임",
+      "무작위 10게임",
+      "열 구간별 한 게임",
+      "시드 이동 후 등간격",
+      "반복 번호쌍·세 번호 억제",
+      "앞 4게임 고정 후 번호 커버리지",
+      "앞·뒤 구간 교차",
+      "앞 5개와 뒤 구간 무작위 5개"
+    ]
+  },
+  "shortlist": "Early top five, all-round top five, high all-prize totals early and full, early top per raw family, best compression on top-average raw pools.",
+  "ordering": [
+    "final first distinct draws",
+    "final first count",
+    "total final prizes",
+    "raw mean",
+    "case id"
+  ],
+  "uncertainty": "Repeated historical outcomes. 30000 paired bootstrap draws with family-wise correction for all frozen comparisons."
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "retrospective design; 1001..1250 previously inspected and excluded from independent final",
+  "draws": [
+    1001,
+    1250
+  ],
+  "history": "only latest 156 main results through T-1 for methods; ordered original generator and focus archived",
+  "families": [
+    {
+      "cyclic": "순환 차이 배열",
+      "core": "핵심 7개와 보완 3게임",
+      "grid": "5행 9열 격자",
+      "exchange": "번호 교환으로 중복 감소",
+      "posterior": "과거 구간별 확률 추출"
+    },
+    {
+      "triples": "서로 다른 세 번호 묶음 최대",
+      "concentrate": "게임 간 공통번호 최대",
+      "downside": "모의추첨 하위 성적 방어",
+      "simultaneous": "집중 모의추첨의 동시 적중",
+      "eras": "가장 약한 과거 구간 방어"
+    },
+    {
+      "chain": "한 번호로 이어지는 사슬",
+      "star": "공통 두 번호를 둔 별",
+      "paired": "세 번호를 공유하는 다섯 쌍",
+      "relay": "세네 번호로 잇는 릴레이",
+      "quota": "45개 번호를 한두 번씩 배분"
+    },
+    {
+      "uniform": "균등 원본",
+      "strata": "전체 조합 순위를 나눈 층화 원본",
+      "clusters": "12개 중심 주변 원본",
+      "crossover": "과거 두 회차에서 3개씩 섞은 원본",
+      "subspace": "무작위 22개 번호 안의 원본"
+    }
+  ],
+  "primary": "15 shared-pool selectors at 3.00 and five new sources plus frozen tournament; one count per case per target draw with any grade <=3",
+  "controls": "same-weight native/representative/tournament/random; paired primary comparison against original 3.00 tournament; 20 McNemar tests with Bonferroni; 4 other weights descriptive",
+  "sourceFactor": "five unique 12000-ticket sources independent of legacy weights; recompute all grades and compare random ten on each",
+  "diagnostics": "direct targets graded once per draw; mapped to raw by joint assignment; structural old-union exact overlap and game-pair overlap; old-union for sources/direct uses old primary weight",
+  "null": "1024 simulations on frozen primary sets; all methods share same artificial draw per round and replication; range diagnostic, not out-of-sample validation",
+  "primaryWeights": [
+    "2.50",
+    "2.75",
+    "3.00",
+    "3.25",
+    "3.50"
+  ],
+  "archivedSeeds": "0x145B2 + draw * 1000003; identical ordered candidate pools to previous run",
+  "newSeeds": "0x1bcb86f52a9057 + draw*1000003; distinct source, slate and network salts",
+  "runtime": "macOS-15.5-arm64-arm-64bit-Mach-O",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "rawRowsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "priorRowsSha256": "a08f6dc169314fcf0bb31fc5a2f37907778eb569e2215b3be19ed63a49721c09",
+  "priorSourceZipSha256": "d455fa40a225d5223ea8276d05c14f79ded363f6ad9205db20c6f0cff7f96a88",
+  "currentSourceZipSha256": "90b45b9a13a8f50287c323e3aa14abaefc332a0c34d8afb3d7266ae85f5f7cb1",
+  "exeSha256": "820b795db86c5a5a94193c97c85d1ac19ce6fe85d3c09dbd71551ee3af67f7d6",
+  "nullExeSha256": "dc6b89630e1536af71d3350e1e8285a00274bee55c4d93c103fc0c327560465b"
+}

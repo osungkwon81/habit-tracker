@@ -1,0 +1,128 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "inputCutoff": "T-1",
+  "earlyThrough": 1175,
+  "caseCount": 80000,
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "a3f4fde920f952932932c050954951acaecb9e3682a470f7064a03baad1618d9",
+  "binarySha256": "d00ed0711f2bd6be8decdd7f83e8a88285e4e91d2affea3b256f0645a6c764fe",
+  "searchSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSalts": [
+    17912028492820136201,
+    2618770974734740702,
+    4494239281922608591
+  ],
+  "targetRawMean": [
+    400,
+    500
+  ],
+  "expectedRawForFairDraw": 286.0089428438833,
+  "controls": [
+    "759번+1329번",
+    "10번+1329번",
+    "10번+3441번",
+    "이전 18401번",
+    "균등 무작위"
+  ],
+  "primary": "Same original T-1 and seeds. Evaluate both proximity to 400–500 raw mean and final prize counts; preserve final rank counts.",
+  "dimensions": {
+    "rawFamilies": [
+      "최근 52회 핵심 19개 강화",
+      "오래된 이력 핵심 24개 혼합",
+      "최근·중기 핵심 번호 교차",
+      "잦은 번호쌍과 드문 번호쌍 혼합",
+      "세 기간 당첨 조합 변형",
+      "기존 원본에서 세 기간 적중 강하게 가중",
+      "과거 번호합·홀짝 분포에 가까운 무작위",
+      "서로 다른 기간의 번호 조각 혼합",
+      "18401계열과 여러 기존 원본의 공통 후보",
+      "기간별 적중 격차를 줄이는 기존 원본 혼합"
+    ],
+    "kept": [
+      0,
+      1200,
+      2400,
+      3600,
+      4800,
+      6000,
+      7200,
+      8400,
+      9600,
+      10800
+    ],
+    "scopes": [
+      "1329번 주변 순위 76개",
+      "점수 상위 88개",
+      "핵심 수·합계 구간 112개",
+      "상위 3400의 구간 표본",
+      "상위 순위와 원본 중간 구간",
+      "세 번호대별 순환",
+      "전체 점수 순위 구간",
+      "1329 주변과 먼 무작위 구간",
+      "홀수 개수와 번호 합계 구간",
+      "원본 무작위 구간"
+    ],
+    "firstSizes": [
+      76,
+      88,
+      112,
+      128,
+      144,
+      160,
+      192,
+      224,
+      256,
+      384
+    ],
+    "middleTrims": [
+      16,
+      20,
+      24,
+      28,
+      36,
+      48,
+      56,
+      64,
+      96,
+      384
+    ],
+    "middle": [
+      "순위 앞 16개",
+      "자주 쓰인 번호로 20개",
+      "자주 쓰인 번호로 24개",
+      "드문 번호 우선",
+      "순위 구간 추출",
+      "기간별 적중 점수",
+      "번호 합계 구간 순환",
+      "앞뒤 쪽 교차",
+      "잦은 번호와 드문 번호 혼합",
+      "중간 압축 생략"
+    ],
+    "final": [
+      "처음 10게임",
+      "무작위 10게임",
+      "번호쌍 중심 분산",
+      "회차별 이동 후 등간격",
+      "반복 번호쌍 억제",
+      "최대 겹침 억제와 번호 커버리지",
+      "번호쌍 억제와 커버리지 교차",
+      "앞 4개와 구간별 6개"
+    ]
+  },
+  "shortlist": "Early top five, all-round top five, high all-prize totals early and full, early top per raw family, best compression on top-average raw pools.",
+  "ordering": [
+    "final first distinct draws",
+    "final first count",
+    "total final prizes",
+    "raw mean",
+    "case id"
+  ],
+  "uncertainty": "Repeated historical outcomes. 30000 paired bootstrap draws with family-wise correction for all frozen comparisons."
+}

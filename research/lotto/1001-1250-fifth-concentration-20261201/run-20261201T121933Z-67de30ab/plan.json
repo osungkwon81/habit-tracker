@@ -1,0 +1,34 @@
+{
+  "scope": "retrospective design on previously examined rounds, no operating settings change",
+  "roundsExcludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "input": "1239-1250-design-20261130/draws.tsv",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referenceResultsSha256": "79a529a006e91cdad8729cb1966e13aecb30783850375f817bfc3c0854ccef22",
+  "fileHashes": {
+    "1001-1250-fifth-concentration-20261201/replay.py": "517443563a02e49dce3849051d905d02131b0222860e4bd35844e93633b22ed2",
+    "1001-1250-fifth-concentration-20261201/null_stats.py": "ef37adcc25efa1267c9dbb8fc4ce24fc2c0839fcb241f695ace45077ce6b6d1d",
+    "1001-1250-rolling-weight-power-20261201/replay.py": "f03f74a34a216fd860c43643158b87f0b7a8ef66aa67ef85630033d12b6dc348",
+    "1001-1250-frozen-score-band-20261201/replay.py": "424465f938253bf7f0b124a23bb63996c95fb2bb85314e657f07cec0578b59df"
+  },
+  "python": "3.14.4",
+  "poolSize": 12000,
+  "focus": "rank 1..45 by unrounded prior-only smoothed frequency rates descending; numeric ascending for ties; top 15 get weight 3 and other 30 get 1",
+  "seed": "0x145B2 + draw*1000003; blind number permutation xor 0x624901; null scenario samples xor 0x7135AB",
+  "generation": "one weighted pool on anonymous slots; relabel it for scored top fifteen and pre-draw blind permutation to preserve all ticket overlap",
+  "primary": "draws with >=400 exact-fifth (exactly 3 main matches) games out of 12000; one-sided matched permutation comparison",
+  "secondary": [
+    "400..500 inclusive",
+    ">=500",
+    "mean",
+    "median",
+    "10th percentile",
+    "below 200",
+    "top-15 next-draw main matches"
+  ],
+  "controls": "saved rolling linear and uniform baselines plus equally concentrated blind group; 1024 random relabeling-equivalent result sequences of 250 rounds each",
+  "nullMethod": "for each round, uniformly sample six anonymous winning slots per null replicate. Equivalent to randomly permuting the same pool labels against the observed result. Null quantiles use nearest ranks",
+  "top15Signal": "sum of top-group winning counts; one-sided upper-tail probability under independent uniform draws; secondary diagnostic"
+}

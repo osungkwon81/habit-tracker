@@ -1,0 +1,39 @@
+{
+  "purpose": "exploratory on previously examined historical results; no operational change",
+  "roundsExcludedFromIndependentFinalInclusive": [
+    1001,
+    1250
+  ],
+  "gamesPerPool": 12000,
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "five": [
+    "consensus",
+    "gap",
+    "successor",
+    "pair",
+    "joint"
+  ],
+  "existingTrial": "rising",
+  "rules": {
+    "consensus": "minimize worst frequency rank between last 16 and preceding 156; tie by rank sum then ball ID",
+    "gap": "15 longest consecutive absences as of T-1",
+    "successor": "find historical draws sharing >=2 main balls with draw T-1 and known successors before T; rank conditional next-ball rate minus overall successor rate",
+    "pair": "last 156 draws, greedy addition maximizing summed pair-frequency residuals, starting with most frequent ball",
+    "joint": "last 156 draws, greedily maximize jointly covered historical triples then attempt one exchange maximizing historical draws with >=4 in focus"
+  },
+  "tiesWithinModels": "ascending ball IDs after each method's documented scoring and tie-break steps",
+  "pool": "15 slots weight 3 and 30 slots weight 1; one shared pool per draw. Ascending ID within each focus and complement; blind order reproduces prior control",
+  "seed": "0x145B2 + draw * 1000003; blind permutation xor 0x624901; null xor 0x7135AB",
+  "primary": "number of rounds with >=400 exact-fifth games; tie by fewer below-200 rounds then listed order",
+  "secondary": "rounds with >=500 or below 200 exact-fifth games; mean and median; >=3 and >=4 main matches in predicted 15",
+  "split": "choose among five and separately among six solely on rounds 1001..1125. Describe later performance on 1126..1250; neither half is a new independent confirmation",
+  "null": "1024 paired null sequences, exact-fifth threshold; Monte Carlo upper-tail add-one, Bonferroni over six scored experimental rules for the primary endpoint",
+  "references": {
+    "1001-1250-fifth-concentration-20261201/run-20261201T121933Z-67de30ab/rounds.jsonl": "78f6cc365c3d524675af1543bc3abcb1d94f49f0a4f349864203b8dfcf5a0f28",
+    "1001-1250-fifth-trend-20261201/run-20261201T122731Z-fff7d2bf/rounds.jsonl": "6f849ba76ce1563ff2f455525e9f6c2bc5fd241a5a599e70af7cf97c04ffbab8",
+    "1001-1250-fifth-trend-20261201/replay.py": "27cfc329424cf0275f3facac494c7f8d29266fa711e393fd6931335e12e3f1c6",
+    "1001-1250-five-focus-20261201/rules.py": "1bd80e04ba798363e48c81493bc6654c73ec95a19f901968de7a237fe50652d8",
+    "1001-1250-five-focus-20261201/replay.py": "e0370e95d90c7882cb772e351949affbc7276bb63c3359785bee7c76aa55f27a"
+  },
+  "python": "3.14.4"
+}

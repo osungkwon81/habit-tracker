@@ -1,0 +1,63 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실험실 1 · 단독 적중과 합산 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#172e32;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}main{max-width:1120px;margin:auto;padding:34px 24px 75px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.045em}h2{font-size:20px;margin:30px 0 8px}small,.note{font-size:14px;color:#516267}a,.blue{color:#03675c}header{border-top:4px solid #006a5d;padding:17px 0 22px}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;color:#006a5d}.choice,.key{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.choice{border-block:1px solid #c8d5d4;padding:15px 0}select{font:inherit;font-weight:650;color:#113b3a;max-width:100%;padding:8px 11px;border:1px solid #afbfbb;border-radius:6px;background:white}label{font-weight:bold}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:25px 0}.kpi{border-left:3px solid #b1d6cd;padding-left:14px}.kpi b{display:block;font-variant-numeric:tabular-nums;font-size:27px;letter-spacing:-.04em}.kpi span{font-size:14px;font-weight:700}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #d3dfdc}th{font-weight:600;background:#eaf0ed}td:first-child,th:first-child{text-align:left}tr.active{background:#ddf3ec;color:#065c50;font-weight:700}td button{border:none;cursor:pointer;font:inherit;background:none;text-decoration:underline;color:#00695d}button:hover,button:focus-visible{background:#cef1e7}#key{font-size:14px;margin:12px 0;color:#45595c}.chart{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}figure{margin:0;padding:15px 10px;background:white;border:1px solid #dde6e3}figcaption{font-weight:700;text-align:center}svg{width:100%;display:block}p{max-width:84ch}.note{margin:8px 0 16px}footer{border-top:1px solid #c6d6d3;margin-top:30px;padding-top:18px}.wide{max-height:440px}thead{position:sticky;top:0}.keys{display:flex;gap:20px;flex-wrap:wrap}.keys span:first-child{color:#5f6f73}.keys span:last-child{color:#006b59;font-weight:700}#take{margin-top:16px;font-size:15px}
+@media(max-width:720px){main{padding:16px 12px 46px}.summary,.chart{grid-template-columns:1fr;gap:12px}.kpi b{display:inline-block;margin:0 12px;font-size:20px}.kpi small{display:block}.scroll{font-size:13px}th,td{padding:8px}}
+</style>
+<main>
+<header><div class="eyebrow">로또 6/45　·　1105~1254회　·　SEEDS_HERE개 공통 시드</div><h1>실험실 1이 추가로 맞힌 회차</h1><p>균형형과 실험실 2는 고정하고, 실험실 1의 원본과 첫 10게임 선발 방식만 바꿨습니다.</p></header>
+<div class="choice"><label for="case">비교 후보</label><select id="case"></select><label for="period">기간</label><select id="period"><option value="최근150">최근 150회</option><option value="최근100">최근 100회</option><option value="최근50">최근 50회</option><option value="첫50">1105~1154회</option><option value="중간50">1155~1204회</option></select></div>
+<p id="key"></p><div id="score" class="summary" aria-live="polite"></div>
+<h2>기간별 적중 결과</h2>
+<div class="scroll" id="records"></div>
+<p class="note" id="den"></p>
+<h2>겹치지 않는 세 구간의 변화</h2>
+<div class="keys"><span>● 기존 실험실 1</span><span id="legend"></span></div>
+<div class="chart"><figure><figcaption>과거 적중률 · 실험실 1의 10게임</figcaption><div id="obs"></div></figure><figure><figcaption>과거 적중률 · 세 방식 합산 30게임</figcaption><div id="joint"></div></figure></div>
+<p id="take"></p>
+<h2>공정 추첨에서의 당첨 범위</h2>
+<div class="scroll" id="exact"></div>
+<p class="note">고정한 번호로 본번호 8,145,060개 중 5등 이상이 한 게임이라도 되는 조합의 비율을 계산해 평균했습니다. 과거 적중률은 실제 당첨번호로 채점한 결과입니다.</p>
+<h2>실험실 1 등수별 당첨 게임</h2><div class="scroll" id="grades"></div>
+<h2>전체 후보 비교</h2>
+<div class="choice"><label for="sort">정렬</label><select id="sort"><option value="combined">세 방식 합산 적중률</option><option value="pct">실험실 1 적중률</option><option value="area">합산 당첨 범위</option><option value="ownarea">자체 당첨 범위</option></select></div>
+<p class="note">선택한 기간에 따라 정렬합니다. 아래 표에서 후보 이름을 누르면 상세 비교가 바뀝니다. G-fit과 K-fit은 별도 보조 실험입니다.</p>
+<div class="scroll wide" id="all"></div>
+<footer><p class="note">각 회차에서 SEEDS_HERE개 시드를 같은 조건으로 비교했습니다. 독립 추첨은 150회이며, 같은 회차의 시드 수를 늘려도 추첨 횟수는 늘어나지 않습니다. 과거 실험만으로 이후 당첨률 상승을 보장할 수 없습니다.</p>
+<a href="전체비교.csv">전체 비교표</a> · <a href="단독적중회차.csv">시드별 단독 적중 회차</a> · <a href="../methods.md">방법 안내</a> · <a href="결과.md">최종 보고서</a></footer>
+</main>
+<script>
+const data=DATA_HERE, sizes=SIZES_HERE, start=DEFAULT_HERE, base='기존', get=id=>document.getElementById(id);
+const bands=['첫50','중간50','최근50'],periods={'첫50':'1105~1154','중간50':'1155~1204','최근50':'1205~1254','최근100':'1155~1254','최근150':'1105~1254'};
+const raw={U:'균등 무작위',P:'번호쌍·세 번호 균형',Q:'네·다섯 번호 반복 억제',W:'9개 그룹에서 6개 선택',D:'고정 20장과 3개 이상 겹치는 후보 제외',H:'저사용 번호 보강',C:'번호 노출별 28가지 구성 균등 배분',K:'열 장에 45개 번호 배치',G:'가장 넓은 배치를 다음 회차로 이전'};
+const sel={R:'균등 무작위',S:'자체 중복 최소화',A:'고정 20장까지 고려',X:'내부 중복 4배 가중',M:'앞 5장 자체·뒤 5장 보완',L:'두 번호 이상 겹침에 추가 감점',V:'중복 비용 기준 한 장씩 교환',Z:'두 방식이 빗나간 모의 추첨 활용',best:'외부 중복이 낮은 묶음',first:'첫 묶음 그대로',grow:'당첨 범위가 커질 때만 구조 변경',fit:'번호 교환으로 두 방식과 중복 축소'};
+const num=n=>n.toLocaleString('ko-KR'), pct=(v,n=2)=>v.toFixed(n)+'%', sign=(v,n=2)=>(v>0?'+':'')+v.toFixed(n), tag=(id,t)=>get(id).innerHTML=t;
+function table(head,rows){return '<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([is,...r])=>'<tr class="'+(is?'active':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const choices=Object.keys(data).filter(v=>v!==base);
+for(const k of choices)get('case').add(new Option(k,k));get('case').value=start;
+function plot(id,k,col){
+  const lines=[base,k].map(m=>bands.map(z=>data[m][0][z][col])),v=lines.flat();
+  const lo=Math.floor(Math.min(...v))-1,hi=Math.ceil(Math.max(...v))+1,xx=i=>85+145*i,yy=a=>198-162*(a-lo)/(hi-lo);
+  let a='<svg viewBox="0 0 452 242" role="img" aria-label="구간별 적중률 비교">';
+  for(let i=lo;i<=hi;i+=Math.ceil((hi-lo)/5))a+='<path stroke="#dce5e1" d="M48 '+yy(i)+' H426"/><text x="6" y="'+(yy(i)+5)+'" fill="#617573" font-size="13">'+i+'%</text>';
+  bands.forEach((b,i)=>a+='<text text-anchor="middle" x="'+xx(i)+'" y="225" font-size="13" fill="#435958">'+periods[b]+'</text>');
+  lines.forEach((ys,j)=>{const color=j?'#006b59':'#687c82';a+='<polyline points="'+ys.map((z,i)=>xx(i)+','+yy(z)).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="3"/>';
+    ys.forEach((z,i)=>{const y=yy(z),off=z>lines[1-j][i]||(z===lines[1-j][i]&&j)?-12:20;a+='<circle cx="'+xx(i)+'" cy="'+y+'" r="4" fill="'+color+'"/><text x="'+xx(i)+'" y="'+(y+off)+'" text-anchor="middle" font-weight="600" font-size="13" fill="'+color+'">'+pct(z)+'</text>'})});
+  tag(id,a+'</svg>');
+}
+function draw(){
+ const k=get('case').value,t=get('period').value,sort=get('sort').value,[n,miss]=sizes[t],c=data[k][0][t],b=data[base][0][t],f=data[k][1];
+ const [x,y]=k.split('-');get('key').textContent='원본 12,000게임 · '+raw[x]+'　/　10게임 선발 · '+sel[y];get('legend').textContent='● '+k;
+ tag('score',[['실험실 1 적중률',pct(c.pct),'기존 '+pct(b.pct)],['시드당 단독 적중',c.eq.toFixed(2)+'회','기존 '+b.eq.toFixed(2)+'회'],['합산 적중률',pct(c.combined),'기존 대비 '+sign(c.pp)+'%p']].map(row=>'<div class="kpi"><span>'+row[0]+'</span><b>'+row[1]+'</b><small>'+row[2]+'</small></div>').join(''));
+ const pair=[base,k];tag('records',table(['방식','자체 적중','단독 적중','시드당 단독','동시 실패 중 구제율','합산 적중','합산 적중률'],pair.map(i=>{const r=data[i][0][t];return [i===k,i,num(r.hit),num(r.solo),r.eq.toFixed(2)+'회',pct(r.conditional),num(r.total),pct(r.combined)]})));
+ get('den').textContent=periods[t]+'회 · 전체 '+num(n)+'묶음 중 균형형과 실험실 2가 모두 빗나간 '+num(miss)+'묶음에서 실험실 1이 당첨되면 단독 적중으로 셌습니다.';
+ plot('obs',k,'pct');plot('joint',k,'combined');
+ get('take').textContent='자체 적중률 연속 상승 '+(f.grows?'충족':'미충족')+' · 기존 대비 격차 연속 상승 '+(f.relgrows?'충족':'미충족')+' · 관측 조건 전체 '+(f.qualified?'충족':'미충족')+'. 150회 중 합산 적중률은 기존보다 '+f.wins+'회 높고 '+f.loss+'회 낮았습니다.';
+ tag('exact',table(['방식','10게임 당첨 범위','30게임 당첨 범위','기존 대비 합산 차이'],pair.map(i=>{const r=data[i][0][t];return [i===k,i,pct(r.ownarea,5),pct(r.area,5),sign(r.area-b.area,4)+'%p']})));
+ tag('grades',table(['방식','5등','4등','3등','2등','1등'],pair.map(i=>[i===k,i,...data[i][0][t].grade.map(num)])));
+ const list=[base,...choices.slice().sort((l,r)=>data[r][0][t][sort]-data[l][0][t][sort])];
+ tag('all',table(['방식','자체 적중률','단독 적중','합산 적중률','합산 차이','자체 범위','합산 범위','관측 조건'],list.map(i=>{const d=data[i][0][t];return [i===k,i===base?i:'<button type="button" data-key="'+i+'">'+i+'</button>',pct(d.pct),num(d.solo),pct(d.combined),sign(d.pp)+'%p',pct(d.ownarea,4),pct(d.area,4),i===base?'기준':data[i][1].qualified?'충족':'미충족']})));
+}
+get('all').addEventListener('click',e=>{const k=e.target.dataset.key;if(k){get('case').value=k;draw();get('case').focus();window.scrollTo(0,0)}});
+for(const key of ['case','period','sort'])get(key).addEventListener('change',draw);draw();
+</script></html>

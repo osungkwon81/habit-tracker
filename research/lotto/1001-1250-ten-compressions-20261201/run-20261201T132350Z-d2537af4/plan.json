@@ -1,0 +1,51 @@
+{
+  "scope": "retrospective exploration; 1001..1250 repeatedly inspected; exclude from independent final",
+  "historicPrefix": "T-1; each selector receives latest 156 completed main-number masks in chronological order and original ordered pool",
+  "drawsInclusive": [
+    1001,
+    1250
+  ],
+  "pool": 12000,
+  "final": 10,
+  "primaryWeight": "3.00",
+  "sensitivityWeights": [
+    "2.50",
+    "2.75",
+    "3.25",
+    "3.50"
+  ],
+  "primaryMetric": "draws where at least one 3rd-or-better survives into 10; ties remain tied",
+  "secondary": "raw-hit-conditional retention, exact grades, fourth-or-better rounds, any-prize rounds, two 125-draw segments",
+  "inference": "one unit per draw; Wilson 95% for any upper hit; exact paired McNemar, 10 selectors x 4 controls at primary weight only",
+  "cases": [
+    "transition",
+    "renewal",
+    "successor",
+    "determinant",
+    "maximinRank",
+    "wheel",
+    "motif",
+    "latent",
+    "walkforward",
+    "latin"
+  ],
+  "controls": [
+    "native",
+    "representatives",
+    "analogue",
+    "random"
+  ],
+  "definitionsAndTies": "full code in source.zip",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "rawPrizesSha256": "f7cc2b0e15bae4a26e25c10bea8afbb5af98bd35a939ac3f5e78ef63623036bf",
+  "rawRowsSha256": "79f5b0e6e0f4a46e08b10ecca837dd9da8c985bafbccd2f84313caddba3c01bb",
+  "recordedControlRowsSha256": "30ba2936e5eb026fe46013ad6fcb158b03f184769f16d909701108134320a9d2",
+  "recordedControlPlanSha256": "a80288e8d42599faaa4990b8a185479700f3282932a4db6a9155a1ffac111f8d",
+  "helperSourceSha256": "71cd4ef28e62a2b4a74ca4dcb15069ee5d799e543ebf8c5986400cd1cae908e5",
+  "poolGenerationSourceSha256": "6e931263365b18daa107564a273656355de6d8549331db66cbf5c4abd4edaa95",
+  "exeSha256": "fbe112d121dbda4ded938abfd4685b085f100cf5bbda4783de4219c3a61ce861",
+  "sourceArchiveSha256": "b4e684641aa81a88baa22473502a3fc132f9e90f699c6e5e97f4bbb59139567c",
+  "nativeControl": "archived simulation, native controls use empty pattern/reservation history",
+  "rawSeed": "0x145B2 + draw * 1000003; identical ordered candidate pools to previous run",
+  "usingOutcomeToSelect": false
+}

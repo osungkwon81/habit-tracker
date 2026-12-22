@@ -1,0 +1,425 @@
+{
+  "status": "complete",
+  "rounds": 250,
+  "full": {
+    "consensus": {
+      "mean": 264.912,
+      "median": 234.0,
+      "min": 50,
+      "max": 935,
+      "p10": 90,
+      "atLeast400": 48,
+      "from400Through500": 28,
+      "atLeast500": 20,
+      "below200": 84,
+      "top15AtLeast3": 74,
+      "top15AtLeast4": 20,
+      "meanTop15Hits": 1.952
+    },
+    "gap": {
+      "mean": 276.304,
+      "median": 239.0,
+      "min": 60,
+      "max": 914,
+      "p10": 119,
+      "atLeast400": 41,
+      "from400Through500": 16,
+      "atLeast500": 25,
+      "below200": 81,
+      "top15AtLeast3": 75,
+      "top15AtLeast4": 25,
+      "meanTop15Hits": 2.044
+    },
+    "successor": {
+      "mean": 267.516,
+      "median": 232.5,
+      "min": 57,
+      "max": 933,
+      "p10": 117,
+      "atLeast400": 45,
+      "from400Through500": 22,
+      "atLeast500": 23,
+      "below200": 94,
+      "top15AtLeast3": 76,
+      "top15AtLeast4": 23,
+      "meanTop15Hits": 1.972
+    },
+    "pair": {
+      "mean": 279.204,
+      "median": 240.0,
+      "min": 50,
+      "max": 941,
+      "p10": 118,
+      "atLeast400": 55,
+      "from400Through500": 34,
+      "atLeast500": 21,
+      "below200": 70,
+      "top15AtLeast3": 85,
+      "top15AtLeast4": 21,
+      "meanTop15Hits": 2.084
+    },
+    "joint": {
+      "mean": 284.776,
+      "median": 237.0,
+      "min": 55,
+      "max": 1255,
+      "p10": 118,
+      "atLeast400": 57,
+      "from400Through500": 26,
+      "atLeast500": 31,
+      "below200": 86,
+      "top15AtLeast3": 83,
+      "top15AtLeast4": 31,
+      "meanTop15Hits": 2.068
+    },
+    "rising": {
+      "mean": 253.5,
+      "median": 232.5,
+      "min": 47,
+      "max": 895,
+      "p10": 78,
+      "atLeast400": 45,
+      "from400Through500": 27,
+      "atLeast500": 18,
+      "below200": 89,
+      "top15AtLeast3": 68,
+      "top15AtLeast4": 18,
+      "meanTop15Hits": 1.888
+    },
+    "frequency": {
+      "mean": 260.14,
+      "median": 229.0,
+      "min": 46,
+      "max": 940,
+      "p10": 86,
+      "atLeast400": 44,
+      "from400Through500": 17,
+      "atLeast500": 27,
+      "below200": 105,
+      "top15AtLeast3": 75,
+      "top15AtLeast4": 27,
+      "meanTop15Hits": 1.9
+    },
+    "blind": {
+      "mean": 272.388,
+      "median": 236.0,
+      "min": 57,
+      "max": 943,
+      "p10": 121,
+      "atLeast400": 50,
+      "from400Through500": 28,
+      "atLeast500": 22,
+      "below200": 79,
+      "top15AtLeast3": 78,
+      "top15AtLeast4": 22,
+      "meanTop15Hits": 2.036
+    }
+  },
+  "first125": {
+    "consensus": {
+      "mean": 270.144,
+      "median": 235,
+      "min": 58,
+      "max": 832,
+      "p10": 118,
+      "atLeast400": 26,
+      "from400Through500": 16,
+      "atLeast500": 10,
+      "below200": 36,
+      "top15AtLeast3": 38,
+      "top15AtLeast4": 10,
+      "meanTop15Hits": 2.016
+    },
+    "gap": {
+      "mean": 258.728,
+      "median": 233,
+      "min": 60,
+      "max": 914,
+      "p10": 121,
+      "atLeast400": 15,
+      "from400Through500": 5,
+      "atLeast500": 10,
+      "below200": 45,
+      "top15AtLeast3": 31,
+      "top15AtLeast4": 10,
+      "meanTop15Hits": 1.928
+    },
+    "successor": {
+      "mean": 264.28,
+      "median": 232,
+      "min": 57,
+      "max": 873,
+      "p10": 114,
+      "atLeast400": 24,
+      "from400Through500": 12,
+      "atLeast500": 12,
+      "below200": 48,
+      "top15AtLeast3": 37,
+      "top15AtLeast4": 12,
+      "meanTop15Hits": 1.936
+    },
+    "pair": {
+      "mean": 270.672,
+      "median": 238,
+      "min": 55,
+      "max": 878,
+      "p10": 124,
+      "atLeast400": 25,
+      "from400Through500": 16,
+      "atLeast500": 9,
+      "below200": 38,
+      "top15AtLeast3": 39,
+      "top15AtLeast4": 9,
+      "meanTop15Hits": 2.024
+    },
+    "joint": {
+      "mean": 285.32,
+      "median": 241,
+      "min": 59,
+      "max": 957,
+      "p10": 123,
+      "atLeast400": 28,
+      "from400Through500": 14,
+      "atLeast500": 14,
+      "below200": 38,
+      "top15AtLeast3": 42,
+      "top15AtLeast4": 14,
+      "meanTop15Hits": 2.104
+    },
+    "rising": {
+      "mean": 250.696,
+      "median": 228,
+      "min": 55,
+      "max": 645,
+      "p10": 114,
+      "atLeast400": 24,
+      "from400Through500": 16,
+      "atLeast500": 8,
+      "below200": 45,
+      "top15AtLeast3": 34,
+      "top15AtLeast4": 8,
+      "meanTop15Hits": 1.896
+    },
+    "frequency": {
+      "mean": 255.56,
+      "median": 229,
+      "min": 48,
+      "max": 684,
+      "p10": 113,
+      "atLeast400": 23,
+      "from400Through500": 12,
+      "atLeast500": 11,
+      "below200": 53,
+      "top15AtLeast3": 37,
+      "top15AtLeast4": 11,
+      "meanTop15Hits": 1.888
+    },
+    "blind": {
+      "mean": 262.056,
+      "median": 233,
+      "min": 57,
+      "max": 665,
+      "p10": 121,
+      "atLeast400": 21,
+      "from400Through500": 8,
+      "atLeast500": 13,
+      "below200": 46,
+      "top15AtLeast3": 34,
+      "top15AtLeast4": 13,
+      "meanTop15Hits": 1.936
+    }
+  },
+  "last125": {
+    "consensus": {
+      "mean": 259.68,
+      "median": 229,
+      "min": 50,
+      "max": 935,
+      "p10": 82,
+      "atLeast400": 22,
+      "from400Through500": 12,
+      "atLeast500": 10,
+      "below200": 48,
+      "top15AtLeast3": 36,
+      "top15AtLeast4": 10,
+      "meanTop15Hits": 1.888
+    },
+    "gap": {
+      "mean": 293.88,
+      "median": 241,
+      "min": 67,
+      "max": 898,
+      "p10": 117,
+      "atLeast400": 26,
+      "from400Through500": 11,
+      "atLeast500": 15,
+      "below200": 36,
+      "top15AtLeast3": 44,
+      "top15AtLeast4": 15,
+      "meanTop15Hits": 2.16
+    },
+    "successor": {
+      "mean": 270.752,
+      "median": 234,
+      "min": 57,
+      "max": 933,
+      "p10": 118,
+      "atLeast400": 21,
+      "from400Through500": 10,
+      "atLeast500": 11,
+      "below200": 46,
+      "top15AtLeast3": 39,
+      "top15AtLeast4": 11,
+      "meanTop15Hits": 2.008
+    },
+    "pair": {
+      "mean": 287.736,
+      "median": 242,
+      "min": 50,
+      "max": 941,
+      "p10": 114,
+      "atLeast400": 30,
+      "from400Through500": 18,
+      "atLeast500": 12,
+      "below200": 32,
+      "top15AtLeast3": 46,
+      "top15AtLeast4": 12,
+      "meanTop15Hits": 2.144
+    },
+    "joint": {
+      "mean": 284.232,
+      "median": 233,
+      "min": 55,
+      "max": 1255,
+      "p10": 110,
+      "atLeast400": 29,
+      "from400Through500": 12,
+      "atLeast500": 17,
+      "below200": 48,
+      "top15AtLeast3": 41,
+      "top15AtLeast4": 17,
+      "meanTop15Hits": 2.032
+    },
+    "rising": {
+      "mean": 256.304,
+      "median": 234,
+      "min": 47,
+      "max": 895,
+      "p10": 73,
+      "atLeast400": 21,
+      "from400Through500": 11,
+      "atLeast500": 10,
+      "below200": 44,
+      "top15AtLeast3": 34,
+      "top15AtLeast4": 10,
+      "meanTop15Hits": 1.88
+    },
+    "frequency": {
+      "mean": 264.72,
+      "median": 229,
+      "min": 46,
+      "max": 940,
+      "p10": 74,
+      "atLeast400": 21,
+      "from400Through500": 5,
+      "atLeast500": 16,
+      "below200": 52,
+      "top15AtLeast3": 38,
+      "top15AtLeast4": 16,
+      "meanTop15Hits": 1.912
+    },
+    "blind": {
+      "mean": 282.72,
+      "median": 238,
+      "min": 58,
+      "max": 943,
+      "p10": 125,
+      "atLeast400": 29,
+      "from400Through500": 20,
+      "atLeast500": 9,
+      "below200": 33,
+      "top15AtLeast3": 44,
+      "top15AtLeast4": 9,
+      "meanTop15Hits": 2.136
+    }
+  },
+  "rankingFive": [
+    "joint",
+    "pair",
+    "consensus",
+    "successor",
+    "gap"
+  ],
+  "rankingSix": [
+    "joint",
+    "pair",
+    "consensus",
+    "rising",
+    "successor",
+    "gap"
+  ],
+  "preselectedOnFirst125": "joint",
+  "preselectedIncludingRising": "joint",
+  "winnerVsFrequencyFull": {
+    "armOnly": 39,
+    "referenceOnly": 26,
+    "deltaPp": 5.2,
+    "descriptivePairedBootstrap95Pp": [
+      -1.2,
+      11.2
+    ]
+  },
+  "preselectedVsFrequencyLater": {
+    "armOnly": 19,
+    "referenceOnly": 11,
+    "deltaPp": 6.4,
+    "descriptivePairedBootstrap95Pp": [
+      -2.4,
+      15.2
+    ]
+  },
+  "winnerVsBlindFull": {
+    "armOnly": 47,
+    "referenceOnly": 40,
+    "deltaPp": 2.8,
+    "descriptivePairedBootstrap95Pp": [
+      -4.4,
+      10.0
+    ]
+  },
+  "matchedRandomFocus400": {
+    "replicates": 1024,
+    "mean": 48.734375,
+    "range95": [
+      36,
+      61
+    ],
+    "byArm": {
+      "consensus": {
+        "oneSidedP": 0.5990243902439024,
+        "adjustedForSix": 1.0
+      },
+      "gap": {
+        "oneSidedP": 0.9014634146341464,
+        "adjustedForSix": 1.0
+      },
+      "successor": {
+        "oneSidedP": 0.7678048780487805,
+        "adjustedForSix": 1.0
+      },
+      "pair": {
+        "oneSidedP": 0.17268292682926828,
+        "adjustedForSix": 1.0
+      },
+      "joint": {
+        "oneSidedP": 0.11414634146341464,
+        "adjustedForSix": 0.6848780487804879
+      },
+      "rising": {
+        "oneSidedP": 0.7678048780487805,
+        "adjustedForSix": 1.0
+      }
+    }
+  },
+  "roundsSha256": "a4757967739a2f8098cb02d5cada84639d8a424020213cb294c2cdcb3305d39c"
+}

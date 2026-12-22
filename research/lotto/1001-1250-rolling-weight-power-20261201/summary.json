@@ -1,0 +1,130 @@
+{
+  "status": "complete",
+  "draws": 250,
+  "gamesPerArm": 3000000,
+  "gradesIndex": "0 = no prize, 1-5 = exact grade",
+  "arms": {
+    "uniform": {
+      "grades": [
+        2928651,
+        0,
+        2,
+        73,
+        4141,
+        67133
+      ],
+      "grade4OrBetter": 4216,
+      "grade3OrBetter": 75,
+      "roundsWithGrade3OrBetter": 67
+    },
+    "linear": {
+      "grades": [
+        2928491,
+        0,
+        5,
+        87,
+        4088,
+        67329
+      ],
+      "grade4OrBetter": 4180,
+      "grade3OrBetter": 92,
+      "roundsWithGrade3OrBetter": 81
+    },
+    "squared": {
+      "grades": [
+        2928650,
+        0,
+        3,
+        98,
+        3989,
+        67260
+      ],
+      "grade4OrBetter": 4090,
+      "grade3OrBetter": 101,
+      "roundsWithGrade3OrBetter": 81
+    }
+  },
+  "paired": {
+    "squared-linear": {
+      "grade4OrBetter": {
+        "totalDifference": -90,
+        "meanDifferencePerDraw": -0.36,
+        "ahead": 107,
+        "tied": 20,
+        "behind": 123,
+        "pairedBootstrap95": [
+          -1.008,
+          0.296
+        ],
+        "pairedBootstrap97.5": [
+          -1.108,
+          0.392
+        ]
+      },
+      "grade3OrBetter": {
+        "totalDifference": 9,
+        "meanDifferencePerDraw": 0.036,
+        "ahead": 49,
+        "tied": 156,
+        "behind": 45,
+        "pairedBootstrap95": [
+          -0.056,
+          0.124
+        ]
+      }
+    },
+    "squared-uniform": {
+      "grade4OrBetter": {
+        "totalDifference": -126,
+        "meanDifferencePerDraw": -0.504,
+        "ahead": 111,
+        "tied": 13,
+        "behind": 126,
+        "pairedBootstrap95": [
+          -1.432,
+          0.416
+        ],
+        "pairedBootstrap97.5": [
+          -1.56,
+          0.568
+        ]
+      },
+      "grade3OrBetter": {
+        "totalDifference": 26,
+        "meanDifferencePerDraw": 0.104,
+        "ahead": 63,
+        "tied": 137,
+        "behind": 50,
+        "pairedBootstrap95": [
+          0.004,
+          0.204
+        ]
+      }
+    },
+    "linear-uniform": {
+      "grade4OrBetter": {
+        "totalDifference": -36,
+        "meanDifferencePerDraw": -0.144,
+        "ahead": 106,
+        "tied": 24,
+        "behind": 120,
+        "pairedBootstrap95": [
+          -0.86,
+          0.548
+        ]
+      },
+      "grade3OrBetter": {
+        "totalDifference": 17,
+        "meanDifferencePerDraw": 0.068,
+        "ahead": 64,
+        "tied": 135,
+        "behind": 51,
+        "pairedBootstrap95": [
+          -0.032,
+          0.172
+        ]
+      }
+    }
+  },
+  "roundsSha256": "79a529a006e91cdad8729cb1966e13aecb30783850375f817bfc3c0854ccef22"
+}

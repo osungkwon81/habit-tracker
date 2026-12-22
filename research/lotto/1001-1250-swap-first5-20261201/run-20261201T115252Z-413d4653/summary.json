@@ -1,0 +1,246 @@
+{
+  "draws": 250,
+  "gamesPerArm": 1250,
+  "diversified": {
+    "baseline": {
+      "grades": [
+        1215,
+        0,
+        0,
+        0,
+        2,
+        33
+      ],
+      "maxPairOverlapDistribution": {
+        "0": 250
+      },
+      "grade3Plus": {
+        "games": 0,
+        "hitDraws": 0
+      },
+      "grade4Plus": {
+        "games": 2,
+        "hitDraws": 2
+      },
+      "grade5Plus": {
+        "games": 35,
+        "hitDraws": 35
+      }
+    },
+    "candidate": {
+      "grades": [
+        1219,
+        0,
+        0,
+        0,
+        2,
+        29
+      ],
+      "maxPairOverlapDistribution": {
+        "0": 250
+      },
+      "grade3Plus": {
+        "games": 0,
+        "hitDraws": 0
+      },
+      "grade4Plus": {
+        "games": 2,
+        "hitDraws": 2
+      },
+      "grade5Plus": {
+        "games": 31,
+        "hitDraws": 31
+      }
+    },
+    "paired": {
+      "grade3Plus": {
+        "baselineOnly": 0,
+        "candidateOnly": 0,
+        "both": 0,
+        "neither": 250,
+        "candidateAheadByGameCount": 0,
+        "tiedByGameCount": 250,
+        "candidateBehindByGameCount": 0
+      },
+      "grade4Plus": {
+        "baselineOnly": 1,
+        "candidateOnly": 1,
+        "both": 1,
+        "neither": 247,
+        "candidateAheadByGameCount": 1,
+        "tiedByGameCount": 248,
+        "candidateBehindByGameCount": 1
+      },
+      "grade5Plus": {
+        "baselineOnly": 26,
+        "candidateOnly": 22,
+        "both": 9,
+        "neither": 193,
+        "candidateAheadByGameCount": 22,
+        "tiedByGameCount": 202,
+        "candidateBehindByGameCount": 26
+      }
+    },
+    "exactCoverage": {
+      "grade3Plus": {
+        "baselineMeanOutcomes": 1175.0,
+        "candidateMeanOutcomes": 1175.0,
+        "baselineMeanPct": 0.01442592196988113,
+        "candidateMeanPct": 0.01442592196988113,
+        "meanDeltaOutcomes": 0.0,
+        "meanDeltaPercentagePoints": 0.0,
+        "candidateAhead": 0,
+        "tied": 250,
+        "candidateBehind": 0
+      },
+      "grade4Plus": {
+        "baselineMeanOutcomes": 56750.0,
+        "candidateMeanOutcomes": 56750.0,
+        "baselineMeanPct": 0.6967413376942588,
+        "candidateMeanPct": 0.6967413376942588,
+        "meanDeltaOutcomes": 0.0,
+        "meanDeltaPercentagePoints": 0.0,
+        "candidateAhead": 0,
+        "tied": 250,
+        "candidateBehind": 0
+      }
+    },
+    "sharedGames": {
+      "total": 259,
+      "meanPerDraw": 1.036,
+      "distribution": {
+        "0": 101,
+        "1": 77,
+        "2": 45,
+        "3": 18,
+        "4": 7,
+        "5": 2
+      },
+      "identicalSetDraws": 2
+    }
+  },
+  "balanced": {
+    "baseline": {
+      "grades": [
+        1222,
+        0,
+        0,
+        0,
+        2,
+        26
+      ],
+      "maxPairOverlapDistribution": {
+        "0": 8,
+        "1": 242
+      },
+      "grade3Plus": {
+        "games": 0,
+        "hitDraws": 0
+      },
+      "grade4Plus": {
+        "games": 2,
+        "hitDraws": 2
+      },
+      "grade5Plus": {
+        "games": 28,
+        "hitDraws": 27
+      }
+    },
+    "candidate": {
+      "grades": [
+        1220,
+        0,
+        0,
+        0,
+        1,
+        29
+      ],
+      "maxPairOverlapDistribution": {
+        "0": 196,
+        "1": 54
+      },
+      "grade3Plus": {
+        "games": 0,
+        "hitDraws": 0
+      },
+      "grade4Plus": {
+        "games": 1,
+        "hitDraws": 1
+      },
+      "grade5Plus": {
+        "games": 30,
+        "hitDraws": 30
+      }
+    },
+    "paired": {
+      "grade3Plus": {
+        "baselineOnly": 0,
+        "candidateOnly": 0,
+        "both": 0,
+        "neither": 250,
+        "candidateAheadByGameCount": 0,
+        "tiedByGameCount": 250,
+        "candidateBehindByGameCount": 0
+      },
+      "grade4Plus": {
+        "baselineOnly": 2,
+        "candidateOnly": 1,
+        "both": 0,
+        "neither": 247,
+        "candidateAheadByGameCount": 1,
+        "tiedByGameCount": 247,
+        "candidateBehindByGameCount": 2
+      },
+      "grade5Plus": {
+        "baselineOnly": 24,
+        "candidateOnly": 27,
+        "both": 3,
+        "neither": 196,
+        "candidateAheadByGameCount": 27,
+        "tiedByGameCount": 199,
+        "candidateBehindByGameCount": 24
+      }
+    },
+    "exactCoverage": {
+      "grade3Plus": {
+        "baselineMeanOutcomes": 1175.0,
+        "candidateMeanOutcomes": 1175.0,
+        "baselineMeanPct": 0.01442592196988113,
+        "candidateMeanPct": 0.01442592196988113,
+        "meanDeltaOutcomes": 0.0,
+        "meanDeltaPercentagePoints": 0.0,
+        "candidateAhead": 0,
+        "tied": 250,
+        "candidateBehind": 0
+      },
+      "grade4Plus": {
+        "baselineMeanOutcomes": 56750.0,
+        "candidateMeanOutcomes": 56750.0,
+        "baselineMeanPct": 0.6967413376942588,
+        "candidateMeanPct": 0.6967413376942588,
+        "meanDeltaOutcomes": 0.0,
+        "meanDeltaPercentagePoints": 0.0,
+        "candidateAhead": 0,
+        "tied": 250,
+        "candidateBehind": 0
+      }
+    },
+    "sharedGames": {
+      "total": 19,
+      "meanPerDraw": 0.076,
+      "distribution": {
+        "0": 231,
+        "1": 19
+      },
+      "identicalSetDraws": 0
+    }
+  },
+  "rawMean3PlusProbabilityPct": {
+    "baseline": 29.111600651192255,
+    "candidate": 30.46536320174437
+  },
+  "rawImprovedRounds": 250,
+  "status": "complete",
+  "archiveBaselineFixtureRoundsPerStrategy": 12,
+  "roundsSha256": "5071fd63625e07e41d628382033d19ddf797901fc9f39e8264d696052bb37f52"
+}

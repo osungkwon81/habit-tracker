@@ -1,0 +1,22 @@
+{
+ "w": 48,
+ "tag": "I",
+ "kind": 113,
+ "start": 1797597237.4039848,
+ "program": "anneal",
+ "proof": {
+  "등록.json": "e41e6aace125cfcbd2a0a1e215e6ae93564ace254f1f9fc9ccc6a6c3d9e770a7",
+  "jobs.py": "8749513d10c90d9ed9fce0f3db30242a47e7d5b05bec88036e4f880be20ce212",
+  "study.hpp": "b6dfe5bc386c6c8db62080077b9f193b3bc8cd3507b412c9e4a2e111de66fe57",
+  "anneal": "9b4e44aa672ec7563a7344d75e02fefb44ce9c51f44bfebee5b44ff44f92dd63",
+  "anneal.cpp": "be23dd3a04aca0f78b0f32ff60279b277b1198a6ceb0ea1625a61634b3d4a9b0",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-pool-20261218/bank.hpp": "9da848095ec61fe6622cc5cb9a4cae8a1f70a24b2164a9e95e2f4d8b8e94ad16",
+  "../1105-1254-lab1-coverage-20261217/common.hpp": "d827112ccae4e9b3c4f96f3e90213b394db9c46ce4fef21854f40995667884f4",
+  "../1105-1254-lab1-coverage-20261217/pool.hpp": "8a9fc609cc3adc4de6581562848fef339fd3c4e7fa34feebc17c8ca331937483",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-l7273-20261218/domain.hpp": "fdf85f86ec0d49f4dfdfd60c359ff61f553bd1594a92c805dd4e93bf44abd2e3",
+  "/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1105-1254-lab1-l7273-20261218/increment.hpp": "8b6711276779b29740da2e963c5af430297c99b61e6f8f47bda1bf371d26a7b9",
+  "evolve.hpp": "17b5d96c588aa58be69683e0cb0ffa53cd7b534e4c04f2bc8467fb05a2f09936",
+  "fill.hpp": "0da215385b3bfb6e5ff3b9797b28ad606390703dc8878990def655bc79df8204",
+  "moves.hpp": "66540a26f42fc39ae4b95f933d9304597c1c8d4413259276f44a063b8f985757"
+ }
+}

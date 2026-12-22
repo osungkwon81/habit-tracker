@@ -1,0 +1,4 @@
+{
+  "status": "incomplete",
+  "exception": "Traceback (most recent call last):\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-reverse-fifth-20261201/replay.py\", line 185, in <module>\n    with tempfile.TemporaryDirectory(prefix=\"lotto-reverse-\") as tmp: run(out,Path(tmp))\n                                                                      ~~~^^^^^^^^^^^^^^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-reverse-fifth-20261201/replay.py\", line 143, in run\n    refs,prior,anchor=archives()\n                      ~~~~~~~~^^\n  File \"/Users/gwon-oseong/Desktop/프로젝트/habit-tracker/research/lotto/1001-1250-reverse-fifth-20261201/replay.py\", line 43, in archives\n    assert sha(prize_file)==hp[\"archivePrizeHash\"]\n                            ~~^^^^^^^^^^^^^^^^^^^^\nKeyError: 'archivePrizeHash'\n"
+}

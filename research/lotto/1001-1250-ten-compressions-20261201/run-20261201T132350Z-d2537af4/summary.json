@@ -1,0 +1,2103 @@
+{
+  "status": "complete",
+  "independentDrawCount": 250,
+  "primaryWeight": "3.00",
+  "gamesPerMethodPerWeight": 2500,
+  "newMethods": [
+    "transition",
+    "renewal",
+    "successor",
+    "determinant",
+    "maximinRank",
+    "wheel",
+    "motif",
+    "latent",
+    "walkforward",
+    "latin"
+  ],
+  "controls": [
+    "native",
+    "representatives",
+    "analogue",
+    "random"
+  ],
+  "byWeight": {
+    "2.50": {
+      "transition": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          46
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 30,
+        "topTickets": []
+      },
+      "renewal": {
+        "exactGrades1To5": [
+          0,
+          0,
+          1,
+          6,
+          54
+        ],
+        "best": 3,
+        "roundsWithThirdOrBetter": 1,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalRetentionRate": 0.014084507042253521,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          1,
+          0
+        ],
+        "roundsWithFourthOrBetter": 7,
+        "roundsWithAnyPrize": 57,
+        "topTickets": [
+          {
+            "draw": 1066,
+            "position": 9,
+            "numbers": [
+              6,
+              11,
+              16,
+              18,
+              19,
+              32
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "successor": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          65
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 61,
+        "topTickets": []
+      },
+      "determinant": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          55
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 55,
+        "topTickets": []
+      },
+      "maximinRank": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          60
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 52,
+        "topTickets": []
+      },
+      "wheel": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          66
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 44,
+        "topTickets": []
+      },
+      "motif": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          76
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 66,
+        "topTickets": []
+      },
+      "latent": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          70
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 66,
+        "topTickets": []
+      },
+      "walkforward": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          71
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 36,
+        "topTickets": []
+      },
+      "latin": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          0,
+          74
+        ],
+        "best": 5,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 0,
+        "roundsWithAnyPrize": 64,
+        "topTickets": []
+      },
+      "native": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          54
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 57,
+        "topTickets": []
+      },
+      "representatives": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          6,
+          64
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 6,
+        "roundsWithAnyPrize": 49,
+        "topTickets": []
+      },
+      "analogue": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          66
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 64,
+        "topTickets": []
+      },
+      "random": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          58
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 71,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 54,
+        "topTickets": []
+      }
+    },
+    "2.75": {
+      "transition": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          54
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 35,
+        "topTickets": []
+      },
+      "renewal": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          0,
+          51
+        ],
+        "best": 5,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 0,
+        "roundsWithAnyPrize": 50,
+        "topTickets": []
+      },
+      "successor": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          50
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 48,
+        "topTickets": []
+      },
+      "determinant": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 58,
+        "topTickets": []
+      },
+      "maximinRank": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          46
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 39,
+        "topTickets": []
+      },
+      "wheel": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          54
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 29,
+        "topTickets": []
+      },
+      "motif": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          7,
+          60
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 7,
+        "roundsWithAnyPrize": 56,
+        "topTickets": []
+      },
+      "latent": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          56
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 53,
+        "topTickets": []
+      },
+      "walkforward": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          9,
+          53
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 7,
+        "roundsWithAnyPrize": 32,
+        "topTickets": []
+      },
+      "latin": {
+        "exactGrades1To5": [
+          0,
+          0,
+          1,
+          1,
+          68
+        ],
+        "best": 3,
+        "roundsWithThirdOrBetter": 1,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalRetentionRate": 0.012345679012345678,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          1
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 65,
+        "topTickets": [
+          {
+            "draw": 1168,
+            "position": 5,
+            "numbers": [
+              9,
+              21,
+              30,
+              33,
+              37,
+              40
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "native": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          53
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 56,
+        "topTickets": []
+      },
+      "representatives": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 41,
+        "topTickets": []
+      },
+      "analogue": {
+        "exactGrades1To5": [
+          0,
+          0,
+          1,
+          4,
+          62
+        ],
+        "best": 3,
+        "roundsWithThirdOrBetter": 1,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalRetentionRate": 0.012345679012345678,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          1
+        ],
+        "roundsWithFourthOrBetter": 5,
+        "roundsWithAnyPrize": 60,
+        "topTickets": [
+          {
+            "draw": 1176,
+            "position": 3,
+            "numbers": [
+              3,
+              7,
+              11,
+              21,
+              30,
+              35
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "random": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          68
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 81,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 62,
+        "topTickets": []
+      }
+    },
+    "3.00": {
+      "transition": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          62
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 37,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "renewal": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          60
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 59,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "successor": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          6,
+          62
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 6,
+        "roundsWithAnyPrize": 60,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "determinant": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          7,
+          61
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 7,
+        "roundsWithAnyPrize": 65,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "maximinRank": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          69
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 48,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "wheel": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          85
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 42,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "motif": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          6,
+          60
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 6,
+        "roundsWithAnyPrize": 55,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "latent": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          65
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 65,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "walkforward": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          5,
+          73
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 5,
+        "roundsWithAnyPrize": 37,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "latin": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          56
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 56,
+        "topTickets": [],
+        "pairedWithControls": {
+          "native": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "representatives": {
+            "onlyMethod": 0,
+            "onlyControl": 1,
+            "ppDifference": -0.4,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "analogue": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          },
+          "random": {
+            "onlyMethod": 0,
+            "onlyControl": 0,
+            "ppDifference": 0.0,
+            "exactTwoSidedMcNemar": 1.0,
+            "adjustedFor40": 1.0
+          }
+        }
+      },
+      "native": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          65
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 66,
+        "topTickets": []
+      },
+      "representatives": {
+        "exactGrades1To5": [
+          0,
+          0,
+          1,
+          4,
+          72
+        ],
+        "best": 3,
+        "roundsWithThirdOrBetter": 1,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalRetentionRate": 0.015151515151515152,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          1
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 49,
+        "topTickets": [
+          {
+            "draw": 1168,
+            "position": 10,
+            "numbers": [
+              21,
+              24,
+              26,
+              30,
+              33,
+              37
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "analogue": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          5,
+          72
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 5,
+        "roundsWithAnyPrize": 66,
+        "topTickets": []
+      },
+      "random": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 66,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 61,
+        "topTickets": []
+      }
+    },
+    "3.25": {
+      "transition": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          60
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 34,
+        "topTickets": []
+      },
+      "renewal": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          71
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 68,
+        "topTickets": []
+      },
+      "successor": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          59
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 52,
+        "topTickets": []
+      },
+      "determinant": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          57
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 57,
+        "topTickets": []
+      },
+      "maximinRank": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          44
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 40,
+        "topTickets": []
+      },
+      "wheel": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          75
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 35,
+        "topTickets": []
+      },
+      "motif": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          59
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 48,
+        "topTickets": []
+      },
+      "latent": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          66
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 67,
+        "topTickets": []
+      },
+      "walkforward": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          8,
+          68
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 7,
+        "roundsWithAnyPrize": 39,
+        "topTickets": []
+      },
+      "latin": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 6,
+        "roundsWithAnyPrize": 60,
+        "topTickets": []
+      },
+      "native": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 5,
+        "roundsWithAnyPrize": 67,
+        "topTickets": []
+      },
+      "representatives": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          6,
+          66
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 6,
+        "roundsWithAnyPrize": 43,
+        "topTickets": []
+      },
+      "analogue": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          58
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 53,
+        "topTickets": []
+      },
+      "random": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          58
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 64,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 54,
+        "topTickets": []
+      }
+    },
+    "3.50": {
+      "transition": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          36
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 28,
+        "topTickets": []
+      },
+      "renewal": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          5,
+          57
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 5,
+        "roundsWithAnyPrize": 59,
+        "topTickets": []
+      },
+      "successor": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 58,
+        "topTickets": []
+      },
+      "determinant": {
+        "exactGrades1To5": [
+          0,
+          0,
+          1,
+          7,
+          49
+        ],
+        "best": 3,
+        "roundsWithThirdOrBetter": 1,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          0.0007064475340650966,
+          0.02230578556541592
+        ],
+        "conditionalRetentionRate": 0.01694915254237288,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          1
+        ],
+        "roundsWithFourthOrBetter": 8,
+        "roundsWithAnyPrize": 53,
+        "topTickets": [
+          {
+            "draw": 1228,
+            "position": 4,
+            "numbers": [
+              24,
+              30,
+              31,
+              35,
+              44,
+              45
+            ],
+            "grade": 3
+          }
+        ]
+      },
+      "maximinRank": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          62
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 51,
+        "topTickets": []
+      },
+      "wheel": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          65
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 30,
+        "topTickets": []
+      },
+      "motif": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          45
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 42,
+        "topTickets": []
+      },
+      "latent": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          3,
+          44
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 3,
+        "roundsWithAnyPrize": 44,
+        "topTickets": []
+      },
+      "walkforward": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          5,
+          65
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 33,
+        "topTickets": []
+      },
+      "latin": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          1,
+          64
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 1,
+        "roundsWithAnyPrize": 58,
+        "topTickets": []
+      },
+      "native": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          58
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 61,
+        "topTickets": []
+      },
+      "representatives": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          4,
+          73
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 4,
+        "roundsWithAnyPrize": 46,
+        "topTickets": []
+      },
+      "analogue": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          5,
+          67
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 5,
+        "roundsWithAnyPrize": 57,
+        "topTickets": []
+      },
+      "random": {
+        "exactGrades1To5": [
+          0,
+          0,
+          0,
+          2,
+          74
+        ],
+        "best": 4,
+        "roundsWithThirdOrBetter": 0,
+        "rawEligibleRounds": 59,
+        "hitRoundRateWilson95": [
+          8.673617379884035e-19,
+          0.015133299495444574
+        ],
+        "conditionalRetentionRate": 0.0,
+        "thirdOrBetterHitRoundsFirstLast125": [
+          0,
+          0
+        ],
+        "roundsWithFourthOrBetter": 2,
+        "roundsWithAnyPrize": 62,
+        "topTickets": []
+      }
+    }
+  },
+  "jackpot1176At275FinalBest": {
+    "transition": 5,
+    "renewal": null,
+    "successor": null,
+    "determinant": null,
+    "maximinRank": null,
+    "wheel": 4,
+    "motif": 5,
+    "latent": null,
+    "walkforward": 5,
+    "latin": null,
+    "native": 4,
+    "representatives": 5,
+    "analogue": 3,
+    "random": 5
+  },
+  "roundsSha256": "c1e80c0288dd430bda8390695c5ba86456999ef409b6fd52bfd2bb9952816de5"
+}

@@ -1,0 +1,10 @@
+{
+ "timestamp": "2026-12-19T22:36:58+09:00",
+ "basis": "e7b3fb6719e87c56e0382d30f978b62c83ec5e3a3330d5c3f455fdd46969f5f9",
+ "tables": {
+  "result/전체비교.csv": "05cad8e36f14e6f4c0fc0a5473df51ccc5dabec1c38197576b1999d89a0882f7",
+  "result/대표비교.csv": "da4a3cd4f7679d88f43498f7f69a077befa23950a55b774e92f03fc972683e00",
+  "result/회차차이.csv": "69f564253d04f2a93881d65d1e9f41947924fca378f22b8dfdc6c0b5277a9f55",
+  "result/대표회차별.csv": "2a44b0c6b57643f1ac58bb7b05326041f5f1c2cfc3a3b4186b788d45880a66ce"
+ }
+}

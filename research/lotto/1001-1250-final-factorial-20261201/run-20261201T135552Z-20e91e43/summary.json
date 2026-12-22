@@ -1,0 +1,3983 @@
+{
+  "raw": {
+    "2.50": {
+      "fifth400to500": [
+        7,
+        11,
+        13
+      ],
+      "fifth400plus": [
+        38,
+        42,
+        44
+      ],
+      "below200": [
+        86,
+        85,
+        85
+      ],
+      "rawHighRounds": [
+        71,
+        74,
+        65
+      ],
+      "meanFifth": [
+        281.22,
+        281.992,
+        281.444
+      ]
+    },
+    "3.50": {
+      "fifth400to500": [
+        43,
+        40,
+        34
+      ],
+      "fifth400plus": [
+        74,
+        71,
+        65
+      ],
+      "below200": [
+        85,
+        89,
+        88
+      ],
+      "rawHighRounds": [
+        59,
+        61,
+        71
+      ],
+      "meanFifth": [
+        289.956,
+        287.824,
+        285.792
+      ]
+    },
+    "quota3": {
+      "fifth400to500": [
+        28,
+        34,
+        28
+      ],
+      "fifth400plus": [
+        33,
+        36,
+        32
+      ],
+      "below200": [
+        84,
+        84,
+        81
+      ],
+      "rawHighRounds": [
+        71,
+        57,
+        58
+      ],
+      "meanFifth": [
+        274.296,
+        275.484,
+        275.596
+      ]
+    },
+    "hedge": {
+      "fifth400to500": [
+        20,
+        14,
+        17
+      ],
+      "fifth400plus": [
+        51,
+        45,
+        48
+      ],
+      "below200": [
+        92,
+        94,
+        90
+      ],
+      "rawHighRounds": [
+        64,
+        62,
+        71
+      ],
+      "meanFifth": [
+        287.308,
+        286.92,
+        287.916
+      ]
+    },
+    "panels": {
+      "fifth400to500": [
+        27,
+        24,
+        25
+      ],
+      "fifth400plus": [
+        41,
+        40,
+        39
+      ],
+      "below200": [
+        86,
+        87,
+        84
+      ],
+      "rawHighRounds": [
+        54,
+        63,
+        72
+      ],
+      "meanFifth": [
+        271.164,
+        271.94,
+        271.608
+      ]
+    },
+    "blockPairs": {
+      "fifth400to500": [
+        3,
+        4,
+        4
+      ],
+      "fifth400plus": [
+        3,
+        4,
+        4
+      ],
+      "below200": [
+        39,
+        36,
+        35
+      ],
+      "rawHighRounds": [
+        66,
+        78,
+        66
+      ],
+      "meanFifth": [
+        267.716,
+        267.3,
+        270.096
+      ]
+    }
+  },
+  "cells": {
+    "2.50": {
+      "swap": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            55
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            48
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          2,
+          4
+        ],
+        "anyRounds": [
+          48,
+          53,
+          48
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          1,
+          3
+        ],
+        "lastFourth": [
+          2,
+          1,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 3,
+            "deltaPP": -0.4,
+            "conservative95PP": [
+              -2.9170485043411207,
+              2.1260898889888407
+            ],
+            "signFlipTwoSided": 0.25,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "lexicase": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            61
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            54
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          4,
+          2
+        ],
+        "anyRounds": [
+          49,
+          49,
+          50
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          2,
+          1
+        ],
+        "lastFourth": [
+          0,
+          2,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 3,
+            "deltaPP": -0.4,
+            "conservative95PP": [
+              -2.9170485043411207,
+              2.1260898889888407
+            ],
+            "signFlipTwoSided": 0.25,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "walk": {
+        "high": [
+          1,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [
+          1196
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            1,
+            2,
+            69
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            68
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            55
+          ]
+        ],
+        "fourthRounds": [
+          3,
+          6,
+          4
+        ],
+        "anyRounds": [
+          62,
+          64,
+          52
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          1,
+          0,
+          0
+        ],
+        "firstFourth": [
+          0,
+          3,
+          2
+        ],
+        "lastFourth": [
+          3,
+          3,
+          2
+        ],
+        "top": [
+          {
+            "draw": 1196,
+            "seed": 0,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              3,
+              8,
+              12,
+              15,
+              40,
+              45
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 3,
+            "deltaPP": -0.26666666666666666,
+            "conservative95PP": [
+              -2.9164917928020238,
+              2.4081020197497667
+            ],
+            "signFlipTwoSided": 0.625,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 0,
+            "deltaPP": 0.13333333333333333,
+            "conservative95PP": [
+              -2.1678435763043225,
+              2.4504124186043454
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "particles": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1003
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            75
+          ],
+          [
+            0,
+            0,
+            1,
+            5,
+            52
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            57
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          6,
+          3
+        ],
+        "anyRounds": [
+          64,
+          53,
+          56
+        ],
+        "firstHigh": [
+          0,
+          1,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          3,
+          2,
+          3
+        ],
+        "lastFourth": [
+          1,
+          4,
+          0
+        ],
+        "top": [
+          {
+            "draw": 1003,
+            "seed": 1,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              1,
+              4,
+              5,
+              29,
+              43,
+              45
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 3,
+            "deltaPP": -0.26666666666666666,
+            "conservative95PP": [
+              -2.9164917928020238,
+              2.4081020197497667
+            ],
+            "signFlipTwoSided": 0.625,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 0,
+            "deltaPP": 0.13333333333333333,
+            "conservative95PP": [
+              -2.1678435763043225,
+              2.4504124186043454
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "experts": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            63
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            59
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          3,
+          2
+        ],
+        "anyRounds": [
+          61,
+          56,
+          60
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          3,
+          2,
+          1
+        ],
+        "lastFourth": [
+          1,
+          1,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 3,
+            "deltaPP": -0.4,
+            "conservative95PP": [
+              -2.9170485043411207,
+              2.1260898889888407
+            ],
+            "signFlipTwoSided": 0.25,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "high": [
+          2,
+          0,
+          1
+        ],
+        "uniqueHighDraws": [
+          1176,
+          1228,
+          1248
+        ],
+        "seedsWithHigh": 2,
+        "counts": [
+          [
+            0,
+            0,
+            2,
+            6,
+            48
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            58
+          ],
+          [
+            0,
+            0,
+            1,
+            5,
+            56
+          ]
+        ],
+        "fourthRounds": [
+          8,
+          5,
+          6
+        ],
+        "anyRounds": [
+          43,
+          44,
+          46
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          2,
+          0,
+          1
+        ],
+        "firstFourth": [
+          5,
+          1,
+          3
+        ],
+        "lastFourth": [
+          3,
+          4,
+          3
+        ],
+        "top": [
+          {
+            "draw": 1176,
+            "seed": 0,
+            "slot": 8,
+            "grade": 3,
+            "numbers": [
+              3,
+              7,
+              9,
+              11,
+              21,
+              35
+            ]
+          },
+          {
+            "draw": 1228,
+            "seed": 0,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              16,
+              24,
+              30,
+              31,
+              35,
+              44
+            ]
+          },
+          {
+            "draw": 1248,
+            "seed": 2,
+            "slot": 9,
+            "grade": 3,
+            "numbers": [
+              13,
+              16,
+              27,
+              36,
+              38,
+              42
+            ]
+          }
+        ],
+        "paired": {}
+      },
+      "random": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            46
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            66
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          3,
+          5
+        ],
+        "anyRounds": [
+          42,
+          49,
+          67
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          2,
+          2
+        ],
+        "lastFourth": [
+          1,
+          1,
+          3
+        ],
+        "top": [],
+        "paired": {}
+      }
+    },
+    "3.50": {
+      "swap": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1185
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            6,
+            63
+          ],
+          [
+            0,
+            0,
+            1,
+            7,
+            56
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            52
+          ]
+        ],
+        "fourthRounds": [
+          6,
+          8,
+          3
+        ],
+        "anyRounds": [
+          62,
+          53,
+          47
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          1,
+          0
+        ],
+        "firstFourth": [
+          4,
+          3,
+          1
+        ],
+        "lastFourth": [
+          2,
+          5,
+          2
+        ],
+        "top": [
+          {
+            "draw": 1185,
+            "seed": 1,
+            "slot": 4,
+            "grade": 3,
+            "numbers": [
+              3,
+              6,
+              22,
+              28,
+              29,
+              32
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 0,
+            "deltaPP": 0.13333333333333333,
+            "conservative95PP": [
+              -2.1678435763043225,
+              2.4504124186043454
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "lexicase": {
+        "high": [
+          1,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [
+          1019
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            1,
+            4,
+            63
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            48
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          2,
+          3
+        ],
+        "anyRounds": [
+          51,
+          48,
+          43
+        ],
+        "firstHigh": [
+          1,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          1,
+          1
+        ],
+        "lastFourth": [
+          3,
+          1,
+          2
+        ],
+        "top": [
+          {
+            "draw": 1019,
+            "seed": 0,
+            "slot": 1,
+            "grade": 3,
+            "numbers": [
+              1,
+              4,
+              13,
+              29,
+              34,
+              39
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 0,
+            "deltaPP": 0.13333333333333333,
+            "conservative95PP": [
+              -2.1678435763043225,
+              2.4504124186043454
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "walk": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            6,
+            67
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            60
+          ]
+        ],
+        "fourthRounds": [
+          6,
+          5,
+          3
+        ],
+        "anyRounds": [
+          61,
+          58,
+          52
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          4,
+          1
+        ],
+        "lastFourth": [
+          4,
+          1,
+          2
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "particles": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            5,
+            66
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            52
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            45
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          5,
+          4
+        ],
+        "anyRounds": [
+          67,
+          55,
+          43
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          2,
+          2
+        ],
+        "lastFourth": [
+          3,
+          3,
+          2
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "experts": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            3,
+            56
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            52
+          ]
+        ],
+        "fourthRounds": [
+          3,
+          0,
+          1
+        ],
+        "anyRounds": [
+          51,
+          56,
+          50
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          0,
+          1
+        ],
+        "lastFourth": [
+          1,
+          0,
+          0
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "high": [
+          0,
+          0,
+          1
+        ],
+        "uniqueHighDraws": [
+          1050
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            3,
+            72
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            51
+          ],
+          [
+            0,
+            0,
+            1,
+            8,
+            56
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          6,
+          7
+        ],
+        "anyRounds": [
+          51,
+          45,
+          39
+        ],
+        "firstHigh": [
+          0,
+          0,
+          1
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          0,
+          2,
+          2
+        ],
+        "lastFourth": [
+          2,
+          4,
+          5
+        ],
+        "top": [
+          {
+            "draw": 1050,
+            "seed": 2,
+            "slot": 10,
+            "grade": 3,
+            "numbers": [
+              12,
+              26,
+              31,
+              35,
+              38,
+              43
+            ]
+          }
+        ],
+        "paired": {}
+      },
+      "random": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            3,
+            64
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            56
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            54
+          ]
+        ],
+        "fourthRounds": [
+          3,
+          2,
+          5
+        ],
+        "anyRounds": [
+          56,
+          49,
+          54
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          0,
+          4
+        ],
+        "lastFourth": [
+          1,
+          2,
+          1
+        ],
+        "top": [],
+        "paired": {}
+      }
+    },
+    "quota3": {
+      "swap": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            59
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            61
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          3,
+          3
+        ],
+        "anyRounds": [
+          54,
+          58,
+          57
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          0,
+          1,
+          3
+        ],
+        "lastFourth": [
+          4,
+          2,
+          0
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "lexicase": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            3,
+            61
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            46
+          ]
+        ],
+        "fourthRounds": [
+          3,
+          1,
+          1
+        ],
+        "anyRounds": [
+          59,
+          54,
+          45
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          1,
+          0
+        ],
+        "lastFourth": [
+          2,
+          0,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "walk": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            3,
+            59
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            58
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            55
+          ]
+        ],
+        "fourthRounds": [
+          3,
+          3,
+          4
+        ],
+        "anyRounds": [
+          56,
+          54,
+          54
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          1,
+          3
+        ],
+        "lastFourth": [
+          2,
+          2,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "particles": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            69
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            60
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          4,
+          5
+        ],
+        "anyRounds": [
+          64,
+          53,
+          57
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          2,
+          3
+        ],
+        "lastFourth": [
+          2,
+          2,
+          2
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "experts": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            61
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            53
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          2,
+          3
+        ],
+        "anyRounds": [
+          57,
+          50,
+          52
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          0,
+          1,
+          1
+        ],
+        "lastFourth": [
+          2,
+          1,
+          2
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            6,
+            58
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            60
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            46
+          ]
+        ],
+        "fourthRounds": [
+          6,
+          0,
+          2
+        ],
+        "anyRounds": [
+          55,
+          49,
+          45
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          4,
+          0,
+          0
+        ],
+        "lastFourth": [
+          2,
+          0,
+          2
+        ],
+        "top": [],
+        "paired": {}
+      },
+      "random": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1142
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            57
+          ],
+          [
+            0,
+            1,
+            0,
+            3,
+            56
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            51
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          4,
+          2
+        ],
+        "anyRounds": [
+          53,
+          57,
+          48
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          1,
+          0
+        ],
+        "firstFourth": [
+          2,
+          1,
+          1
+        ],
+        "lastFourth": [
+          0,
+          3,
+          1
+        ],
+        "top": [
+          {
+            "draw": 1142,
+            "seed": 1,
+            "slot": 10,
+            "grade": 2,
+            "numbers": [
+              2,
+              8,
+              22,
+              30,
+              37,
+              41
+            ]
+          }
+        ],
+        "paired": {}
+      }
+    },
+    "hedge": {
+      "swap": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            5,
+            61
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            62
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            47
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          4,
+          6
+        ],
+        "anyRounds": [
+          63,
+          59,
+          48
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          2,
+          5
+        ],
+        "lastFourth": [
+          3,
+          2,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "lexicase": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            49
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            57
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          5,
+          3
+        ],
+        "anyRounds": [
+          36,
+          49,
+          43
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          3,
+          0
+        ],
+        "lastFourth": [
+          2,
+          2,
+          3
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "walk": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            62
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            69
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            56
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          6,
+          5
+        ],
+        "anyRounds": [
+          56,
+          59,
+          51
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          4,
+          1
+        ],
+        "lastFourth": [
+          2,
+          2,
+          4
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "particles": {
+        "high": [
+          1,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [
+          1112
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            1,
+            5,
+            62
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            66
+          ]
+        ],
+        "fourthRounds": [
+          6,
+          6,
+          4
+        ],
+        "anyRounds": [
+          61,
+          60,
+          60
+        ],
+        "firstHigh": [
+          1,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          5,
+          4,
+          3
+        ],
+        "lastFourth": [
+          1,
+          2,
+          1
+        ],
+        "top": [
+          {
+            "draw": 1112,
+            "seed": 0,
+            "slot": 8,
+            "grade": 3,
+            "numbers": [
+              16,
+              20,
+              26,
+              33,
+              36,
+              44
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 0,
+            "deltaPP": 0.13333333333333333,
+            "conservative95PP": [
+              -2.1678435763043225,
+              2.4504124186043454
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "experts": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            63
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            58
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          4,
+          3
+        ],
+        "anyRounds": [
+          59,
+          65,
+          56
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          0,
+          1
+        ],
+        "lastFourth": [
+          1,
+          4,
+          2
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "high": [
+          1,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [
+          1176
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            1,
+            6,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            58
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            52
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          1,
+          4
+        ],
+        "anyRounds": [
+          47,
+          49,
+          48
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          1,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          0,
+          2
+        ],
+        "lastFourth": [
+          3,
+          1,
+          2
+        ],
+        "top": [
+          {
+            "draw": 1176,
+            "seed": 0,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              7,
+              11,
+              21,
+              30,
+              33,
+              35
+            ]
+          }
+        ],
+        "paired": {}
+      },
+      "random": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            51
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          4,
+          5
+        ],
+        "anyRounds": [
+          53,
+          50,
+          48
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          1,
+          2
+        ],
+        "lastFourth": [
+          1,
+          3,
+          3
+        ],
+        "top": [],
+        "paired": {}
+      }
+    },
+    "panels": {
+      "swap": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            3,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            67
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            66
+          ]
+        ],
+        "fourthRounds": [
+          3,
+          6,
+          1
+        ],
+        "anyRounds": [
+          52,
+          66,
+          57
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          4,
+          1
+        ],
+        "lastFourth": [
+          2,
+          2,
+          0
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "lexicase": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1113
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            9,
+            39
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            62
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            67
+          ]
+        ],
+        "fourthRounds": [
+          8,
+          5,
+          2
+        ],
+        "anyRounds": [
+          40,
+          60,
+          61
+        ],
+        "firstHigh": [
+          0,
+          1,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          3,
+          2,
+          1
+        ],
+        "lastFourth": [
+          5,
+          3,
+          1
+        ],
+        "top": [
+          {
+            "draw": 1113,
+            "seed": 1,
+            "slot": 3,
+            "grade": 3,
+            "numbers": [
+              11,
+              13,
+              20,
+              21,
+              29,
+              44
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "walk": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1019
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            48
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            68
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            51
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          5,
+          1
+        ],
+        "anyRounds": [
+          48,
+          65,
+          47
+        ],
+        "firstHigh": [
+          0,
+          1,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          4,
+          0
+        ],
+        "lastFourth": [
+          2,
+          1,
+          1
+        ],
+        "top": [
+          {
+            "draw": 1019,
+            "seed": 1,
+            "slot": 7,
+            "grade": 3,
+            "numbers": [
+              4,
+              13,
+              17,
+              20,
+              34,
+              39
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "particles": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            9,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            55
+          ]
+        ],
+        "fourthRounds": [
+          9,
+          1,
+          1
+        ],
+        "anyRounds": [
+          55,
+          52,
+          51
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          5,
+          1,
+          1
+        ],
+        "lastFourth": [
+          4,
+          0,
+          0
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "experts": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            5,
+            49
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            45
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            50
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          7,
+          3
+        ],
+        "anyRounds": [
+          51,
+          48,
+          48
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          3,
+          2
+        ],
+        "lastFourth": [
+          4,
+          4,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1083
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            6,
+            53
+          ],
+          [
+            0,
+            0,
+            1,
+            6,
+            64
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            56
+          ]
+        ],
+        "fourthRounds": [
+          6,
+          7,
+          2
+        ],
+        "anyRounds": [
+          47,
+          54,
+          51
+        ],
+        "firstHigh": [
+          0,
+          1,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          4,
+          5,
+          2
+        ],
+        "lastFourth": [
+          2,
+          2,
+          0
+        ],
+        "top": [
+          {
+            "draw": 1083,
+            "seed": 1,
+            "slot": 1,
+            "grade": 3,
+            "numbers": [
+              3,
+              7,
+              14,
+              15,
+              22,
+              24
+            ]
+          }
+        ],
+        "paired": {}
+      },
+      "random": {
+        "high": [
+          0,
+          0,
+          1
+        ],
+        "uniqueHighDraws": [
+          1043
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            5,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            52
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            59
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          3,
+          5
+        ],
+        "anyRounds": [
+          56,
+          51,
+          59
+        ],
+        "firstHigh": [
+          0,
+          0,
+          1
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          4,
+          3,
+          3
+        ],
+        "lastFourth": [
+          1,
+          0,
+          2
+        ],
+        "top": [
+          {
+            "draw": 1043,
+            "seed": 2,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              3,
+              5,
+              12,
+              22,
+              29,
+              31
+            ]
+          }
+        ],
+        "paired": {}
+      }
+    },
+    "blockPairs": {
+      "swap": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            4,
+            55
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            51
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            52
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          5,
+          4
+        ],
+        "anyRounds": [
+          54,
+          51,
+          53
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          3,
+          3
+        ],
+        "lastFourth": [
+          3,
+          2,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "lexicase": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            55
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            57
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          4,
+          3
+        ],
+        "anyRounds": [
+          52,
+          59,
+          53
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          0,
+          1,
+          2
+        ],
+        "lastFourth": [
+          2,
+          3,
+          1
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "walk": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            2,
+            44
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            66
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            57
+          ]
+        ],
+        "fourthRounds": [
+          2,
+          1,
+          7
+        ],
+        "anyRounds": [
+          42,
+          61,
+          57
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          2,
+          0,
+          3
+        ],
+        "lastFourth": [
+          0,
+          1,
+          4
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "particles": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            1,
+            60
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            37
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            50
+          ]
+        ],
+        "fourthRounds": [
+          1,
+          8,
+          3
+        ],
+        "anyRounds": [
+          55,
+          43,
+          49
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          0,
+          3,
+          3
+        ],
+        "lastFourth": [
+          1,
+          5,
+          0
+        ],
+        "top": [],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 0,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.1684002878434194,
+              2.1684002878434194
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 0,
+            "lostRounds": 1,
+            "deltaPP": -0.13333333333333333,
+            "conservative95PP": [
+              -2.4504124186043454,
+              2.1678435763043225
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "experts": {
+        "high": [
+          0,
+          1,
+          0
+        ],
+        "uniqueHighDraws": [
+          1047
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            5,
+            61
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            55
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            51
+          ]
+        ],
+        "fourthRounds": [
+          5,
+          4,
+          2
+        ],
+        "anyRounds": [
+          63,
+          54,
+          47
+        ],
+        "firstHigh": [
+          0,
+          1,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          3,
+          1,
+          1
+        ],
+        "lastFourth": [
+          2,
+          3,
+          1
+        ],
+        "top": [
+          {
+            "draw": 1047,
+            "seed": 1,
+            "slot": 7,
+            "grade": 3,
+            "numbers": [
+              2,
+              4,
+              20,
+              33,
+              42,
+              44
+            ]
+          }
+        ],
+        "paired": {
+          "tournament": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 0,
+            "deltaPP": 0.13333333333333333,
+            "conservative95PP": [
+              -2.1678435763043225,
+              2.4504124186043454
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          },
+          "random": {
+            "rounds": 250,
+            "gainedRounds": 1,
+            "lostRounds": 1,
+            "deltaPP": 0.0,
+            "conservative95PP": [
+              -2.449855707065249,
+              2.449855707065249
+            ],
+            "signFlipTwoSided": 1.0,
+            "bonferroni60": 1.0
+          }
+        }
+      },
+      "tournament": {
+        "high": [
+          0,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [],
+        "seedsWithHigh": 0,
+        "counts": [
+          [
+            0,
+            0,
+            0,
+            1,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            61
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            49
+          ]
+        ],
+        "fourthRounds": [
+          1,
+          3,
+          4
+        ],
+        "anyRounds": [
+          46,
+          57,
+          42
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          0,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          0,
+          1
+        ],
+        "lastFourth": [
+          0,
+          3,
+          3
+        ],
+        "top": [],
+        "paired": {}
+      },
+      "random": {
+        "high": [
+          1,
+          0,
+          0
+        ],
+        "uniqueHighDraws": [
+          1186
+        ],
+        "seedsWithHigh": 1,
+        "counts": [
+          [
+            0,
+            0,
+            1,
+            3,
+            66
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            56
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            50
+          ]
+        ],
+        "fourthRounds": [
+          4,
+          5,
+          3
+        ],
+        "anyRounds": [
+          61,
+          52,
+          47
+        ],
+        "firstHigh": [
+          0,
+          0,
+          0
+        ],
+        "lastHigh": [
+          1,
+          0,
+          0
+        ],
+        "firstFourth": [
+          1,
+          3,
+          3
+        ],
+        "lastFourth": [
+          3,
+          2,
+          0
+        ],
+        "top": [
+          {
+            "draw": 1186,
+            "seed": 0,
+            "slot": 2,
+            "grade": 3,
+            "numbers": [
+              8,
+              13,
+              16,
+              23,
+              28,
+              38
+            ]
+          }
+        ],
+        "paired": {}
+      }
+    }
+  },
+  "earlyLeader": {
+    "source": "hedge",
+    "method": "particles",
+    "firstHigh": [
+      1,
+      0,
+      0
+    ],
+    "firstFourth": [
+      5,
+      4,
+      3
+    ],
+    "lastHigh": [
+      0,
+      0,
+      0
+    ],
+    "lastFourth": [
+      1,
+      2,
+      1
+    ],
+    "lastUniqueHighDraws": []
+  },
+  "statistics": "Seed lists ordered 0,1,2. Primary hit is grade 1..3 in ten games. Paired signed differences of the number of seeds hitting on each draw. Exact sign-flip tests require sign exchangeability under the null. Conservative per-comparison 95% intervals in percentage points use six exact binomial tail probabilities and Bonferroni combination under independent draws. Raw upper-hit opportunities and repeated seeds are not additional independent draws.",
+  "fair": {
+    "maxSum": {
+      "observed": 1,
+      "mean": 1.5,
+      "central95": [
+        1,
+        3
+      ],
+      "replicationsAtLeastObserved": 1021
+    },
+    "repeatMethods": {
+      "observed": 0,
+      "mean": 0.431640625,
+      "central95": [
+        0,
+        2
+      ],
+      "replicationsAtLeastObserved": 1024
+    },
+    "anyMethods": {
+      "observed": 8,
+      "mean": 5.83984375,
+      "central95": [
+        2,
+        11
+      ],
+      "replicationsAtLeastObserved": 208
+    }
+  },
+  "status": "complete",
+  "sources": {
+    "2.50": "기존 가중치 2.50배",
+    "3.50": "기존 가중치 3.50배",
+    "quota3": "핵심 번호 3개 고정",
+    "hedge": "핵심 번호 2개·5개 반반",
+    "panels": "빈도·공백·증가율 세 그룹",
+    "blockPairs": "세 기간 번호쌍 결합"
+  },
+  "methods": {
+    "swap": "모의추첨으로 1게임씩 교체",
+    "lexicase": "과거 8구간 순서 바꿔 선발",
+    "walk": "번호쌍을 따라 이동",
+    "particles": "움직이는 핵심번호 추정",
+    "experts": "과거 구간별 양방향 배정"
+  },
+  "uniqueDraws": 250,
+  "rawTicketsGraded": 54000000,
+  "experimentalFinalGamesGraded": 225000,
+  "additionalControlGamesGraded": 90000,
+  "seedLogSHA256": [
+    "7325f283e3d9a612b0e0b82327847689de3ea12f80b25af37ded80293580b4d0",
+    "536d8729504df736c1a095412fe06b1f5a748396f87df62a8d599c88e735848a",
+    "9b73d03a15e6556fbefbf2f4d75d0aeac5b5dd755389b49a7024532e58ddf424"
+  ]
+}

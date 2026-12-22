@@ -1,0 +1,2826 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "cutoff": "T-1 inclusive",
+  "seedSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 2,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 3,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 4,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 5,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 6,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 7,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 8,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 9,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 10,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 11,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 12,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 13,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 14,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 15,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 16,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 17,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 18,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 19,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 20,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 21,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 22,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 23,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 24,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 25,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 26,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 27,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 28,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 29,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 30,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 31,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 32,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 33,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 34,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 35,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 36,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 37,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 38,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 39,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 40,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 41,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 42,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 43,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 44,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 45,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 46,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 47,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 48,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 49,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 50,
+      "source": "현재 앱 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 51,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 52,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 53,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 54,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 55,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 56,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 57,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 58,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 59,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 60,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 61,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 62,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 63,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 64,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 65,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 66,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 67,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 68,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 69,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 70,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 71,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 72,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 73,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 74,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 75,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 76,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 77,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 78,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 79,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 80,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 81,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 82,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 83,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 84,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 85,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 86,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 87,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 88,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 89,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 90,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 91,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 92,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 93,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 94,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 95,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 96,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 97,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 98,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 99,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 100,
+      "source": "현재 앱 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 101,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 102,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 103,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 104,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 105,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 106,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 107,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 108,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 109,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 110,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 111,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 112,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 113,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 114,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 115,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 116,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 117,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 118,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 119,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 120,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 121,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 122,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 123,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 124,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 125,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 126,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 127,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 128,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 129,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 130,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 131,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 132,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 133,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 134,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 135,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 136,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 137,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 138,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 139,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 140,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 141,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 142,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 143,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 144,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 145,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 146,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 147,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 148,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 149,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 150,
+      "source": "현재 앱 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 151,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 152,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 153,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 154,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 155,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 156,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 157,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 158,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 159,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 160,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 161,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 162,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 163,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 164,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 165,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 166,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 167,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 168,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 169,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 170,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 171,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 172,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 173,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 174,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 175,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 176,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 177,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 178,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 179,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 180,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 181,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 182,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 183,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 184,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 185,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 186,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 187,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 188,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 189,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 190,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 191,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 192,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 193,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 194,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 195,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 196,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 197,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 198,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 199,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 200,
+      "source": "현재 앱 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 201,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 202,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 203,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 204,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 205,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 206,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 207,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 208,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 209,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 210,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 211,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 212,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 213,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 214,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 215,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 216,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 217,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 218,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 219,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 220,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 221,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 222,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 223,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 224,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 225,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 226,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 227,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 228,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 229,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 230,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 231,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 232,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 233,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 234,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 235,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 236,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 237,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 238,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 239,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 240,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 241,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 242,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 243,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 244,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 245,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 246,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 247,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 248,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 249,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 250,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 251,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 252,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 253,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 254,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 255,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 256,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 257,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 258,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 259,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 260,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 261,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 262,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 263,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 264,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 265,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 266,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 267,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 268,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 269,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 270,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 271,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 272,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 273,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 274,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 275,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 276,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 277,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 278,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 279,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 280,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 281,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 282,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 283,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 284,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 285,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 286,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 287,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 288,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 289,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 290,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 291,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 292,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 293,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 294,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 295,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 296,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 297,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 298,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 299,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 300,
+      "source": "이전 52번 원본",
+      "retention": "양쪽 원본에 공통인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 301,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 302,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 303,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 304,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 305,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 306,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 307,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 308,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 309,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 310,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 311,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 312,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 313,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 314,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 315,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 316,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 317,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 318,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 319,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 320,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 321,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 322,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 323,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 324,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 325,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 326,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 327,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 328,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 329,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 330,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 331,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 332,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 333,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 334,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 335,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 336,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 337,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 338,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 339,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 340,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 341,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 342,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 343,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 344,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 345,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 346,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 347,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 348,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 349,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 350,
+      "source": "이전 52번 원본",
+      "retention": "원본에서 반복이 드문 세 번호 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 351,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 352,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 353,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 354,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 355,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 356,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 357,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 358,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 359,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 360,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 50,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 361,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 362,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 363,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 364,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 365,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 366,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 367,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 368,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 369,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 370,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 70,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 371,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 372,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 373,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 374,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 375,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 376,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 377,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 378,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 379,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 380,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 85,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 381,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 382,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 383,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 384,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 385,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 386,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 387,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 388,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 389,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 390,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 95,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    },
+    {
+      "id": 391,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등 보충"
+    },
+    {
+      "id": 392,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "반대 원본에서 보충"
+    },
+    {
+      "id": 393,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 1개 교체"
+    },
+    {
+      "id": 394,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "유지 조합에서 2개 교체"
+    },
+    {
+      "id": 395,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "최근 52회와 정확히 3개 공유"
+    },
+    {
+      "id": 396,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "가상 1등 12개와 정확히 3개 공유"
+    },
+    {
+      "id": 397,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "균등과 가상 1등 주변을 반반 보충"
+    },
+    {
+      "id": 398,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12개 기준 목표 범위 보충"
+    },
+    {
+      "id": 399,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개 혼합"
+    },
+    {
+      "id": 400,
+      "source": "이전 52번 원본",
+      "retention": "핵심 12개 개수가 덜 쓰인 조합 우선",
+      "retainedPct": 97,
+      "donor": "핵심 12·15개와 장기 핵심 혼합"
+    }
+  ],
+  "references": "app and prior case 52 regenerated at their original seed, ordered pool hashes and official grading compared before analysis",
+  "metrics": "400..500, at least 400, less than 200, second, third, first retention and joint first with fifth counts. Probe-based donors use theoretical match probabilities and only historical or generated data.",
+  "paired": "per-draw exploratory comparisons with the variant's own parent, using three seed differences; 400 comparisons per metric",
+  "referenceSha256": "156eb07f2cd032e6429d25755fe1ac336bdc845addf7d8ae724c2dba04960e0c",
+  "referenceLogs": [
+    "f402e5ea6db825311e20e3ad315a4a56afc751e76dd94c49618f023338a5dcef",
+    "f5bd49e934d9ea28285d461ad58a16ae97d04b0808e86c5b86c8e6b29c3d4d78",
+    "72caadcd9745cc7ecbb5999a086b3c253756dfc2df51517e04507d4c116b8d47"
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "bf3191c76b93f47463e08d537240ce847d3ff12f221a41d8449acb7ef3ee1246",
+  "binarySha256": "1580ab9b500438f55206718f5a025f6c26780aa90aefc45b2784f80ac4aef68c"
+}

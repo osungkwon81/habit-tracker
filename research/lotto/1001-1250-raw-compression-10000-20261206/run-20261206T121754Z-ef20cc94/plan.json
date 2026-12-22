@@ -1,0 +1,92 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "trainThrough": "T-1",
+  "earlyThrough": 1175,
+  "searchSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "repeatSalts": [
+    11108050507072235538,
+    9245442865140507487,
+    176922770493409152
+  ],
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "sourceSha256": "ddaafcbc18fef8c5c206fc59cd3ec083f654d00114ab444f6a7d93f45f214854",
+  "binarySha256": "56a112c656d43e55eb30cfbd94d82d22730a6789f1389ff7a76bae389f10e462",
+  "caseCount": 10000,
+  "rawFamilies": [
+    "759 기반 장기·공통 보강",
+    "1218 기반 기간별 적중 보강",
+    "880 기반 공통 조합 감점",
+    "230 기반 핵심 3개와 장기 적중",
+    "앱 원본 기반 핵심 쏠림·공통 가중"
+  ],
+  "retainedCounts": [
+    7200,
+    8400,
+    9600,
+    10800,
+    11400
+  ],
+  "firstScopes": [
+    "공통 점수 1041위부터",
+    "공통·과거 점수 두 구간 교차",
+    "공통 점수 1041위부터 확대",
+    "전체 순위 균등 구간",
+    "핵심 개수와 합계별 순환",
+    "두 순위 상위 교차",
+    "원본 무작위 추출",
+    "세 번호대별 순환",
+    "전체 원본",
+    "과거 적중 점수 상위"
+  ],
+  "firstSizes": [
+    88,
+    88,
+    176,
+    352,
+    256,
+    512,
+    512,
+    1200,
+    12000,
+    512
+  ],
+  "midModes": [
+    "앞부분 유지",
+    "등간격 구간 추출",
+    "드문 번호 우선",
+    "과거 적중과 기간 균형",
+    "잦은 번호와 드문 번호 혼합"
+  ],
+  "midSizes": [
+    24,
+    48,
+    96,
+    192,
+    384
+  ],
+  "finalModes": [
+    "무작위 10개",
+    "열 구간에서 하나씩",
+    "반복 번호쌍 최소화",
+    "최대 겹침과 번호 커버리지",
+    "한두 번호 공유 및 과도한 겹침 억제",
+    "분산 5개와 무작위 5개",
+    "세 번호 겹침·커버리지 교차",
+    "중간 후보 앞 10개"
+  ],
+  "primary": [
+    "final first distinct draws",
+    "final first count",
+    "all final prizes",
+    "raw mean"
+  ],
+  "selection": "First 175 historical rounds top 6, best of each raw family, best all-prize total, best raw average's best candidate; full-window exploration top 4. All fixed before new seeds.",
+  "inference": "Same historical outcomes. Paired bootstrap on the draw rows, not the repeated seeds or individual tickets."
+}

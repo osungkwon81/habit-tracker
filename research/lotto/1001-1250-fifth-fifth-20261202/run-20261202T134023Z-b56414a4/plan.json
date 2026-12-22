@@ -1,0 +1,6424 @@
+{
+  "draws": [
+    1001,
+    1250
+  ],
+  "cutoff": "T-1",
+  "seedSalts": [
+    0,
+    592538007202,
+    443269843411
+  ],
+  "sourceSha256": "6b2f54d7bb1cd9b30580d7c55bb8dfbbaa1f699c7f7373cdd5cde12ce10cff1e",
+  "binarySha256": "7740b15c6304494cb7ba97251ef9bca021ac7a7f08ed7a689ae77c68b9abe72d",
+  "inputSha256": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+  "referenceHashes": {
+    "run-20261201T142143Z-045217db": "2edbe00188564e602f9db94cfe00dd11a269c8cd02dc69f67f2e8d0635f7e277",
+    "run-20261202T131737Z-c3e0b54d": "2577a393afbf4cbeda48910327b12d42f54e4304dc541b68a9bdbe3778d5d4b4",
+    "run-20261202T133221Z-9eb526b5": "6b36aa40dff5bfcd23e49029364c790d6ecd4677e8ab546e09bb1b55869b41d0"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 2,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 3,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 4,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 5,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 6,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 7,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 8,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 9,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 10,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 11,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 12,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 13,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 14,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 15,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 16,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 17,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 18,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 19,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 20,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 21,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 22,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 23,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 24,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 25,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 26,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 27,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 28,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 29,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 30,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 31,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 32,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 33,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 34,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 35,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 36,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 37,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 38,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 39,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 40,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 41,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 42,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 43,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 44,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 45,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 46,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 47,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 48,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 49,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 50,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 51,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 52,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 53,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 54,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 55,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 56,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 57,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 58,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 59,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 60,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 61,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 62,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 63,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 64,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 65,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 66,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 67,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 68,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 69,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 70,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 71,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 72,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 73,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 74,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 75,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 76,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 77,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 78,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 79,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 80,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 81,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 82,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 83,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 84,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 85,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 86,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 87,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 88,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 89,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 90,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 91,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 92,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 93,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 94,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 95,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 96,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 97,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 98,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 99,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 100,
+      "source": "이전 242번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 101,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 102,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 103,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 104,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 105,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 106,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 107,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 108,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 109,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 110,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 111,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 112,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 113,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 114,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 115,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 116,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 117,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 118,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 119,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 120,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 121,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 122,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 123,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 124,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 125,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 126,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 127,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 128,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 129,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 130,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 131,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 132,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 133,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 134,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 135,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 136,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 137,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 138,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 139,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 140,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 141,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 142,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 143,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 144,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 145,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 146,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 147,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 148,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 149,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 150,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 151,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 152,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 153,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 154,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 155,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 156,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 157,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 158,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 159,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 160,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 161,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 162,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 163,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 164,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 165,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 166,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 167,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 168,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 169,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 170,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 171,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 172,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 173,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 174,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 175,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 176,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 177,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 178,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 179,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 180,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 181,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 182,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 183,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 184,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 185,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 186,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 187,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 188,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 189,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 190,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 191,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 192,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 193,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 194,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 195,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 196,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 197,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 198,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 199,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 200,
+      "source": "이전 242번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 201,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 202,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 203,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 204,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 205,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 206,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 207,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 208,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 209,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 210,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 211,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 212,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 213,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 214,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 215,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 216,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 217,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 218,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 219,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 220,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 221,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 222,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 223,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 224,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 225,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 226,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 227,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 228,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 229,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 230,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 231,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 232,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 233,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 234,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 235,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 236,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 237,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 238,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 239,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 240,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 241,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 242,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 243,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 244,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 245,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 246,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 247,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 248,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 249,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 250,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 251,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 252,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 253,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 254,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 255,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 256,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 257,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 258,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 259,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 260,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 261,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 262,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 263,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 264,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 265,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 266,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 267,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 268,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 269,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 270,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 271,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 272,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 273,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 274,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 275,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 276,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 277,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 278,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 279,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 280,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 281,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 282,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 283,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 284,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 285,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 286,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 287,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 288,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 289,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 290,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 291,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 292,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 293,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 294,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 295,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 296,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 297,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 298,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 299,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 300,
+      "source": "이전 242번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 301,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 302,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 303,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 304,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 305,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 306,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 307,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 308,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 309,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 310,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 311,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 312,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 313,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 314,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 315,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 316,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 317,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 318,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 319,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 320,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 321,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 322,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 323,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 324,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 325,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 326,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 327,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 328,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 329,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 330,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 331,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 332,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 333,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 334,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 335,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 336,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 337,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 338,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 339,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 340,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 341,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 342,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 343,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 344,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 345,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 346,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 347,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 348,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 349,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 350,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 351,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 352,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 353,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 354,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 355,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 356,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 357,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 358,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 359,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 360,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 361,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 362,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 363,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 364,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 365,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 366,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 367,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 368,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 369,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 370,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 371,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 372,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 373,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 374,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 375,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 376,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 377,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 378,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 379,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 380,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 381,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 382,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 383,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 384,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 385,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 386,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 387,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 388,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 389,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 390,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 391,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 392,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 393,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 394,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 395,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 396,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 397,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 398,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 399,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 400,
+      "source": "이전 242번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 401,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 402,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 403,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 404,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 405,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 406,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 407,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 408,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 409,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 410,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 411,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 412,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 413,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 414,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 415,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 416,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 417,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 418,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 419,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 420,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 421,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 422,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 423,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 424,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 425,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 426,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 427,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 428,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 429,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 430,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 431,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 432,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 433,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 434,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 435,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 436,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 437,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 438,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 439,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 440,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 441,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 442,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 443,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 444,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 445,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 446,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 447,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 448,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 449,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 450,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 451,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 452,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 453,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 454,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 455,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 456,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 457,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 458,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 459,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 460,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 461,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 462,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 463,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 464,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 465,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 466,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 467,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 468,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 469,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 470,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 471,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 472,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 473,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 474,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 475,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 476,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 477,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 478,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 479,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 480,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 481,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 482,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 483,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 484,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 485,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 486,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 487,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 488,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 489,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 490,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 491,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 492,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 493,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 494,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 495,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 496,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 497,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 498,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 499,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 500,
+      "source": "이전 52번 원본",
+      "retention": "무작위 유지",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 501,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 502,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 503,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 504,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 505,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 506,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 507,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 508,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 509,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 510,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 511,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 512,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 513,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 514,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 515,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 516,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 517,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 518,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 519,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 520,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 521,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 522,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 523,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 524,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 525,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 526,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 527,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 528,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 529,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 530,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 531,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 532,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 533,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 534,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 535,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 536,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 537,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 538,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 539,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 540,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 541,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 542,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 543,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 544,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 545,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 546,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 547,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 548,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 549,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 550,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 551,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 552,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 553,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 554,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 555,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 556,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 557,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 558,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 559,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 560,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 561,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 562,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 563,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 564,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 565,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 566,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 567,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 568,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 569,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 570,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 571,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 572,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 573,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 574,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 575,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 576,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 577,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 578,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 579,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 580,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 581,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 582,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 583,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 584,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 585,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 586,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 587,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 588,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 589,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 590,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 591,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 592,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 593,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 594,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 595,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 596,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 597,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 598,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 599,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 600,
+      "source": "이전 52번 원본",
+      "retention": "52·242번 공통 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 601,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 602,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 603,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 604,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 605,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 606,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 607,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 608,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 609,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 610,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 611,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 612,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 613,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 614,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 615,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 616,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 617,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 618,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 619,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 620,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 621,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 622,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 623,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 624,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 625,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 626,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 627,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 628,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 629,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 630,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 631,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 632,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 633,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 634,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 635,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 636,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 637,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 638,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 639,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 640,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 641,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 642,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 643,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 644,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 645,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 646,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 647,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 648,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 649,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 650,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 651,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 652,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 653,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 654,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 655,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 656,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 657,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 658,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 659,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 660,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 661,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 662,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 663,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 664,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 665,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 666,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 667,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 668,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 669,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 670,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 671,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 672,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 673,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 674,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 675,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 676,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 677,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 678,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 679,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 680,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 681,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 682,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 683,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 684,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 685,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 686,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 687,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 688,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 689,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 690,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 691,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 692,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 693,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 694,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 695,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 696,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 697,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 698,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 699,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 700,
+      "source": "이전 52번 원본",
+      "retention": "앱 원본에 있는 조합 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 701,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 702,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 703,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 704,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 705,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 706,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 707,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 708,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 709,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 710,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 711,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 712,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 713,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 714,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 715,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 716,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 717,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 718,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 719,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 720,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 80,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 721,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 722,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 723,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 724,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 725,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 726,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 727,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 728,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 729,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 730,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 731,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 732,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 733,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 734,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 735,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 736,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 737,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 738,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 739,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 740,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 90,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 741,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 742,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 743,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 744,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 745,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 746,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 747,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 748,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 749,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 750,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 751,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 752,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 753,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 754,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 755,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 756,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 757,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 758,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 759,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 760,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 95,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 761,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 762,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 763,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 764,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 765,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 766,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 767,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 768,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 769,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 770,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 771,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 772,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 773,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 774,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 775,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 776,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 777,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 778,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 779,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 780,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 97.5,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 781,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "무작위"
+    },
+    {
+      "id": 782,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 783,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 784,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 785,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "앱·초기 원본 합집합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 786,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "무작위"
+    },
+    {
+      "id": 787,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 788,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 789,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 790,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "장기 핵심을 쓴 이전 51번",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 791,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "무작위"
+    },
+    {
+      "id": 792,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 793,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 794,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 795,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "기존 조합과 앱 조합에서 세 번호씩",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    },
+    {
+      "id": 796,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "무작위"
+    },
+    {
+      "id": 797,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "여러 원본에 있는 번호 조합 우선"
+    },
+    {
+      "id": 798,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표 근처에서 보충"
+    },
+    {
+      "id": 799,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "드문 번호쌍 우선"
+    },
+    {
+      "id": 800,
+      "source": "이전 52번 원본",
+      "retention": "최근 52회 번호쌍 우선",
+      "retainedPct": 99,
+      "bank": "균등과 과거 당첨 조합 주변 혼합",
+      "choice": "5등 목표와 원본 공통점 혼합"
+    }
+  ],
+  "design": "Restore prior raw candidates exactly; build donor banks and choose from a bounded outcome-blind sample, preserving distinct complete games. Verify 800 unordered sets per draw/seed and hash each ordered pool before target release.",
+  "metrics": "Historical fifth exact band, at least 400 and under 200, 1st/2nd/3rd counts, prior 1st retention, simultaneous first with exact band or at least 400. Changes across halves are descriptive."
+}

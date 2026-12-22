@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "draw": 1001,
+  "gamesPerPool": 12000,
+  "possibleDraws": 8145060,
+  "uniformRandomPortfolioMeanPct": 29.282873521132853,
+  "unionBoundPct": 34.62221272771471,
+  "standaloneInitial": {
+    "uniform": {
+      "covered": 2383421,
+      "probabilityPct": 29.26216627010728,
+      "poolSha256": "72b354fb331a27ef38c7a5d59de54e092c645521547dd43b7c137ef171ef6d0e"
+    },
+    "sqrt": {
+      "covered": 2382307,
+      "probabilityPct": 29.248489268341793,
+      "poolSha256": "057cbf53518979de06641187c2e25ef9112d10e98dc3fc1bb8b49f32fa150b9d"
+    },
+    "linear": {
+      "covered": 2375345,
+      "probabilityPct": 29.163014145997696,
+      "poolSha256": "63c528f2a093953635bd9ce490c36a226f8103c64dca87b7d4b479355d0c3ef9"
+    },
+    "squared": {
+      "covered": 2343620,
+      "probabilityPct": 28.773514252810905,
+      "poolSha256": "16f153ed1049bb1b43d76d83d63f20447b371400b4c6ac8316dd56488fddcce6"
+    }
+  },
+  "swapFromCommonLinear": {
+    "uniform": {
+      "attempts": 12000,
+      "accepted": 4924,
+      "duplicatesSkipped": 18,
+      "poolSha256": "ffb4cd95bb2aa59625b4fcc1ecebce609e61c9be03bf83d5b073b1ac741f68fa",
+      "covered": 2481628,
+      "probabilityPct": 30.467890967040145,
+      "gainOutcomes": 106283,
+      "gainPercentagePoints": 1.3048768210424477
+    },
+    "sqrt": {
+      "attempts": 12000,
+      "accepted": 4929,
+      "duplicatesSkipped": 19,
+      "poolSha256": "0997b08f48a847959b78742941f0579af6ab4645e21417554f221b9f6a513b20",
+      "covered": 2480436,
+      "probabilityPct": 30.453256329603466,
+      "gainOutcomes": 105091,
+      "gainPercentagePoints": 1.2902421836057685
+    },
+    "linear": {
+      "attempts": 12000,
+      "accepted": 4830,
+      "duplicatesSkipped": 21,
+      "poolSha256": "392c45a626d677a829af240fb4f4c6f17d5697c4fc1a0789cced16105a781d0f",
+      "covered": 2479489,
+      "probabilityPct": 30.44162965036476,
+      "gainOutcomes": 104144,
+      "gainPercentagePoints": 1.2786155043670642
+    },
+    "squared": {
+      "attempts": 12000,
+      "accepted": 4633,
+      "duplicatesSkipped": 23,
+      "poolSha256": "c13f95054b03b03ad477f342e72caab551c194901110d15de38ded41bc71414f",
+      "covered": 2474499,
+      "probabilityPct": 30.380365522169267,
+      "gainOutcomes": 99154,
+      "gainPercentagePoints": 1.217351376171569
+    }
+  },
+  "verification": "every final union recounted independently with 45-bit masks; multiplicities, sizes and incremental gains checked"
+}

@@ -1,0 +1,648 @@
+{
+  "status": "complete",
+  "targetDraws": [
+    1251,
+    1252
+  ],
+  "distinctDrawCount": 2,
+  "seeds": [
+    0,
+    592538007202,
+    443269843411,
+    8904239743381246185,
+    3471242138608764258,
+    13435858401195553942
+  ],
+  "rawSize": 12000,
+  "size": 3600,
+  "implementation": "앱 Kotlin generate의 전체 원본 공통 순위, 압축 미호출",
+  "results": {
+    "1251": {
+      "top": {
+        "hits": 220,
+        "games": 21600,
+        "per3600": 36.666666666666664,
+        "percent": 1.0185185185185186
+      },
+      "sample": {
+        "hits": 282,
+        "games": 21600,
+        "per3600": 47.0,
+        "percent": 1.3055555555555556
+      },
+      "expected": {
+        "hits": 282.0,
+        "games": 21600,
+        "per3600": 47.0,
+        "percent": 1.3055555555555556
+      },
+      "differenceFromExpectedPp": -0.287037037037037,
+      "differenceFromSamplePp": -0.287037037037037,
+      "decileHits": [
+        53,
+        92,
+        75,
+        95,
+        93,
+        103,
+        97,
+        130,
+        105,
+        97
+      ]
+    },
+    "1252": {
+      "top": {
+        "hits": 373,
+        "games": 21600,
+        "per3600": 62.166666666666664,
+        "percent": 1.7268518518518519
+      },
+      "sample": {
+        "hits": 670,
+        "games": 21600,
+        "per3600": 111.66666666666667,
+        "percent": 3.1018518518518516
+      },
+      "expected": {
+        "hits": 679.8,
+        "games": 21600,
+        "per3600": 113.3,
+        "percent": 3.147222222222222
+      },
+      "differenceFromExpectedPp": -1.4203703703703703,
+      "differenceFromSamplePp": -1.3749999999999998,
+      "decileHits": [
+        84,
+        115,
+        174,
+        177,
+        224,
+        242,
+        260,
+        260,
+        329,
+        401
+      ]
+    }
+  },
+  "combined": {
+    "top": {
+      "hits": 593,
+      "games": 43200,
+      "per3600": 49.416666666666664,
+      "percent": 1.3726851851851851
+    },
+    "sample": {
+      "hits": 952,
+      "games": 43200,
+      "per3600": 79.33333333333333,
+      "percent": 2.2037037037037037
+    },
+    "expected": {
+      "hits": 961.8,
+      "games": 43200,
+      "per3600": 80.14999999999999,
+      "percent": 2.2263888888888888
+    },
+    "differenceFromExpectedPp": -0.8537037037037036,
+    "differenceFromSamplePp": -0.8310185185185186,
+    "decileHits": [
+      137,
+      207,
+      249,
+      272,
+      317,
+      345,
+      357,
+      390,
+      434,
+      498
+    ]
+  },
+  "rows": [
+    {
+      "draw": 1251,
+      "seed": 92468524314100,
+      "through": 1250,
+      "orderSHA256": "6bce9880aceb02a13b460e7f93ff9c4c3838876efded7d017a6d770673a85d34",
+      "uniformSHA256": "2f2bcb15cf6cc1554e28c5a9f083c131357efe6a0cb152e1613b63d7c7db847c",
+      "all": [
+        0,
+        0,
+        0,
+        6,
+        148
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        2,
+        31
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        2,
+        56
+      ],
+      "decileHits": [
+        10,
+        12,
+        11,
+        18,
+        17,
+        17,
+        17,
+        17,
+        20,
+        15
+      ]
+    },
+    {
+      "draw": 1251,
+      "seed": 92979457891158,
+      "through": 1250,
+      "orderSHA256": "ce5cb6a129156a2534044fe43ad89f1e9da8c611c871e037b9ecbccf316bc9aa",
+      "uniformSHA256": "fbf5c50b510499ca62a5e6b958ce223147dd61ed3f7d573950e1f81868e345a1",
+      "all": [
+        0,
+        0,
+        0,
+        2,
+        157
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        38
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        0,
+        48
+      ],
+      "decileHits": [
+        4,
+        21,
+        13,
+        15,
+        10,
+        21,
+        19,
+        23,
+        14,
+        19
+      ]
+    },
+    {
+      "draw": 1251,
+      "seed": 92903187309607,
+      "through": 1250,
+      "orderSHA256": "eeef4cae5bcb09daea8c68e11e9f5eaae62fd06444c8208baa80be36d27d2916",
+      "uniformSHA256": "309cc5aa189ef59746603ab33faa5a38c105a3f9fb99b1e4b19ab9fd66b04da7",
+      "all": [
+        0,
+        0,
+        0,
+        8,
+        148
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        34
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        1,
+        47
+      ],
+      "decileHits": [
+        10,
+        13,
+        11,
+        16,
+        17,
+        19,
+        13,
+        28,
+        18,
+        11
+      ]
+    },
+    {
+      "draw": 1251,
+      "seed": 8904288020953103645,
+      "through": 1250,
+      "orderSHA256": "245b3953ac896dcf3d5f3f36aba31ae33e049c97520511be2d5b997e2713e913",
+      "uniformSHA256": "74c42a2eb503cc608be57c3c5ae0d3cc0bebb796a8b758ad203b416bb6c701ff",
+      "all": [
+        0,
+        0,
+        0,
+        5,
+        151
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        35
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        1,
+        45
+      ],
+      "decileHits": [
+        9,
+        14,
+        12,
+        16,
+        19,
+        18,
+        16,
+        19,
+        18,
+        15
+      ]
+    },
+    {
+      "draw": 1251,
+      "seed": 3471149743117166742,
+      "through": 1250,
+      "orderSHA256": "e3b23134b42fbce038561d16d93fe537ecfe682699bd9f1e9779248f926441e7",
+      "uniformSHA256": "ad4a4827f7077c8a6dda2f30d5732acc6d1b5509e935bb00c12f6785b16f49d2",
+      "all": [
+        0,
+        0,
+        0,
+        3,
+        158
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        43
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        1,
+        39
+      ],
+      "decileHits": [
+        9,
+        21,
+        13,
+        15,
+        13,
+        13,
+        21,
+        23,
+        17,
+        16
+      ]
+    },
+    {
+      "draw": 1251,
+      "seed": 13435810119296096610,
+      "through": 1250,
+      "orderSHA256": "48d0a6a3a7ac7861b26e40bd51630cc97ecfc25d8b756bb71afb2f1af00a4b20",
+      "uniformSHA256": "1a614ca60fdb6dfb81c015a7ba4edcef296261219f0c0ffcbf3e7dd0147334d2",
+      "all": [
+        0,
+        0,
+        0,
+        3,
+        151
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        37
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        1,
+        41
+      ],
+      "decileHits": [
+        11,
+        11,
+        15,
+        15,
+        17,
+        15,
+        11,
+        20,
+        18,
+        21
+      ]
+    },
+    {
+      "draw": 1252,
+      "seed": 92468525314103,
+      "through": 1251,
+      "orderSHA256": "43a10d2b10ebcfbd926800201944fb723e317a4ca132748b6d3f5cce4bc29509",
+      "uniformSHA256": "f36a3000713cc21237882650952a50200bf0b516f710b11f229a35bc5d062a4b",
+      "all": [
+        0,
+        0,
+        0,
+        25,
+        351
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        2,
+        60
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        8,
+        99
+      ],
+      "decileHits": [
+        15,
+        19,
+        28,
+        32,
+        39,
+        32,
+        41,
+        41,
+        58,
+        71
+      ]
+    },
+    {
+      "draw": 1252,
+      "seed": 92979458918037,
+      "through": 1251,
+      "orderSHA256": "1445b932a859dcc4dc5cb7fc998bc20419b511e48324478948cc277efb76f333",
+      "uniformSHA256": "c8aa785fac878dfd355ace67a31ea476a36ed907929cc661db0c16afcb27c950",
+      "all": [
+        0,
+        0,
+        0,
+        15,
+        334
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        59
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        4,
+        103
+      ],
+      "decileHits": [
+        12,
+        24,
+        23,
+        26,
+        37,
+        40,
+        45,
+        35,
+        54,
+        53
+      ]
+    },
+    {
+      "draw": 1252,
+      "seed": 92903186348516,
+      "through": 1251,
+      "orderSHA256": "7d049a99735b804f0c69c5b5c0dc96752b71c9b2eaa82bf6409a81eae497bce4",
+      "uniformSHA256": "dae04f5cd30ce740fcd1b961062a27da88bdc0a7a8f217f9766b35443817d14a",
+      "all": [
+        0,
+        0,
+        0,
+        19,
+        339
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        2,
+        57
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        6,
+        96
+      ],
+      "decileHits": [
+        17,
+        17,
+        25,
+        31,
+        34,
+        37,
+        36,
+        47,
+        49,
+        65
+      ]
+    },
+    {
+      "draw": 1252,
+      "seed": 8904288020954161374,
+      "through": 1251,
+      "orderSHA256": "d502272693b14418e992f3c8cea4c604e434673c92c108b37f68f896e3cbf93d",
+      "uniformSHA256": "7a91c1a4691a9e7b1c999fddad0d5566b6f373577f5b0696819e2770fa3a4c8b",
+      "all": [
+        0,
+        0,
+        0,
+        21,
+        380
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        64
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        5,
+        109
+      ],
+      "decileHits": [
+        12,
+        23,
+        29,
+        27,
+        35,
+        48,
+        51,
+        47,
+        59,
+        70
+      ]
+    },
+    {
+      "draw": 1252,
+      "seed": 3471149743118103893,
+      "through": 1251,
+      "orderSHA256": "477d527d3e01ad5acd162734fc6ce0816a8464a1187b591e16bb6c0138d382e0",
+      "uniformSHA256": "578f04400c969c4d36497c7765bedc41f3e0e420ead0de369da5b314d06bd429",
+      "all": [
+        0,
+        0,
+        0,
+        16,
+        334
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        3,
+        48
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        4,
+        103
+      ],
+      "decileHits": [
+        13,
+        13,
+        25,
+        31,
+        33,
+        38,
+        41,
+        45,
+        50,
+        61
+      ]
+    },
+    {
+      "draw": 1252,
+      "seed": 13435810119295157409,
+      "through": 1251,
+      "orderSHA256": "8d2ac5f9057dab7585a8285acc789a2df3104398ef5d0ea5e20e911fdad4ba88",
+      "uniformSHA256": "c44032b76b0ce1c9d4736860ab4a9fcd9af994465c45dde309e8342ff8348ede",
+      "all": [
+        0,
+        0,
+        0,
+        17,
+        415
+      ],
+      "top": [
+        0,
+        0,
+        0,
+        0,
+        78
+      ],
+      "sample": [
+        0,
+        0,
+        0,
+        4,
+        129
+      ],
+      "decileHits": [
+        15,
+        19,
+        44,
+        30,
+        46,
+        47,
+        46,
+        45,
+        59,
+        81
+      ]
+    }
+  ],
+  "gradeOrder": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "sourceSha256": {
+    "LottoHedgePool.kt": "85edd11b6db5d7a35b0546bd896f188cbffeec1d950e49e5bbf8ace5a77416cf",
+    "LottoLaboratoryPool.kt": "67da5062be27c1f2836befa62afdc7054300196d7151eea534b549c8d8a1355d",
+    "Rank.kt": "91a964213eb1aeb6927009d3fa764c3f3ed901f4ca9c22ce41af2d2ffff9d13b",
+    "replay.py": "188194914a5168d041c566c65520109845c92889f0542f31cec886ed27b32b11",
+    "plan.md": "d99a70d6c6463fe9255d529bfb4123c98a9760df5c8ddd93731576f625375869",
+    "draws.tsv": "822c54ff3bebb365695f5e7ac718ee3a0f7ae5fc771178b9272a0f866a255fb3",
+    "plan.json": "72c2a40e35538e63a128ac8f378b657470f5871ffbe7904ab909fc603983707b"
+  },
+  "jarSha256": "3e33f1c2a558694d6f1f5801b5c4a1ad1225b5166ca9c2ef85c3128473d5dd14",
+  "winning": {
+    "1251": {
+      "numbers": [
+        14,
+        18,
+        19,
+        29,
+        40,
+        45,
+        1
+      ],
+      "source": "https://www.newsis.com/view/NISX20261121_0003877831"
+    },
+    "1252": {
+      "numbers": [
+        9,
+        19,
+        23,
+        28,
+        33,
+        44,
+        43
+      ],
+      "source": "https://www.yna.co.kr/view/AKR20261128051800002"
+    }
+  }
+}

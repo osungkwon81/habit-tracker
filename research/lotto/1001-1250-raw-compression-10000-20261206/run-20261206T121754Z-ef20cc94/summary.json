@@ -1,0 +1,4551 @@
+{
+  "status": "complete",
+  "caseCount": 10000,
+  "rawCount": 25,
+  "draws": 250,
+  "searchedBatches": 7500000,
+  "independentSearchCaseAudits": 10000,
+  "rerunBatches": 8250,
+  "finalistSha256": "98500cc2a0dcb0659eaf9f1b7758064df956b25ee82e73f129e025c7b058b9b9",
+  "logs": {
+    "search": [
+      "ca70a78091063d5a201af68dbde58c0abc4bdb6bead4e7552c5f7f258ec898d2",
+      "0020f930b91dc203577afa999a78e9e7f1da4b730ee94f6981efb5d0337752ae",
+      "b99a4813a11eede2158fd04223758c25dda3fd71ade141ae424a31caf768d4b4"
+    ],
+    "repeat": [
+      "6f39e0bd6272d2b8d10bdd7e5f126a0e8a7b359f257c9dff1cacd246275932a6",
+      "73ac4c334ff9f6696b2186a7a831fc71d5a9a22a4a185c34a13484d7bfaa1cb0",
+      "7983c4c06bb451cd1c8c88c21a67253e34de36dfefd780eb98ee514e6b65163e"
+    ]
+  },
+  "searchBaseline": {
+    "raw": {
+      "grades": [
+        9,
+        9,
+        329,
+        14019,
+        211649
+      ],
+      "avg": 301.35333333333335,
+      "median": 257.5,
+      "earlyAverage": 292.99619047619046,
+      "avgBySeed": [
+        301.212,
+        301.504,
+        301.344
+      ],
+      "fifth400": 100,
+      "fifthToFirst400": 110,
+      "fifthToFirstBelow200": 183,
+      "distinctFirst": 8
+    },
+    "first": [
+      1,
+      0,
+      3,
+      108,
+      1597
+    ],
+    "mid": [
+      1,
+      0,
+      0,
+      34,
+      511
+    ],
+    "final": [
+      1,
+      0,
+      0,
+      16,
+      221
+    ],
+    "finalBySeed": [
+      [
+        0,
+        0,
+        0,
+        2,
+        70
+      ],
+      [
+        1,
+        0,
+        0,
+        9,
+        66
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        85
+      ]
+    ],
+    "uniform": [
+      0,
+      0,
+      0,
+      9,
+      184
+    ],
+    "uniformBySeed": [
+      [
+        0,
+        0,
+        0,
+        4,
+        56
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        66
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        62
+      ]
+    ],
+    "firstEvents": [
+      [
+        1005,
+        1
+      ]
+    ]
+  },
+  "searchRaw": [
+    {
+      "rawId": 1,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 7200,
+      "grades": [
+        5,
+        11,
+        329,
+        14663,
+        217512
+      ],
+      "avg": 310.02666666666664,
+      "median": 213.0,
+      "earlyAverage": 299.91809523809525,
+      "avgBySeed": [
+        308.816,
+        309.872,
+        311.392
+      ],
+      "fifth400": 150,
+      "fifthToFirst400": 172,
+      "fifthToFirstBelow200": 322,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 2,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 8400,
+      "grades": [
+        5,
+        10,
+        320,
+        14516,
+        216126
+      ],
+      "avg": 307.96933333333334,
+      "median": 225.0,
+      "earlyAverage": 298.24380952380955,
+      "avgBySeed": [
+        306.796,
+        307.82,
+        309.292
+      ],
+      "fifth400": 121,
+      "fifthToFirst400": 150,
+      "fifthToFirstBelow200": 270,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 3,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 9600,
+      "grades": [
+        5,
+        12,
+        330,
+        14298,
+        214558
+      ],
+      "avg": 305.604,
+      "median": 242.0,
+      "earlyAverage": 296.42857142857144,
+      "avgBySeed": [
+        305.12,
+        305.308,
+        306.384
+      ],
+      "fifth400": 110,
+      "fifthToFirst400": 121,
+      "fifthToFirstBelow200": 243,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 4,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 10800,
+      "grades": [
+        7,
+        8,
+        331,
+        14134,
+        212993
+      ],
+      "avg": 303.2973333333333,
+      "median": 254.5,
+      "earlyAverage": 294.5409523809524,
+      "avgBySeed": [
+        302.716,
+        303.224,
+        303.952
+      ],
+      "fifth400": 105,
+      "fifthToFirst400": 113,
+      "fifthToFirstBelow200": 212,
+      "distinctFirst": 6
+    },
+    {
+      "rawId": 5,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 11400,
+      "grades": [
+        8,
+        9,
+        327,
+        14099,
+        212318
+      ],
+      "avg": 302.348,
+      "median": 256.5,
+      "earlyAverage": 293.69904761904763,
+      "avgBySeed": [
+        302.204,
+        302.116,
+        302.724
+      ],
+      "fifth400": 102,
+      "fifthToFirst400": 111,
+      "fifthToFirstBelow200": 192,
+      "distinctFirst": 7
+    },
+    {
+      "rawId": 6,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 7200,
+      "grades": [
+        5,
+        8,
+        345,
+        15210,
+        221948
+      ],
+      "avg": 316.688,
+      "median": 204.0,
+      "earlyAverage": 303.56190476190477,
+      "avgBySeed": [
+        315.864,
+        318.164,
+        316.036
+      ],
+      "fifth400": 188,
+      "fifthToFirst400": 213,
+      "fifthToFirstBelow200": 364,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 7,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 8400,
+      "grades": [
+        5,
+        9,
+        350,
+        15258,
+        222462
+      ],
+      "avg": 317.44533333333334,
+      "median": 201.0,
+      "earlyAverage": 304.04571428571427,
+      "avgBySeed": [
+        316.744,
+        318.712,
+        316.88
+      ],
+      "fifth400": 196,
+      "fifthToFirst400": 215,
+      "fifthToFirstBelow200": 370,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 8,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 9600,
+      "grades": [
+        4,
+        7,
+        350,
+        15244,
+        223110
+      ],
+      "avg": 318.2866666666667,
+      "median": 200.0,
+      "earlyAverage": 304.95428571428573,
+      "avgBySeed": [
+        317.496,
+        319.044,
+        318.32
+      ],
+      "fifth400": 200,
+      "fifthToFirst400": 218,
+      "fifthToFirstBelow200": 374,
+      "distinctFirst": 3
+    },
+    {
+      "rawId": 9,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 10800,
+      "grades": [
+        3,
+        6,
+        361,
+        15359,
+        223695
+      ],
+      "avg": 319.232,
+      "median": 199.5,
+      "earlyAverage": 305.92761904761903,
+      "avgBySeed": [
+        317.856,
+        319.82,
+        320.02
+      ],
+      "fifth400": 209,
+      "fifthToFirst400": 222,
+      "fifthToFirstBelow200": 375,
+      "distinctFirst": 2
+    },
+    {
+      "rawId": 10,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 11400,
+      "grades": [
+        3,
+        8,
+        361,
+        15296,
+        224249
+      ],
+      "avg": 319.88933333333335,
+      "median": 200.5,
+      "earlyAverage": 306.8514285714286,
+      "avgBySeed": [
+        318.756,
+        319.832,
+        321.08
+      ],
+      "fifth400": 211,
+      "fifthToFirst400": 221,
+      "fifthToFirstBelow200": 374,
+      "distinctFirst": 2
+    },
+    {
+      "rawId": 11,
+      "family": "880 기반 공통 조합 감점",
+      "keep": 7200,
+      "grades": [
+        0,
+        11,
+        337,
+        14634,
+        219280
+      ],
+      "avg": 312.34933333333333,
+      "median": 217.5,
+      "earlyAverage": 302.56190476190477,
+      "avgBySeed": [
+        312.52,
+        312.452,
+        312.076
+      ],
+      "fifth400": 195,
+      "fifthToFirst400": 219,
+      "fifthToFirstBelow200": 325,
+      "distinctFirst": 0
+    },
+    {
+      "rawId": 12,
+      "family": "880 기반 공통 조합 감점",
+      "keep": 8400,
+      "grades": [
+        0,
+        11,
+        358,
+        14859,
+        220632
+      ],
+      "avg": 314.48,
+      "median": 208.5,
+      "earlyAverage": 304.03238095238095,
+      "avgBySeed": [
+        314.512,
+        314.096,
+        314.832
+      ],
+      "fifth400": 203,
+      "fifthToFirst400": 221,
+      "fifthToFirstBelow200": 340,
+      "distinctFirst": 0
+    },
+    {
+      "rawId": 13,
+      "family": "880 기반 공통 조합 감점",
+      "keep": 9600,
+      "grades": [
+        0,
+        10,
+        358,
+        14938,
+        221248
+      ],
+      "avg": 315.4053333333333,
+      "median": 203.0,
+      "earlyAverage": 304.93142857142857,
+      "avgBySeed": [
+        315.172,
+        314.436,
+        316.608
+      ],
+      "fifth400": 208,
+      "fifthToFirst400": 223,
+      "fifthToFirstBelow200": 364,
+      "distinctFirst": 0
+    },
+    {
+      "rawId": 14,
+      "family": "880 기반 공통 조합 감점",
+      "keep": 10800,
+      "grades": [
+        1,
+        9,
+        372,
+        14984,
+        221886
+      ],
+      "avg": 316.336,
+      "median": 196.5,
+      "earlyAverage": 305.6190476190476,
+      "avgBySeed": [
+        316.296,
+        315.364,
+        317.348
+      ],
+      "fifth400": 214,
+      "fifthToFirst400": 227,
+      "fifthToFirstBelow200": 383,
+      "distinctFirst": 1
+    },
+    {
+      "rawId": 15,
+      "family": "880 기반 공통 조합 감점",
+      "keep": 11400,
+      "grades": [
+        2,
+        9,
+        373,
+        15049,
+        222063
+      ],
+      "avg": 316.66133333333335,
+      "median": 194.0,
+      "earlyAverage": 306.32190476190476,
+      "avgBySeed": [
+        316.412,
+        315.792,
+        317.78
+      ],
+      "fifth400": 216,
+      "fifthToFirst400": 232,
+      "fifthToFirstBelow200": 389,
+      "distinctFirst": 2
+    },
+    {
+      "rawId": 16,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 7200,
+      "grades": [
+        5,
+        9,
+        332,
+        14550,
+        216399
+      ],
+      "avg": 308.3933333333333,
+      "median": 219.0,
+      "earlyAverage": 299.18095238095236,
+      "avgBySeed": [
+        308.432,
+        308.636,
+        308.112
+      ],
+      "fifth400": 158,
+      "fifthToFirst400": 172,
+      "fifthToFirstBelow200": 313,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 17,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 8400,
+      "grades": [
+        5,
+        8,
+        331,
+        14424,
+        215102
+      ],
+      "avg": 306.49333333333334,
+      "median": 223.0,
+      "earlyAverage": 297.1504761904762,
+      "avgBySeed": [
+        306.608,
+        306.472,
+        306.4
+      ],
+      "fifth400": 142,
+      "fifthToFirst400": 161,
+      "fifthToFirstBelow200": 282,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 18,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 9600,
+      "grades": [
+        5,
+        9,
+        317,
+        14222,
+        214007
+      ],
+      "avg": 304.74666666666667,
+      "median": 237.5,
+      "earlyAverage": 295.50095238095236,
+      "avgBySeed": [
+        304.544,
+        304.82,
+        304.876
+      ],
+      "fifth400": 119,
+      "fifthToFirst400": 136,
+      "fifthToFirstBelow200": 224,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 19,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 10800,
+      "grades": [
+        6,
+        10,
+        313,
+        14043,
+        212218
+      ],
+      "avg": 302.12,
+      "median": 256.0,
+      "earlyAverage": 293.54285714285714,
+      "avgBySeed": [
+        301.94,
+        302.152,
+        302.268
+      ],
+      "fifth400": 105,
+      "fifthToFirst400": 118,
+      "fifthToFirstBelow200": 190,
+      "distinctFirst": 5
+    },
+    {
+      "rawId": 20,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 11400,
+      "grades": [
+        8,
+        9,
+        314,
+        13930,
+        211444
+      ],
+      "avg": 300.94,
+      "median": 265.5,
+      "earlyAverage": 292.4819047619048,
+      "avgBySeed": [
+        300.816,
+        300.876,
+        301.128
+      ],
+      "fifth400": 98,
+      "fifthToFirst400": 105,
+      "fifthToFirstBelow200": 158,
+      "distinctFirst": 7
+    },
+    {
+      "rawId": 21,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 7200,
+      "grades": [
+        5,
+        7,
+        348,
+        14694,
+        219184
+      ],
+      "avg": 312.31733333333335,
+      "median": 213.0,
+      "earlyAverage": 300.91238095238094,
+      "avgBySeed": [
+        312.52,
+        312.012,
+        312.42
+      ],
+      "fifth400": 162,
+      "fifthToFirst400": 184,
+      "fifthToFirstBelow200": 316,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 22,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 8400,
+      "grades": [
+        5,
+        8,
+        336,
+        14694,
+        219645
+      ],
+      "avg": 312.9173333333333,
+      "median": 203.0,
+      "earlyAverage": 302.46476190476193,
+      "avgBySeed": [
+        312.52,
+        312.484,
+        313.748
+      ],
+      "fifth400": 180,
+      "fifthToFirst400": 194,
+      "fifthToFirstBelow200": 355,
+      "distinctFirst": 4
+    },
+    {
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "grades": [
+        3,
+        7,
+        343,
+        14720,
+        220711
+      ],
+      "avg": 314.3786666666667,
+      "median": 200.0,
+      "earlyAverage": 304.8742857142857,
+      "avgBySeed": [
+        314.052,
+        314.064,
+        315.02
+      ],
+      "fifth400": 194,
+      "fifthToFirst400": 215,
+      "fifthToFirstBelow200": 371,
+      "distinctFirst": 2
+    },
+    {
+      "rawId": 24,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 10800,
+      "grades": [
+        3,
+        9,
+        339,
+        14808,
+        221444
+      ],
+      "avg": 315.47066666666666,
+      "median": 201.0,
+      "earlyAverage": 306.9904761904762,
+      "avgBySeed": [
+        315.732,
+        314.808,
+        315.872
+      ],
+      "fifth400": 223,
+      "fifthToFirst400": 238,
+      "fifthToFirstBelow200": 367,
+      "distinctFirst": 2
+    },
+    {
+      "rawId": 25,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 11400,
+      "grades": [
+        3,
+        8,
+        354,
+        14871,
+        221574
+      ],
+      "avg": 315.74666666666667,
+      "median": 202.5,
+      "earlyAverage": 307.88,
+      "avgBySeed": [
+        315.736,
+        315.256,
+        316.248
+      ],
+      "fifth400": 239,
+      "fifthToFirst400": 247,
+      "fifthToFirstBelow200": 352,
+      "distinctFirst": 2
+    }
+  ],
+  "searchTop": [
+    {
+      "id": 8858,
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "firstScope": "공통·과거 점수 두 구간 교차",
+      "firstSize": 88,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 88,
+      "finalPolicy": "열 구간에서 하나씩",
+      "rawAverage": 314.3786666666667,
+      "rawEarlyAverage": 304.8742857142857,
+      "rawFirst": 3,
+      "first": [
+        1,
+        0,
+        3,
+        98,
+        1616
+      ],
+      "mid": [
+        1,
+        0,
+        3,
+        98,
+        1616
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        12,
+        209
+      ],
+      "finalTotal": 222,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          5,
+          65
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          75
+        ],
+        [
+          1,
+          0,
+          0,
+          6,
+          69
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          6,
+          136
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          73
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 123,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8217,
+      "rawId": 21,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 7200,
+      "firstScope": "두 순위 상위 교차",
+      "firstSize": 512,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 96,
+      "finalPolicy": "무작위 10개",
+      "rawAverage": 312.31733333333335,
+      "rawEarlyAverage": 300.91238095238094,
+      "rawFirst": 5,
+      "first": [
+        1,
+        0,
+        12,
+        684,
+        9796
+      ],
+      "mid": [
+        1,
+        0,
+        2,
+        112,
+        1700
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        12,
+        203
+      ],
+      "finalTotal": 216,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          5,
+          64
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          71
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          68
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          0,
+          7,
+          134
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          69
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 135,
+      "top": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8237,
+      "rawId": 21,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 7200,
+      "firstScope": "두 순위 상위 교차",
+      "firstSize": 512,
+      "midPolicy": "잦은 번호와 드문 번호 혼합",
+      "midSize": 384,
+      "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+      "rawAverage": 312.31733333333335,
+      "rawEarlyAverage": 300.91238095238094,
+      "rawFirst": 5,
+      "first": [
+        1,
+        0,
+        12,
+        684,
+        9796
+      ],
+      "mid": [
+        1,
+        0,
+        12,
+        502,
+        7253
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        9,
+        204
+      ],
+      "finalTotal": 214,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          2,
+          78
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          69
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          57
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          0,
+          6,
+          135
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          69
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 98,
+      "top": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7520,
+      "rawId": 19,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 10800,
+      "firstScope": "세 번호대별 순환",
+      "firstSize": 1200,
+      "midPolicy": "잦은 번호와 드문 번호 혼합",
+      "midSize": 384,
+      "finalPolicy": "중간 후보 앞 10개",
+      "rawAverage": 302.12,
+      "rawEarlyAverage": 293.54285714285714,
+      "rawFirst": 6,
+      "first": [
+        1,
+        0,
+        26,
+        1363,
+        20732
+      ],
+      "mid": [
+        1,
+        0,
+        9,
+        437,
+        6739
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        12,
+        196
+      ],
+      "finalTotal": 209,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          64
+        ],
+        [
+          1,
+          0,
+          0,
+          6,
+          63
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          69
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          8,
+          137
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          59
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 99,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3816,
+      "rawId": 10,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 11400,
+      "firstScope": "두 순위 상위 교차",
+      "firstSize": 512,
+      "midPolicy": "등간격 구간 추출",
+      "midSize": 48,
+      "finalPolicy": "중간 후보 앞 10개",
+      "rawAverage": 319.88933333333335,
+      "rawEarlyAverage": 306.8514285714286,
+      "rawFirst": 3,
+      "first": [
+        1,
+        1,
+        10,
+        630,
+        9664
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        48,
+        912
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        7,
+        200
+      ],
+      "finalTotal": 208,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          66
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          72
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          62
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          0,
+          3,
+          122
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          78
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 98,
+      "top": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1621,
+      "rawId": 5,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 11400,
+      "firstScope": "공통 점수 1041위부터",
+      "firstSize": 88,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 88,
+      "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+      "rawAverage": 302.348,
+      "rawEarlyAverage": 293.69904761904763,
+      "rawFirst": 8,
+      "first": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        16,
+        189
+      ],
+      "finalTotal": 206,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          6,
+          58
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          65
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          66
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          10,
+          130
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          59
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 105,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6320,
+      "rawId": 16,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 7200,
+      "firstScope": "세 번호대별 순환",
+      "firstSize": 1200,
+      "midPolicy": "잦은 번호와 드문 번호 혼합",
+      "midSize": 384,
+      "finalPolicy": "중간 후보 앞 10개",
+      "rawAverage": 308.3933333333333,
+      "rawEarlyAverage": 299.18095238095236,
+      "rawFirst": 5,
+      "first": [
+        2,
+        3,
+        25,
+        1420,
+        21391
+      ],
+      "mid": [
+        1,
+        1,
+        12,
+        473,
+        7020
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        13,
+        191
+      ],
+      "finalTotal": 205,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          4,
+          78
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          62
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          51
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          9,
+          131
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          60
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 97,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8817,
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "firstScope": "공통 점수 1041위부터",
+      "firstSize": 88,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 88,
+      "finalPolicy": "무작위 10개",
+      "rawAverage": 314.3786666666667,
+      "rawEarlyAverage": 304.8742857142857,
+      "rawFirst": 3,
+      "first": [
+        1,
+        0,
+        1,
+        92,
+        1602
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        92,
+        1602
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        2,
+        196
+      ],
+      "finalTotal": 199,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          64
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          76
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          56
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          1,
+          130
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          66
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 114,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3815,
+      "rawId": 10,
+      "family": "1218 기반 기간별 적중 보강",
+      "keep": 11400,
+      "firstScope": "두 순위 상위 교차",
+      "firstSize": 512,
+      "midPolicy": "등간격 구간 추출",
+      "midSize": 48,
+      "finalPolicy": "세 번호 겹침·커버리지 교차",
+      "rawAverage": 319.88933333333335,
+      "rawEarlyAverage": 306.8514285714286,
+      "rawFirst": 3,
+      "first": [
+        1,
+        1,
+        10,
+        630,
+        9664
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        48,
+        912
+      ],
+      "final": [
+        1,
+        0,
+        1,
+        8,
+        188
+      ],
+      "finalTotal": 198,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          1,
+          4,
+          62
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          62
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          64
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          0,
+          4,
+          129
+        ],
+        [
+          1,
+          0,
+          1,
+          4,
+          59
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 127,
+      "top": [
+        {
+          "draw": 1176,
+          "seed": 0,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1622,
+      "rawId": 5,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 11400,
+      "firstScope": "공통 점수 1041위부터",
+      "firstSize": 88,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 88,
+      "finalPolicy": "분산 5개와 무작위 5개",
+      "rawAverage": 302.348,
+      "rawEarlyAverage": 293.69904761904763,
+      "rawFirst": 8,
+      "first": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        12,
+        183
+      ],
+      "finalTotal": 196,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          5,
+          52
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          71
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          60
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          6,
+          127
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          56
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 120,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8905,
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "firstScope": "공통 점수 1041위부터 확대",
+      "firstSize": 176,
+      "midPolicy": "과거 적중과 기간 균형",
+      "midSize": 176,
+      "finalPolicy": "무작위 10개",
+      "rawAverage": 314.3786666666667,
+      "rawEarlyAverage": 304.8742857142857,
+      "rawFirst": 3,
+      "first": [
+        1,
+        0,
+        3,
+        202,
+        3215
+      ],
+      "mid": [
+        1,
+        0,
+        3,
+        202,
+        3215
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        14,
+        180
+      ],
+      "finalTotal": 195,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          7,
+          64
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          61
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          55
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          3,
+          123
+        ],
+        [
+          0,
+          0,
+          0,
+          11,
+          57
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 109,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1697,
+      "rawId": 5,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 11400,
+      "firstScope": "공통 점수 1041위부터 확대",
+      "firstSize": 176,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 96,
+      "finalPolicy": "무작위 10개",
+      "rawAverage": 302.348,
+      "rawEarlyAverage": 293.69904761904763,
+      "rawFirst": 8,
+      "first": [
+        1,
+        0,
+        3,
+        230,
+        3176
+      ],
+      "mid": [
+        1,
+        0,
+        2,
+        115,
+        1650
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        11,
+        180
+      ],
+      "finalTotal": 192,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          2,
+          69
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          59
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          52
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          8,
+          126
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          54
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 131,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8837,
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "firstScope": "공통 점수 1041위부터",
+      "firstSize": 88,
+      "midPolicy": "잦은 번호와 드문 번호 혼합",
+      "midSize": 88,
+      "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+      "rawAverage": 314.3786666666667,
+      "rawEarlyAverage": 304.8742857142857,
+      "rawFirst": 3,
+      "first": [
+        1,
+        0,
+        1,
+        92,
+        1602
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        92,
+        1602
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        7,
+        182
+      ],
+      "finalTotal": 190,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          61
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          68
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          53
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          2,
+          134
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          48
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 102,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1619,
+      "rawId": 5,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 11400,
+      "firstScope": "공통 점수 1041위부터",
+      "firstSize": 88,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 88,
+      "finalPolicy": "반복 번호쌍 최소화",
+      "rawAverage": 302.348,
+      "rawEarlyAverage": 293.69904761904763,
+      "rawFirst": 8,
+      "first": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        9,
+        177
+      ],
+      "finalTotal": 187,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          62
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          58
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          57
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          5,
+          117
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          60
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 133,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8873,
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "firstScope": "공통·과거 점수 두 구간 교차",
+      "firstSize": 88,
+      "midPolicy": "잦은 번호와 드문 번호 혼합",
+      "midSize": 88,
+      "finalPolicy": "무작위 10개",
+      "rawAverage": 314.3786666666667,
+      "rawEarlyAverage": 304.8742857142857,
+      "rawFirst": 3,
+      "first": [
+        1,
+        0,
+        3,
+        98,
+        1616
+      ],
+      "mid": [
+        1,
+        0,
+        3,
+        98,
+        1616
+      ],
+      "final": [
+        1,
+        0,
+        1,
+        9,
+        175
+      ],
+      "finalTotal": 186,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          6,
+          63
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          52
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          60
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          4,
+          116
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          59
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 110,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "draw": 1210,
+          "seed": 2,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6247,
+      "rawId": 16,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 7200,
+      "firstScope": "원본 무작위 추출",
+      "firstSize": 512,
+      "midPolicy": "앞부분 유지",
+      "midSize": 24,
+      "finalPolicy": "세 번호 겹침·커버리지 교차",
+      "rawAverage": 308.3933333333333,
+      "rawEarlyAverage": 299.18095238095236,
+      "rawFirst": 5,
+      "first": [
+        1,
+        1,
+        18,
+        601,
+        9197
+      ],
+      "mid": [
+        1,
+        0,
+        3,
+        27,
+        418
+      ],
+      "final": [
+        1,
+        0,
+        2,
+        10,
+        173
+      ],
+      "finalTotal": 186,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          1,
+          5,
+          64
+        ],
+        [
+          0,
+          0,
+          1,
+          3,
+          53
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          56
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          1,
+          7,
+          124
+        ],
+        [
+          1,
+          0,
+          1,
+          3,
+          49
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 134,
+      "top": [
+        {
+          "draw": 1125,
+          "seed": 0,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 1,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6327,
+      "rawId": 16,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 7200,
+      "firstScope": "전체 원본",
+      "firstSize": 12000,
+      "midPolicy": "앞부분 유지",
+      "midSize": 24,
+      "finalPolicy": "세 번호 겹침·커버리지 교차",
+      "rawAverage": 308.3933333333333,
+      "rawEarlyAverage": 299.18095238095236,
+      "rawFirst": 5,
+      "first": [
+        5,
+        9,
+        332,
+        14550,
+        216399
+      ],
+      "mid": [
+        1,
+        0,
+        3,
+        27,
+        418
+      ],
+      "final": [
+        1,
+        0,
+        2,
+        9,
+        174
+      ],
+      "finalTotal": 186,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          1,
+          4,
+          65
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          54
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          55
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          1,
+          5,
+          118
+        ],
+        [
+          1,
+          0,
+          1,
+          4,
+          56
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 124,
+      "top": [
+        {
+          "draw": 1125,
+          "seed": 0,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 1,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1618,
+      "rawId": 5,
+      "family": "759 기반 장기·공통 보강",
+      "keep": 11400,
+      "firstScope": "공통 점수 1041위부터",
+      "firstSize": 88,
+      "midPolicy": "드문 번호 우선",
+      "midSize": 88,
+      "finalPolicy": "열 구간에서 하나씩",
+      "rawAverage": 302.348,
+      "rawEarlyAverage": 293.69904761904763,
+      "rawFirst": 8,
+      "first": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "mid": [
+        1,
+        0,
+        1,
+        110,
+        1596
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        14,
+        170
+      ],
+      "finalTotal": 185,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          4,
+          57
+        ],
+        [
+          1,
+          0,
+          0,
+          7,
+          51
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          62
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          1,
+          0,
+          0,
+          7,
+          119
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          51
+        ]
+      ],
+      "finalFirstDraws": [
+        1,
+        0
+      ],
+      "winsByDistinctDraw": 114,
+      "top": [
+        {
+          "draw": 1005,
+          "seed": 1,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9035,
+      "rawId": 23,
+      "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+      "keep": 9600,
+      "firstScope": "두 순위 상위 교차",
+      "firstSize": 512,
+      "midPolicy": "잦은 번호와 드문 번호 혼합",
+      "midSize": 384,
+      "finalPolicy": "반복 번호쌍 최소화",
+      "rawAverage": 314.3786666666667,
+      "rawEarlyAverage": 304.8742857142857,
+      "rawFirst": 3,
+      "first": [
+        1,
+        1,
+        9,
+        646,
+        9803
+      ],
+      "mid": [
+        1,
+        0,
+        6,
+        474,
+        7201
+      ],
+      "final": [
+        1,
+        0,
+        0,
+        11,
+        172
+      ],
+      "finalTotal": 184,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          4,
+          63
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          55
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          54
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          0,
+          9,
+          120
+        ],
+        [
+          1,
+          0,
+          0,
+          2,
+          52
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 135,
+      "top": [
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6246,
+      "rawId": 16,
+      "family": "230 기반 핵심 3개와 장기 적중",
+      "keep": 7200,
+      "firstScope": "원본 무작위 추출",
+      "firstSize": 512,
+      "midPolicy": "앞부분 유지",
+      "midSize": 24,
+      "finalPolicy": "분산 5개와 무작위 5개",
+      "rawAverage": 308.3933333333333,
+      "rawEarlyAverage": 299.18095238095236,
+      "rawFirst": 5,
+      "first": [
+        1,
+        1,
+        18,
+        601,
+        9197
+      ],
+      "mid": [
+        1,
+        0,
+        3,
+        27,
+        418
+      ],
+      "final": [
+        1,
+        0,
+        1,
+        12,
+        170
+      ],
+      "finalTotal": 184,
+      "finalBySeed": [
+        [
+          0,
+          0,
+          1,
+          4,
+          59
+        ],
+        [
+          0,
+          0,
+          0,
+          3,
+          48
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          63
+        ]
+      ],
+      "finalByPeriod": [
+        [
+          0,
+          0,
+          1,
+          7,
+          109
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          61
+        ]
+      ],
+      "finalFirstDraws": [
+        0,
+        1
+      ],
+      "winsByDistinctDraw": 107,
+      "top": [
+        {
+          "draw": 1125,
+          "seed": 0,
+          "grades": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "draw": 1176,
+          "seed": 2,
+          "grades": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "searchHighTotal": {
+    "id": 7600,
+    "rawId": 19,
+    "family": "230 기반 핵심 3개와 장기 적중",
+    "keep": 10800,
+    "firstScope": "과거 적중 점수 상위",
+    "firstSize": 512,
+    "midPolicy": "잦은 번호와 드문 번호 혼합",
+    "midSize": 384,
+    "finalPolicy": "중간 후보 앞 10개",
+    "rawAverage": 302.12,
+    "rawEarlyAverage": 293.54285714285714,
+    "rawFirst": 6,
+    "first": [
+      0,
+      1,
+      7,
+      762,
+      10121
+    ],
+    "mid": [
+      0,
+      0,
+      6,
+      565,
+      7522
+    ],
+    "final": [
+      0,
+      0,
+      0,
+      18,
+      241
+    ],
+    "finalTotal": 259,
+    "finalBySeed": [
+      [
+        0,
+        0,
+        0,
+        10,
+        65
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        87
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        89
+      ]
+    ],
+    "finalByPeriod": [
+      [
+        0,
+        0,
+        0,
+        6,
+        135
+      ],
+      [
+        0,
+        0,
+        0,
+        12,
+        106
+      ]
+    ],
+    "finalFirstDraws": [
+      0,
+      0
+    ],
+    "winsByDistinctDraw": 53,
+    "top": []
+  },
+  "searchFirstDistribution": {
+    "0": 9970,
+    "1": 30
+  },
+  "searchUnique": {
+    "min": 9682,
+    "avg": 9692.553333333333,
+    "max": 9699
+  },
+  "repeat": {
+    "raw": [
+      {
+        "rawId": 1,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 7200,
+        "grades": [
+          0,
+          7,
+          331,
+          14924,
+          218739
+        ],
+        "avg": 312.0013333333333,
+        "median": 211.0,
+        "earlyAverage": 302.18857142857144,
+        "avgBySeed": [
+          310.684,
+          315.184,
+          310.136
+        ],
+        "fifth400": 143,
+        "fifthToFirst400": 171,
+        "fifthToFirstBelow200": 328,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 2,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 8400,
+        "grades": [
+          0,
+          7,
+          347,
+          14754,
+          217730
+        ],
+        "avg": 310.4506666666667,
+        "median": 225.0,
+        "earlyAverage": 300.94666666666666,
+        "avgBySeed": [
+          308.92,
+          314.016,
+          308.416
+        ],
+        "fifth400": 124,
+        "fifthToFirst400": 144,
+        "fifthToFirstBelow200": 275,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 3,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 9600,
+        "grades": [
+          0,
+          6,
+          327,
+          14556,
+          216416
+        ],
+        "avg": 308.4066666666667,
+        "median": 240.5,
+        "earlyAverage": 299.40761904761905,
+        "avgBySeed": [
+          306.064,
+          312.624,
+          306.532
+        ],
+        "fifth400": 115,
+        "fifthToFirst400": 124,
+        "fifthToFirstBelow200": 251,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 4,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 10800,
+        "grades": [
+          0,
+          6,
+          327,
+          14371,
+          215289
+        ],
+        "avg": 306.6573333333333,
+        "median": 255.0,
+        "earlyAverage": 297.8933333333333,
+        "avgBySeed": [
+          303.472,
+          311.492,
+          305.008
+        ],
+        "fifth400": 110,
+        "fifthToFirst400": 118,
+        "fifthToFirstBelow200": 218,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 5,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 11400,
+        "grades": [
+          0,
+          6,
+          330,
+          14263,
+          214478
+        ],
+        "avg": 305.436,
+        "median": 259.5,
+        "earlyAverage": 296.94095238095235,
+        "avgBySeed": [
+          302.276,
+          310.236,
+          303.796
+        ],
+        "fifth400": 106,
+        "fifthToFirst400": 116,
+        "fifthToFirstBelow200": 188,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 6,
+        "family": "1218 기반 기간별 적중 보강",
+        "keep": 7200,
+        "grades": [
+          0,
+          12,
+          363,
+          15487,
+          222621
+        ],
+        "avg": 317.9773333333333,
+        "median": 203.0,
+        "earlyAverage": 304.3619047619048,
+        "avgBySeed": [
+          317.32,
+          320.344,
+          316.268
+        ],
+        "fifth400": 197,
+        "fifthToFirst400": 216,
+        "fifthToFirstBelow200": 366,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 7,
+        "family": "1218 기반 기간별 적중 보강",
+        "keep": 8400,
+        "grades": [
+          0,
+          13,
+          368,
+          15505,
+          223193
+        ],
+        "avg": 318.772,
+        "median": 203.5,
+        "earlyAverage": 305.0361904761905,
+        "avgBySeed": [
+          318.324,
+          320.928,
+          317.064
+        ],
+        "fifth400": 198,
+        "fifthToFirst400": 217,
+        "fifthToFirstBelow200": 370,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 8,
+        "family": "1218 기반 기간별 적중 보강",
+        "keep": 9600,
+        "grades": [
+          0,
+          13,
+          363,
+          15463,
+          223558
+        ],
+        "avg": 319.196,
+        "median": 200.5,
+        "earlyAverage": 305.5885714285714,
+        "avgBySeed": [
+          318.58,
+          321.532,
+          317.476
+        ],
+        "fifth400": 202,
+        "fifthToFirst400": 220,
+        "fifthToFirstBelow200": 372,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 9,
+        "family": "1218 기반 기간별 적중 보강",
+        "keep": 10800,
+        "grades": [
+          0,
+          13,
+          364,
+          15473,
+          223900
+        ],
+        "avg": 319.6666666666667,
+        "median": 200.0,
+        "earlyAverage": 306.4247619047619,
+        "avgBySeed": [
+          319.672,
+          321.26,
+          318.068
+        ],
+        "fifth400": 208,
+        "fifthToFirst400": 219,
+        "fifthToFirstBelow200": 374,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 10,
+        "family": "1218 기반 기간별 적중 보강",
+        "keep": 11400,
+        "grades": [
+          0,
+          12,
+          359,
+          15468,
+          224089
+        ],
+        "avg": 319.904,
+        "median": 199.0,
+        "earlyAverage": 307.0857142857143,
+        "avgBySeed": [
+          319.788,
+          321.452,
+          318.472
+        ],
+        "fifth400": 209,
+        "fifthToFirst400": 221,
+        "fifthToFirstBelow200": 376,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 11,
+        "family": "880 기반 공통 조합 감점",
+        "keep": 7200,
+        "grades": [
+          1,
+          11,
+          337,
+          14780,
+          219350
+        ],
+        "avg": 312.63866666666667,
+        "median": 216.0,
+        "earlyAverage": 302.6438095238095,
+        "avgBySeed": [
+          312.756,
+          314.192,
+          310.968
+        ],
+        "fifth400": 197,
+        "fifthToFirst400": 220,
+        "fifthToFirstBelow200": 327,
+        "distinctFirst": 1
+      },
+      {
+        "rawId": 12,
+        "family": "880 기반 공통 조합 감점",
+        "keep": 8400,
+        "grades": [
+          1,
+          13,
+          335,
+          14862,
+          220402
+        ],
+        "avg": 314.15066666666667,
+        "median": 211.0,
+        "earlyAverage": 303.60761904761904,
+        "avgBySeed": [
+          313.864,
+          315.896,
+          312.692
+        ],
+        "fifth400": 204,
+        "fifthToFirst400": 220,
+        "fifthToFirstBelow200": 348,
+        "distinctFirst": 1
+      },
+      {
+        "rawId": 13,
+        "family": "880 기반 공통 조합 감점",
+        "keep": 9600,
+        "grades": [
+          1,
+          11,
+          328,
+          15000,
+          221539
+        ],
+        "avg": 315.83866666666665,
+        "median": 202.5,
+        "earlyAverage": 305.0342857142857,
+        "avgBySeed": [
+          315.556,
+          317.596,
+          314.364
+        ],
+        "fifth400": 210,
+        "fifthToFirst400": 230,
+        "fifthToFirstBelow200": 361,
+        "distinctFirst": 1
+      },
+      {
+        "rawId": 14,
+        "family": "880 기반 공통 조합 감점",
+        "keep": 10800,
+        "grades": [
+          0,
+          9,
+          346,
+          15196,
+          222043
+        ],
+        "avg": 316.792,
+        "median": 198.0,
+        "earlyAverage": 305.95238095238096,
+        "avgBySeed": [
+          316.364,
+          319.06,
+          314.952
+        ],
+        "fifth400": 217,
+        "fifthToFirst400": 234,
+        "fifthToFirstBelow200": 380,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 15,
+        "family": "880 기반 공통 조합 감점",
+        "keep": 11400,
+        "grades": [
+          0,
+          8,
+          339,
+          15226,
+          222096
+        ],
+        "avg": 316.892,
+        "median": 195.0,
+        "earlyAverage": 306.24,
+        "avgBySeed": [
+          316.52,
+          318.796,
+          315.36
+        ],
+        "fifth400": 217,
+        "fifthToFirst400": 234,
+        "fifthToFirstBelow200": 389,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 16,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 7200,
+        "grades": [
+          1,
+          11,
+          344,
+          14743,
+          217240
+        ],
+        "avg": 309.7853333333333,
+        "median": 218.0,
+        "earlyAverage": 300.5904761904762,
+        "avgBySeed": [
+          310.424,
+          311.62,
+          307.312
+        ],
+        "fifth400": 162,
+        "fifthToFirst400": 174,
+        "fifthToFirstBelow200": 312,
+        "distinctFirst": 1
+      },
+      {
+        "rawId": 17,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 8400,
+        "grades": [
+          1,
+          12,
+          343,
+          14700,
+          216630
+        ],
+        "avg": 308.9146666666667,
+        "median": 224.0,
+        "earlyAverage": 299.5238095238095,
+        "avgBySeed": [
+          308.028,
+          311.716,
+          307.0
+        ],
+        "fifth400": 141,
+        "fifthToFirst400": 162,
+        "fifthToFirstBelow200": 277,
+        "distinctFirst": 1
+      },
+      {
+        "rawId": 18,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 9600,
+        "grades": [
+          1,
+          9,
+          342,
+          14546,
+          215479
+        ],
+        "avg": 307.1693333333333,
+        "median": 238.5,
+        "earlyAverage": 297.7961904761905,
+        "avgBySeed": [
+          305.176,
+          311.4,
+          304.932
+        ],
+        "fifth400": 123,
+        "fifthToFirst400": 138,
+        "fifthToFirstBelow200": 236,
+        "distinctFirst": 1
+      },
+      {
+        "rawId": 19,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 10800,
+        "grades": [
+          0,
+          7,
+          337,
+          14371,
+          213926
+        ],
+        "avg": 304.8546666666667,
+        "median": 256.0,
+        "earlyAverage": 295.7161904761905,
+        "avgBySeed": [
+          301.736,
+          309.656,
+          303.172
+        ],
+        "fifth400": 110,
+        "fifthToFirst400": 121,
+        "fifthToFirstBelow200": 193,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 20,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 11400,
+        "grades": [
+          0,
+          7,
+          334,
+          14247,
+          213405
+        ],
+        "avg": 303.99066666666664,
+        "median": 268.5,
+        "earlyAverage": 295.0933333333333,
+        "avgBySeed": [
+          300.376,
+          309.264,
+          302.332
+        ],
+        "fifth400": 105,
+        "fifthToFirst400": 114,
+        "fifthToFirstBelow200": 167,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 21,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 7200,
+        "grades": [
+          0,
+          9,
+          341,
+          14969,
+          220461
+        ],
+        "avg": 314.37333333333333,
+        "median": 210.0,
+        "earlyAverage": 302.7295238095238,
+        "avgBySeed": [
+          312.232,
+          318.528,
+          312.36
+        ],
+        "fifth400": 158,
+        "fifthToFirst400": 181,
+        "fifthToFirstBelow200": 331,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 22,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 8400,
+        "grades": [
+          0,
+          8,
+          345,
+          15058,
+          220720
+        ],
+        "avg": 314.84133333333335,
+        "median": 201.0,
+        "earlyAverage": 304.15809523809526,
+        "avgBySeed": [
+          312.172,
+          319.056,
+          313.296
+        ],
+        "fifth400": 178,
+        "fifthToFirst400": 194,
+        "fifthToFirstBelow200": 366,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 23,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 9600,
+        "grades": [
+          0,
+          7,
+          332,
+          15053,
+          221319
+        ],
+        "avg": 315.61466666666666,
+        "median": 197.5,
+        "earlyAverage": 306.04761904761904,
+        "avgBySeed": [
+          313.72,
+          319.856,
+          313.268
+        ],
+        "fifth400": 193,
+        "fifthToFirst400": 215,
+        "fifthToFirstBelow200": 381,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 24,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 10800,
+        "grades": [
+          0,
+          6,
+          333,
+          15037,
+          221808
+        ],
+        "avg": 316.24533333333335,
+        "median": 201.0,
+        "earlyAverage": 307.8247619047619,
+        "avgBySeed": [
+          315.276,
+          319.324,
+          314.136
+        ],
+        "fifth400": 225,
+        "fifthToFirst400": 239,
+        "fifthToFirstBelow200": 368,
+        "distinctFirst": 0
+      },
+      {
+        "rawId": 25,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 11400,
+        "grades": [
+          0,
+          6,
+          340,
+          14990,
+          221676
+        ],
+        "avg": 316.016,
+        "median": 202.0,
+        "earlyAverage": 308.312380952381,
+        "avgBySeed": [
+          315.936,
+          318.056,
+          314.056
+        ],
+        "fifth400": 239,
+        "fifthToFirst400": 248,
+        "fifthToFirstBelow200": 360,
+        "distinctFirst": 0
+      }
+    ],
+    "baseline": {
+      "raw": {
+        "grades": [
+          0,
+          7,
+          330,
+          14188,
+          213645
+        ],
+        "avg": 304.2266666666667,
+        "median": 262.0,
+        "earlyAverage": 295.81142857142856,
+        "avgBySeed": [
+          301.3,
+          309.116,
+          302.264
+        ],
+        "fifth400": 106,
+        "fifthToFirst400": 114,
+        "fifthToFirstBelow200": 186,
+        "distinctFirst": 0
+      },
+      "first": [
+        0,
+        0,
+        2,
+        108,
+        1651
+      ],
+      "mid": [
+        0,
+        0,
+        1,
+        37,
+        490
+      ],
+      "final": [
+        0,
+        0,
+        1,
+        15,
+        200
+      ],
+      "finalBySeed": [
+        [
+          0,
+          0,
+          0,
+          2,
+          70
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          65
+        ],
+        [
+          0,
+          0,
+          1,
+          7,
+          65
+        ]
+      ],
+      "uniform": [
+        0,
+        0,
+        0,
+        15,
+        188
+      ],
+      "uniformBySeed": [
+        [
+          0,
+          0,
+          0,
+          3,
+          45
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          80
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          63
+        ]
+      ],
+      "firstEvents": []
+    },
+    "cases": [
+      {
+        "id": 1621,
+        "rawId": 5,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 11400,
+        "firstScope": "공통 점수 1041위부터",
+        "firstSize": 88,
+        "midPolicy": "드문 번호 우선",
+        "midSize": 88,
+        "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+        "rawAverage": 305.436,
+        "rawEarlyAverage": 296.94095238095235,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          5,
+          100,
+          1546
+        ],
+        "mid": [
+          0,
+          0,
+          5,
+          100,
+          1546
+        ],
+        "final": [
+          0,
+          0,
+          2,
+          15,
+          174
+        ],
+        "finalTotal": 191,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            1,
+            6,
+            62
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            57
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            55
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            11,
+            118
+          ],
+          [
+            0,
+            0,
+            2,
+            4,
+            56
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 103,
+        "top": [
+          {
+            "draw": 1195,
+            "seed": 0,
+            "grades": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "draw": 1210,
+            "seed": 2,
+            "grades": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 1697,
+        "rawId": 5,
+        "family": "759 기반 장기·공통 보강",
+        "keep": 11400,
+        "firstScope": "공통 점수 1041위부터 확대",
+        "firstSize": 176,
+        "midPolicy": "드문 번호 우선",
+        "midSize": 96,
+        "finalPolicy": "무작위 10개",
+        "rawAverage": 305.436,
+        "rawEarlyAverage": 296.94095238095235,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          7,
+          206,
+          3098
+        ],
+        "mid": [
+          0,
+          0,
+          5,
+          98,
+          1601
+        ],
+        "final": [
+          0,
+          0,
+          1,
+          11,
+          147
+        ],
+        "finalTotal": 159,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            3,
+            47
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            52
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            48
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            7,
+            99
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            48
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 109,
+        "top": [
+          {
+            "draw": 1210,
+            "seed": 2,
+            "grades": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 2861,
+        "rawId": 8,
+        "family": "1218 기반 기간별 적중 보강",
+        "keep": 9600,
+        "firstScope": "공통·과거 점수 두 구간 교차",
+        "firstSize": 88,
+        "midPolicy": "드문 번호 우선",
+        "midSize": 88,
+        "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+        "rawAverage": 319.196,
+        "rawEarlyAverage": 305.5885714285714,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          3,
+          102,
+          1640
+        ],
+        "mid": [
+          0,
+          0,
+          3,
+          102,
+          1640
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          13,
+          197
+        ],
+        "finalTotal": 210,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            4,
+            64
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            64
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            69
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            10,
+            130
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            67
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 106,
+        "top": []
+      },
+      {
+        "id": 4753,
+        "rawId": 12,
+        "family": "880 기반 공통 조합 감점",
+        "keep": 8400,
+        "firstScope": "전체 원본",
+        "firstSize": 12000,
+        "midPolicy": "잦은 번호와 드문 번호 혼합",
+        "midSize": 384,
+        "finalPolicy": "무작위 10개",
+        "rawAverage": 314.15066666666667,
+        "rawEarlyAverage": 303.60761904761904,
+        "rawFirst": 1,
+        "first": [
+          1,
+          13,
+          335,
+          14862,
+          220402
+        ],
+        "mid": [
+          0,
+          0,
+          12,
+          586,
+          7719
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          15,
+          189
+        ],
+        "finalTotal": 204,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            5,
+            71
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            56
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            62
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            8,
+            113
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            76
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 84,
+        "top": []
+      },
+      {
+        "id": 6320,
+        "rawId": 16,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 7200,
+        "firstScope": "세 번호대별 순환",
+        "firstSize": 1200,
+        "midPolicy": "잦은 번호와 드문 번호 혼합",
+        "midSize": 384,
+        "finalPolicy": "중간 후보 앞 10개",
+        "rawAverage": 309.7853333333333,
+        "rawEarlyAverage": 300.5904761904762,
+        "rawFirst": 1,
+        "first": [
+          0,
+          1,
+          37,
+          1417,
+          21192
+        ],
+        "mid": [
+          0,
+          0,
+          14,
+          474,
+          6916
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          15,
+          203
+        ],
+        "finalTotal": 218,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            4,
+            67
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            66
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            70
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            10,
+            127
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            76
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 86,
+        "top": []
+      },
+      {
+        "id": 7520,
+        "rawId": 19,
+        "family": "230 기반 핵심 3개와 장기 적중",
+        "keep": 10800,
+        "firstScope": "세 번호대별 순환",
+        "firstSize": 1200,
+        "midPolicy": "잦은 번호와 드문 번호 혼합",
+        "midSize": 384,
+        "finalPolicy": "중간 후보 앞 10개",
+        "rawAverage": 304.8546666666667,
+        "rawEarlyAverage": 295.7161904761905,
+        "rawFirst": 0,
+        "first": [
+          0,
+          1,
+          34,
+          1387,
+          21031
+        ],
+        "mid": [
+          0,
+          0,
+          7,
+          497,
+          6731
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          12,
+          194
+        ],
+        "finalTotal": 206,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            2,
+            68
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            59
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            67
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            7,
+            119
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            75
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 87,
+        "top": []
+      },
+      {
+        "id": 8217,
+        "rawId": 21,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 7200,
+        "firstScope": "두 순위 상위 교차",
+        "firstSize": 512,
+        "midPolicy": "드문 번호 우선",
+        "midSize": 96,
+        "finalPolicy": "무작위 10개",
+        "rawAverage": 314.37333333333333,
+        "rawEarlyAverage": 302.7295238095238,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          11,
+          676,
+          9867
+        ],
+        "mid": [
+          0,
+          0,
+          2,
+          111,
+          1817
+        ],
+        "final": [
+          0,
+          0,
+          1,
+          8,
+          181
+        ],
+        "finalTotal": 190,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            3,
+            59
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            66
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            56
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            1,
+            5,
+            120
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            61
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 122,
+        "top": [
+          {
+            "draw": 1055,
+            "seed": 1,
+            "grades": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 8237,
+        "rawId": 21,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 7200,
+        "firstScope": "두 순위 상위 교차",
+        "firstSize": 512,
+        "midPolicy": "잦은 번호와 드문 번호 혼합",
+        "midSize": 384,
+        "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+        "rawAverage": 314.37333333333333,
+        "rawEarlyAverage": 302.7295238095238,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          11,
+          676,
+          9867
+        ],
+        "mid": [
+          0,
+          0,
+          9,
+          488,
+          7282
+        ],
+        "final": [
+          0,
+          0,
+          1,
+          9,
+          198
+        ],
+        "finalTotal": 208,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            1,
+            4,
+            74
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            57
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            67
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            1,
+            6,
+            124
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            74
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 94,
+        "top": [
+          {
+            "draw": 1141,
+            "seed": 0,
+            "grades": [
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": 8837,
+        "rawId": 23,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 9600,
+        "firstScope": "공통 점수 1041위부터",
+        "firstSize": 88,
+        "midPolicy": "잦은 번호와 드문 번호 혼합",
+        "midSize": 88,
+        "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+        "rawAverage": 315.61466666666666,
+        "rawEarlyAverage": 306.04761904761904,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          1,
+          105,
+          1654
+        ],
+        "mid": [
+          0,
+          0,
+          1,
+          105,
+          1654
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          15,
+          199
+        ],
+        "finalTotal": 214,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            7,
+            68
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            67
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            64
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            12,
+            139
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            60
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 106,
+        "top": []
+      },
+      {
+        "id": 8858,
+        "rawId": 23,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 9600,
+        "firstScope": "공통·과거 점수 두 구간 교차",
+        "firstSize": 88,
+        "midPolicy": "드문 번호 우선",
+        "midSize": 88,
+        "finalPolicy": "열 구간에서 하나씩",
+        "rawAverage": 315.61466666666666,
+        "rawEarlyAverage": 306.04761904761904,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          1,
+          102,
+          1674
+        ],
+        "mid": [
+          0,
+          0,
+          1,
+          102,
+          1674
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          8,
+          210
+        ],
+        "finalTotal": 218,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            5,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            76
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            69
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            6,
+            139
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            71
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 120,
+        "top": []
+      },
+      {
+        "id": 9661,
+        "rawId": 25,
+        "family": "앱 원본 기반 핵심 쏠림·공통 가중",
+        "keep": 11400,
+        "firstScope": "공통·과거 점수 두 구간 교차",
+        "firstSize": 88,
+        "midPolicy": "드문 번호 우선",
+        "midSize": 88,
+        "finalPolicy": "한두 번호 공유 및 과도한 겹침 억제",
+        "rawAverage": 316.016,
+        "rawEarlyAverage": 308.312380952381,
+        "rawFirst": 0,
+        "first": [
+          0,
+          0,
+          3,
+          120,
+          1593
+        ],
+        "mid": [
+          0,
+          0,
+          3,
+          120,
+          1593
+        ],
+        "final": [
+          0,
+          0,
+          0,
+          10,
+          183
+        ],
+        "finalTotal": 193,
+        "finalBySeed": [
+          [
+            0,
+            0,
+            0,
+            5,
+            62
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            64
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            57
+          ]
+        ],
+        "finalByPeriod": [
+          [
+            0,
+            0,
+            0,
+            8,
+            129
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            54
+          ]
+        ],
+        "finalFirstDraws": [
+          0,
+          0
+        ],
+        "winsByDistinctDraw": 105,
+        "top": []
+      }
+    ],
+    "uniqueFinals": {
+      "min": 11,
+      "avg": 11.0,
+      "max": 11
+    }
+  },
+  "paired": [
+    {
+      "id": 1621,
+      "rawChange": 1.2093333333333336,
+      "finalChange": -0.033333333333333326,
+      "rawInterval": [
+        -0.4464272727272728,
+        3.1438969696969914
+      ],
+      "finalInterval": [
+        -0.12666666666666668,
+        0.051999999999999984
+      ],
+      "finalDiffBySeed": [
+        -3,
+        -9,
+        -13
+      ]
+    },
+    {
+      "id": 1697,
+      "rawChange": 1.2093333333333336,
+      "finalChange": -0.076,
+      "rawInterval": [
+        -0.4464272727272728,
+        3.1438969696969914
+      ],
+      "finalInterval": [
+        -0.19333333333333338,
+        0.029333333333333333
+      ],
+      "finalDiffBySeed": [
+        -22,
+        -13,
+        -22
+      ]
+    },
+    {
+      "id": 2861,
+      "rawChange": 14.969333333333333,
+      "finalChange": -0.008000000000000004,
+      "rawInterval": [
+        -16.06116060606061,
+        48.00765454545471
+      ],
+      "finalInterval": [
+        -0.09866666666666664,
+        0.07466666666666667
+      ],
+      "finalDiffBySeed": [
+        -4,
+        -5,
+        3
+      ]
+    },
+    {
+      "id": 4753,
+      "rawChange": 9.924,
+      "finalChange": -0.016000000000000004,
+      "rawInterval": [
+        -17.96121363636363,
+        38.766596969697034
+      ],
+      "finalInterval": [
+        -0.09466666666666664,
+        0.06933333333333333
+      ],
+      "finalDiffBySeed": [
+        4,
+        -8,
+        -8
+      ]
+    },
+    {
+      "id": 6320,
+      "rawChange": 5.558666666666668,
+      "finalChange": 0.002666666666666661,
+      "rawInterval": [
+        -11.780734848484846,
+        24.17540151515152
+      ],
+      "finalInterval": [
+        -0.07600000000000001,
+        0.08133333333333333
+      ],
+      "finalDiffBySeed": [
+        -1,
+        2,
+        1
+      ]
+    },
+    {
+      "id": 7520,
+      "rawChange": 0.6280000000000003,
+      "finalChange": -0.013333333333333332,
+      "rawInterval": [
+        -2.4120000000000004,
+        3.875880303030305
+      ],
+      "finalInterval": [
+        -0.10533333333333335,
+        0.07466666666666666
+      ],
+      "finalDiffBySeed": [
+        -2,
+        -5,
+        -3
+      ]
+    },
+    {
+      "id": 8217,
+      "rawChange": 10.146666666666668,
+      "finalChange": -0.03466666666666667,
+      "rawInterval": [
+        -8.66211818181818,
+        30.833859090909286
+      ],
+      "finalInterval": [
+        -0.14133333333333328,
+        0.06133333333333333
+      ],
+      "finalDiffBySeed": [
+        -10,
+        -1,
+        -15
+      ]
+    },
+    {
+      "id": 8237,
+      "rawChange": 10.146666666666668,
+      "finalChange": -0.01066666666666667,
+      "rawInterval": [
+        -8.66211818181818,
+        30.833859090909286
+      ],
+      "finalInterval": [
+        -0.095880303030303,
+        0.07066666666666668
+      ],
+      "finalDiffBySeed": [
+        7,
+        -10,
+        -5
+      ]
+    },
+    {
+      "id": 8837,
+      "rawChange": 11.388,
+      "finalChange": -0.0026666666666666696,
+      "rawInterval": [
+        -14.623484848484846,
+        38.934713636363846
+      ],
+      "finalInterval": [
+        -0.08933333333333335,
+        0.08266666666666664
+      ],
+      "finalDiffBySeed": [
+        3,
+        0,
+        -5
+      ]
+    },
+    {
+      "id": 8858,
+      "rawChange": 11.388,
+      "finalChange": 0.002666666666666668,
+      "rawInterval": [
+        -14.623484848484846,
+        38.934713636363846
+      ],
+      "finalInterval": [
+        -0.09466666666666668,
+        0.09333333333333334
+      ],
+      "finalDiffBySeed": [
+        -2,
+        7,
+        -3
+      ]
+    },
+    {
+      "id": 9661,
+      "rawChange": 11.789333333333335,
+      "finalChange": -0.030666666666666672,
+      "rawInterval": [
+        -20.993040909090904,
+        46.979398484848645
+      ],
+      "finalInterval": [
+        -0.139880303030303,
+        0.06133333333333332
+      ],
+      "finalDiffBySeed": [
+        -5,
+        -6,
+        -12
+      ]
+    }
+  ]
+}
