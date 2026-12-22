@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -27,14 +26,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.R
+import com.habittracker.data.repository.PENSION_SET_PRICE
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppConfirmDialog
 import com.habittracker.ui.components.AppPrimaryButton
@@ -42,7 +39,8 @@ import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSecondaryButton
-import com.habittracker.ui.components.AppSaveButton
+import com.habittracker.ui.components.AppIconButton
+import com.habittracker.ui.components.AppSpacing
 import com.habittracker.ui.components.AppStatusText
 import com.habittracker.ui.components.AppLoadingCard
 import com.habittracker.ui.components.AppSupportText
@@ -68,7 +66,6 @@ fun PensionLotteryGeneratorScreen(
     var showExperiments by rememberSaveable { mutableStateOf(false) }
     var showPerformance by rememberSaveable { mutableStateOf(false) }
     var section by rememberSaveable { mutableStateOf(initialSection) }
-    var selectedGenerationPattern by rememberSaveable { mutableStateOf<String?>(null) }
     androidx.compose.runtime.LaunchedEffect(section) {
         if (section == "IMPROVEMENT") viewModel.refreshAutoImprovement()
     }
@@ -147,6 +144,12 @@ fun PensionLotteryGeneratorScreen(
         }
         if (section == "IMPROVEMENT" && showExperiments) item { PensionAutomaticHistory(viewModel) }
         if (section == "NUMBERS") {
+        val target = uiState.latestRoundNo?.plus(1)
+        // 저장된 번호를 재생성한 경우 같은 순번의 새 번호를 먼저 사용한다.
+        val current = (uiState.generatedNumbers + uiState.currentRoundHistory?.generations.orEmpty().flatMap { it.numbers })
+            .filter { it.generationSnapshot?.targetRoundNo == target && it.firstFourSlot != null }
+            .distinctBy { it.firstFourSlot }
+            .sortedBy { it.firstFourSlot }
         if (uiState.hasGenerationConditionChanged) {
             item {
                 AppSectionCard {
@@ -162,21 +165,17 @@ fun PensionLotteryGeneratorScreen(
             AppSectionCard {
                 Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     AppSectionHeader(title = "번호 생성")
-                    AppSupportText("새 후보 묶음은 55837번 방식으로 250개를 만들어 50개를 남깁니다. 버튼을 누를 때마다 1~5조 공통 번호 하나를 추천합니다. 이미 만든 묶음은 처음 설정을 따릅니다.")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        PensionLotteryNumberPattern.entries.forEach { pattern ->
-                            val isSelected = selectedGenerationPattern == pattern.name
-                            val label = if (pattern == PensionLotteryNumberPattern.APPEARED) "출현형 생성" else "미출현 혼합형 생성"
-                            val onGenerate = {
-                                selectedGenerationPattern = pattern.name
-                                viewModel.generate(pattern)
-                            }
-                            val buttonModifier = Modifier.weight(1f).semantics { selected = isSelected }
-                            val enabled = uiState.canGenerate && !uiState.isGenerating && !uiState.isSaving
-                            if (isSelected) AppPrimaryButton(label, onGenerate, modifier = buttonModifier, enabled = enabled)
-                            else AppSecondaryButton(label, onGenerate, modifier = buttonModifier, enabled = enabled)
-                        }
+                    val enabled = uiState.canGenerate && !uiState.isGenerating && !uiState.isSaving
+                    val next = when {
+                        current.isEmpty() -> "4세트 생성"
+                        current.size < 4 -> "남은 ${4 - current.size}세트 받기"
+                        else -> "4세트 준비 완료"
                     }
+                    AppPrimaryButton(next, viewModel::generateFourSets, modifier = Modifier.fillMaxWidth(),
+                        enabled = enabled && current.size < 4)
+                    AppSupportText(if (current.any { it.generationSnapshot?.usesCase3019875 == true })
+                        "이번 회차는 기존에 준비한 번호를 유지합니다. 다음 회차부터 새 방식을 적용합니다."
+                    else "품절된 세트만 개별 재생성하면 끝 네 자리는 유지하고 앞 두 자리만 바꿉니다.")
                     if (uiState.isGenerating) AppLoadingCard("번호를 생성하고 있습니다.")
                     else if (uiState.isSaving) AppLoadingCard("저장 내용을 반영하고 있습니다.")
                 }
@@ -186,7 +185,7 @@ fun PensionLotteryGeneratorScreen(
             item {
                 AppEmptyCard(
                     if (uiState.canGenerate) {
-                        "원하는 유형을 눌러 한 개씩 생성해 주세요."
+                        "먼저 4세트를 생성해 주세요."
                     } else {
                         "번호 생성을 위해 저장된 당첨번호가 17회 이상 필요합니다."
                     },
@@ -198,7 +197,9 @@ fun PensionLotteryGeneratorScreen(
                     title = "저장 전 번호 ${uiState.generatedNumbers.size}개",
                     subtitle = when {
                         uiState.hasGenerationConditionChanged -> "입력 확인 필요 · 재생성 필요"
-                        else -> "출현형 ${uiState.generatedNumbers.count { it.type.pattern == PensionLotteryNumberPattern.APPEARED }}개 · 미출현 혼합형 ${uiState.generatedNumbers.count { it.type.pattern == PensionLotteryNumberPattern.COLD_MIX }}개"
+                        uiState.generatedNumbers.any { it.replacesSavedNumberId != null } -> "저장하면 선택한 번호가 교체됩니다."
+                        current.size == 4 -> "구입을 확정하면 저장 전 번호도 함께 저장됩니다."
+                        else -> "원하는 세트를 개별 저장할 수 있습니다."
                     },
                 )
             }
@@ -209,10 +210,8 @@ fun PensionLotteryGeneratorScreen(
                     canRegenerate = result.generationSnapshot?.targetRoundNo?.let { it in uiState.regeneratableRounds } == true,
                     actionEnabled = uiState.canGenerate && !uiState.isGenerating && !uiState.isSaving,
                     needsRegeneration = result.winningNumber in uiState.outdatedNumbers,
-                    discardEnabled = !uiState.isGenerating && !uiState.isSaving,
                     onRegenerate = { viewModel.regenerate(result.winningNumber) },
                     onSave = { viewModel.saveGeneratedNumber(result.winningNumber) },
-                    onDiscard = { viewModel.discardGeneratedNumber(result.winningNumber) },
                 )
             }
         }
@@ -226,6 +225,34 @@ fun PensionLotteryGeneratorScreen(
                     onDeleteBackup = { backupDeleteTarget = it },
                 )
                 AppSecondaryButton("전체 저장 이력 보기", { section = "HISTORY" }, modifier = Modifier.fillMaxWidth())
+            }
+        }
+        if (target != null && current.size == 4) {
+            item(key = "pension-purchase-$target") {
+                val purchased by remember(viewModel, target) { viewModel.observePurchasedNumbers(target) }
+                    .collectAsStateWithLifecycle(initialValue = null)
+                val remaining = current.filterNot { it.winningNumber in purchased.orEmpty() }
+                AppSectionCard {
+                    when {
+                        purchased == null -> AppLoadingCard("구입 이력을 확인하고 있습니다.")
+                        remaining.isEmpty() -> AppStatusText("${target}회 4세트 구입 이력 저장 완료")
+                        else -> {
+                            val amount = formatWon(remaining.size.toLong() * PENSION_SET_PRICE)
+                            AppSectionHeader(
+                                title = "${target}회 구입 확정 · 1~5조",
+                                subtitle = remaining.joinToString(" · ") { it.winningNumber },
+                            )
+                            AppSupportText("실제로 구입한 번호와 일치할 때 눌러 주세요. 이미 등록한 번호는 제외됩니다.")
+                            AppPrimaryButton(
+                                text = "${remaining.size}세트 구입 확정 · $amount",
+                                onClick = { viewModel.confirmPurchases(remaining) },
+                                enabled = uiState.canGenerate && !uiState.isGenerating && !uiState.isSaving &&
+                                    remaining.none { it.winningNumber in uiState.outdatedNumbers },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                }
             }
         }
         item { PensionLotteryGeneratorRuleCard(uiState) }
@@ -276,15 +303,14 @@ private fun PensionLotteryGeneratorRuleCard(uiState: PensionLotteryGeneratorUiSt
     AppSectionCard {
         AppSecondaryButton(text = if (showDetails) "생성 조건 접기" else "생성 조건", onClick = { showDetails = !showDetails })
         if (showDetails) {
-            AppSupportText("사용 가능한 끝자리에 원본 후보 250개를 고르게 배분합니다. 끝자리마다 앞 세 자리가 가장 작은 번호와 가장 큰 번호를 먼저 남기고, 나머지를 뽑아 50개를 채웁니다.")
+            AppSupportText("끝자리는 작은 수부터 차례로 배치하고, 이웃한 두 번호는 최소 세 자리가 다르게 만듭니다.")
             GeneratorRuleRow(
                 label = "과거 최빈 점수 구간 (참고)",
                 value = uiState.targetScoreBand?.let { band ->
                     "$band · ${uiState.targetScoreBandDrawCount}회"
                 } ?: "계산 대기",
             )
-            AppSupportText("점수 구간과 동일 숫자 유형은 기록에 사용합니다. 최근 추천 3개의 끝 두 자리를 피하고, 가장 최근 반대 유형 번호와는 끝자리를 다르게 하며 최소 3자리가 달라야 합니다.")
-            AppSupportText("같은 회차에서 가장 적게 사용한 끝자리 중 최근 26회의 출현 비율이 앞선 52회보다 높아진 숫자에 가중치를 줍니다.")
+            AppSupportText("판매 여부는 구매처에서 확인해 주세요. 새 방식으로 만든 번호는 재생성할 때 선택한 세트의 앞 두 자리만 다시 정합니다. 저장 전에는 기존 번호가 유지됩니다.")
         }
     }
 }
@@ -298,7 +324,20 @@ private fun PensionLotterySavedConditionsCard(uiState: PensionLotteryGeneratorUi
             title = snapshot?.let { "${it.targetRoundNo}회차 생성 당시 조건" } ?: "생성 당시 조건",
             subtitle = if (snapshot?.isIndividual == true) "개별 저장한 번호의 회차·조건입니다." else "저장한 번호는 유지하며, 예비 번호도 같은 회차·조건을 사용합니다.",
         )
-        if (conditions != null && snapshot?.usesCase55837 == true) {
+        if (conditions != null && snapshot?.usesFourDigits == true) {
+            val policy = requireNotNull(snapshot.pairMethod)
+            val method = when {
+                snapshot.isFourDigitsReplacement -> "개별 재생성"
+                policy == PensionPairMethod.LEGACY -> "180723005번 · 끝 네 자리"
+                else -> "첫 4세트"
+            }
+            Text("분석 기준 ${conditions.analysisThroughRound}회 · $method")
+        } else if (conditions != null && snapshot?.usesCase3019875 == true) {
+            val method = if (snapshot.isCase3019875Replacement) PENSION_CASE3019875_REPLACEMENT else PENSION_CASE3019875_SOURCE
+            Text("분석 기준 ${conditions.analysisThroughRound}회 · $method")
+        } else if (conditions != null && snapshot?.usesFirstFourSelection == true) {
+            Text("분석 기준 ${conditions.analysisThroughRound}회 · 첫 4세트 끝자리 한 쌍 방식")
+        } else if (conditions != null && snapshot?.usesCase55837 == true) {
             Text("분석 기준 ${conditions.analysisThroughRound}회 · 실험 55837번 방식")
         } else if (conditions != null && snapshot?.usesCase557 == true) {
             Text("분석 기준 ${conditions.analysisThroughRound}회 · 실험 557번 방식")
@@ -307,7 +346,6 @@ private fun PensionLotterySavedConditionsCard(uiState: PensionLotteryGeneratorUi
             Text("과거 최빈 점수 구간 ${conditions.scoreBand} · 기준 동일 숫자 유형 ${conditions.duplicateLabel} · 통계 방식의 최빈 0점 자리 ${conditions.zeroScoreCount}개")
         } else if (conditions != null) {
             Text("분석 기준 ${conditions.analysisThroughRound}회 · 점수 ${conditions.scoreBand} · 동일 숫자 ${conditions.duplicateLabel} · 0점 자리 ${conditions.zeroScoreCount}개")
-            Text("끝자리 후보: 출현 ${conditions.appearedLastDigits.joinToString("·")} · 혼합 ${conditions.coldMixLastDigits.joinToString("·")}")
         } else {
             AppSupportText("생성 당시 입력·설정을 재현할 수 없습니다. 번호별 저장된 점수는 유지하며 예비 번호 생성은 제한합니다.")
         }
@@ -344,52 +382,48 @@ private fun PensionLotteryGeneratedNumberCard(
     canRegenerate: Boolean,
     actionEnabled: Boolean,
     needsRegeneration: Boolean,
-    discardEnabled: Boolean,
     onRegenerate: () -> Unit,
     onSave: () -> Unit,
-    onDiscard: () -> Unit,
 ) {
+    val label = result.firstFourSlot?.let { "${it}번 세트" } ?: "추천 번호"
     AppSectionCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppSectionHeader(
-                title = if (result.type.pattern == PensionLotteryNumberPattern.APPEARED) "출현형" else "미출현",
+                title = label,
                 modifier = Modifier.weight(1f),
             )
-            if (canRegenerate) PensionRegenerateIcon(
-                contentDescription = "${result.type.pattern.label} 다시 생성",
+            if (canRegenerate) PensionNumberActionIcon(
+                icon = R.drawable.ic_stock_refresh,
+                contentDescription = "$label 다시 생성",
                 isLoading = isRegenerating, enabled = actionEnabled, onClick = onRegenerate,
+            )
+            PensionNumberActionIcon(
+                icon = android.R.drawable.ic_menu_save,
+                contentDescription = "$label 저장",
+                enabled = actionEnabled && !needsRegeneration,
+                onClick = onSave,
             )
         }
         PensionLotteryNumberRow(
             winningNumber = result.winningNumber,
             highlightedPositions = result.coldPositions,
         )
-        if (result.generationSnapshot?.let { it.usesCase36 || it.usesCase557 || it.usesCase55837 } == true) PensionLotteryObservedNumberStats(result)
+        if (result.generationSnapshot?.let { it.usesCase36 || it.usesCase557 || it.usesCase55837 || it.usesCase3019875 || it.usesFourDigits } == true) PensionLotteryObservedNumberStats(result)
         if (result.replacesSavedNumberId != null) AppSupportText("저장하면 원래 번호를 교체합니다.")
         if (needsRegeneration) AppSupportText(if (canRegenerate) "분석 입력·조건이 바뀌었습니다. 이 번호를 재생성한 뒤 저장해 주세요."
             else "이 번호는 재생성할 수 없습니다. 새 번호를 생성해 주세요.")
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            AppSaveButton(
-                text = "저장",
-                onClick = onSave,
-                modifier = Modifier.weight(1f),
-                enabled = actionEnabled && !needsRegeneration,
-            )
-            AppSecondaryButton("빼기", onDiscard, enabled = discardEnabled, modifier = Modifier.weight(1f))
-        }
     }
 }
 
 @Composable
 private fun PensionLotteryNumberExplanation(result: PensionLotteryGeneratedNumber) {
-    if (result.generationSnapshot?.let { it.usesCase36 || it.usesCase557 || it.usesCase55837 } == true) {
+    if (result.generationSnapshot?.let { it.usesCase36 || it.usesCase557 || it.usesCase55837 || it.usesCase3019875 || it.usesFourDigits } == true) {
         PensionLotteryObservedNumberStats(result)
     } else {
-        AppSupportText(result.type.description)
         Text("${result.totalScore}점 · ${result.scoreBand} 구간 · 동일 숫자 ${result.duplicateLabel}", style = MaterialTheme.typography.bodyMedium)
     }
     AppSupportText("자리별 점수 ${result.digitScores.joinToString(" · ")}")
@@ -432,34 +466,28 @@ private fun PensionLotteryBackupNumberCard(
 }
 
 @Composable
-private fun PensionRegenerateIcon(
+private fun PensionNumberActionIcon(
+    @androidx.annotation.DrawableRes icon: Int,
     contentDescription: String,
-    isLoading: Boolean,
+    isLoading: Boolean = false,
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
     Surface(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier.size(42.dp),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceVariant,
         contentColor = MaterialTheme.colorScheme.primary,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            if (isLoading) {
+        if (isLoading) {
+            Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(19.dp),
                     strokeWidth = 2.dp,
                 )
-            } else {
-                Icon(
-                    painter = painterResource(R.drawable.ic_stock_refresh),
-                    contentDescription = contentDescription,
-                    modifier = Modifier.size(21.dp),
-                )
             }
+        } else {
+            AppIconButton(icon = icon, label = contentDescription, onClick = onClick, enabled = enabled)
         }
     }
 }
@@ -474,35 +502,30 @@ private fun PensionLotteryRoundHistorySection(
     onGenerateBackup: (PensionLotteryGenerationType) -> Unit,
     onDeleteBackup: (PensionLotteryBackupNumber) -> Unit,
 ) {
-    val numbersByPattern = remember(round) {
+    val numbers = remember(round) {
         round.generations.flatMap { history -> history.numbers.map { history to it } }
-            .groupBy { it.second.type.pattern }
+            .sortedBy { it.second.firstFourSlot ?: Int.MAX_VALUE }
     }
     AppSectionCard {
         AppSectionHeader(
             title = round.targetRoundNo?.let { "${it}회차 저장 번호" } ?: "회차 미확인 저장 번호",
             subtitle = "저장 완료 ${round.generations.sumOf { it.numbers.size }}개",
         )
-        PensionLotteryNumberPattern.entries.forEach { pattern ->
-            val numbers = numbersByPattern[pattern].orEmpty()
-            if (numbers.isNotEmpty()) {
-                Text("${if (pattern == PensionLotteryNumberPattern.APPEARED) "출현형" else "미출현"} · ${numbers.size}개", style = MaterialTheme.typography.titleSmall)
-                numbers.forEach { (history, result) -> key(history.generationId, result.winningNumber) {
-                    var expanded by rememberSaveable { mutableStateOf(false) }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        PensionLotteryNumberRow(result.winningNumber, compact = true, modifier = Modifier.weight(1f))
-                        if (onRegenerate != null && round.targetRoundNo?.let { it in uiState.regeneratableRounds } == true) AppSecondaryButton("재생성", { onRegenerate(history.generationId, result.winningNumber) },
-                            enabled = uiState.canGenerate && !uiState.isGenerating && !uiState.isSaving, compact = true)
-                        AppSecondaryButton(if (expanded) "접기" else "해설", { expanded = !expanded }, compact = true)
-                    }
-                    if (expanded) PensionLotteryNumberExplanation(result)
-                } }
+        numbers.forEach { (history, result) -> key(history.generationId, result.winningNumber) {
+            var expanded by rememberSaveable { mutableStateOf(false) }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                result.firstFourSlot?.let { Text("$it", style = MaterialTheme.typography.labelMedium) }
+                PensionLotteryNumberRow(result.winningNumber, compact = true, modifier = Modifier.weight(1f))
+                if (onRegenerate != null && round.targetRoundNo?.let { it in uiState.regeneratableRounds } == true) AppSecondaryButton("재생성", { onRegenerate(history.generationId, result.winningNumber) },
+                    enabled = uiState.canGenerate && !uiState.isGenerating && !uiState.isSaving, compact = true)
+                AppSecondaryButton(if (expanded) "접기" else "해설", { expanded = !expanded }, compact = true)
             }
-        }
+            if (expanded) PensionLotteryNumberExplanation(result)
+        } }
         if (allowManagement) {
             var managing by rememberSaveable(round.targetRoundNo) { mutableStateOf(false) }
             AppSecondaryButton(if (managing) "관리 접기" else "번호 관리", { managing = !managing })
@@ -521,7 +544,7 @@ private fun PensionLotteryRoundHistorySection(
                     }
                     if (backup != null) PensionLotteryBackupNumberCard(backup, onDelete = { onDeleteBackup(backup) })
                     else if (latest && round.targetRoundNo?.let { it in uiState.regeneratableRounds } == true && result.generationSnapshot?.isIndividual != true) AppSecondaryButton(
-                        text = if (uiState.generatingBackupType == result.type) "예비 번호 생성 중" else "${result.type.label} 예비 번호",
+                        text = if (uiState.generatingBackupType == result.type) "예비 번호 생성 중" else "${result.winningNumber} 예비 번호",
                         onClick = { onGenerateBackup(result.type) },
                         enabled = !uiState.hasUnsavedGeneration && uiState.backupUnavailableReason == null && !uiState.isGenerating && !uiState.isSaving,
                     )

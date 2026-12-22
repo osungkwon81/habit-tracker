@@ -49,8 +49,8 @@ data class LottoDrawEntity(
         1 -> rank1PrizeAmount
         2 -> rank2PrizeAmount
         3 -> rank3PrizeAmount
-        4 -> rank4PrizeAmount
-        5 -> rank5PrizeAmount
+        4 -> rank4PrizeAmount ?: 50_000L
+        5 -> rank5PrizeAmount ?: 5_000L
         else -> null
     }
 

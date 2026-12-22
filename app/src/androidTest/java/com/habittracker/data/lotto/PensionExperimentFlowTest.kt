@@ -5,6 +5,11 @@ import android.content.ContextWrapper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.habittracker.data.local.entity.PensionLotteryDrawEntity
+import com.habittracker.ui.lotto.PensionPairMethod
+import com.habittracker.ui.lotto.PensionLotteryGenerationSnapshot
+import com.habittracker.ui.lotto.forFourDigits
+import com.habittracker.ui.lotto.pairMethod
+import com.habittracker.ui.lotto.isFourDigitsReplacement
 import com.habittracker.ui.lotto.PensionGenerationTrace
 import com.habittracker.ui.lotto.PensionLotteryGeneratedNumber
 import com.habittracker.ui.lotto.PensionLotteryGenerationType
@@ -29,6 +34,237 @@ import org.junit.runner.RunWith
 class PensionExperimentFlowTest {
     private fun draws(last: Int = 60) = (last downTo 1).map { PensionLotteryDrawEntity(it, it % 5 + 1, (it * 7919 % 1_000_000).toString().padStart(6, '0')) }
     private val target get() = draws(61).first()
+
+    @Test fun laboratoryReplaysFrozenNumbersAndKeepsEachMethodSeparate() {
+        val history = PensionLotterySeedData.draws.sortedByDescending { it.roundNo }
+        // 9시간 실험 발급표. 앞자리 0과 네 세트의 발급 순서도 대조한다.
+        val examples = listOf(
+            Triple(18, "786300 519303 106744 716309", "272217 262217 272216 262216"),
+            Triple(19, "919701 099394 834187 889309", "859219 859819 859216 879219"),
+            Triple(44, "205532 845525 205566 654618", "668827 668828 668817 668818"),
+            Triple(283, "653503 763507 653508 763519", "533650 533659 533850 533859"),
+            Triple(285, "683730 232682 092656 479309", "027024 027025 027824 020024"),
+            Triple(304, "281920 234931 584934 274949", "233982 233984 283982 233582"),
+        )
+        for ((round, one, two) in examples) {
+            val prior = history.filter { it.roundNo < round }
+            val numbers = PensionLaboratoryNumbers(prior).generate()
+            assertEquals("${round}회 실험 1", one.split(' '), numbers.getValue(PensionLabMethod.PORTFOLIO))
+            assertEquals("${round}회 실험 2", two.split(' '), numbers.getValue(PensionLabMethod.RANK))
+            val random = numbers.getValue(PensionLabMethod.UNIFORM)
+            assertEquals(4, random.distinct().size)
+            assertTrue(random.all { it.matches(Regex("[0-9]{6}")) })
+            assertEquals(numbers, PensionLaboratoryNumbers(prior).generate())
+        }
+    }
+
+    @Test fun laboratoryFreezesBeforeDeadlineAndNeverRegistersPurchasesOrBackfills() = runBlocking {
+        val fixture = PensionRecordFixture()
+        val database = androidx.room.Room.inMemoryDatabaseBuilder(
+            fixture.context, com.habittracker.data.local.HabitTrackerDatabase::class.java,
+        ).build()
+        try {
+            val dao = database.habitDao()
+            val history = PensionLotterySeedData.draws.associateBy { it.roundNo }
+            for (r in 1..18) dao.upsertPensionLotteryDraw(history.getValue(r))
+            var clock = lotteryEvaluationDeadline(LotteryProduct.PENSION_720, 19).minusDays(1)
+            var backups = 0
+            val lab = PensionLaboratory(fixture.context, database, { backups++ }) { clock }
+            assertNull(lab.prepare())
+            val pending = lab.observe().first()
+            assertEquals(0, pending.count)
+            val frozen = pending.rounds.single()
+            assertEquals(19, frozen.round)
+            assertEquals(12, frozen.sets.values.sumOf { it.size })
+            assertTrue(frozen.sets.values.flatten().all { it.positions == null && it.rank == null })
+            clock = clock.plusHours(1)
+            assertNull(lab.prepare())
+            assertEquals(frozen, lab.observe().first().rounds.single())
+            assertEquals(1, backups)
+            clock = lotteryEvaluationDeadline(LotteryProduct.PENSION_720, 20)
+            dao.upsertPensionLotteryDraw(history.getValue(19).copy(bonusNumber = "859819"))
+            val report = lab.observe().first()
+            assertEquals(19, report.rounds.single().round)
+            assertEquals(1, report.count)
+            val totals = report.totals.getValue(PensionLabMethod.RANK)
+            assertEquals(1, totals.winningRounds)
+            assertEquals(1, totals.byRank[PensionLotteryPrizeRank.FIRST])
+            assertEquals(1, totals.byRank[PensionLotteryPrizeRank.BONUS])
+            assertFalse(totals.byRank.containsKey(PensionLotteryPrizeRank.SECOND))
+            assertEquals(3, totals.exactFive)
+            assertTrue(dao.getPensionLotteryPurchasesByRound(19).isEmpty())
+            assertTrue(dao.observePensionLotteryGeneratedNumbers().first().isEmpty())
+            dao.upsertPensionLotteryDraw(history.getValue(20))
+            assertEquals(listOf(21, 19), lab.observe().first().rounds.map { it.round })
+            assertEquals(2, backups)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test fun case18487575MatchesBothPairsOfTheFrozenExperiment() {
+        // H4의 입력에는 회차와 여섯 자리만 쓰므로 보충한 테스트 행의 조는 임의의 값이다.
+        val supplement = listOf(
+            "642752", "125905", "439582", "698740", "008973", "956029", "259311", "791034",
+            "668912", "354154", "136515", "194892", "194929", "051131", "574169", "980317",
+        ).mapIndexed { i, n -> PensionLotteryDrawEntity(329 + i, 1, n) }
+        val history = (PensionLotterySeedData.draws.filter { it.roundNo <= 328 } + supplement)
+            .sortedByDescending { it.roundNo }
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        for (round in 2..345) {
+            val prior = history.filter { it.roundNo < round }
+            val first = PensionCase18487575(prior).pair(1, null, emptySet())
+            val last = PensionCase18487575(prior).pair(3, first.last(), first.toSet())
+            val issued = first + last
+            assertTrue("${round}회", issued.zipWithNext().all { (a, b) ->
+                a.last() < b.last() && a.indices.count { a[it] != b[it] } >= 3
+            })
+            assertTrue("${round}회", prior.none { it.winningNumber in issued })
+            if (round == 302) assertEquals(listOf("979920", "639927", "009988", "639929"), issued)
+            digest.update(("$round " + issued.joinToString(" ") + "\n").toByteArray())
+        }
+        // research/pension/pair-18296151-345/issued-H4.dat
+        assertEquals("286946349043d6e56d9f8b11c0da0dcb1cb2f30e28ad1241b6e34cc111e642ba",
+            digest.digest().joinToString("") { "%02x".format(it) })
+    }
+
+    @Test fun case18487575KeepsTheSuffixAndBothNeighborsOnReplacement() {
+        val prior = PensionLotterySeedData.draws.filter { it.roundNo < 302 }.sortedByDescending { it.roundNo }
+        val generator = PensionCase18487575(prior)
+        val first = generator.pair(1, null, emptySet())
+        val last = generator.pair(3, first.last(), first.toSet())
+        val fixed = mapOf(1 to first[0], 3 to last[0], 4 to last[1])
+        val blocked = (first + last).toSet()
+        val changed = generator.replacement(2, first[1], fixed, blocked)
+        assertTrue(changed !in blocked)
+        assertEquals(first[1].takeLast(4), changed.takeLast(4))
+        assertTrue(listOf(first[0], last[0]).all { other -> other.indices.count { other[it] != changed[it] } >= 3 })
+        val alternative = generator.pair(1, null, setOf(first[1]))
+        assertEquals(first[0], alternative[0])
+        assertNotEquals(first[1], alternative[1])
+        assertEquals(first[1].takeLast(4), alternative[1].takeLast(4))
+        val following = generator.pair(3, alternative[1], alternative.toSet())
+        assertTrue(alternative[1].indices.count { alternative[1][it] != following[0][it] } >= 3)
+        assertNotEquals(changed, generator.replacement(2, changed, fixed, blocked + changed))
+    }
+
+    @Test fun pairedGenerationKeepsOriginalMethodOnReplacements() {
+        val input = PensionLotteryGenerationSnapshot(301, "input", "{}")
+        for (method in PensionPairMethod.entries) {
+            val original = input.forFourDigits(method)
+            val replacement = original.forFourDigits(method, replacement = true)
+            assertEquals(method, original.pairMethod)
+            assertEquals(method, replacement.pairMethod)
+            assertTrue(replacement.isFourDigitsReplacement)
+            assertEquals(original, replacement.forFourDigits(method))
+        }
+    }
+
+    @Test fun frozenFreshAndReusedBatchesReproduceTheFirstHistoricalSeed() {
+        val round = 157
+        val history = PensionLotterySeedData.draws.filter { it.roundNo < round }.sortedByDescending { it.roundNo }
+        val model = LotteryPatternModel()
+        val seed = 0x145B2L + round * 1_000_003L
+        val pools = mutableMapOf<String, Any?>()
+        val stages = mutableListOf<Map<String, Any?>>()
+        com.habittracker.ui.lotto.generateTrackedPension(history, seed, 1.0, patternModel = model) { stage ->
+            val pool = stage.getValue("pool")
+            val ref = LottoDesignRecordJson.hash(pool)
+            pools[ref] = pool
+            stages += (stage - "pool") + ("poolRef" to ref)
+        }
+        val input = LotteryResearchInput(LotteryProduct.PENSION_720, pension = history)
+        val frozen = mapOf("preDraw" to true, "inputHash" to LottoDesignRecordJson.hash(input.generationJson()),
+            "operatingModel" to model.json(), "pools" to pools, "models" to mapOf("baseline" to
+                mapOf("seed" to seed.toString(), "stages" to stages)))
+        val proposal = PensionShortlistComparison.freezeBatches(frozen, input, round, "baseline") {}
+        val saved = LottoDesignRecordJson.decode(LottoDesignRecordJson.encode(proposal).toByteArray())
+        val games = LottoDesignRecordJson.objectValue(saved.getValue("games"))
+        assertEquals(listOf("459973", "341748", "431215", "198780"), games["fresh"])
+        assertEquals(listOf("459973", "637062", "348995", "267347"), games["reuse"])
+        val spread = PensionShortlistComparison.freezeSpread(frozen, input, round, "baseline") {}
+        val registered = LottoDesignRecordJson.decode(LottoDesignRecordJson.encode(spread).toByteArray())
+        PensionShortlistComparison.checkBatchSource(registered, frozen)
+        val spreadGames = LottoDesignRecordJson.objectValue(registered.getValue("games"))
+        assertEquals(games["fresh"], spreadGames["existing"])
+        assertEquals(listOf("637203", "969758", "758135", "543930"), spreadGames["spread"])
+        val spreadResult = PensionShortlistComparison.evaluateSpread(registered, "000030")
+        assertEquals(mapOf("existing50" to false, "fixedSpread50" to true, "spread50" to true,
+            "existing4" to false, "spread4" to true), spreadResult["hits"])
+        val pairHits = LottoDesignRecordJson.list(spreadResult.getValue("byType")).map(LottoDesignRecordJson::objectValue)
+        assertEquals(listOf(false, true, true, true), pairHits.map { it["fixedSpread"] })
+        val shortlists = LottoDesignRecordJson.list(registered.getValue("pairs")).map(LottoDesignRecordJson::objectValue)
+        fun suffixes(key: String) = shortlists.flatMap { pair ->
+            LottoDesignRecordJson.list(pair.getValue(key)).map { LottoDesignRecordJson.string(it).takeLast(2) }
+        }.toSet()
+        assertEquals(listOf(47, 82, 82), listOf("existing", "fixedSpread", "spread").map { suffixes(it).size })
+        fun hits(target: String) = PensionShortlistComparison.batchHits(saved, target)
+        assertEquals(mapOf("fresh" to true, "reuse" to false), hits("000048"))
+        assertEquals(mapOf("fresh" to false, "reuse" to true), hits("000062"))
+        assertEquals(mapOf("fresh" to true, "reuse" to true), hits("000073"))
+        assertEquals(mapOf("fresh" to false, "reuse" to false), hits("000003"))
+        assertNull(PensionShortlistComparison.assessCoverage(saved - "suffixCoverage", "000073"))
+        val cases = (0..99).map { suffix ->
+            val number = suffix.toString().padStart(6, '0')
+            val outcome = requireNotNull(PensionShortlistComparison.assessCoverage(saved, number))
+            for ((arm, hit) in hits(number)) {
+                assertEquals(hit, LottoDesignRecordJson.objectValue(outcome.getValue(arm))["outcome"] == "HIT")
+            }
+            outcome
+        }
+        for (arm in listOf("fresh", "reuse")) {
+            val values = cases.map { LottoDesignRecordJson.objectValue(it.getValue(arm)) }
+            val frozenCoverage = LottoDesignRecordJson.objectValue(LottoDesignRecordJson.objectValue(saved.getValue("suffixCoverage")).getValue(arm))
+            val generated = LottoDesignRecordJson.list(frozenCoverage.getValue("generated")).size
+            val ranked = LottoDesignRecordJson.list(frozenCoverage.getValue("ranked")).size
+            assertEquals(100 - generated, values.count { it["outcome"] == "ABSENT" })
+            assertEquals(generated - ranked, values.count { it["outcome"] == "SHORTLIST_LOSS" })
+            assertEquals(ranked - 4, values.count { it["outcome"] == "FINAL_LOSS" })
+            assertEquals(4, values.count { it["outcome"] == "HIT" })
+        }
+    }
+
+    @Test fun uniformCoverageCountsRepeatedSuffixesOnceAcrossIndependentShortlists() {
+        val pool = (0 until 250).map { it.toString().padStart(4, '0') + if (it == 249) "07" else "05" }
+        val coverage = PensionShortlistComparison.SuffixCoverage()
+        coverage.observe(pool, pool.take(50))
+        val first = coverage.snapshot(1)
+        assertEquals(listOf("05", "07"), first["generated"])
+        assertEquals(listOf("05"), first["ranked"])
+        assertEquals(1.2, LottoDesignRecordJson.decimal(first["uniformExpectedRanked"]), 1e-12)
+        coverage.observe(pool, pool.takeLast(50))
+        val second = coverage.snapshot(2)
+        assertEquals(listOf("05", "07"), second["ranked"])
+        assertEquals(1.36, LottoDesignRecordJson.decimal(second["uniformExpectedRanked"]), 1e-12)
+    }
+
+    @Test fun frozenShortlistsUseTheSamePoolAndCountOnlyExactRegularGradesThreeToFive() {
+        val pool = listOf("012345", "912345", "082345", "099345", "017745") +
+            (0 until 245).map { it.toString().padStart(6, '0') }
+        val ref = LottoDesignRecordJson.hash(pool)
+        val scores = DoubleArray(250) { pool[it].last().digitToInt().toDouble() }
+        val ranked = PensionShortlistComparison.shortlist(pool, scores, emptySet())
+        val stages = PensionLotteryGenerationType.entries.map { type -> mapOf("type" to type.name, "poolRef" to ref,
+            "rankingBasis" to "LAST_DIGIT", "ranked" to ranked, "suffixComparison" to mapOf("priorSuffixes" to emptyList<String>()),
+            "allScores" to scores.map { listOf(it, it, 0.0, 0.0) }) }
+        val frozen = mapOf("inputHash" to "fixture", "operatingModel" to LotteryPatternModel().json(),
+            "models" to mapOf("baseline" to mapOf("stages" to stages)), "pools" to mapOf(ref to pool))
+        val input = LotteryResearchInput(LotteryProduct.PENSION_720, pension = draws())
+        val registration = PensionShortlistComparison.freeze(frozen, input, 61, "baseline")
+        val loaded = LottoDesignRecordJson.decode(LottoDesignRecordJson.encode(registration).toByteArray())
+        val result = PensionShortlistComparison.evaluate(loaded, frozen, "012345")
+        val groups = LottoDesignRecordJson.list(loaded.getValue("pairs")).map(LottoDesignRecordJson::objectValue)
+        val results = LottoDesignRecordJson.list(result.getValue("pairs")).map(LottoDesignRecordJson::objectValue)
+        for ((group, evaluated) in groups.zip(results)) {
+            assertEquals(ref, group["poolRef"])
+            assertEquals(ranked, group["frequency"])
+            assertEquals(mapOf("3" to 1, "4" to 1, "5" to 1), evaluated["pool"])
+            assertEquals(evaluated["pool"], evaluated["withoutFrequency"])
+            val uniform = LottoDesignRecordJson.list(group.getValue("uniform")).map(LottoDesignRecordJson::integer)
+            assertEquals(50, uniform.distinct().size)
+            assertEquals((3..5).associate { it.toString() to if (it - 2 in uniform) 1 else 0 }, evaluated["uniform"])
+        }
+    }
 
     @Test fun regenerationClosesAtDeadlineWithoutWaitingForResultSync() {
         val owner = Class.forName("com.habittracker.ui.lotto.PensionLotteryGeneratorViewModelKt")
@@ -85,7 +321,7 @@ class PensionExperimentFlowTest {
         val trace = PensionGenerationTrace()
         val candidate = owner.declaredMethods.single { it.name == "generateCandidate" }
             .apply { isAccessible = true }
-            .invoke(null, analysis, first.type, null, null, emptySet<String>(), otherNumbers, 2_000, first.generationSeed, trace, null, false) as PensionLotteryGeneratedNumber?
+            .invoke(null, analysis, first.type, null, null, emptySet<String>(), otherNumbers, 2_000, first.generationSeed, trace, null, false, null, null, false) as PensionLotteryGeneratedNumber?
         assertNotNull(candidate)
         assertEquals(first.winningNumber, candidate?.winningNumber)
         assertEquals(first.groupNo, candidate?.groupNo)
@@ -161,7 +397,7 @@ class PensionExperimentFlowTest {
         types.forEachIndexed { index, type ->
             val opposite = generated.lastOrNull { it.type.pattern != type.pattern }
             val number = requireNotNull(generate.invoke(null, analysis, type, opposite?.winningNumber, opposite?.groupNo,
-                generated.map { it.winningNumber }.toSet(), generated.toList(), 20_000, 42L + index, null, null, false) as PensionLotteryGeneratedNumber?)
+                generated.map { it.winningNumber }.toSet(), generated.toList(), 20_000, 42L + index, null, null, false, null, null, false) as PensionLotteryGeneratedNumber?)
             assertEquals(true, validate.invoke(null, number, analysis))
             assertEquals(type, number.type)
             if (opposite != null) {

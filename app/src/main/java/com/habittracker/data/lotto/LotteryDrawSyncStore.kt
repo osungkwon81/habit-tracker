@@ -47,11 +47,15 @@ class LotteryDrawSyncStore(context: Context) {
         update(
             current(product).copy(
                 state = LotterySyncState.SUCCESS,
-                message = if (result.savedCount > 0) {
+                message = (if (result.savedCount > 0) {
                     "공식 당첨번호 ${result.savedCount}개 회차를 저장했습니다."
                 } else {
                     "${result.latestOfficialRound}회 공식 당첨번호까지 확인했습니다."
-                },
+                }) + (if (result.lottoPrizePendingRounds.isNotEmpty()) {
+                    " 당첨금 미확인: ${result.lottoPrizePendingRounds.joinToString(", ")}회 (자동 등록 대기)"
+                } else "") + (if (result.pensionPrizeReviewRounds.isNotEmpty()) {
+                    " 당첨금 수동 확인 필요: ${result.pensionPrizeReviewRounds.joinToString(", ")}회"
+                } else ""),
                 attemptCount = 0,
                 lastAttemptAt = now,
                 lastSuccessAt = now,

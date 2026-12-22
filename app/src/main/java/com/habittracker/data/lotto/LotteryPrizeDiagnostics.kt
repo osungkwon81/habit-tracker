@@ -34,6 +34,8 @@ internal object LottoBatchCoverage {
         total
     }
 
+    fun overlapCost(shared: Int): Int = commonPrizeOutcomes[shared] - commonPrizeOutcomes[0]
+
     fun selectByOverlap(scoreOrdered: List<Long>, count: Int, reserved: Set<Long>, prior: Collection<Long> = emptyList()): List<Int> {
         val cost = LongArray(scoreOrdered.size) { i ->
             val game = scoreOrdered[i]
@@ -183,7 +185,8 @@ internal fun prizeDiagnostics(
     // 끝자리별 대표는 보호되므로 일반 후보가 경쟁한 마지막 비보호 후보를 기준으로 삼는다.
     val hasPensionCompressionOrder = LotteryCandidateArchive.isPensionCompressionOrder(stage["rankingBasis"])
     val protected = if (!hasPensionCompressionOrder && pension != null && order != null) order.distinctBy { pool[it].last() }.toSet() else emptySet()
-    val boundary = if (hasPensionCompressionOrder) null else ranked.lastOrNull { it !in protected }
+    val boundary = if (hasPensionCompressionOrder || stage["rankingBasis"] == LottoBalancedI09.POLICY) null else
+        ranked.lastOrNull { it !in protected }
     fun contributions(index: Int): List<Double>? {
         val row = scores?.get(index)?.let(LottoDesignRecordJson::list)?.map(LottoDesignRecordJson::decimal) ?: return null
         if (lotto == null) {

@@ -1,11 +1,21 @@
 package com.habittracker.data.lotto
 
+import com.habittracker.ui.lotto.PensionLotteryGenerationType
+import com.habittracker.ui.lotto.PENSION_CASE3019875_SOURCE
+import com.habittracker.ui.lotto.PENSION_CASE3019875_REPLACEMENT
+import com.habittracker.ui.lotto.PENSION_CASE3019875_PIPELINE
+import com.habittracker.ui.lotto.PensionPairMethod
+
 internal const val CANDIDATE_RECORD_READ_ERROR = "기록 읽기 오류"
 internal const val CANDIDATE_DRAW_PENDING = "추첨 결과 대기"
 internal const val LOTTO_LABORATORY_HISTORY_KEY = "LABORATORY"
+internal const val LOTTO_SECOND_LABORATORY_HISTORY_KEY = "LABORATORY_2"
+internal const val LOTTO_THIRD_LABORATORY_HISTORY_KEY = "LABORATORY_3"
 internal val lottoCandidateStrategyLabels = mapOf("BALANCED" to "균형형", "DIVERSIFIED" to "분산형")
-internal val lottoCandidateHistoryLabels =
-    lottoCandidateStrategyLabels + (LOTTO_LABORATORY_HISTORY_KEY to LottoLaboratoryPool.SOURCE_LABEL)
+private val laboratoryKeys = mapOf(LottoLaboratoryPool.SOURCE_LABEL to LOTTO_LABORATORY_HISTORY_KEY,
+    LottoLaboratoryPool.SECOND_SOURCE_LABEL to LOTTO_SECOND_LABORATORY_HISTORY_KEY,
+    LottoLaboratoryPool.THIRD_SOURCE_LABEL to LOTTO_THIRD_LABORATORY_HISTORY_KEY)
+internal val lottoCandidateHistoryLabels = lottoCandidateStrategyLabels + laboratoryKeys.entries.associate { it.value to it.key }
 
 internal fun candidateGradeLabel(key: String) = when (key) {
     "1_AND_2" -> "1·2등"
@@ -17,12 +27,17 @@ internal fun candidateGradeLabel(key: String) = when (key) {
 
 internal data class CandidateGradeCount(val generated: Int, val ranked: Int)
 internal data class PensionCandidateSetHit(val number: String, val grades: List<String>, val ranked: Boolean)
+internal data class PensionPoolStages(
+    val label: String, val completedAt: String?, val grades: Map<String, CandidateGradeCount>?,
+    val issuedCount: Int?, val issuedGrades: Map<String, Int>?,
+)
 internal data class CandidatePoolResult(
     val direct: Boolean, val grades: Map<String, CandidateGradeCount>, val generatedHits: Int, val rankedHits: Int,
     val pensionSets: List<PensionCandidateSetHit> = emptyList(),
     val lottoStrategy: String? = null,
     val rangeStudy: LottoSelectionRangeStudy? = null,
     val frequencyPool: LottoFrequencyPoolResult? = null,
+    val pensionStages: PensionPoolStages? = null,
 )
 internal data class CandidateRoundTotals(
     val poolCount: Int, val direct: Boolean, val grades: Map<String, CandidateGradeCount>?,
@@ -62,6 +77,7 @@ internal data class CandidateRoundResult(
     val lottoRangeStudies: Map<String, LottoSelectionRangeStudy> = emptyMap(),
     val lottoFrequencyPools: Map<String, LottoFrequencyPoolResult> = emptyMap(),
     val pensionPurchases: CandidateTicketResult? = null,
+    val pensionPools: List<PensionPoolStages> = emptyList(),
 ) {
     val generatedMean: Double? = totals?.run { generatedHits.toDouble() / poolCount }
     val rankedMean: Double? = totals?.run { rankedHits.toDouble() / poolCount }
@@ -141,15 +157,15 @@ internal fun lottoGapBatches(record: Map<String, Any?>, direct: Boolean, evaluat
             return LottoGapBatchArm(wins, grades)
         }
         val time = if (direct) LottoDesignRecordJson.string(record[if (evaluated) "generatedAt" else "startedAt"]) else null
-        val strategy = if (direct && record["source"] == LottoLaboratoryPool.SOURCE_LABEL) LOTTO_LABORATORY_HISTORY_KEY
-            else LottoDesignRecordJson.string(stage.getValue(if (direct) "strategy" else "group"))
+        val laboratory = if (direct) laboratoryKeys[record["source"] as? String] else null
+        val strategy = laboratory ?: LottoDesignRecordJson.string(stage.getValue(if (direct) "strategy" else "group"))
         LottoGapBatchComparison(strategy, time, arm("before"), arm("after"),
             stage["portfolioPolicy"] == LottoBatchCoverage.PORTFOLIO_POLICY)
     }
 }
 
 internal fun candidatePoolResults(record: Map<String, Any?>, input: LotteryResearchInput, round: Int,
-    evaluated: Boolean): List<CandidatePoolResult> {
+    evaluated: Boolean, isPensionRoundPool: Boolean = false, issuedPensionNumbers: Set<String>? = null): List<CandidatePoolResult> {
     val lotto = input.lotto.singleOrNull { it.roundNo == round }
     val pension = input.pension.singleOrNull { it.roundNo == round }
     val mainNumbers = lotto?.numbers()?.map(Int::toString)?.toSet().orEmpty()
@@ -163,9 +179,10 @@ internal fun candidatePoolResults(record: Map<String, Any?>, input: LotteryResea
         val threshold = if (lotto != null) 3 else 2
         for (rawStage in stages) {
             val stage = LottoDesignRecordJson.objectValue(rawStage)
+            val laboratory = if (role == "user") laboratoryKeys[record["source"] as? String] else null
             val strategy = when {
                 !isLotto -> null
-                role == "user" && record["source"] == LottoLaboratoryPool.SOURCE_LABEL -> LOTTO_LABORATORY_HISTORY_KEY
+                laboratory != null -> laboratory
                 else -> (stage["strategy"] as? String)?.takeIf(lottoCandidateStrategyLabels::containsKey)
                     ?: lottoCandidateStrategyLabels.entries.find { role == "user" && it.value == record["source"] }?.key
             }
@@ -180,6 +197,7 @@ internal fun candidatePoolResults(record: Map<String, Any?>, input: LotteryResea
             var generatedHits = 0
             var rankedHits = 0
             val pensionSets = mutableListOf<PensionCandidateSetHit>()
+            var issued: Set<String>? = null
             val grades = if (evaluated) {
                 fun size(key: String) = LottoDesignRecordJson.integer(LottoDesignRecordJson.objectValue(stage.getValue(key)).getValue("count"))
                 if (size("generated") != expectedPool || size("ranked") != expectedRanked) continue
@@ -205,7 +223,19 @@ internal fun candidatePoolResults(record: Map<String, Any?>, input: LotteryResea
                     .getValue(LottoDesignRecordJson.string(stage.getValue("poolRef")))
                 val pool = LottoDesignRecordJson.list(rawPool)
                 val ranked = LottoDesignRecordJson.list(stage.getValue("ranked")).map(LottoDesignRecordJson::integer)
-                if (pool.size != expectedPool || ranked.size != expectedRanked) continue
+                val source = record["source"] as? String
+                val method = PensionPairMethod.fromSource(source)
+                val paired = method != null
+                val replacement = source == PENSION_CASE3019875_REPLACEMENT || (method != null && source == method.replacementSource)
+                if (!isLotto && role == "user" && (source == PENSION_CASE3019875_SOURCE || replacement || paired)) {
+                    val basis = method?.pipeline ?: PENSION_CASE3019875_PIPELINE
+                    val expected = if (replacement) 1 else if (paired) 2 else 4
+                    require(isPensionRoundPool && stage["rankingBasis"] == basis &&
+                        pool.size == expected && ranked == pool.indices.toList() &&
+                        LottoDesignRecordJson.list(stage.getValue("selected")).map(LottoDesignRecordJson::integer) == ranked) {
+                        "${round}회 $source 발급 기록이 올바르지 않습니다."
+                    }
+                } else if (pool.size != expectedPool || ranked.size != expectedRanked) continue
                 val kept = ranked.toSet()
                 require(kept.size == ranked.size && kept.all { it in pool.indices }) { "${round}회 압축 후보의 참조가 잘못되었습니다." }
                 if (isLotto && lotto == null) {
@@ -213,9 +243,19 @@ internal fun candidatePoolResults(record: Map<String, Any?>, input: LotteryResea
                         rangeStudy = rangeStudy, frequencyPool = frequencyPool)
                     continue
                 }
+                if (!isLotto && role == "user") {
+                    issued = if (isPensionRoundPool) issuedPensionNumbers else stage["selected"]?.let { raw ->
+                        LottoDesignRecordJson.list(raw).map { LottoDesignRecordJson.string(pool[LottoDesignRecordJson.integer(it)]) }.toSet()
+                    }
+                    issued?.let { numbers ->
+                        require(kept.mapTo(mutableSetOf()) { LottoDesignRecordJson.string(pool[it]) }.containsAll(numbers)) {
+                            "${round}회 최종 발급 번호가 압축 후보에 없습니다."
+                        }
+                    }
+                }
                 if (lotto != null) rangeStudy = rangeStudy?.assess(lotto) { LottoDesignRecordJson.string(pool[it]) }
                 val counts = mutableMapOf<String, CandidateGradeCount>()
-                for ((i, rawNumber) in pool.withIndex()) {
+                if (lotto != null || pension != null) for ((i, rawNumber) in pool.withIndex()) {
                     val number = LottoDesignRecordJson.string(rawNumber)
                     val matches = if (lotto != null) number.split(',').count(mainNumbers::contains) else {
                         val target = requireNotNull(pension).winningNumber
@@ -244,7 +284,21 @@ internal fun candidatePoolResults(record: Map<String, Any?>, input: LotteryResea
                 }
                 counts
             }
-            result += CandidatePoolResult(role == "user", grades, generatedHits, rankedHits, pensionSets, strategy, rangeStudy, frequencyPool)
+            val resultPool = CandidatePoolResult(role == "user", grades, generatedHits, rankedHits, pensionSets, strategy, rangeStudy, frequencyPool)
+            if (isLotto) {
+                result += resultPool
+                continue
+            }
+            val typeLabel = PensionLotteryGenerationType.entries.firstOrNull { it.name == stage["type"] }?.label
+                ?: record["source"] as? String ?: "후보 묶음"
+            val label = if (role == "user") typeLabel else "연구용 · $typeLabel"
+            val poolGrades = if (pension != null) listOf(resultPool).roundTotals()?.grades else null
+            val finalGrades = issued?.takeIf { pension != null }?.let { numbers ->
+                pensionSets.asSequence().filter { it.number in numbers }.distinctBy { it.number }
+                    .flatMap { it.grades.asSequence() }.groupingBy { it }.eachCount()
+            }
+            result += resultPool.copy(pensionStages = PensionPoolStages(label, record["completedAt"] as? String,
+                poolGrades, issued?.size, finalGrades))
         }
     }
     return result

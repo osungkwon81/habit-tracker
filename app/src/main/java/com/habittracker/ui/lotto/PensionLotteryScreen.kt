@@ -2,6 +2,7 @@ package com.habittracker.ui.lotto
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
@@ -16,22 +17,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
 import com.habittracker.ui.components.AppOutlinedTextField as OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,9 +43,16 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -56,20 +60,28 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.data.local.entity.PensionLotteryDrawEntity
 import com.habittracker.data.local.model.LottoPeriodStatRow
+import com.habittracker.data.lotto.PensionLabMethod
+import com.habittracker.data.lotto.PensionLabReport
+import com.habittracker.data.lotto.PensionLabRound
+import com.habittracker.data.lotto.PensionLabSet
+import com.habittracker.data.lotto.PensionLotteryPrizeRank
 import com.habittracker.ui.digitsOnly
 import com.habittracker.ui.components.AppActionNotice
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppEmptyCard
+import com.habittracker.ui.components.AppLoadingCard
 import com.habittracker.ui.components.AppSaveButton
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSecondaryButton
 import com.habittracker.ui.components.AppSelectableChip
+import com.habittracker.ui.components.AppSpacing
 import com.habittracker.ui.navigation.AppDestination
 import com.habittracker.ui.components.AppStatusText
-import java.time.Instant
+import com.habittracker.ui.components.AppSupportText
+import com.habittracker.ui.components.AppTableRow
 import java.time.LocalDate
-import java.time.ZoneId
 import kotlin.math.roundToInt
 
 private val PensionStatHighBackground = Color(0xFFFFE1D6)
@@ -93,6 +105,9 @@ fun PensionLotteryScreen(
         initialTab?.let(viewModel::initializeMenuTab)
     }
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val laboratory = if (uiState.selectedTab == PensionLotteryTab.LAB) {
+        viewModel.laboratory.collectAsStateWithLifecycle().value
+    } else null
     val officialSyncStatus by viewModel.officialSyncStatus.collectAsStateWithLifecycle()
     val isOfficialSyncing by viewModel.isOfficialSyncing.collectAsStateWithLifecycle()
     var showManualDraw by rememberSaveable { mutableStateOf(false) }
@@ -100,11 +115,13 @@ fun PensionLotteryScreen(
     AppActionNotice(uiState.statusMessage, viewModel::clearStatusMessage)
 
     AppScreen {
-        item {
-            LotteryScreenHeader(
-                lottery = AppDestination.PENSION_LOTTO,
-                latestRoundNo = uiState.latestRoundNo,
-            )
+        if (uiState.selectedTab != PensionLotteryTab.LAB) {
+            item {
+                LotteryScreenHeader(
+                    lottery = AppDestination.PENSION_LOTTO,
+                    latestRoundNo = uiState.latestRoundNo,
+                )
+            }
         }
         item {
             PensionLotteryTabSelector(
@@ -115,6 +132,22 @@ fun PensionLotteryScreen(
         }
 
         when (uiState.selectedTab) {
+            PensionLotteryTab.LAB -> {
+                if (laboratory == null) {
+                    item { AppLoadingCard("실험 기록 불러오는 중") }
+                } else {
+                    laboratory.issue?.let { item { AppStatusText(it) } }
+                    if (laboratory.count > 0) item { PensionLaboratorySummary(laboratory) }
+                    val latestResult = laboratory.rounds.firstOrNull { it.draw != null }
+                    items(laboratory.rounds, key = { "lab-${it.round}" }) { row ->
+                        if (row.round == latestResult?.round) {
+                            AppTableRow(listOf("회차", "구입") + PensionLabMethod.entries.map { it.label }, header = true)
+                        }
+                        PensionLaboratoryRound(row, showMethods = laboratory.count == 0)
+                    }
+                }
+            }
+
             PensionLotteryTab.INPUT -> {
                 item {
                     LotterySyncStatusCard(
@@ -298,6 +331,7 @@ private fun PensionLotteryTabSelector(
 ) {
     val destinations = remember {
         mapOf(
+            PensionLotteryTab.LAB to AppDestination.PENSION_LOTTO_LAB,
             PensionLotteryTab.PURCHASE to AppDestination.PENSION_LOTTO_PURCHASE,
             PensionLotteryTab.WINNING to AppDestination.PENSION_LOTTO_WINNING,
             PensionLotteryTab.ACCOUNTING_STATS to AppDestination.PENSION_LOTTO_STATS,
@@ -316,43 +350,164 @@ private fun PensionLotteryTabSelector(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PensionLaboratorySummary(report: PensionLabReport) {
+    AppSectionCard {
+        Text("누적 ${report.count}회 · 각 ${report.count * 4}세트", style = MaterialTheme.typography.titleMedium)
+        PensionLabTable("구분", showMethods = true) {
+            PensionLabCountRow("당첨 회차") { "${report.totals.getValue(it).winningRounds}회" }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            PensionLotteryPrizeRank.entries.filter { it != PensionLotteryPrizeRank.SECOND }.forEach { rank ->
+                PensionLabCountRow(rank.label) { method ->
+                    (report.totals.getValue(method).byRank[rank] ?: 0).toString()
+                }
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            PensionLabCountRow("5자리 일치") { report.totals.getValue(it).exactFive.toString() }
+            PensionLabCountRow("4자리 일치") { report.totals.getValue(it).exactFour.toString() }
+        }
+        if (report.bonusPending > 0) AppSupportText("보너스 미확인 ${report.bonusPending}회")
+    }
+}
+
+@Composable
+private fun PensionLabTable(first: String, showMethods: Boolean, content: @Composable () -> Unit) {
+    val minimum = (310 * LocalDensity.current.fontScale).dp
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val tableWidth = maxOf(maxWidth, minimum)
+        Row(Modifier.horizontalScroll(rememberScrollState())) {
+            Column(Modifier.width(tableWidth), verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(first, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+                    PensionLabMethod.entries.forEach { method ->
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(method.label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                            if (showMethods) {
+                                val name = when (method) {
+                                    PensionLabMethod.PORTFOLIO -> "기존 보완"
+                                    PensionLabMethod.RANK -> "자리별"
+                                    PensionLabMethod.UNIFORM -> "균등"
+                                }
+                                Text(name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                content()
+            }
+        }
+    }
+}
+
+@Composable
+private fun PensionLabCountRow(label: String, value: (PensionLabMethod) -> String) {
+    Row(Modifier.fillMaxWidth()) {
+        Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        PensionLabMethod.entries.forEach { method ->
+            val text = value(method)
+            val empty = text == "0" || text == "0회"
+            Text(text, modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (empty) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                fontWeight = if (empty) FontWeight.Normal else FontWeight.SemiBold)
+        }
+    }
+}
+
+@Composable
+private fun PensionLaboratoryRound(row: PensionLabRound, showMethods: Boolean) {
+    val draw = row.draw
+    var expanded by rememberSaveable(row.round, draw != null) { mutableStateOf(draw == null && showMethods) }
+    val arrow = if (expanded) "▴" else "▾"
+    val toggle = Modifier.fillMaxWidth()
+        .clickable(
+            role = Role.Button,
+            onClickLabel = if (expanded) "번호 접기" else "세트별 번호 보기",
+            onClick = { expanded = !expanded },
+        )
+        .semantics { stateDescription = if (expanded) "펼침" else "접힘" }
+        .sizeIn(minHeight = 48.dp)
+    if (draw == null) {
+        Row(toggle, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Text("${row.round}회 · 결과 대기", style = MaterialTheme.typography.titleMedium)
+            Text("번호 $arrow", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        }
+    } else {
+        val purchase = if (row.purchases.isEmpty()) "미기록" else pensionLabRanks(row.purchases)
+        AppTableRow(
+            values = listOf("${row.round} $arrow", purchase) + PensionLabMethod.entries.map { pensionLabRanks(row.sets.getValue(it)) },
+            modifier = toggle,
+        )
+    }
+    if (!expanded) return
+    AppSectionCard {
+        if (draw != null) {
+            val purchased = if (row.purchases.isEmpty()) "" else " · 구입 ${row.purchases.size}세트"
+            AppSupportText("${draw.groupNo}조 ${draw.winningNumber} · 보너스 ${draw.bonusNumber ?: "미확인"}$purchased")
+        }
+        val match = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+        PensionLabTable("세트", showMethods) {
+            repeat(4) { index ->
+                Row(Modifier.fillMaxWidth().padding(vertical = AppSpacing.xs)) {
+                    Text("${index + 1}세트", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    PensionLabMethod.entries.forEach { method ->
+                        val set = row.sets.getValue(method)[index]
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(buildAnnotatedString {
+                                set.number.forEachIndexed { p, digit ->
+                                    if (draw != null && draw.winningNumber[p] == digit) {
+                                        withStyle(match) { append(digit) }
+                                    } else append(digit)
+                                }
+                            }, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium)
+                            if (draw != null) PensionLabSetResult(set)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PensionLabSetResult(set: PensionLabSet) {
+    val rank = set.rank?.label
+    val count = "${set.positions}/6"
+    Text(
+        text = if (rank == null) count else "$rank · $count",
+        modifier = Modifier.clearAndSetSemantics {
+            contentDescription = "${rank ?: "미당첨"}, ${set.positions}자리 일치"
+        },
+        style = MaterialTheme.typography.bodySmall,
+        color = if (rank == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+    )
+}
+
+private fun pensionLabRanks(sets: List<PensionLabSet>): String {
+    val counts = sets.mapNotNull { it.rank }.groupingBy { it }.eachCount()
+    return PensionLotteryPrizeRank.entries.mapNotNull { rank ->
+        counts[rank]?.let { "${rank.label}×$it" }
+    }.joinToString("\n").ifEmpty { "미당첨" }
+}
+
 @Composable
 private fun PensionLotteryPurchaseSection(
     onSave: (String, String, () -> Unit) -> Unit,
 ) {
-    var purchaseDate by remember { mutableStateOf(LocalDate.now().toString()) }
+    var purchaseDate by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     var purchaseNumber by remember { mutableStateOf("") }
-    var showDatePicker by remember { mutableStateOf(false) }
-    val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = LocalDate.parse(purchaseDate)
-            .atStartOfDay(ZoneId.systemDefault())
-            .toInstant()
-            .toEpochMilli(),
-    )
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
 
     if (showDatePicker) {
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        datePickerState.selectedDateMillis?.let { millis ->
-                            purchaseDate = Instant.ofEpochMilli(millis)
-                                .atZone(ZoneId.systemDefault())
-                                .toLocalDate()
-                                .toString()
-                        }
-                        showDatePicker = false
-                    },
-                ) { Text("선택") }
+        AppDatePicker(
+            initialDate = runCatching { LocalDate.parse(purchaseDate) }.getOrNull(),
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                purchaseDate = date.toString()
+                showDatePicker = false
             },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("취소") }
-            },
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 
     AppSectionCard {
@@ -441,8 +596,13 @@ private fun PensionLotteryPurchaseRoundCard(
             style = MaterialTheme.typography.bodySmall,
         )
         draw?.let { winningDraw ->
-            Text("1등 당첨 번호 · ${winningDraw.groupNo}조", fontWeight = FontWeight.SemiBold)
-            PensionLotteryNumberRow(winningDraw.winningNumber)
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.compact),
+            ) {
+                Text("1등 당첨 번호 · ${winningDraw.groupNo}조", fontWeight = FontWeight.SemiBold)
+                PensionLotteryNumberRow(winningDraw.winningNumber)
+            }
         }
         results.forEach { result ->
             val purchase = result.purchase
@@ -505,6 +665,7 @@ private fun PensionLotteryAccountingStatsSection(
                 StatMiniCard(title = "당첨", value = formatWon(totalWinning), modifier = Modifier.weight(1f))
                 StatMiniCard(title = "손익", value = formatWon(net), modifier = Modifier.weight(1f))
             }
+            AppSupportText("자동 등록 당첨금은 공식 세전 일시 지급액 기준입니다.")
         }
         AppSectionCard {
             AppSectionHeader(title = "연금복권 ${selectedRange.label} 흐름")

@@ -441,6 +441,7 @@ private fun HabitTrackerApp(
                 }
             }
             listOf(
+                AppDestination.PENSION_LOTTO_LAB to PensionLotteryTab.LAB,
                 AppDestination.PENSION_LOTTO_PURCHASE to PensionLotteryTab.PURCHASE,
                 AppDestination.PENSION_LOTTO_WINNING to PensionLotteryTab.WINNING,
                 AppDestination.PENSION_LOTTO_DRAW to PensionLotteryTab.INPUT,

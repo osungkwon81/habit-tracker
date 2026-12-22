@@ -40,6 +40,7 @@ internal class LotteryCandidateRoundStore(
 
     suspend fun page(before: Int?): CandidateHistoryPage = withContext(Dispatchers.IO) {
         gate.withLock {
+            if (product == LotteryProduct.PENSION_720) return@withLock pensionPage(before)
             val index = archive.historyIndex(product)
             val first = listOfNotNull(index.rounds.lastOrNull(), dao.getFirstCandidateSummaryRound(product.name)).minOrNull()
                 ?: return@withLock CandidateHistoryPage(emptyList(), false)
@@ -52,22 +53,13 @@ internal class LotteryCandidateRoundStore(
             if (rows.isEmpty()) return@withLock CandidateHistoryPage(emptyList(), false)
             // 저장 추천은 후보 파일과 별도로 바뀌므로 조회 시점의 기록을 결합한다.
             val rowsWithRecommendations = database.withTransaction {
-                when (product) {
-                    LotteryProduct.LOTTO_645 -> {
-                        val drawsByRound = dao.getLottoDrawsByRoundNos(pageRounds).associateBy { it.roundNo }
-                        val byRound = dao.getSavedLottoRecommendationGames(pageRounds).groupBy { it.roundNo }
-                        rows.map { row ->
-                            val results = byRound[row.round].orEmpty().groupBy { it.strategy }.mapValues { (_, tickets) ->
-                                lottoResult(tickets, drawsByRound[row.round])
-                            }
-                            row.copy(lottoRecommendations = results)
-                        }
+                val drawsByRound = dao.getLottoDrawsByRoundNos(pageRounds).associateBy { it.roundNo }
+                val byRound = dao.getSavedLottoRecommendationGames(pageRounds).groupBy { it.roundNo }
+                rows.map { row ->
+                    val results = byRound[row.round].orEmpty().groupBy { it.strategy }.mapValues { (_, tickets) ->
+                        lottoResult(tickets, drawsByRound[row.round])
                     }
-                    LotteryProduct.PENSION_720 -> {
-                        val results = pensionResults(dao.getSavedPensionRecommendationRows(pageRounds))
-                        val purchases = pensionResults(dao.getNumberedPensionPurchases(pageRounds))
-                        rows.map { it.copy(recommendation = results[it.round], pensionPurchases = purchases[it.round]) }
-                    }
+                    row.copy(lottoRecommendations = results)
                 }
             }
             val studyRounds = index.slotStudies.keys + dao.getMigratedCandidateRounds(product.name, "\"slotStudies\":{")
@@ -98,6 +90,24 @@ internal class LotteryCandidateRoundStore(
             }
         }
         return CandidateTicketResult(tickets.size, wins, awaitingDraw = draw == null)
+    }
+
+    // 개인 기록만 있는 회차도 후보 파일 유무와 관계없이 표시한다.
+    private suspend fun pensionPage(before: Int?): CandidateHistoryPage = database.withTransaction {
+        val rounds = dao.getPensionResultRounds(before?.toLong() ?: Long.MAX_VALUE, PAGE_SIZE + 1)
+        if (rounds.isEmpty()) return@withTransaction CandidateHistoryPage(emptyList(), false)
+        val page = rounds.take(PAGE_SIZE)
+        val saved = pensionResults(dao.getVisiblePensionResultNumbers(page))
+        val purchases = pensionResults(dao.getNumberedPensionPurchases(page))
+        val rows = page.map { round ->
+            val result = saved[round] ?: purchases.getValue(round)
+            CandidateRoundResult(
+                round = round, totals = null, notes = emptyList(),
+                bonusKnown = !result.awaitingDraw && !result.awaitingBonus,
+                recommendation = saved[round], pensionPurchases = purchases[round],
+            )
+        }
+        CandidateHistoryPage(rows, rounds.size > PAGE_SIZE)
     }
 
     private fun pensionResults(rows: List<PensionNumberDrawRow>): Map<Int, CandidateTicketResult> =
@@ -202,7 +212,11 @@ private fun encodeSummary(product: LotteryProduct, row: CandidateRoundResult): S
         "lottoPools" to row.lottoPools.mapValues { (_, value) -> value?.let(::totals) },
         "selectionRangeStudies" to row.lottoRangeStudies.mapValues { it.value.json() },
         "frequencyPoolStudies" to row.lottoFrequencyPools.mapValues { it.value.json() },
-    ) else emptyMap()
+    ) else mapOf("pensionPools" to row.pensionPools.map { pool ->
+        mapOf("label" to pool.label, "completedAt" to pool.completedAt,
+            "grades" to pool.grades?.mapValues { (_, count) -> listOf(count.generated, count.ranked) },
+            "issuedCount" to pool.issuedCount, "issuedGrades" to pool.issuedGrades)
+    })
     return LottoDesignRecordJson.encode(strategyFields + mapOf(
         "poolPolicy" to latestPoolPolicy(product),
         "totals" to row.totals?.let(::totals),
@@ -220,6 +234,7 @@ private fun decodeSummary(product: LotteryProduct, round: Int, json: String, sou
     val value = decode(json.toByteArray(Charsets.UTF_8))
     val oldSummary = value["poolPolicy"] != latestPoolPolicy(product)
     if (oldSummary && !sourceMissing) return@with null
+    if (product == LotteryProduct.PENSION_720 && "pensionPools" !in value && !sourceMissing) return@with null
     val hasLottoStrategyPools = product == LotteryProduct.LOTTO_645 &&
         (!oldSummary || value["poolPolicy"] == PREVIOUS_LOTTO_POOL_POLICY)
     fun arm(raw: Any?): LottoGapBatchArm {
@@ -228,14 +243,15 @@ private fun decodeSummary(product: LotteryProduct, round: Int, json: String, sou
             list(it).map { grade -> grade?.let(::string) }
         })
     }
+    fun gradeCountsFrom(raw: Any?): Map<String, CandidateGradeCount> = objectValue(raw).mapValues { (_, pair) ->
+        val counts = list(pair)
+        CandidateGradeCount(integer(counts[0]), integer(counts[1]))
+    }
     fun totalsFrom(raw: Any?): CandidateRoundTotals {
         val fields = objectValue(raw)
         val key = gradeCountsKey(product)
         val oldPensionCounts = product == LotteryProduct.PENSION_720 && key !in fields && "grades" in fields
-        val grades = if (oldPensionCounts) null else objectValue(fields.getValue(key)).mapValues { (_, pair) ->
-            val counts = list(pair)
-            CandidateGradeCount(integer(counts[0]), integer(counts[1]))
-        }
+        val grades = if (oldPensionCounts) null else gradeCountsFrom(fields.getValue(key))
         return CandidateRoundTotals(integer(fields.getValue("poolCount")), fields.getValue("direct") as Boolean, grades,
             integer(fields.getValue("generated")), integer(fields.getValue("ranked")))
     }
@@ -259,8 +275,17 @@ private fun decodeSummary(product: LotteryProduct, round: Int, json: String, sou
     }
     if (product == LotteryProduct.PENSION_720 && totals != null && "pensionRankedWinners" !in value && !sourceMissing) return@with null
     val winners = value["pensionRankedWinners"]?.let { raw -> objectValue(raw).mapValues { (_, numbers) -> list(numbers).map(::string) } }
+    val pensionPools = value["pensionPools"]?.let { raw ->
+        list(raw).map { item ->
+            val fields = objectValue(item)
+            PensionPoolStages(string(fields.getValue("label")), fields["completedAt"] as? String,
+                fields["grades"]?.let(::gradeCountsFrom), fields["issuedCount"]?.let(::integer),
+                fields["issuedGrades"]?.let { objectValue(it).mapValues { (_, count) -> integer(count) } })
+        }
+    }.orEmpty()
     CandidateRoundResult(round, totals, notes, bonusKnown, value.getValue("report") as String?, batches, pensionRankedWinners = winners,
         slotStudies = value["slotStudies"]?.let { raw -> objectValue(raw).map { (policy, study) ->
             LastSlotStudy.entries.single { it.policy == policy } to LastSlotComparison.from(objectValue(study))
-        }.toMap() }.orEmpty(), lottoPools = lottoPools, lottoRangeStudies = rangeStudies, lottoFrequencyPools = frequencyPools)
+        }.toMap() }.orEmpty(), lottoPools = lottoPools, lottoRangeStudies = rangeStudies, lottoFrequencyPools = frequencyPools,
+        pensionPools = pensionPools)
 }

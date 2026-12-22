@@ -10,6 +10,7 @@ import com.habittracker.data.repository.HabitRepository
 import com.habittracker.data.lotto.LotteryProduct
 import com.habittracker.data.lotto.LotterySyncStatus
 import com.habittracker.data.lotto.PensionLotteryPrizeHit
+import com.habittracker.data.lotto.PensionLabReport
 import com.habittracker.data.lotto.calculatePensionLotteryPrizeHits
 import com.habittracker.data.lotto.pensionLotteryMatchingSuffixLength
 import com.habittracker.data.lotto.toLotterySyncUserMessage
@@ -20,6 +21,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onEach
@@ -31,6 +33,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 enum class PensionLotteryTab(val label: String) {
+    LAB("실험실"),
     INPUT("당첨번호 입력"),
     MATCH("번호 일치"),
     STATS("당첨번호 통계"),
@@ -87,6 +90,13 @@ class PensionLotteryViewModel(
     private val repository: HabitRepository,
 ) : ViewModel() {
     private val selectedTab = MutableStateFlow(PensionLotteryTab.INPUT)
+    internal val laboratory: StateFlow<PensionLabReport?> = repository.pensionLaboratory.observe()
+        .catch { error ->
+            if (error is CancellationException) throw error
+            android.util.Log.e("PensionLaboratory", "phase=observe", error)
+            emit(PensionLabReport(issue = "실험 기록을 불러오지 못했습니다. 실험실을 다시 열어 주세요."))
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     private var menuTabInitialized = false
     private val selectedRange = MutableStateFlow(PensionLotteryRange.SIXTEEN)
     private val roundInput = MutableStateFlow("")
@@ -427,11 +437,13 @@ class PensionLotteryViewModel(
                 val result = repository.syncOfficialLotteryDraws(LotteryProduct.PENSION_720)
                 repository.markLotterySyncSuccess(result)
                 roundInput.value = (result.latestOfficialRound + 1).toString()
-                statusMessage.value = if (result.savedCount > 0) {
+                statusMessage.value = (if (result.savedCount > 0) {
                     "공식 연금복권 당첨번호 ${result.savedCount}개 회차를 저장했습니다."
                 } else {
                     "${result.latestOfficialRound}회 공식 번호까지 확인했습니다."
-                }
+                }) + if (result.pensionPrizeReviewRounds.isNotEmpty()) {
+                    " 당첨금 수동 확인 필요: ${result.pensionPrizeReviewRounds.joinToString(", ")}회"
+                } else ""
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {

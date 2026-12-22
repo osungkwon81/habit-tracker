@@ -9,8 +9,10 @@ import com.habittracker.data.local.HabitTrackerDatabase
 import com.habittracker.data.local.HabitTrackerDatabaseProtector
 import com.habittracker.data.local.entity.LottoDrawEntity
 import com.habittracker.data.local.entity.LottoTicketEntity
+import com.habittracker.data.local.entity.PensionLotteryDrawEntity
 import com.habittracker.data.repository.HabitRepository
 import java.io.File
+import java.time.LocalDate
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -134,6 +136,114 @@ class LottoPersistenceFixtureTest {
         try { repository.importLottoQrPurchase(qr); fail("이미 보이는 같은 QR은 중복 구매를 추가하면 안 됩니다.") }
         catch (_: IllegalArgumentException) { }
         assertEquals(purchases, count("lotto_purchase"))
+    }
+
+    @Test
+    fun automaticWinningAggregatesPurchasedGamesAndUpdatesOnlyOneRoundRecord() = runBlocking {
+        val dao = database.habitDao()
+        val round = 9999
+        dao.insertLottoDraws(listOf(LottoDrawEntity.from(round, (1..6).toList(), 7)))
+        dao.insertLottoTicket(LottoTicketEntity.from("균형형", listOf(1, 2, 3, 10, 11, 12),
+            roundNo = round, setNo = 1, recommendationRank = 1).copy(isPurchased = true))
+        dao.insertLottoTicket(LottoTicketEntity.from("균형형", listOf(1, 2, 4, 13, 14, 15),
+            roundNo = round, setNo = 1, recommendationRank = 2).copy(isPurchased = true, isHidden = true))
+        dao.insertLottoTicket(LottoTicketEntity.from("균형형", (1..6).toList(),
+            roundNo = round, setNo = 2, recommendationRank = 1, isEvaluationTarget = true))
+        val qr = LottoQrPurchase(round, listOf(listOf(1, 4, 6, 16, 17, 18)))
+        repository.importLottoQrPurchase(qr)
+        val first = dao.getLottoWinningsByRound(round).single()
+        assertEquals(15_000L, first.amount)
+        assertEquals("수동1 자동0.5", first.memo)
+
+        repository.importLottoQrPurchase(LottoQrPurchase(round, listOf(listOf(1, 2, 3, 4, 20, 21))))
+        val updated = dao.getLottoWinningsByRound(round).single()
+        assertEquals(first.id, updated.id)
+        assertEquals(65_000L, updated.amount)
+        assertEquals("수동1 자동5.5", updated.memo)
+
+        repository.deleteLottoRound(round)
+        repository.importLottoQrPurchase(qr)
+        assertEquals(updated, dao.getLottoWinningsByRound(round).single())
+    }
+
+    @Test
+    fun existingManualWinningIsNotDuplicatedOrOverwritten() = runBlocking {
+        val dao = database.habitDao()
+        val round = 9999
+        dao.insertLottoDraws(listOf(LottoDrawEntity.from(round, (1..6).toList(), 7)))
+        repository.saveLottoWinning(round, 5_000L, "수동0.5")
+        val original = dao.getLottoWinningsByRound(round).single()
+        repository.importLottoQrPurchase(LottoQrPurchase(round, listOf(listOf(1, 2, 3, 10, 11, 12))))
+        assertEquals(original, dao.getLottoWinningsByRound(round).single())
+    }
+
+    @Test
+    fun unknownUpperRankPrizeDoesNotRegisterPartialAmount() = runBlocking {
+        val dao = database.habitDao()
+        val round = 9999
+        val draw = LottoDrawEntity.from(round, (1..6).toList(), 7)
+        dao.insertLottoDraws(listOf(draw))
+        repository.importLottoQrPurchase(LottoQrPurchase(round, listOf(
+            listOf(1, 2, 3, 4, 5, 8), listOf(1, 2, 3, 10, 11, 12),
+        )))
+        assertTrue(dao.getLottoWinningsByRound(round).isEmpty())
+        dao.upsertLottoDraw(draw.copy(rank3PrizeAmount = 1_234_567L))
+        repository.importLottoQrPurchase(LottoQrPurchase(round, listOf(listOf(15, 16, 17, 18, 19, 20))))
+        val recorded = dao.getLottoWinningsByRound(round).single()
+        assertEquals(1_239_567L, recorded.amount)
+        assertEquals("자동123.9567", recorded.memo)
+    }
+
+    @Test
+    fun pensionWinningCountsFiveTicketsPerPurchasedSetAndKeepsOneRecord() = runBlocking {
+        val dao = database.habitDao()
+        val purchaseDate = LocalDate.of(2020, 5, 6)
+        dao.upsertPensionLotteryDraw(PensionLotteryDrawEntity(1, 2, "123456", "987654"))
+        repository.saveLottoWinning(1, "로또", 5_000L, "수동0.5")
+        repository.savePensionLotteryPurchase(purchaseDate, "000006")
+        val first = dao.getLottoWinningsByRound(1, "연금").single()
+        assertEquals(5_000L, first.amount)
+        assertEquals("7등 5개", first.memo)
+
+        repository.savePensionLotteryPurchase(purchaseDate, "000056")
+        val updated = dao.getLottoWinningsByRound(1, "연금").single()
+        assertEquals(first.id, updated.id)
+        assertEquals(30_000L, updated.amount)
+        assertEquals("7등 5개 · 6등 5개", updated.memo)
+
+        repository.savePensionLotteryPurchase(purchaseDate, "111111")
+        assertEquals(updated, dao.getLottoWinningsByRound(1, "연금").single())
+        assertEquals(5_000L, dao.getLottoWinningsByRound(1, "로또").single().amount)
+    }
+
+    @Test
+    fun existingManualPensionWinningIsNotOverwritten() = runBlocking {
+        val dao = database.habitDao()
+        dao.upsertPensionLotteryDraw(PensionLotteryDrawEntity(1, 2, "123456", "987654"))
+        repository.saveLottoWinning(1, "연금", 5_000L, "7등5")
+        val original = dao.getLottoWinningsByRound(1, "연금").single()
+        repository.savePensionLotteryPurchase(LocalDate.of(2020, 5, 6), "000006")
+        assertEquals(original, dao.getLottoWinningsByRound(1, "연금").single())
+    }
+
+    @Test
+    fun pensionWinningWaitsForBonusAndDoesNotTreatAnnuityAsLumpSum() = runBlocking {
+        val dao = database.habitDao()
+        val purchaseDate = LocalDate.of(2020, 5, 6)
+        val draw = PensionLotteryDrawEntity(1, 2, "123456")
+        dao.upsertPensionLotteryDraw(draw)
+        repository.savePensionLotteryPurchase(purchaseDate, "000006")
+        assertTrue(dao.getLottoWinningsByRound(1, "연금").isEmpty())
+        dao.upsertPensionLotteryDraw(draw.copy(bonusNumber = "987654"))
+        repository.savePensionLotteryPurchase(purchaseDate, "987654")
+        val lumpSum = dao.getLottoWinningsByRound(1, "연금").single()
+        assertEquals(5_000L, lumpSum.amount)
+        assertEquals("7등 5개", lumpSum.memo)
+        repository.saveLottoWinning(1, "연금", 780_000L, "보너스 실제 수령액")
+        val recorded = dao.getLottoWinningsByRound(1, "연금")
+        assertEquals(2, recorded.size)
+        assertEquals(lumpSum, recorded.first())
+        assertEquals(780_000L, recorded.last().amount)
     }
 
     private suspend fun count(table: String): Long = withContext(Dispatchers.IO) {

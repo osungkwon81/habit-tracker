@@ -35,7 +35,9 @@ internal class LotteryCandidateHistoryViewModel(private val repository: HabitRep
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (error: Exception) {
                 Log.e("LotteryCandidates", "product=$product before=$before phase=history-load", error)
-                state.value = previous.copy(loading = false, error = "후보 기록을 읽지 못했습니다. 다시 시도해 주세요.")
+                val message = if (product == LotteryProduct.PENSION_720) "당첨 결과를 읽지 못했습니다. 다시 시도해 주세요."
+                    else "후보 기록을 읽지 못했습니다. 다시 시도해 주세요."
+                state.value = previous.copy(loading = false, error = message)
             }
         }
     }

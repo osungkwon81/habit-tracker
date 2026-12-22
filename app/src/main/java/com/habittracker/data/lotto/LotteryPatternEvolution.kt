@@ -194,7 +194,7 @@ internal class LotteryPatternEvolution(context: Context,
         val trainingEvaluations = evaluations.filter { it["preDraw"] == true }
             .filterNot { evaluation ->
                 if (!lotto || evaluation["observationSource"] != "user") return@filterNot false
-                if (evaluation["source"] == LottoLaboratoryPool.SOURCE_LABEL) return@filterNot true
+                if (LottoLaboratoryPool.Variant.forSource(evaluation["source"] as? String) != null) return@filterNot true
                 val models = LottoDesignRecordJson.objectValue(evaluation.getValue("models"))
                 val user = LottoDesignRecordJson.objectValue(models.getValue("user"))
                 LottoDesignRecordJson.list(user.getValue("stages")).any { raw ->

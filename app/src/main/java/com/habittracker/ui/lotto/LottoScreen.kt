@@ -4,14 +4,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
@@ -21,15 +24,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Button
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import com.habittracker.ui.components.AppOutlinedTextField as OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,9 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.R
@@ -63,6 +62,8 @@ import com.habittracker.data.lotto.LottoScoreCorrelation
 import com.habittracker.data.lotto.LottoScorePerformance
 import com.habittracker.ui.digitsOnly
 import com.habittracker.ui.components.AppActionNotice
+import com.habittracker.ui.components.AppConfirmDialog
+import com.habittracker.ui.components.AppDatePicker
 import com.habittracker.ui.components.AppEmptyCard
 import com.habittracker.ui.components.AppLoadingCard
 import com.habittracker.ui.components.AppPrimaryButton
@@ -72,20 +73,24 @@ import com.habittracker.ui.components.AppSectionCard
 import com.habittracker.ui.components.AppSectionHeader
 import com.habittracker.ui.components.AppSecondaryButton
 import com.habittracker.ui.components.AppSelectableChip
+import com.habittracker.ui.components.AppSegmentedControl
 import com.habittracker.ui.navigation.AppDestination
 import com.habittracker.ui.components.AppStatusText
 import com.habittracker.ui.components.AppSupportText
 import java.text.NumberFormat
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
+import kotlin.math.ceil
 
-private val LottoCardColor = Color(0xFFFFFFFF)
-private val LottoTextStrongColor = Color(0xFF171C19)
-private val LottoTextMutedColor = Color(0xFF5C6661)
-private val ChatGptAccent = Color(0xFF256A52)
+private val LottoCardColor: Color
+    @Composable get() = MaterialTheme.colorScheme.surface
+private val LottoTextStrongColor: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurface
+private val LottoTextMutedColor: Color
+    @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+private val ChatGptAccent: Color
+    @Composable get() = MaterialTheme.colorScheme.primary
 @Composable
 fun LottoScreen(
     viewModel: LottoViewModel,
@@ -174,19 +179,21 @@ fun LottoScreen(
                         lastGeneratedSource = uiState.lastGeneratedSource,
                         isGenerating = uiState.isGenerating,
                         isSaving = isSavingGenerated,
-                        onGenerateChatGpt = viewModel::generateChatGpt,
                         onGenerateLaboratory = viewModel::generateLaboratory,
+                        onGenerateSecondLaboratory = viewModel::generateSecondLaboratory,
+                        onGenerateThirdLaboratory = viewModel::generateThirdLaboratory,
                     )
                 }
                 val results = listOf(
-                    "균형형" to uiState.chatGptResults,
                     LottoLaboratoryPool.SOURCE_LABEL to uiState.laboratoryResults,
+                    LottoLaboratoryPool.SECOND_SOURCE_LABEL to uiState.secondLaboratoryResults,
+                    LottoLaboratoryPool.THIRD_SOURCE_LABEL to uiState.thirdLaboratoryResults,
                 ).sortedByDescending { (source, _) -> source == uiState.lastGeneratedSource }
                 for ((source, tickets) in results) {
                     if (tickets.isEmpty()) continue
                     item(key = "lotto-generation-$source") {
                         GeneratedTicketSection(
-                            title = if (source == LottoLaboratoryPool.SOURCE_LABEL) "실험실 추천 번호" else "$source 추천 번호",
+                            title = if (source == LottoLaboratoryPool.SOURCE_LABEL) "실험실 1 추천 번호" else "$source 추천 번호",
                             sourceLabel = source,
                             tickets = tickets,
                             isLatest = source == uiState.lastGeneratedSource,
@@ -381,72 +388,42 @@ private fun GeneratorSection(
     lastGeneratedSource: String?,
     isGenerating: Boolean,
     isSaving: Boolean,
-    onGenerateChatGpt: () -> Unit,
     onGenerateLaboratory: () -> Unit,
+    onGenerateSecondLaboratory: () -> Unit,
+    onGenerateThirdLaboratory: () -> Unit,
 ) {
+    val sources = listOf(LottoLaboratoryPool.SOURCE_LABEL, LottoLaboratoryPool.SECOND_SOURCE_LABEL,
+        LottoLaboratoryPool.THIRD_SOURCE_LABEL)
+    var selectedSource by rememberSaveable { mutableStateOf(lastGeneratedSource ?: sources.first()) }
+    val chosenSource = selectedSource.takeIf { it in sources } ?: sources.first()
+    val enabled = !isGenerating && !isSaving
     AppSectionCard {
-        Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(text = "번호 생성", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(
-                text = "한 번에 5게임을 추천합니다. 같은 버튼을 다시 누르면 다음 5게임을 보여줍니다.",
-                color = LottoTextMutedColor,
-                style = MaterialTheme.typography.bodySmall,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                LottoSourceButton(
-                    text = "균형형 생성",
-                    selected = lastGeneratedSource == "균형형",
-                    color = ChatGptAccent,
-                    enabled = !isGenerating && !isSaving,
-                    onClick = onGenerateChatGpt,
-                    modifier = Modifier.weight(1f),
-                )
-                LottoSourceButton(
-                    text = LottoLaboratoryPool.SOURCE_LABEL,
-                    selected = lastGeneratedSource == LottoLaboratoryPool.SOURCE_LABEL,
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    enabled = !isGenerating && !isSaving,
-                    onClick = onGenerateLaboratory,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            if (isGenerating) {
-                AppLoadingCard("추천 번호를 계산하고 있습니다.")
-            } else if (isSaving) {
-                AppLoadingCard("추천 번호를 저장하고 있습니다.")
-            }
+        AppSectionHeader("생성 방식")
+        AppSegmentedControl(
+            options = sources,
+            selected = chosenSource,
+            label = { if (it == LottoLaboratoryPool.SOURCE_LABEL) "실험실 1" else it },
+            onSelect = { selectedSource = it },
+            enabled = enabled,
+        )
+        AppPrimaryButton(
+            text = "5게임 생성",
+            onClick = when (chosenSource) {
+                LottoLaboratoryPool.SECOND_SOURCE_LABEL -> onGenerateSecondLaboratory
+                LottoLaboratoryPool.THIRD_SOURCE_LABEL -> onGenerateThirdLaboratory
+                else -> onGenerateLaboratory
+            },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+        )
+        when {
+            isGenerating -> AppLoadingCard("추천 번호를 계산하고 있습니다.")
+            isSaving -> AppLoadingCard("추천 번호를 저장하고 있습니다.")
+            else -> AppSupportText("같은 방식으로 다시 생성하면 다음 5게임을 볼 수 있습니다.")
         }
     }
 }
 
-@Composable
-private fun LottoSourceButton(
-    text: String,
-    selected: Boolean,
-    color: Color,
-    enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val containerColor = if (selected) color else MaterialTheme.colorScheme.surfaceVariant
-    val contentColor = if (selected && color == ChatGptAccent) Color.White else MaterialTheme.colorScheme.onSurface
-    Button(
-        onClick = onClick,
-        modifier = modifier.sizeIn(minHeight = 52.dp),
-        enabled = enabled,
-        shape = MaterialTheme.shapes.medium,
-        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-            containerColor = containerColor,
-            contentColor = contentColor,
-            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
-        border = androidx.compose.foundation.BorderStroke(1.dp, if (selected) color else MaterialTheme.colorScheme.outline),
-        elevation = androidx.compose.material3.ButtonDefaults.buttonElevation(defaultElevation = 0.dp),
-    ) {
-        Text(text = text, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
-    }
-}
 
 @Composable
 private fun GeneratedTicketSection(
@@ -459,7 +436,7 @@ private fun GeneratedTicketSection(
 ) {
     if (tickets.isEmpty()) return
     var showExplanation by rememberSaveable(sourceLabel) { mutableStateOf(false) }
-    val accentColor = if (sourceLabel == LottoLaboratoryPool.SOURCE_LABEL) MaterialTheme.colorScheme.primary else ChatGptAccent
+    val accentColor = if (LottoLaboratoryPool.Variant.forSource(sourceLabel) != null) MaterialTheme.colorScheme.primary else ChatGptAccent
     Card(
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = LottoCardColor),
@@ -816,6 +793,7 @@ private fun RoundSavedTicketDeck(
                                                 }
                                             },
                                             enabled = setNote.isNotBlank() && !isPurchased,
+                                            showBorder = true,
                                         )
                                     }
                                     AppSecondaryButton(
@@ -823,6 +801,7 @@ private fun RoundSavedTicketDeck(
                                         onClick = { if (setNote.isNotBlank()) onDeleteSet(source, setNote) },
                                         modifier = Modifier.sizeIn(minWidth = 80.dp),
                                         enabled = setNote.isNotBlank() && !isPurchased && !isControl,
+                                        showBorder = true,
                                     )
                                 }
                                 if (!isControl && setTickets.all { it.inputDataHash != null }) {
@@ -869,7 +848,6 @@ private fun RoundSavedTicketDeck(
 }
 
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LotteryPurchaseSection(
     lotteryName: String,
@@ -877,35 +855,24 @@ internal fun LotteryPurchaseSection(
     requiresRoundNo: Boolean,
     onSave: (String, String, String, String, () -> Unit) -> Unit,
 ) {
-    var purchaseDate by remember { mutableStateOf(LocalDate.now().toString()) }
+    var purchaseDate by rememberSaveable { mutableStateOf(LocalDate.now().toString()) }
     var roundNo by remember(defaultRoundNo) { mutableStateOf(defaultRoundNo?.toString().orEmpty()) }
     var amount by remember { mutableStateOf("") }
     var memo by remember { mutableStateOf("") }
-    var showDatePicker by remember { mutableStateOf(false) }
-    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = LocalDate.parse(purchaseDate).toEpochMillis())
+    var showDatePicker by rememberSaveable { mutableStateOf(false) }
     fun addAmount(value: Long) {
         amount = ((amount.toLongOrNull() ?: 0L) + value).toString()
     }
 
     if (showDatePicker) {
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        datePickerState.selectedDateMillis?.let { millis ->
-                            purchaseDate = millis.toLocalDateString()
-                        }
-                        showDatePicker = false
-                    },
-                ) { Text("선택") }
+        AppDatePicker(
+            initialDate = runCatching { LocalDate.parse(purchaseDate) }.getOrNull(),
+            onDismiss = { showDatePicker = false },
+            onSelect = { date ->
+                purchaseDate = date.toString()
+                showDatePicker = false
             },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("취소") }
-            },
-        ) {
-            DatePicker(state = datePickerState)
-        }
+        )
     }
 
     AppSectionCard {
@@ -1087,6 +1054,9 @@ internal fun LotteryWinningSection(
 
     AppSectionCard {
         AppSectionHeader(title = "$lotteryName 당첨 이력 입력")
+        if (lotteryName == "연금복권") {
+            AppSupportText("3~7등은 자동 등록됩니다. 1·2등·보너스는 실제 수령액만 입력하세요.")
+        }
         OutlinedTextField(value = roundNo, onValueChange = { roundNo = it.digitsOnly() }, modifier = Modifier.fillMaxWidth(), label = { Text("회차") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
         OutlinedTextField(value = amount, onValueChange = { amount = it.digitsOnly() }, modifier = Modifier.fillMaxWidth(), label = { Text("당첨 금액 (원)") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)
         if (amount.isNotBlank()) {
@@ -1109,9 +1079,11 @@ internal fun LotteryWinningSection(
 
 @Composable
 internal fun LotteryWinningCard(winning: LottoWinningEntity, onDelete: (Long) -> Unit) {
+    val automatic = winning.sourceLabel == LottoWinningEntity.AUTO_RESULT_SOURCE
+    var confirmDelete by rememberSaveable(winning.id) { mutableStateOf(false) }
     AppSectionCard {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = "${lotteryTypeLabel(winning.lottoType)} · ${winning.roundNo}회차",
                     style = MaterialTheme.typography.titleMedium,
@@ -1119,12 +1091,34 @@ internal fun LotteryWinningCard(winning: LottoWinningEntity, onDelete: (Long) ->
                 )
                 Text(text = formatWon(winning.amount), color = LottoTextStrongColor, fontWeight = FontWeight.SemiBold)
                 winning.memo?.let { Text(text = it, color = LottoTextMutedColor) }
+                if (automatic) AppSupportText("자동 등록 · 공식 세전 당첨금")
             }
-            AppSecondaryButton(text = "삭제", onClick = { onDelete(winning.id) })
+            AppSecondaryButton(text = "삭제", onClick = {
+                if (automatic) confirmDelete = true else onDelete(winning.id)
+            })
         }
+    }
+    if (confirmDelete) {
+        AppConfirmDialog(
+            title = "당첨 이력 삭제",
+            message = "${winning.roundNo}회차 ${formatWon(winning.amount)} 당첨 이력을 삭제할까요?\n" +
+                "구매번호가 남아 있으면 추첨 결과를 다시 확인할 때 자동 등록될 수 있습니다.",
+            confirmText = "삭제",
+            destructive = true,
+            onConfirm = { confirmDelete = false; onDelete(winning.id) },
+            onDismiss = { confirmDelete = false },
+        )
     }
 }
 
+
+private val lottoStatsSourceLabels = mapOf(
+    "QR 코드" to "QR",
+    "무작위 대조군" to "무작위",
+    LottoLaboratoryPool.SOURCE_LABEL to "실험실 1",
+    LottoLaboratoryPool.SECOND_SOURCE_LABEL to "실험실 2",
+    LottoLaboratoryPool.THIRD_SOURCE_LABEL to "실험실 3",
+)
 
 @Composable
 private fun LottoStatsSection(
@@ -1147,10 +1141,10 @@ private fun LottoStatsSection(
                 StatMiniCard(title = "당첨", value = formatWon(totalWinning), modifier = Modifier.weight(1f))
                 StatMiniCard(title = "손익", value = formatWon(net), modifier = Modifier.weight(1f))
             }
+            AppSupportText("자동 등록 당첨금은 공식 세전 금액 기준입니다.")
         }
         AppSectionCard {
             AppSectionHeader(title = "생성 방식별 당첨 통계")
-            WinningStyleRateSummary(winningTypeStats = winningTypeStats)
             WinningTypeTable(winningTypeStats = winningTypeStats)
         }
         AppSecondaryButton(
@@ -1160,11 +1154,11 @@ private fun LottoStatsSection(
         if (showRecommendationDetails) {
         AppSectionCard {
             AppSectionHeader(title = "패턴 적합 점수 성과")
-            ScorePerformanceSummary(scorePerformances)
+            ScorePerformanceSummary(scorePerformances.filter { it.sourceLabel in lottoStatsSourceLabels })
         }
         AppSectionCard {
             AppSectionHeader(title = "무작위 대조군 비교")
-            ControlComparisonSummary(controlComparisons)
+            ControlComparisonSummary(controlComparisons.filter { it.sourceLabel in lottoStatsSourceLabels })
         }
         }
         AppSectionCard {
@@ -1204,7 +1198,7 @@ private fun ControlComparisonSummary(comparisons: List<LottoControlComparison>) 
             val difference = "%+.2f".format(comparison.averageMatchDifference)
             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    text = comparison.sourceLabel,
+                    text = lottoStatsSourceLabels.getValue(comparison.sourceLabel),
                     color = LottoTextStrongColor,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -1259,7 +1253,7 @@ private fun ScorePerformanceSummary(performances: List<LottoScorePerformance>) {
         performances.forEach { performance ->
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    text = performance.sourceLabel,
+                    text = lottoStatsSourceLabels.getValue(performance.sourceLabel),
                     color = LottoTextStrongColor,
                     fontWeight = FontWeight.SemiBold,
                 )
@@ -1312,81 +1306,46 @@ private fun correlationResultText(correlation: LottoScoreCorrelation): String {
     return "$direction $strength · r=${"%.2f".format(coefficient)} · ${correlation.sampleCount}회차"
 }
 
-@Composable
-private fun WinningStyleRateSummary(winningTypeStats: List<LottoWinningTypeStat>) {
-    if (winningTypeStats.isEmpty()) {
-        Text(text = "평가할 번호가 없습니다.", color = LottoTextMutedColor)
-        return
-    }
-
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        winningTypeStats.forEach { stat ->
-            val winningCount = totalWinningCount(stat)
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(text = statDisplayLabel(stat), color = LottoTextStrongColor, fontWeight = FontWeight.SemiBold)
-                Text(
-                    text = "평가 대비 당첨 ${purchaseWinningRate(stat)}% · ${winningCount}/${stat.evaluatedTicketCount}건 · 평균 일치 ${"%.2f".format(stat.averageMatchCount)}개",
-                    color = LottoTextMutedColor,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                if (stat.sourceLabel == "QR 코드") {
-                    Text(text = "실물 QR 구입 번호", color = LottoTextMutedColor, style = MaterialTheme.typography.bodySmall)
-                } else if (stat.sourceLabel == "무작위 대조군") {
-                    Text(text = "분석점수·스타일 평가 대상 아님", color = LottoTextMutedColor, style = MaterialTheme.typography.bodySmall)
-                } else {
-                    Text(
-                            text = "저장 적합점수 ${stat.averageAnalysisScore?.let { "%.1f".format(it) } ?: "-"} · " +
-                            "스타일 적합 ${stylePassRate(stat)}% · 평균 ${stat.averageStyleScore}점",
-                        color = LottoTextMutedColor,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-        }
-    }
-}
-
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WinningTypeTable(winningTypeStats: List<LottoWinningTypeStat>) {
-    val rows: MutableList<Pair<String, LottoWinningTypeStat?>> =
-        winningTypeStats.map { it.sourceLabel to it }.toMutableList()
-    if (rows.none { (source, _) -> source == LottoLaboratoryPool.SOURCE_LABEL }) {
-        rows += LottoLaboratoryPool.SOURCE_LABEL to null
+    val statsBySource = remember(winningTypeStats) {
+        winningTypeStats.groupBy { it.sourceLabel }
     }
 
     val ranks = listOf("5등", "4등", "3등", "2등", "1등")
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(text = "당첨 등수별 건수", color = LottoTextMutedColor, style = MaterialTheme.typography.bodySmall)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = "유형", modifier = Modifier.weight(1.2f), fontWeight = FontWeight.Bold)
-            ranks.forEach { rank ->
-                Text(text = rank, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-            }
-        }
-        rows.forEach { (source, stat) ->
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Column(modifier = Modifier.weight(1.2f)) {
-                    Text(text = source, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
-                }
-                ranks.forEach { rank ->
-                    Text(text = stat?.let { (it.counts[rank] ?: 0).toString() } ?: "–",
-                        modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        lottoStatsSourceLabels.forEach { (source, label) ->
+            val stats = statsBySource[source].orEmpty()
+            val total = stats.sumOf { it.evaluatedTicketCount }
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(text = label, fontWeight = FontWeight.SemiBold, color = LottoTextStrongColor)
+                if (total == 0) {
+                    AppSupportText("평가 기록 없음")
+                } else {
+                    val winningCount = stats.sumOf { it.counts.values.sum() }
+                    AppSupportText("평가 ${total}게임 · 당첨 ${winningCount}건 (${winningRate(winningCount, total)})")
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        ranks.forEach { rank ->
+                            val count = stats.sumOf { it.counts[rank] ?: 0 }
+                            Text(
+                                text = "$rank ${count}건 (${winningRate(count, total)})",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = LottoTextStrongColor,
+                            )
+                        }
+                    }
                 }
             }
         }
     }
 }
 
-private fun stylePassRate(stat: LottoWinningTypeStat): Int =
-    if (stat.evaluatedTicketCount == 0) 0 else (stat.stylePassCount * 100) / stat.evaluatedTicketCount
-
-private fun purchaseWinningRate(stat: LottoWinningTypeStat): String =
-    if (stat.evaluatedTicketCount == 0) "0.0" else "%.1f".format(totalWinningCount(stat) * 100.0 / stat.evaluatedTicketCount)
-
-private fun totalWinningCount(stat: LottoWinningTypeStat): Int =
-    stat.counts.values.sum()
-
-private fun statDisplayLabel(stat: LottoWinningTypeStat): String = stat.sourceLabel
+private fun winningRate(count: Int, total: Int): String = "%.2f%%".format(count * 100.0 / total)
 
 @Composable
 internal fun StatMiniCard(title: String, value: String, modifier: Modifier = Modifier) {
@@ -1413,55 +1372,56 @@ private fun LottoNumbersCard(numbers: List<Int>, bonusNumber: Int? = null) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LottoNumberRow(numbers: List<Int>, bonusNumber: Int? = null) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = LocalDensity.current
+        val fontScale = density.fontScale.coerceAtLeast(1f)
+        val gap = 4.dp
+        val bonusCount = if (bonusNumber != null) 1 else 0
+        val ballCount = (numbers.size + bonusCount).coerceAtLeast(1)
+        val signWidth = if (bonusNumber != null) (14 * fontScale).dp else 0.dp
+        val gaps = (ballCount + bonusCount - 1).coerceAtLeast(0)
+        val singleRowSize = with(density) {
+            // FlowRow는 줄바꿈을 계산할 때 간격을 픽셀 단위로 올림한다.
+            val gapPixels = ceil(gap.toPx()).toInt() * gaps
+            ((constraints.maxWidth - signWidth.roundToPx() - gapPixels) / ballCount).toDp()
+        }
+        val ballSize = singleRowSize.coerceIn(
+            minOf((26 * fontScale).dp, maxWidth),
+            (44 * fontScale).dp,
+        )
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap),
+            maxItemsInEachRow = if (bonusNumber == null && ballSize > singleRowSize) (ballCount + 1) / 2 else ballCount,
+        ) {
+            numbers.forEach { LottoBall(it, ballSize) }
+            if (bonusNumber != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
+                    Text("+", Modifier.width(signWidth), style = MaterialTheme.typography.labelMedium,
+                        color = LottoTextMutedColor, textAlign = TextAlign.Center)
+                    LottoBall(bonusNumber, ballSize)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LottoBall(number: Int, size: Dp) {
+    Box(
+        modifier = Modifier.size(size).clip(CircleShape).background(lottoBallColor(number)),
+        contentAlignment = Alignment.Center,
     ) {
-        numbers.forEach { number ->
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-                    .clip(CircleShape)
-                    .background(lottoBallColor(number)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "%02d".format(number),
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    color = Color.White,
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
-        }
-        bonusNumber?.let { bonus ->
-            Text(
-                text = "+",
-                color = LottoTextMutedColor,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-            )
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .aspectRatio(1f)
-                    .clip(CircleShape)
-                    .background(lottoBallColor(bonus)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = "%02d".format(bonus),
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    color = Color.White,
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
-        }
+        Text(
+            text = "%02d".format(number),
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            style = MaterialTheme.typography.titleMedium,
+        )
     }
 }
 
@@ -1522,14 +1482,6 @@ private fun formatWeeklyPeriod(period: String): String {
     return "${sunday.monthValue}/${sunday.dayOfMonth} ~ ${saturday.monthValue}/${saturday.dayOfMonth}"
 }
 
-private fun LocalDate.toEpochMillis(): Long {
-    return atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-}
-
-private fun Long.toLocalDateString(): String {
-    return Instant.ofEpochMilli(this).atZone(ZoneId.systemDefault()).toLocalDate().toString()
-}
-
 private fun extractRoundNo(ticket: LottoTicketEntity): Int? {
     return ticket.roundNo ?: ticket.note
         ?.takeIf { it.startsWith("ROUND:") }
@@ -1545,9 +1497,9 @@ private fun extractSetNo(note: String?): Int? {
 }
 
 private fun lottoBallColor(number: Int) = when (number) {
-    in 1..10 -> Color(0xFFFBC400)
-    in 11..20 -> Color(0xFF69A5FF)
-    in 21..30 -> Color(0xFFFF6B6B)
-    in 31..40 -> Color(0xFFA0A0A0)
-    else -> Color(0xFF76B947)
+    in 1..10 -> Color(0xFFE08F00)
+    in 11..20 -> Color(0xFF0063CC)
+    in 21..30 -> Color(0xFFD8314F)
+    in 31..40 -> Color(0xFF6E7382)
+    else -> Color(0xFF2C9E44)
 }

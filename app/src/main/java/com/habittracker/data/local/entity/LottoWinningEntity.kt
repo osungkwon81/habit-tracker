@@ -25,4 +25,8 @@ data class LottoWinningEntity(
     val memo: String? = null,
     @ColumnInfo(name = "created_at")
     val createdAt: LocalDateTime = LocalDateTime.now(),
-)
+) {
+    companion object {
+        const val AUTO_RESULT_SOURCE = "당첨 결과 자동 등록"
+    }
+}

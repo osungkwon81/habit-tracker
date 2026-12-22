@@ -47,12 +47,24 @@ import com.habittracker.data.lotto.LotteryCandidateRoundStore
 import com.habittracker.data.lotto.LottoQrImportResult
 import com.habittracker.data.lotto.LottoGeneratedTicket
 import com.habittracker.data.lotto.LottoBatchCoverage
+import com.habittracker.data.lotto.LottoBalancedI09
 import com.habittracker.data.lotto.LottoGenerationMode
 import com.habittracker.data.lotto.LottoPortfolioPage
 import com.habittracker.data.lotto.LottoRoundPortfolio
 import com.habittracker.data.lotto.LottoSelectionRangeStudy
 import com.habittracker.data.lotto.LottoHedgePool
 import com.habittracker.data.lotto.LottoLaboratoryPool
+import com.habittracker.data.lotto.LottoLaboratoryR5
+import com.habittracker.data.lotto.LottoLaboratory2162
+import com.habittracker.data.lotto.PensionFirstFourIssuance
+import com.habittracker.data.lotto.PensionFirstFourPlan
+import com.habittracker.data.lotto.PensionLaboratory
+import com.habittracker.ui.lotto.PENSION_CASE3019875_SOURCE
+import com.habittracker.ui.lotto.PENSION_CASE3019875_REPLACEMENT
+import com.habittracker.ui.lotto.usesCase3019875
+import com.habittracker.ui.lotto.PENSION_FOUR_DIGITS_PIPELINE
+import com.habittracker.ui.lotto.PENSION_CASE18487575_PIPELINE
+import com.habittracker.ui.lotto.pairMethod
 import com.habittracker.data.lotto.LottoGenerationSnapshot
 import com.habittracker.data.lotto.LottoControlComparison
 import com.habittracker.data.lotto.LottoNumberGenerator
@@ -71,6 +83,7 @@ import com.habittracker.data.lotto.OfficialLottoDraw
 import com.habittracker.data.lotto.OfficialPensionLotteryDraw
 import com.habittracker.data.lotto.PensionLotteryPurchasedNumberResult
 import com.habittracker.data.lotto.calculatePensionLotteryPrizeHits
+import com.habittracker.data.lotto.PensionLotteryPrizeRank
 import com.habittracker.data.lotto.pensionLotteryMatchingSuffixLength
 import com.habittracker.data.lotto.lotteryEvaluationDeadline
 import com.habittracker.data.lotto.lotteryEvaluationNow
@@ -151,6 +164,8 @@ import kotlin.math.max
 import kotlin.math.roundToLong
 import kotlin.math.sqrt
 
+internal const val PENSION_SET_PRICE = 5_000
+
 /**
  * ViewModel과 로컬 DB·외부 주식 API 사이의 데이터 경계를 담당한다.
  * 화면은 DAO나 네트워크 구현을 직접 호출하지 않고 이 Repository가 제공하는 유스케이스를 사용한다.
@@ -165,6 +180,7 @@ class HabitRepository(
     val householdPrices = com.habittracker.data.HouseholdPrices(context, database, databaseProtector)
     internal val pensionExperiments = com.habittracker.data.lotto.PensionExperimentStore(context)
     private val lotteryContext = context.applicationContext
+    internal val pensionLaboratory = PensionLaboratory(lotteryContext, database, ::requestLotteryRecordBackup)
     internal val adaptiveSettings = com.habittracker.data.lotto.LotteryAdaptiveSettings(lotteryContext)
     internal val patternEvolution = com.habittracker.data.lotto.LotteryPatternEvolution(lotteryContext)
     private val candidateArchive = com.habittracker.data.lotto.LotteryCandidateArchive(lotteryContext)
@@ -219,20 +235,36 @@ class HabitRepository(
         return id
     }
 
-    internal suspend fun nextPensionNumber(snapshot: PensionLotteryGenerationSnapshot,
-        type: PensionLotteryGenerationType, others: List<PensionLotteryGeneratedNumber>, excluded: Set<String>,
-        createStage: (Long, Set<String>) -> Map<String, Any?>,
-        select: (Map<String, Any?>, PensionLotteryGenerationSnapshot, Set<String>, Long, Boolean) -> PensionLotteryGeneratedNumber,
-    ): PensionLotteryGeneratedNumber = candidateArchive.nextPensionNumber(snapshot, type, others, excluded, inputIsCurrent = {
+    internal suspend fun regeneratePensionNumber(
+        snapshot: PensionLotteryGenerationSnapshot, target: PensionLotteryGeneratedNumber, excluded: Set<String>,
+        pick: (Long, Set<String>, List<String>) -> String,
+    ): PensionFirstFourIssuance = candidateArchive.regeneratePensionNumber(snapshot, target, excluded, inputIsCurrent = {
         val draws = habitDao.getAllPensionLotteryDraws()
         draws.firstOrNull()?.roundNo == snapshot.analysisThroughRound && pensionGenerationInputHash(draws) == snapshot.inputDataHash
-    }, create = { shown ->
-        val started = lotteryEvaluationNow()
-        val seed = kotlin.random.Random.nextLong()
-        val stage = withContext(Dispatchers.Default) { createStage(seed, shown) }
+    }, pick = pick, record = { seed, started, stage ->
         recordUserCandidates(LotteryProduct.PENSION_720, snapshot.analysisThroughRound, snapshot.inputDataHash,
-            snapshot.configJson, type.label, seed, started, listOf(stage))
-    }, select = select).also { requestLotteryRecordBackup() }
+            snapshot.configJson, snapshot.pairMethod?.replacementSource ?: PENSION_CASE3019875_REPLACEMENT,
+            seed, started, listOf(stage))
+    }).also { requestLotteryRecordBackup() }
+
+    internal suspend fun generateFirstPensionSets(snapshot: PensionLotteryGenerationSnapshot, excluded: Set<String>,
+        alreadyStarted: Boolean, occupiedSlots: Set<Int>, createStage: (PensionLotteryGenerationSnapshot, PensionLotteryGenerationType, Long, String?) -> Map<String, Any?>,
+        plan: (List<String>, List<String>, Long) -> PensionFirstFourPlan,
+    ): List<PensionFirstFourIssuance> = candidateArchive.nextPensionFirstFour(snapshot, excluded, alreadyStarted, occupiedSlots, inputIsCurrent = {
+        val draws = habitDao.getAllPensionLotteryDraws()
+        draws.firstOrNull()?.roundNo == snapshot.analysisThroughRound && pensionGenerationInputHash(draws) == snapshot.inputDataHash
+    }, create = { frozen, type, seed, first ->
+        val started = lotteryEvaluationNow()
+        val stage = withContext(Dispatchers.Default) { createStage(frozen, type, seed, first) }
+        val method = frozen.pairMethod
+        val source = when {
+            method != null -> method.sources[(seed % 32L).toInt() / 2]
+            frozen.usesCase3019875 -> PENSION_CASE3019875_SOURCE
+            else -> type.label
+        }
+        recordUserCandidates(LotteryProduct.PENSION_720, frozen.analysisThroughRound, frozen.inputDataHash,
+            frozen.configJson, source, seed, started, listOf(stage))
+    }, plan = plan).also { requestLotteryRecordBackup() }
 
     internal suspend fun nextLottoPortfolioPage(source: String): LottoPortfolioPage =
         requireNotNull(accessLottoPortfolio(source, prepareRound = null))
@@ -244,29 +276,63 @@ class HabitRepository(
     private suspend fun accessLottoPortfolio(source: String, prepareRound: Int?): LottoPortfolioPage? = withContext(Dispatchers.IO) {
         require(source in activeLottoSources) { "지원하지 않는 번호 생성 방식입니다." }
         val balanced = source == "균형형"
-        val laboratory = source == LottoLaboratoryPool.SOURCE_LABEL
+        val laboratory = LottoLaboratoryPool.Variant.forSource(source)
         val initial = getLottoGenerationSnapshot(balanced, LottoGenerationMode.PRECISE)
         if (prepareRound != null) require(initial.targetRoundNo == prepareRound &&
             lotteryEvaluationNow().isBefore(lotteryEvaluationDeadline(LotteryProduct.LOTTO_645, prepareRound))) {
             "${prepareRound}회 추첨 전 후보를 준비할 수 없습니다. 현재 대상은 ${initial.targetRoundNo}회입니다."
         }
-        val snapshot = initial.copy(configJson = JSONObject(initial.configJson)
+        val i09 = balanced && initial.targetRoundNo >= LottoBalancedI09.FIRST_ROUND
+        val snapshot = initial.copy(middleGapNumbers = if (i09) null else initial.middleGapNumbers,
+            configJson = JSONObject(initial.configJson)
             .put("fiveGameSelection", LottoBatchCoverage.PORTFOLIO_POLICY)
             .put("selectionPoolSize", if (balanced) 260 else 12_000)
             .put("portfolioSize", LottoBatchCoverage.PORTFOLIO_SIZE)
-            .put("shortlistStudy", LottoRoundPortfolio.SHORTLIST_POLICY)
-            .put("selectionRangeStudy", LottoSelectionRangeStudy.POLICY)
             .apply {
-                if (laboratory) {
-                    put("candidateSampling", JSONObject().put("method", LottoLaboratoryPool.POLICY)
+                if (!i09) {
+                    put("shortlistStudy", LottoRoundPortfolio.SHORTLIST_POLICY)
+                    put("selectionRangeStudy", LottoSelectionRangeStudy.POLICY)
+                }
+                if (i09) {
+                    remove("gapBatchPolicy")
+                    remove("middleGapScoring")
+                    remove("middleGapNumbers")
+                    put("candidateSampling", LottoBalancedI09.settings())
+                    getJSONObject("baseFilter").put("statisticalPatterns", "G6_PACKET_SCORE")
+                } else if (laboratory == LottoLaboratoryPool.Variant.REVERSE_2162) {
+                    put("candidateSampling", JSONObject().put("method", laboratory.policy)
+                        .put("case", LottoLaboratory2162.CASE)
+                        .put("historyWindow", LottoLaboratory2162.HISTORY_SIZE)
+                        .put("fitWindow", LottoLaboratory2162.WINDOW)
+                        .put("compressionCase", LottoLaboratory2162.COMPRESSION)
+                        .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
+                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_2162_REVERSE_6_PLUS_4")
+                } else if (laboratory == LottoLaboratoryPool.Variant.R5) {
+                    put("candidateSampling", JSONObject().put("method", laboratory.policy)
+                        .put("case", "R5").put("templateSha256", LottoLaboratoryR5.TEMPLATE_SHA256)
+                        .put("historyWindow", LottoLaboratoryR5.HISTORY_SIZE)
+                        .put("compressionCase", LottoLaboratoryR5.COMPRESSION)
+                        .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
+                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_R5_F52_6A")
+                } else if (laboratory != null) {
+                    put("candidateSampling", JSONObject().put("method", laboratory.policy)
                         .put("case", LottoLaboratoryPool.RAW_CASE).put("historyWindow", 312)
-                        .put("primaryParent", LottoLaboratoryPool.PRIMARY_PARENT).put("retainedSize", LottoLaboratoryPool.RETAINED_SIZE)
+                        .put("primaryParent", laboratory.parent).put("retainedSize", laboratory.retained)
                         .put("compressionCase", LottoLaboratoryPool.COMPRESSION_CASE)
                         .put("initialRange", LottoLaboratoryPool.INITIAL_RANGE)
                         .put("initialSize", LottoLaboratoryPool.INITIAL_SIZE)
                         .put("middleSize", LottoLaboratoryPool.MIDDLE_SIZE)
-                        .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
-                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_CASE_${LottoLaboratoryPool.RAW_CASE}")
+                        .put("finalSize", LottoLaboratoryPool.FINAL_SIZE).apply {
+                            if (laboratory == LottoLaboratoryPool.Variant.C5) {
+                                put("donorMethod", "min-quad-repetition")
+                                put("donorTrials", LottoLaboratoryPool.DONOR_TRIALS)
+                                put("initialMethod", "C5")
+                                put("upperSlots", LottoLaboratoryPool.C5_TOP_SLOTS)
+                                put("trialsPerStratum", LottoLaboratoryPool.C5_TRIALS)
+                            }
+                        })
+                    getJSONObject("baseFilter").put("statisticalPatterns", if (laboratory == LottoLaboratoryPool.Variant.C5)
+                        "LABORATORY_OVERLAP50_C5" else "LABORATORY_CASE_${LottoLaboratoryPool.RAW_CASE}")
                 } else {
                     put("frequencyPoolStudy", LottoHedgePool.POLICY)
                     put("candidateSampling", JSONObject().put("method", LottoHedgePool.POLICY)
@@ -327,13 +393,13 @@ class HabitRepository(
         const val cardPaymentDayKey = "card-payment-day"
         const val lottoStatVersionKey = "lotto-winning-stat-version"
         const val currentLottoStatVersion = 7
-        const val pensionLotteryAllGroupsPrice = 5_000
         const val stockSafetyConfigId = 1
         const val stockLimitOrderCode = "00"
         const val stockMarketOrderCode = "01"
         const val kisBalanceCacheTtlNanos = 2_000_000_000L
         val pensionLotteryFirstDrawDate: LocalDate = LocalDate.of(2020, 5, 7)
-        val activeLottoSources = setOf("균형형", LottoLaboratoryPool.SOURCE_LABEL)
+        val activeLottoSources = setOf("균형형", LottoLaboratoryPool.SOURCE_LABEL,
+            LottoLaboratoryPool.SECOND_SOURCE_LABEL, LottoLaboratoryPool.THIRD_SOURCE_LABEL)
         val generatedLottoSources = activeLottoSources + "분산형"
     }
 
@@ -481,16 +547,21 @@ class HabitRepository(
             winningNumber = winningNumber,
         )
         persistChange {
-            val existing = habitDao.getPensionLotteryDraw(roundNo)
-            require(
-                existing == null ||
-                    existing.groupNo == newDraw.groupNo && existing.winningNumber == newDraw.winningNumber,
-            ) {
-                "${roundNo}회 연금복권 번호가 이미 저장되어 있어 덮어쓸 수 없습니다."
+            database.withTransaction {
+                val existing = habitDao.getPensionLotteryDraw(roundNo)
+                require(
+                    existing == null ||
+                        existing.groupNo == newDraw.groupNo && existing.winningNumber == newDraw.winningNumber,
+                ) {
+                    "${roundNo}회 연금복권 번호가 이미 저장되어 있어 덮어쓸 수 없습니다."
+                }
+                if (existing == null) habitDao.upsertPensionLotteryDraw(newDraw)
+                val drawToSave = existing ?: newDraw
+                evaluatePensionLotteryNumbers(drawToSave)
+                registerPurchasedPensionWinning(drawToSave)
             }
-            if (existing == null) habitDao.upsertPensionLotteryDraw(newDraw)
-            evaluatePensionLotteryNumbers(newDraw)
         }
+        pensionLaboratory.prepare()
         enqueueLotteryImprovement(LotteryProduct.PENSION_720)
     }
 
@@ -519,6 +590,7 @@ class HabitRepository(
         }
 
         var savedCount = 0
+        val prizePendingRounds = mutableListOf<Int>()
         persistChange {
             database.withTransaction {
                 officialDraws.values.sortedBy(OfficialLottoDraw::roundNo).forEach { official ->
@@ -555,6 +627,16 @@ class HabitRepository(
                         habitDao.upsertLottoDraw(drawToSave)
                         savedCount += 1
                     }
+                    // 현재 확인 회차 및 당첨금이 뒤늦게 확인된 회차를 처리한다.
+                    val prizeDataSupplemented = existing != null && (
+                        existing.bonusNumber == null || (1..3).any { rank ->
+                            existing.prizeAmount(rank) == null && drawToSave.prizeAmount(rank) != null
+                        }
+                    )
+                    if ((official.roundNo >= (localLatestRound ?: 1) || existing == null || prizeDataSupplemented) &&
+                        !registerPurchasedLottoWinning(drawToSave, updateExisting = prizeDataSupplemented)) {
+                        prizePendingRounds += official.roundNo
+                    }
                 }
                 if (savedCount > 0) recalculateAllLottoWinningStats()
             }
@@ -564,6 +646,7 @@ class HabitRepository(
             savedCount = savedCount,
             latestOfficialRound = latestOfficial.roundNo,
             latestOfficialDrawDate = latestOfficial.drawDate,
+            lottoPrizePendingRounds = prizePendingRounds,
         )
     }
 
@@ -576,6 +659,7 @@ class HabitRepository(
         val existingByRound = habitDao.getAllPensionLotteryDraws().associateBy(PensionLotteryDrawEntity::roundNo)
         val latestExistingRound = existingByRound.keys.maxOrNull() ?: 1
         var savedCount = 0
+        val prizeReviewRounds = mutableListOf<Int>()
         persistChange {
             database.withTransaction {
                 officialDraws
@@ -626,14 +710,21 @@ class HabitRepository(
                             savedCount += 1
                         }
                         evaluatePensionLotteryNumbers(drawToSave)
+                        // 과거 저장 이력 전체를 다시 계산하지 않고 현재 및 새로 확인한 회차만 처리한다.
+                        if ((official.roundNo >= latestExistingRound || existing == null) &&
+                            !registerPurchasedPensionWinning(drawToSave)) {
+                            prizeReviewRounds += official.roundNo
+                        }
                     }
             }
         }
+        pensionLaboratory.prepare()
         return LotteryOfficialSyncResult(
             product = LotteryProduct.PENSION_720,
             savedCount = savedCount,
             latestOfficialRound = latestOfficial.roundNo,
             latestOfficialDrawDate = latestOfficial.drawDate,
+            pensionPrizeReviewRounds = prizeReviewRounds,
         )
     }
 
@@ -676,6 +767,52 @@ class HabitRepository(
         )
     }
 
+    /** 호출부의 저장 트랜잭션 안에서 해당 회차의 실제 구매 게임만 자동 당첨 이력에 반영한다. */
+    private suspend fun registerPurchasedLottoWinning(draw: LottoDrawEntity, updateExisting: Boolean = false): Boolean {
+        val existing = habitDao.getLottoWinningsByRound(draw.roundNo)
+        if (existing.any { it.sourceLabel != LottoWinningEntity.AUTO_RESULT_SOURCE } || existing.size > 1) return true
+
+        val purchasedTickets = habitDao.getPurchasedLottoTicketsByRound(draw.roundNo)
+            .filter { it.isPurchased && it.sourceLabel != randomControlSource }
+        if (purchasedTickets.isEmpty()) return true
+        if (draw.bonusNumber == null) return false
+
+        var manualAmount = 0L
+        var qrAmount = 0L
+        for (ticket in purchasedTickets) {
+            val rank = calculateWinningRank(ticket, draw) ?: continue
+            val prize = draw.prizeAmount(rank)?.takeIf { it > 0L }
+            if (prize == null) {
+                Log.w("LotteryEvaluation", "Lotto round=${draw.roundNo} rank=$rank phase=auto_winning_prize_pending")
+                return false
+            }
+            if (ticket.sourceLabel == lottoQrSource) {
+                qrAmount = Math.addExact(qrAmount, prize)
+            } else {
+                manualAmount = Math.addExact(manualAmount, prize)
+            }
+        }
+        val total = Math.addExact(manualAmount, qrAmount)
+        if (total == 0L) return true
+        val memo = listOfNotNull(
+            manualAmount.takeIf { it > 0L }?.let { "수동${java.math.BigDecimal.valueOf(it, 4).stripTrailingZeros().toPlainString()}" },
+            qrAmount.takeIf { it > 0L }?.let { "자동${java.math.BigDecimal.valueOf(it, 4).stripTrailingZeros().toPlainString()}" },
+        ).joinToString(" ")
+        val automatic = existing.singleOrNull()
+        if (automatic == null) {
+            habitDao.insertLottoWinning(LottoWinningEntity(
+                roundNo = draw.roundNo,
+                amount = total,
+                sourceLabel = LottoWinningEntity.AUTO_RESULT_SOURCE,
+                memo = memo,
+            ))
+        } else if (updateExisting && (automatic.amount != total || automatic.memo != memo)) {
+            // 신규 구매 또는 누락 당첨금이 확인된 경우만 자동 집계를 갱신한다.
+            habitDao.insertLottoWinning(automatic.copy(amount = total, memo = memo))
+        }
+        return true
+    }
+
     suspend fun getPurchasedPensionLotteryResult(roundNo: Int): PensionLotteryPurchasedNumberResult? {
         require(roundNo > 0) { "당첨 확인 회차가 올바르지 않습니다." }
         val draw = habitDao.getPensionLotteryDraw(roundNo) ?: return null
@@ -696,105 +833,168 @@ class HabitRepository(
         )
     }
 
+    /** 결과/구매 저장 트랜잭션에서 번호가 확인된 실제 5조 세트만 당첨금으로 집계한다. */
+    private suspend fun registerPurchasedPensionWinning(draw: PensionLotteryDrawEntity, updateExisting: Boolean = false): Boolean {
+        val existing = habitDao.getLottoWinningsByRound(draw.roundNo, "연금")
+        if (existing.any { it.sourceLabel != LottoWinningEntity.AUTO_RESULT_SOURCE } || existing.size > 1) return true
+
+        val purchases = habitDao.getPensionLotteryPurchasesByRound(draw.roundNo)
+        if (purchases.isEmpty()) return true
+        if (draw.bonusNumber == null) return false
+        if (purchases.any { it.amount != PENSION_SET_PRICE || it.pensionNumber?.matches(Regex("[0-9]{6}")) != true }) {
+            Log.w("LotteryEvaluation", "Pension round=${draw.roundNo} phase=auto_winning_purchase_review")
+            return false
+        }
+
+        val counts = purchases.flatMap { purchase ->
+            calculatePensionLotteryPrizeHits(purchase.pensionNumber, draw.winningNumber, draw.bonusNumber)
+        }.groupBy { it.rank }.mapValues { (_, hits) -> hits.sumOf { it.ticketCount } }.toSortedMap()
+        if (counts.isEmpty()) return true
+
+        var total = 0L
+        for ((rank, count) in counts) {
+            val amountPerTicket = when (rank) {
+                PensionLotteryPrizeRank.THIRD -> 1_000_000L
+                PensionLotteryPrizeRank.FOURTH -> 100_000L
+                PensionLotteryPrizeRank.FIFTH -> 50_000L
+                PensionLotteryPrizeRank.SIXTH -> 5_000L
+                PensionLotteryPrizeRank.SEVENTH -> 1_000L
+                // 월 지급액이나 전체 지급 예정액을 실제 수령액으로 확정하지 않는다.
+                PensionLotteryPrizeRank.FIRST, PensionLotteryPrizeRank.SECOND, PensionLotteryPrizeRank.BONUS -> null
+            }
+            if (amountPerTicket == null) continue
+            total = Math.addExact(total, Math.multiplyExact(amountPerTicket, count.toLong()))
+        }
+        val requiresAnnuityReceipt = counts.keys.any { it.isAnnuity }
+        if (total == 0L) return !requiresAnnuityReceipt
+        val memo = counts.entries.filterNot { it.key.isAnnuity }.reversed()
+            .joinToString(" · ") { (rank, count) -> "${rank.label} ${count}개" }
+        val automatic = existing.singleOrNull()
+        if (automatic == null) {
+            habitDao.insertLottoWinning(LottoWinningEntity(
+                roundNo = draw.roundNo,
+                lottoType = "연금",
+                amount = total,
+                sourceLabel = LottoWinningEntity.AUTO_RESULT_SOURCE,
+                memo = memo,
+            ))
+        } else if (updateExisting && (automatic.amount != total || automatic.memo != memo)) {
+            habitDao.insertLottoWinning(automatic.copy(amount = total, memo = memo))
+        }
+        return !requiresAnnuityReceipt
+    }
+
     fun observePensionLotteryGeneratedNumbers(): Flow<List<PensionLotteryGeneratedNumberEntity>> =
         habitDao.observePensionLotteryGeneratedNumbers()
+
+    internal fun observePurchasedPensionNumbers(roundNo: Int): Flow<List<String>> =
+        habitDao.observePurchasedPensionNumbers(roundNo)
 
     suspend fun savePensionLotteryGeneratedNumbers(numbers: List<PensionLotteryGeneratedNumberEntity>, replacesRecommendationId: Long? = null): Boolean {
         require(numbers.isNotEmpty()) { "저장할 연금 생성번호가 없습니다." }
         return persistChange {
             database.withTransaction {
-                val first = numbers.first()
-                val analysisThroughRound = requireNotNull(first.analysisThroughRound) { "생성 당시 분석 기준 회차가 없습니다." }
-                val targetRound = requireNotNull(first.targetRoundNo) { "생성 당시 대상 회차가 없습니다." }
-                val configJson = requireNotNull(first.generationConfigJson) { "생성 당시 설정 원문이 없습니다." }
-                val configHash = MessageDigest.getInstance("SHA-256").digest(configJson.toByteArray(Charsets.UTF_8))
-                    .joinToString("") { byte -> "%02x".format(byte) }
-                require(targetRound == analysisThroughRound + 1 && numbers.all {
-                    it.generationId == first.generationId && it.targetRoundNo == targetRound &&
-                        it.analysisThroughRound == analysisThroughRound && it.inputDataHash == first.inputDataHash &&
-                        it.generationVersion == first.generationVersion && it.generationConfigJson == configJson &&
-                        it.generationConfigHash == configHash
-                }) { "${first.generationId} 배치의 생성 회차·입력·설정이 서로 다릅니다." }
-                require(numbers.map { it.winningNumber }.distinct().size == numbers.size &&
-                    numbers.map { it.generationType }.distinct().size == numbers.size) {
-                    "${first.generationId} 배치에 중복 번호 또는 생성 유형이 있습니다."
-                }
-                val isBackup = first.generationId.startsWith("backup:")
-                val isIndividual = first.generationId.startsWith("single:")
-                if (replacesRecommendationId != null) {
-                    val original = habitDao.getPensionLotteryGeneratedNumber(replacesRecommendationId)
-                    require(isIndividual && original != null && !original.isControl && !original.isHidden &&
-                        original.generationType.removeSuffix("_SECOND") == first.generationType) {
-                        "${first.generationId} 교체 대상 번호 id=$replacesRecommendationId 가 없거나 숨겨졌거나 생성 유형이 다릅니다."
-                    }
-                }
-                if (isIndividual) {
-                    val recommendations = numbers.filterNot { it.isControl }
-                    val controls = numbers.filter { it.isControl }
-                    val config = org.json.JSONObject(configJson)
-                    require(numbers.size == 2 && recommendations.size == 1 && controls.size == 1 &&
-                        recommendations.single().generationType in setOf("APPEARED", "COLD_MIX") &&
-                        controls.single().generationType == "CONTROL_1" &&
-                        config.optString("implementationId") in setOf("pension-individual-v1", "pension-individual-all-groups-v2", "pension-individual-soft-last-digit-v3") && config.optInt("controlCount") == 1) {
-                        "${first.generationId} 개별 저장에는 추천 1개와 대조군 1개가 필요합니다."
-                    }
-                    require(!habitDao.hasPensionLotteryRecommendation(recommendations.single().winningNumber)) {
-                        "${first.generationId} 번호는 이미 저장되어 있습니다. 다른 번호를 생성해 주세요."
-                    }
-                    if (config.optString("candidatePipelineId") in setOf(
-                            com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE36_PIPELINE,
-                            com.habittracker.ui.lotto.PENSION_CASE557_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE55837_PIPELINE)) {
-                        val suffix = recommendations.single().winningNumber.takeLast(2)
-                        require(habitDao.getRecentPensionRecommendations(targetRound, replacesRecommendationId).none { it.endsWith(suffix) }) {
-                            "${targetRound}회차 묶음에 같은 끝 두 자리가 있습니다. 번호를 다시 생성해 주세요."
-                        }
-                    }
-                } else if (!isBackup) {
-                    val recommendedTypes = setOf("APPEARED", "APPEARED_SECOND", "COLD_MIX", "COLD_MIX_SECOND")
-                    require(numbers.filterNot { it.isControl }.map { it.generationType }.toSet() == recommendedTypes &&
-                        numbers.count { it.isControl } == 4 && numbers.size == 8) {
-                        "${first.generationId} 배치는 추천 4개와 대조군 4개가 필요합니다."
-                    }
-                } else {
-                    require(numbers.size == 1 && !first.isControl && !first.isEvaluationTarget) {
-                        "${first.generationId} 예비 번호는 사전 평가 표본으로 등록할 수 없습니다."
-                    }
-                    val parentId = first.generationId.removePrefix("backup:").substringBeforeLast(':', missingDelimiterValue = "")
-                    val parent = habitDao.getPensionLotteryGeneration(parentId).filterNot { it.isControl }
-                    require(parent.size == 4 && parent.none { it.isHidden } && parent.any { it.generationType == first.generationType } && parent.all {
-                        it.targetRoundNo == targetRound && it.analysisThroughRound == analysisThroughRound &&
-                            it.inputDataHash == first.inputDataHash && it.generationVersion == first.generationVersion &&
-                            it.generationConfigHash == configHash && it.generationConfigJson == configJson
-                    }) { "${first.generationId} 예비 번호의 고정 번호가 없거나 생성 당시 회차·입력·설정이 다릅니다." }
-                    require(habitDao.getVisiblePensionLotteryBackups("backup:$parentId:").none { it.generationType == first.generationType }) {
-                        "${first.generationId} 유형의 예비 번호가 이미 저장되어 있습니다."
-                    }
-                }
-                val draws = habitDao.getAllPensionLotteryDraws()
-                val generationDraws = if (isBackup) draws.filter { it.roundNo <= analysisThroughRound } else draws
-                require(generationDraws.firstOrNull()?.roundNo == analysisThroughRound &&
-                    pensionGenerationInputHash(generationDraws) == first.inputDataHash) {
-                    if (isBackup) {
-                        "${targetRound}회차 생성 당시 입력을 확인할 수 없어 예비 번호 저장을 중단했습니다. 고정 번호는 유지됩니다."
-                    } else {
-                        "${targetRound}회차 생성 이후 분석 입력이 변경되었습니다. 번호를 다시 생성해 주세요."
-                    }
-                }
-                val savedAt = lotteryEvaluationNow()
-                val eligible = savedAt.isBefore(lotteryEvaluationDeadline(LotteryProduct.PENSION_720, targetRound)) &&
-                    habitDao.getPensionLotteryDraw(targetRound) == null
-                if (!eligible && numbers.any { it.isEvaluationTarget }) {
-                    Log.i("LotteryEvaluation", "Pension batch=${first.generationId} round=$targetRound phase=save reason=after_draw_deadline")
-                }
-                habitDao.insertPensionLotteryGeneratedNumbers(numbers.map {
-                    it.copy(savedAt = savedAt, isEvaluationTarget = it.isEvaluationTarget && eligible)
-                })
-                if (replacesRecommendationId != null) require(habitDao.hidePensionLotteryRecommendation(replacesRecommendationId) == 1) {
-                    "${first.generationId} 교체 대상 번호 id=$replacesRecommendationId 상태가 변경되어 저장을 중단했습니다."
-                }
-                eligible && numbers.any { it.isEvaluationTarget }
+                insertPensionGeneration(numbers, replacesRecommendationId, habitDao.getAllPensionLotteryDraws())
             }
         }
+    }
+
+    private suspend fun insertPensionGeneration(
+        numbers: List<PensionLotteryGeneratedNumberEntity>,
+        replacesRecommendationId: Long?,
+        draws: List<PensionLotteryDrawEntity>,
+    ): Boolean {
+        val first = numbers.first()
+        val analysisThroughRound = requireNotNull(first.analysisThroughRound) { "생성 당시 분석 기준 회차가 없습니다." }
+        val targetRound = requireNotNull(first.targetRoundNo) { "생성 당시 대상 회차가 없습니다." }
+        val configJson = requireNotNull(first.generationConfigJson) { "생성 당시 설정 원문이 없습니다." }
+        val configHash = MessageDigest.getInstance("SHA-256").digest(configJson.toByteArray(Charsets.UTF_8))
+            .joinToString("") { byte -> "%02x".format(byte) }
+        require(targetRound == analysisThroughRound + 1 && numbers.all {
+            it.generationId == first.generationId && it.targetRoundNo == targetRound &&
+                it.analysisThroughRound == analysisThroughRound && it.inputDataHash == first.inputDataHash &&
+                it.generationVersion == first.generationVersion && it.generationConfigJson == configJson &&
+                it.generationConfigHash == configHash
+        }) { "${first.generationId} 배치의 생성 회차·입력·설정이 서로 다릅니다." }
+        require(numbers.map { it.winningNumber }.distinct().size == numbers.size &&
+            numbers.map { it.generationType }.distinct().size == numbers.size) {
+            "${first.generationId} 배치에 중복 번호 또는 생성 유형이 있습니다."
+        }
+        val isBackup = first.generationId.startsWith("backup:")
+        val isIndividual = first.generationId.startsWith("single:")
+        if (replacesRecommendationId != null) {
+            val original = habitDao.getPensionLotteryGeneratedNumber(replacesRecommendationId)
+            require(isIndividual && original != null && !original.isControl && !original.isHidden &&
+                original.generationType.removeSuffix("_SECOND") == first.generationType) {
+                "${first.generationId} 교체 대상 번호 id=$replacesRecommendationId 가 없거나 숨겨졌거나 생성 유형이 다릅니다."
+            }
+        }
+        if (isIndividual) {
+            val recommendations = numbers.filterNot { it.isControl }
+            val controls = numbers.filter { it.isControl }
+            val config = org.json.JSONObject(configJson)
+            require(numbers.size == 2 && recommendations.size == 1 && controls.size == 1 &&
+                recommendations.single().generationType in setOf("APPEARED", "COLD_MIX") &&
+                controls.single().generationType == "CONTROL_1" &&
+                config.optString("implementationId") in setOf("pension-individual-v1", "pension-individual-all-groups-v2", "pension-individual-soft-last-digit-v3") && config.optInt("controlCount") == 1) {
+                "${first.generationId} 개별 저장에는 추천 1개와 대조군 1개가 필요합니다."
+            }
+            require(!habitDao.hasPensionLotteryRecommendation(recommendations.single().winningNumber)) {
+                "${first.generationId} 번호는 이미 저장되어 있습니다. 다른 번호를 생성해 주세요."
+            }
+            if (config.optString("candidatePipelineId") in setOf(
+                    com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE36_PIPELINE,
+                    com.habittracker.ui.lotto.PENSION_CASE557_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE55837_PIPELINE,
+                    com.habittracker.ui.lotto.PENSION_CASE3019875_PIPELINE, PENSION_FOUR_DIGITS_PIPELINE,
+                    PENSION_CASE18487575_PIPELINE)) {
+                val suffix = recommendations.single().winningNumber.takeLast(2)
+                require(habitDao.getRecentPensionRecommendations(targetRound, replacesRecommendationId).none { it.endsWith(suffix) }) {
+                    "${targetRound}회차 묶음에 같은 끝 두 자리가 있습니다. 번호를 다시 생성해 주세요."
+                }
+            }
+        } else if (!isBackup) {
+            val recommendedTypes = setOf("APPEARED", "APPEARED_SECOND", "COLD_MIX", "COLD_MIX_SECOND")
+            require(numbers.filterNot { it.isControl }.map { it.generationType }.toSet() == recommendedTypes &&
+                numbers.count { it.isControl } == 4 && numbers.size == 8) {
+                "${first.generationId} 배치는 추천 4개와 대조군 4개가 필요합니다."
+            }
+        } else {
+            require(numbers.size == 1 && !first.isControl && !first.isEvaluationTarget) {
+                "${first.generationId} 예비 번호는 사전 평가 표본으로 등록할 수 없습니다."
+            }
+            val parentId = first.generationId.removePrefix("backup:").substringBeforeLast(':', missingDelimiterValue = "")
+            val parent = habitDao.getPensionLotteryGeneration(parentId).filterNot { it.isControl }
+            require(parent.size == 4 && parent.none { it.isHidden } && parent.any { it.generationType == first.generationType } && parent.all {
+                it.targetRoundNo == targetRound && it.analysisThroughRound == analysisThroughRound &&
+                    it.inputDataHash == first.inputDataHash && it.generationVersion == first.generationVersion &&
+                    it.generationConfigHash == configHash && it.generationConfigJson == configJson
+            }) { "${first.generationId} 예비 번호의 고정 번호가 없거나 생성 당시 회차·입력·설정이 다릅니다." }
+            require(habitDao.getVisiblePensionLotteryBackups("backup:$parentId:").none { it.generationType == first.generationType }) {
+                "${first.generationId} 유형의 예비 번호가 이미 저장되어 있습니다."
+            }
+        }
+        val generationDraws = if (isBackup) draws.filter { it.roundNo <= analysisThroughRound } else draws
+        require(generationDraws.firstOrNull()?.roundNo == analysisThroughRound &&
+            pensionGenerationInputHash(generationDraws) == first.inputDataHash) {
+            if (isBackup) {
+                "${targetRound}회차 생성 당시 입력을 확인할 수 없어 예비 번호 저장을 중단했습니다. 고정 번호는 유지됩니다."
+            } else {
+                "${targetRound}회차 생성 이후 분석 입력이 변경되었습니다. 번호를 다시 생성해 주세요."
+            }
+        }
+        val savedAt = lotteryEvaluationNow()
+        val eligible = savedAt.isBefore(lotteryEvaluationDeadline(LotteryProduct.PENSION_720, targetRound)) &&
+            habitDao.getPensionLotteryDraw(targetRound) == null
+        if (!eligible && numbers.any { it.isEvaluationTarget }) {
+            Log.i("LotteryEvaluation", "Pension batch=${first.generationId} round=$targetRound phase=save reason=after_draw_deadline")
+        }
+        habitDao.insertPensionLotteryGeneratedNumbers(numbers.map {
+            it.copy(savedAt = savedAt, isEvaluationTarget = it.isEvaluationTarget && eligible)
+        })
+        if (replacesRecommendationId != null) require(habitDao.hidePensionLotteryRecommendation(replacesRecommendationId) == 1) {
+            "${first.generationId} 교체 대상 번호 id=$replacesRecommendationId 상태가 변경되어 저장을 중단했습니다."
+        }
+        return eligible && numbers.any { it.isEvaluationTarget }
     }
 
     suspend fun deletePensionLotteryGeneration(generationId: String) {
@@ -3298,6 +3498,7 @@ class HabitRepository(
 
                 habitDao.upsertLottoDraw(drawToSave)
                 updateLottoWinningStatsForRound(roundNo = safeRoundNo, draw = drawToSave)
+                registerPurchasedLottoWinning(drawToSave)
             }
             safeRoundNo
         }.also { enqueueLotteryImprovement(LotteryProduct.LOTTO_645) }
@@ -3367,22 +3568,71 @@ class HabitRepository(
         val roundNo = ChronoUnit.WEEKS.between(pensionLotteryFirstDrawDate, drawDate).toInt() + 1
 
         persistChange {
-            val sourceGenerationNumberId = habitDao.findPensionLotteryGeneratedNumberId(
-                roundNo = roundNo,
-                winningNumber = safePurchaseNumber,
-            )
-            habitDao.insertLottoPurchase(
-                LottoPurchaseEntity(
-                    purchaseDate = purchaseDate,
-                    lottoType = "연금",
+            database.withTransaction {
+                val sourceGenerationNumberId = habitDao.findPensionLotteryGeneratedNumberId(
                     roundNo = roundNo,
-                    pensionNumber = safePurchaseNumber,
-                    sourceGenerationNumberId = sourceGenerationNumberId,
-                    amount = pensionLotteryAllGroupsPrice,
-                ),
-            )
+                    winningNumber = safePurchaseNumber,
+                )
+                insertPensionPurchase(purchaseDate, roundNo, safePurchaseNumber, sourceGenerationNumberId)
+                habitDao.getPensionLotteryDraw(roundNo)?.let { registerPurchasedPensionWinning(it, updateExisting = true) }
+            }
         }
         return roundNo
+    }
+
+    internal suspend fun confirmPensionPurchases(
+        numbers: List<PensionLotteryGeneratedNumber>,
+        drafts: Map<String, List<PensionLotteryGeneratedNumberEntity>>,
+    ): Int {
+        val snapshot = requireNotNull(numbers.firstOrNull()?.generationSnapshot) { "구입할 연금번호를 확인해 주세요." }
+        val round = snapshot.targetRoundNo
+        require(numbers.distinctBy { it.winningNumber }.size == numbers.size && numbers.all {
+            val generated = it.generationSnapshot
+            generated != null && generated.targetRoundNo == round && generated.inputDataHash == snapshot.inputDataHash &&
+                generated.usesAllGroups && it.winningNumber.length == 6 && it.winningNumber.all(Char::isDigit)
+        }) { "${round}회 구입 번호와 생성 회차를 확인해 주세요." }
+
+        return persistChange {
+            database.withTransaction {
+                val purchased = habitDao.getPensionLotteryPurchasesByRound(round).mapNotNull { it.pensionNumber }.toSet()
+                val remaining = numbers.filterNot { it.winningNumber in purchased }
+                if (remaining.isEmpty()) return@withTransaction 0
+                val draws = habitDao.getAllPensionLotteryDraws()
+                require(draws.firstOrNull()?.roundNo == snapshot.analysisThroughRound &&
+                    pensionGenerationInputHash(draws) == snapshot.inputDataHash) {
+                    "${round}회 생성 이후 분석 입력이 변경되었습니다. 번호를 다시 확인해 주세요."
+                }
+                // 구입일과 관계없이 사용자가 확인한 생성 회차에 연결한다.
+                val purchaseDate = lotteryEvaluationNow().toLocalDate()
+                for (number in remaining) {
+                    val value = number.winningNumber
+                    drafts[value]?.let { batch ->
+                        insertPensionGeneration(batch, number.replacesSavedNumberId, draws)
+                    }
+                    val source = habitDao.findPensionLotteryGeneratedNumberId(round, value)
+                        ?.let { habitDao.getPensionLotteryGeneratedNumber(it) }
+                    require(source != null && !source.isHidden && source.generationSeed == number.generationSeed &&
+                        source.inputDataHash == snapshot.inputDataHash && source.generationConfigJson == number.generationSnapshot?.configJson) {
+                        "${round}회 저장 번호가 변경되었습니다. 구입할 번호를 다시 확인해 주세요."
+                    }
+                    insertPensionPurchase(purchaseDate, round, value, source.id)
+                }
+                remaining.size
+            }
+        }
+    }
+
+    private suspend fun insertPensionPurchase(date: LocalDate, round: Int, number: String, sourceId: Long?) {
+        habitDao.insertLottoPurchase(
+            LottoPurchaseEntity(
+                purchaseDate = date,
+                lottoType = "연금",
+                roundNo = round,
+                pensionNumber = number,
+                sourceGenerationNumberId = sourceId,
+                amount = PENSION_SET_PRICE,
+            ),
+        )
     }
 
     private suspend fun evaluatePensionLotteryNumbers(draw: PensionLotteryDrawEntity) {
@@ -3458,6 +3708,7 @@ class HabitRepository(
                     habitDao.insertLottoTicket(ticket)
                 }
                 refreshLottoWinningStats(qrPurchase.roundNo, note = null)
+                habitDao.getLottoDrawByRoundNo(qrPurchase.roundNo)?.let { registerPurchasedLottoWinning(it, updateExisting = true) }
                 LottoQrImportResult(qrPurchase.tickets.size)
             }
         }
@@ -3479,15 +3730,24 @@ class HabitRepository(
         val safeType = lottoType.trim().ifEmpty { "로또" }
         require(safeType in listOf("로또", "연금")) { "복권 종류는 로또 또는 연금 중 선택해 주세요." }
         persistChange {
-            habitDao.insertLottoWinning(
-                LottoWinningEntity(
-                    roundNo = roundNo,
-                    lottoType = safeType,
-                    amount = amount,
-                    sourceLabel = "기타",
-                    memo = memo?.trim()?.takeIf(String::isNotEmpty),
-                ),
-            )
+            database.withTransaction {
+                val alreadyAutomatic = habitDao.getLottoWinningsByRound(roundNo, safeType)
+                    .any { it.sourceLabel == LottoWinningEntity.AUTO_RESULT_SOURCE }
+                val annuityReceipt = alreadyAutomatic && safeType == "연금" &&
+                    getPurchasedPensionLotteryResult(roundNo)?.winningRanks?.any { it.isAnnuity } == true
+                require(!alreadyAutomatic || annuityReceipt) {
+                    "이미 자동 등록된 당첨 이력이 있습니다. 실제 수령액을 입력하려면 자동 등록 내역을 먼저 삭제해 주세요."
+                }
+                habitDao.insertLottoWinning(
+                    LottoWinningEntity(
+                        roundNo = roundNo,
+                        lottoType = safeType,
+                        amount = amount,
+                        sourceLabel = "기타",
+                        memo = memo?.trim()?.takeIf(String::isNotEmpty),
+                    ),
+                )
+            }
         }
     }
 
@@ -3674,8 +3934,9 @@ class HabitRepository(
         }
         val config = JSONObject(snapshot.configJson)
         val frozenPortfolio = config.optString("fiveGameSelection") == LottoBatchCoverage.PORTFOLIO_POLICY
-        val laboratory = LottoLaboratoryPool.isPolicy(config.optJSONObject("candidateSampling")?.optString("method"))
-        require((sourceLabel == LottoLaboratoryPool.SOURCE_LABEL) == laboratory && (!laboratory || frozenPortfolio)) {
+        val laboratorySource = LottoLaboratoryPool.sourceForPolicy(config.optJSONObject("candidateSampling")?.optString("method"))
+        require(LottoLaboratoryPool.Variant.forSource(sourceLabel)?.source == laboratorySource &&
+            (laboratorySource == null || frozenPortfolio)) {
             "실험실 추천은 실험실에서 발급한 번호만 저장할 수 있습니다."
         }
         val batch = if (frozenPortfolio) tickets else {
@@ -4460,7 +4721,8 @@ class HabitRepository(
 
     private fun evaluateTicketStyle(sourceLabel: String, numbers: List<Int>): TicketStyleEvaluation = when (sourceLabel) {
         "균형형" -> evaluateBalancedTicket(numbers)
-        "분산형", LottoLaboratoryPool.SOURCE_LABEL -> evaluateDiversifiedTicket(numbers)
+        "분산형", LottoLaboratoryPool.SOURCE_LABEL, LottoLaboratoryPool.SECOND_SOURCE_LABEL,
+        LottoLaboratoryPool.THIRD_SOURCE_LABEL -> evaluateDiversifiedTicket(numbers)
         else -> TicketStyleEvaluation(score = 0, passed = false)
     }
 

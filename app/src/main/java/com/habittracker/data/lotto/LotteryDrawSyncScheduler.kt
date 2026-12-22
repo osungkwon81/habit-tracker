@@ -10,6 +10,7 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
 import java.time.temporal.TemporalAdjusters
 import java.util.concurrent.TimeUnit
 
@@ -37,6 +38,18 @@ object LotteryDrawSyncScheduler {
             initialDelayMillis = Duration.between(now, target).toMillis().coerceAtLeast(0L),
             uniqueName = "lottery-scheduled-${product.name}-${target.toLocalDate()}",
         )
+        if (product == LotteryProduct.PENSION_720) {
+            val date = target.toLocalDate()
+            val first = lotteryEvaluationDeadline(product, 1).toLocalDate()
+            val round = ChronoUnit.WEEKS.between(first, date).toInt() + 1
+            val check = lotteryEvaluationDeadline(product, round).atZone(koreaZone).minusDays(1)
+            if (check.isAfter(now)) {
+                enqueue(
+                    context, product, date.minusWeeks(1), Duration.between(now, check).toMillis(),
+                    uniqueName = "pension-laboratory-$round", laboratoryRound = round,
+                )
+            }
+        }
     }
 
     fun expectedDrawDate(
@@ -74,19 +87,21 @@ object LotteryDrawSyncScheduler {
         expectedDrawDate: LocalDate,
         initialDelayMillis: Long,
         uniqueName: String,
+        laboratoryRound: Int? = null,
     ) {
         val request = OneTimeWorkRequestBuilder<LotteryDrawSyncWorker>()
             .setInputData(
                 workDataOf(
                     LotteryDrawSyncWorker.productKey to product.name,
                     LotteryDrawSyncWorker.expectedDrawDateKey to expectedDrawDate.toString(),
+                    LotteryDrawSyncWorker.laboratoryRoundKey to (laboratoryRound ?: 0),
                 ),
             )
             .setInitialDelay(initialDelayMillis, TimeUnit.MILLISECONDS)
             .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.MINUTES)
             .build()
-        WorkManager.getInstance(context.applicationContext)
-            .enqueueUniqueWork(uniqueName, ExistingWorkPolicy.REPLACE, request)
+        val policy = if (laboratoryRound == null) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP
+        WorkManager.getInstance(context.applicationContext).enqueueUniqueWork(uniqueName, policy, request)
     }
 
     private fun nextScheduledAt(product: LotteryProduct, now: ZonedDateTime): ZonedDateTime {

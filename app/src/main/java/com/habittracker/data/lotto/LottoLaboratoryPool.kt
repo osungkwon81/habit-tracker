@@ -1,9 +1,15 @@
 package com.habittracker.data.lotto
 
+import java.math.BigInteger
+import kotlin.math.ln
+import kotlin.math.round
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 internal object LottoLaboratoryPool {
     const val SOURCE_LABEL = "실험실"
+    const val SECOND_SOURCE_LABEL = "실험실 2"
+    const val THIRD_SOURCE_LABEL = "실험실 3"
     private const val poolSize = 12_000
     private const val allCombinations = 8_145_060.0
     private const val fairFifth = 182_780.0 / allCombinations
@@ -15,17 +21,46 @@ internal object LottoLaboratoryPool {
     const val INITIAL_SIZE = 160
     const val MIDDLE_SIZE = 48
     const val FINAL_SIZE = 10
+    const val C5_TOP_SLOTS = 96
+    const val C5_TRIALS = 16
+    const val DONOR_TRIALS = 8
     const val RETAINED_SIZE = 11_400
     const val POLICY = "lotto-laboratory-case10-compression95998-v1"
     private const val previousPolicy = "lotto-laboratory-case759-compression1329-v1"
     private const val legacyPolicy = "lotto-laboratory-case405-v1"
 
-    fun isPolicy(policy: String?) = policy == POLICY || policy == previousPolicy || policy == legacyPolicy
+    enum class Variant(val source: String, val policy: String, val parent: Int? = null, val retained: Int = 0) {
+        ORIGINAL(SOURCE_LABEL, POLICY, PRIMARY_PARENT, RETAINED_SIZE),
+        R5(SECOND_SOURCE_LABEL, LottoLaboratoryR5.POLICY),
+        REVERSE_2162(THIRD_SOURCE_LABEL, LottoLaboratory2162.POLICY),
+        C5(SECOND_SOURCE_LABEL, "lotto-laboratory-case10-overlap50-c5-compression95998-v1", RAW_CASE, 6_000);
 
-    data class Result(val raw: LottoHedgePool.Result, val order: List<Long>)
+        companion object {
+            fun forSource(source: String?) = when (source) {
+                SOURCE_LABEL -> ORIGINAL
+                SECOND_SOURCE_LABEL -> R5
+                THIRD_SOURCE_LABEL -> REVERSE_2162
+                else -> null
+            }
+            fun forPolicy(policy: String?) = entries.find { it.policy == policy }
+        }
+    }
+
+    fun sourceForPolicy(policy: String?) = when (policy) {
+        previousPolicy, legacyPolicy -> SOURCE_LABEL
+        else -> Variant.forPolicy(policy)?.source
+    }
+
+    fun isPolicy(policy: String?) = sourceForPolicy(policy) != null
+
+    data class Result(val raw: LottoHedgePool.Result, val order: List<Long>, val variant: Variant)
     data class Compression(val initial: List<Long>, val middle: List<Long>, val final: List<Long>)
 
-    fun generate(history: List<List<Int>>, seed: Long): Result {
+    fun generate(history: List<List<Int>>, seed: Long): Result = generate(history, seed, Variant.ORIGINAL)
+
+    fun generate(history: List<List<Int>>, seed: Long, variant: Variant, targetRoundNo: Int = history.size + 1): Result {
+        if (variant == Variant.R5) return LottoLaboratoryR5.generate(history, seed, targetRoundNo)
+        if (variant == Variant.REVERSE_2162) return LottoLaboratory2162.generate(history, seed, targetRoundNo)
         require(history.size >= 312) { "실험실은 이전 로또 당첨번호 312회가 필요합니다." }
         require(history.take(312).all { row -> row.size == 6 && row.distinct().size == 6 && row.all { it in 1..45 } }) {
             "실험실의 당첨번호 이력에 잘못된 번호가 있습니다."
@@ -118,34 +153,178 @@ internal object LottoLaboratoryPool {
             val hits = historyIndex.hits(mask)
             noise(mask, rawSeed xor 0xA46CB5L) + .77 * rawEvidence(hits) + .13 * hits.stable
         }
-        val raw = fillFromBank(retained, rawDonors)
+        val case10 = fillFromBank(retained, rawDonors)
+        val raw = if (variant == Variant.C5) supplementHalf(case10, seed, sampler) else case10
         val rankingSeed = seed xor 0x5911D7BB3L xor (3 * 0xA8A45D3FL)
         val order = rank(raw) { mask ->
             val hits = historyIndex.hits(mask)
             noise(mask, rankingSeed) + .43 * hits.recent - .18 * hits.middle + .12 * hits.long
         }
+        val donorRecipe = if (variant == Variant.C5) mapOf("donorMethod" to "min-quad-repetition", "donorTrials" to DONOR_TRIALS)
+            else mapOf("donorParents" to listOf(759, 230, 880))
         return Result(LottoHedgePool.Result(raw, mapOf(
-            "policy" to POLICY, "case" to RAW_CASE, "seed" to seed.toString(), "random" to "kotlin.random.Random",
-            "historyCount" to 312, "primaryParent" to PRIMARY_PARENT, "retainedSize" to RETAINED_SIZE,
-            "donorParents" to listOf(759, 230, 880),
-            "donorSize" to poolSize - RETAINED_SIZE, "attempts" to sampler.attempts, "focusNumbers" to focusNumbers(focus),
+            "policy" to variant.policy, "case" to RAW_CASE, "seed" to seed.toString(),
+            "random" to if (variant == Variant.C5) "kotlin.random.Random/java.util.Random/java.util.SplittableRandom" else "kotlin.random.Random",
+            "historyCount" to 312, "primaryParent" to variant.parent, "retainedSize" to variant.retained,
+            "donorSize" to poolSize - variant.retained, "attempts" to sampler.attempts, "focusNumbers" to focusNumbers(focus),
             "narrowFocusNumbers" to focusNumbers(narrow),
-        )), order)
+        ) + donorRecipe), order, variant)
     }
 
-    fun compress(order: List<Long>, seed: Long, reserved: Set<Long>): Compression {
+    fun compress(order: List<Long>, seed: Long, reserved: Set<Long>): Compression =
+        compress(order, seed, reserved, Variant.ORIGINAL)
+
+    fun compress(order: List<Long>, seed: Long, reserved: Set<Long>, variant: Variant): Compression {
+        if (variant == Variant.R5) return Compression(emptyList(), emptyList(), LottoLaboratoryR5.select(order, reserved))
+        if (variant == Variant.REVERSE_2162) {
+            val indices = LottoLaboratory2162.select(order, reserved, FINAL_SIZE)
+            check(indices.size == FINAL_SIZE) { "실험실 3의 10게임 묶음을 확보할 수 없습니다." }
+            return Compression(emptyList(), emptyList(), indices.map(order::get))
+        }
+        val firstSeed = seed xor (3 * 0xDBF662AL) xor (10 * 0x1D2BA63L) xor (10 * 0x6216DBF3L)
+        val initial = if (variant == Variant.C5) c5Initial(order, reserved, seed) else originalInitial(order, reserved, firstSeed)
+        val middleSeed = firstSeed xor (8 * 0x41037BAL)
+        val middle = selectBySum(initial, middleSeed)
+        return Compression(initial, middle, selectByExposure(middle, middleSeed xor (38 * 0x74FB9263L)))
+    }
+
+    private fun originalInitial(order: List<Long>, reserved: Set<Long>, firstSeed: Long): List<Long> {
         val eligible = order.asSequence().filterNot(reserved::contains).take(INITIAL_RANGE).toList()
         check(eligible.size >= INITIAL_SIZE) { "실험실 ${COMPRESSION_CASE}번 압축 후보가 부족합니다." }
-        val firstSeed = seed xor (3 * 0xDBF662AL) xor (10 * 0x1D2BA63L) xor (10 * 0x6216DBF3L)
-        val initial = List(INITIAL_SIZE) { i ->
+        return List(INITIAL_SIZE) { i ->
             val start = i * eligible.size / INITIAL_SIZE
             val end = (i + 1) * eligible.size / INITIAL_SIZE
             val offset = (mix(firstSeed xor i.toLong()).toULong() % (end - start).toULong()).toInt()
             eligible[start + offset]
         }
-        val middleSeed = firstSeed xor (8 * 0x41037BAL)
-        val middle = selectBySum(initial, middleSeed)
-        return Compression(initial, middle, selectByExposure(middle, middleSeed xor (38 * 0x74FB9263L)))
+    }
+
+    private val combinations = Array(46) { n -> IntArray(5) { k -> LottoHedgePool.choose(n, k) } }
+
+    private fun numberIndices(mask: Long, into: IntArray) {
+        var i = 0
+        forEachNumber(mask) { into[i++] = it }
+    }
+
+    private fun quadScore(numbers: IntArray, counts: IntArray, add: Boolean): Int {
+        var sum = 0
+        for (d in 3..5) for (c in 2 until d) for (b in 1 until c) {
+            val prefix = combinations[numbers[d]][4] + combinations[numbers[c]][3] + combinations[numbers[b]][2]
+            for (a in 0 until b) {
+                val index = prefix + numbers[a]
+                sum += counts[index]
+                if (add) counts[index]++
+            }
+        }
+        return sum
+    }
+
+    private fun supplementHalf(case10: List<Long>, seed: Long, sampler: BankSampler): List<Long> {
+        val shuffled = case10.toMutableList()
+        java.util.Collections.shuffle(shuffled, java.util.Random(seed xor 0x52455441494EL))
+        val pool = LinkedHashSet(shuffled.take(Variant.C5.retained))
+        val counts = IntArray(combinations[45][4])
+        val numbers = IntArray(6)
+        for (mask in pool) {
+            numberIndices(mask, numbers)
+            quadScore(numbers, counts, true)
+        }
+        repeat(poolSize - pool.size) { slot ->
+            val rng = java.util.SplittableRandom(mix(seed xor 0x554E49464F524DL xor slot.toLong()))
+            var best = 0L
+            var lowest = Int.MAX_VALUE
+            var tested = 0
+            while (tested < DONOR_TRIALS) {
+                var mask = 0L
+                while (mask.countOneBits() < 6) mask = mask or (1L shl rng.nextInt(45))
+                sampler.recordAttempt()
+                if (mask in pool) continue
+                numberIndices(mask, numbers)
+                val loss = quadScore(numbers, counts, false)
+                if (loss < lowest) {
+                    lowest = loss
+                    best = mask
+                }
+                tested++
+            }
+            check(pool.add(best)) { "실험실 2 보강 후보가 중복되었습니다." }
+            numberIndices(best, numbers)
+            quadScore(numbers, counts, true)
+        }
+        return pool.toList()
+    }
+
+    class SplitMix64(private var state: Long) {
+        fun below(size: Int): Int {
+            val bound = size.toULong()
+            val threshold = (0UL - bound) % bound
+            var value: ULong
+            do {
+                state += 0x9E3779B97F4A7C15UL.toLong()
+                value = mix(state).toULong()
+            } while (value < threshold)
+            return (value % bound).toInt()
+        }
+    }
+
+    private class C5Exposure {
+        private val triples = BooleanArray(combinations[45][3])
+        private val pairs = IntArray(combinations[45][2])
+        private val numbers = IntArray(6)
+
+        // 번호쌍의 누적 재사용 횟수 차이(최대 15 × 159)보다 새 세 번호 조합 하나를 우선한다.
+        fun score(mask: Long, add: Boolean): Int {
+            numberIndices(mask, numbers)
+            var fresh = 0
+            var repeatedPairs = 0
+            for (c in 1..5) for (b in 0 until c) {
+                val pair = numbers[b] + combinations[numbers[c]][2]
+                repeatedPairs += pairs[pair]
+                if (add) pairs[pair]++
+                val prefix = combinations[numbers[b]][2] + combinations[numbers[c]][3]
+                for (a in 0 until b) {
+                    val triple = numbers[a] + prefix
+                    if (!triples[triple]) fresh++
+                    if (add) triples[triple] = true
+                }
+            }
+            return fresh * (15 * INITIAL_SIZE + 1) - repeatedPairs
+        }
+    }
+
+    private fun c5Initial(order: List<Long>, reserved: Set<Long>, seed: Long): List<Long> {
+        val upper = order.take(INITIAL_RANGE).filterNot(reserved::contains)
+        val outer = order.drop(INITIAL_RANGE).filterNot(reserved::contains)
+        check(upper.size + outer.size >= INITIAL_SIZE) { "실험실 2의 첫 160개를 채울 후보가 부족합니다." }
+        val upperSlots = C5_TOP_SLOTS.coerceIn(maxOf(0, INITIAL_SIZE - outer.size), minOf(upper.size, INITIAL_SIZE))
+        val exposure = C5Exposure()
+        val rng = SplitMix64(seed xor 0x537472617461L xor 1L)
+        val trials = IntArray(C5_TRIALS)
+        val selected = ArrayList<Long>(INITIAL_SIZE)
+        fun addStrata(group: List<Long>, slots: Int) {
+            for (slot in 0 until slots) {
+                val start = slot * group.size / slots
+                val size = (slot + 1) * group.size / slots - start
+                var best = 0L
+                var bestScore = Int.MIN_VALUE
+                for (i in 0 until minOf(C5_TRIALS, size)) {
+                    var pos: Int
+                    do { pos = rng.below(size) } while ((0 until i).any { trials[it] == pos })
+                    trials[i] = pos
+                    val mask = group[start + pos]
+                    val score = exposure.score(mask, false)
+                    if (score > bestScore) {
+                        best = mask
+                        bestScore = score
+                    }
+                }
+                exposure.score(best, true)
+                selected += best
+            }
+        }
+        addStrata(upper, upperSlots)
+        addStrata(outer, INITIAL_SIZE - upperSlots)
+        return selected
     }
 
     private fun selectBySum(initial: List<Long>, seed: Long): List<Long> {
@@ -246,6 +425,10 @@ internal object LottoLaboratoryPool {
     private class BankSampler {
         var attempts = 0
             private set
+
+        fun recordAttempt() {
+            attempts++
+        }
 
         fun build(random: Random, size: Int, candidate: (Int, Random) -> Long?): List<Long> {
             val bank = LinkedHashSet<Long>(size)
@@ -489,5 +672,383 @@ internal object LottoLaboratoryPool {
             }
             combinations.toDouble() / capacity(h)
         } }
+    }
+}
+
+internal object LottoLaboratoryR5 {
+    const val POLICY = "lotto-laboratory-r5-f52-6a-v1"
+    const val COMPRESSION = "F52-6A"
+    const val HISTORY_SIZE = 104
+    const val TEMPLATE_SHA256 = "4cf8df7307405b7c792be5d83bd18457699caecc3ed101b16c59b067eb6bf556"
+    private const val WINDOW = 52
+
+    // 실험의 R5.tsv 순서 그대로 유지한다. 짧은 두 패턴은 15칸마다 반복된다.
+    private val shortRoots = longArrayOf(
+        18254168081L, 9663971337L,
+    )
+    private val roots = longArrayOf(
+        135790977L, 33620769L, 144719875L, 587465217L, 2633793L, 151130177L,
+        67158337L, 17891473L, 671094787L, 4330688513L, 269549609L, 1441829L,
+        137102337L, 9699395L, 336449L, 42993153L, 68813057L, 9664209409L,
+        2363429L, 34603337L, 1079509025L, 2149616641L, 4458545L, 1208483971L,
+        42206213L, 2416973825L, 8866775553L, 33568257L, 1612849153L, 4311778369L,
+        279216129L, 4295562241L, 285868161L, 4260035L, 34112065L, 16803969L,
+        2684624899L, 541594113L, 100664067L, 872681473L, 2315264065L, 270533897L,
+        8623884289L, 1107578881L, 17197171205L, 4297605633L, 33556689L, 327957L,
+        1654787L, 17247242497L, 2164826113L, 2148533381L, 575669249L, 4297228321L,
+        10489987L, 17314154505L, 2171909L, 1082171409L, 100867L, 4726791L,
+        1082654761L, 604047365L, 495617L, 557850689L, 17846529L, 19336266753L,
+        546310401L, 2153775241L, 134774821L, 8397081L, 6476268545L, 2100801L,
+        8405889L, 608174369L, 270553121L, 1076891665L, 1091600389L, 805339397L,
+        35593L, 4328784193L, 269222147L, 542117893L, 25370625L, 71336009L,
+        1644169249L, 4210951L, 12887001121L, 268441093L, 604028931L, 805388417L,
+        70123521L, 151003425L, 134251657L, 10871701633L, 2281832709L, 4296020489L,
+        537412617L, 1074799361L, 2416509441L, 2148737025L, 538968165L, 1094782977L,
+        2122497L, 352583809L, 281085953L, 8728350737L, 8798225L, 1074267713L,
+        1092617249L, 787077L, 8592044289L, 2166358209L, 4363142145L, 18737L,
+        4298114305L, 168822787L, 2283864577L, 2703233025L, 37945349L, 269681665L,
+        134348851L, 4832952385L, 4295500065L, 3229616193L, 100795457L, 2147910145L,
+        8631910657L, 4329578501L, 143654993L, 71500289L, 537018465L, 67252227L,
+        1205L, 312353L, 1343873L, 1081635L, 2149842963L, 276956163L,
+        201871361L, 135197L, 35668041L, 4462755873L, 8413221L, 302088209L,
+        1092616453L, 2164263457L, 209747973L, 1086357507L, 4208649L, 4299182145L,
+        134234141L, 306184289L, 17188261899L, 872423937L, 1074937985L, 8389089L,
+        201327297L, 88213505L, 8602518593L, 75817L, 1216479361L, 4259893L,
+        268505123L, 5292049L, 17056773L, 1076101641L, 4304437257L, 8657584145L,
+        671228929L, 1208223753L, 2432712769L, 16943109L, 4299685969L, 134226451L,
+        100675713L, 2214626817L, 34632499713L, 134742087L, 21004449L, 271124481L,
+        272668673L, 537927817L, 4832364673L, 860177L, 1107492867L, 272777473L,
+        268607521L, 335691781L, 57355L, 35669121L, 117506053L, 33637633L,
+        8422929L, 18257821705L, 720969L, 1220542721L, 270671937L, 570560769L,
+        75513897L, 539525633L, 20976643L, 148009L, 285213009L, 36176133L,
+        137404417L, 1090781251L, 5197L, 50397321L, 201654305L, 92274761L,
+        159647745L, 538083457L, 25170497L, 102661L, 554172435L, 3491758593L,
+        8487009L, 75638785L, 2223014017L, 2417000513L, 536887829L, 2295937L,
+        8607827969L, 2148012305L, 26345505L, 4596737L, 1392510977L, 67115075L,
+        2147647569L, 102760721L, 8859451905L, 4437705217L, 35653645L, 704741377L,
+        81788933L, 50463249L, 11010097L, 2216706081L, 8623505429L, 17043497L,
+        67666057L, 402932225L, 1069217L, 536944899L, 2219L, 1342570513L,
+        4312137985L, 16796681L, 17247077377L, 8593098753L, 34905260545L, 1610679425L,
+        672137761L, 272638085L, 1608705L, 1313409L, 1208049665L, 73401347L,
+        6711019521L, 134492417L, 1094715905L, 4299424259L, 138575881L, 34080789L,
+        4395665409L, 603988065L,
+    )
+
+    private fun shuffle(size: Int, seed: Long): IntArray {
+        val random = LottoLaboratoryPool.SplitMix64(seed)
+        val indices = IntArray(size) { it }
+        for (i in indices.lastIndex downTo 1) {
+            val j = random.below(i + 1)
+            val old = indices[i]
+            indices[i] = indices[j]
+            indices[j] = old
+        }
+        return indices
+    }
+
+    private fun rawPool(seed: Long): List<Long> {
+        val permutation = shuffle(45, seed xor 0x52494E4731323030L)
+        val masks = ArrayList<Long>(12_000)
+        fun expand(patterns: LongArray, period: Int) {
+            for (root in patterns) for (shift in 0 until period) {
+                var remaining = root
+                var mask = 0L
+                while (remaining != 0L) {
+                    val position = (remaining.countTrailingZeroBits() + 45 - shift) % 45
+                    mask = mask or (1L shl permutation[position])
+                    remaining = remaining and (remaining - 1)
+                }
+                masks.add(mask)
+            }
+        }
+        expand(shortRoots, 15)
+        expand(roots, 45)
+        return masks
+    }
+
+    private fun cell(a: Int, b: Int) = 7 * a - a * (a - 1) / 2 + b
+
+    private class Groups(val high: Long, val middle: Long) {
+        fun composition(mask: Long) = cell((high and mask).countOneBits(), (middle and mask).countOneBits())
+    }
+
+    private fun groups(history: List<List<Int>>, offset: Int, targetRoundNo: Int): Groups {
+        val trend = IntArray(45)
+        for (i in 0 until WINDOW) {
+            val weight = if (i < 16) 9 else -4
+            for (number in history[offset + i]) trend[number - 1] += weight
+        }
+        val ties = tieBreakers(targetRoundNo - 1 - offset)
+        val order = trend.indices.sortedWith(compareByDescending<Int> { trend[it] }.thenBy { ties[it] })
+        fun band(start: Int) = order.subList(start, start + 15).fold(0L) { mask, n -> mask or (1L shl n) }
+        return Groups(band(0), band(15))
+    }
+
+    private val layouts = buildList {
+        for (a in 0..6) for (b in 0..(6 - a)) add(intArrayOf(a, b, 6 - a - b))
+    }
+    private val sizes = layouts.map { layout -> layout.fold(1) { n, k -> n * LottoHedgePool.choose(15, k) } }
+
+    private fun priority(history: List<List<Int>>, targetRoundNo: Int): List<Int> {
+        val observed = IntArray(layouts.size)
+        // 각 과거 회차의 그룹은 그 회차를 제외한 직전 52회로 다시 만든다.
+        for (offset in 1..WINDOW) {
+            val past = groups(history, offset, targetRoundNo)
+            observed[past.composition(history[offset - 1].fold(0L) { mask, n -> mask or (1L shl (n - 1)) })]++
+        }
+        // F52-6은 본번호 6개가 모두 일치하는 한 조합만 해당 구성에서 센다.
+        val scores = DoubleArray(layouts.size) { i ->
+            val mix = (observed[i] + WINDOW.toDouble() * sizes[i] / 8_145_060) / (2 * WINDOW)
+            round(mix * (1.0 / sizes[i]) * 1e14)
+        }
+        return scores.indices.sortedByDescending { scores[it] }
+    }
+
+    fun generate(history: List<List<Int>>, seed: Long, targetRoundNo: Int): LottoLaboratoryPool.Result {
+        require(history.size >= HISTORY_SIZE && targetRoundNo > HISTORY_SIZE) {
+            "${targetRoundNo}회 실험실 2는 직전 ${HISTORY_SIZE}회 당첨번호가 필요합니다."
+        }
+        require(history.take(HISTORY_SIZE).all { row -> row.size == 6 && row.distinct().size == 6 && row.all { it in 1..45 } }) {
+            "${targetRoundNo}회 실험실 2의 당첨번호 이력이 올바르지 않습니다."
+        }
+        val masks = rawPool(seed)
+        val current = groups(history, 0, targetRoundNo)
+        val buckets = Array(layouts.size) { mutableListOf<Long>() }
+        for (i in shuffle(masks.size, seed xor 0x52454C4159535432L)) {
+            val mask = masks[i]
+            buckets[current.composition(mask)].add(mask)
+        }
+        val ranks = priority(history, targetRoundNo)
+        val order = ranks.flatMap { buckets[it] }
+        val raw = LottoHedgePool.Result(masks, mapOf(
+            "policy" to POLICY, "case" to "R5", "seed" to seed.toString(), "targetRoundNo" to targetRoundNo,
+            "historyCount" to HISTORY_SIZE, "attempts" to masks.size, "templateSha256" to TEMPLATE_SHA256,
+            "random" to "SplitMix64", "tieBreaker" to "PCG64", "compositionOrder" to ranks,
+            "high" to current.high, "middle" to current.middle,
+        ))
+        return LottoLaboratoryPool.Result(raw, order, LottoLaboratoryPool.Variant.R5)
+    }
+
+    fun select(order: List<Long>, reserved: Set<Long>): List<Long> {
+        val selected = ArrayList<Long>(LottoLaboratoryPool.FINAL_SIZE)
+        // A는 구성 순서대로 고른다. 이전에 겹쳐서 제외된 조합은 이후에도 사용할 수 없다.
+        for (mask in order) {
+            if (mask in reserved || selected.any { (mask and it).countOneBits() > 1 }) continue
+            selected.add(mask)
+            if (selected.size == LottoLaboratoryPool.FINAL_SIZE) return selected
+        }
+        error("실험실 2 R5-$COMPRESSION 선발 후보가 부족합니다. 선정 수=${selected.size}")
+    }
+
+    // 실험에서 동률을 풀 때 쓴 NumPy SeedSequence와 PCG64의 두 번째 45개 값만 재현한다.
+    // https://github.com/numpy/numpy/tree/main/numpy/random/src/pcg64
+    private val mask128 = BigInteger.ONE.shiftLeft(128).subtract(BigInteger.ONE)
+    private val multiplier = BigInteger.valueOf(2549297995355413924L).shiftLeft(64)
+        .add(BigInteger.valueOf(4865540595714422341L))
+
+    private fun tieBreakers(historyThroughRound: Int): LongArray {
+        val seed = 0x54494533000000L + historyThroughRound
+        var constant = 0x43b0d7e5
+        fun hash(value: Int): Int {
+            val input = value xor constant
+            constant *= 0x931e8875L.toInt()
+            val mixed = input * constant
+            return mixed xor (mixed ushr 16)
+        }
+        val pool = intArrayOf(hash(seed.toInt()), hash((seed ushr 32).toInt()), hash(0), hash(0))
+        for (src in pool.indices) for (dst in pool.indices) {
+            if (src == dst) continue
+            val mixed = 0xca01f9ddL.toInt() * pool[dst] - 0x4973f715 * hash(pool[src])
+            pool[dst] = mixed xor (mixed ushr 16)
+        }
+        constant = 0x8b51f9ddL.toInt()
+        val words = IntArray(8) {
+            val input = pool[it % 4] xor constant
+            constant *= 0x58f38ded
+            val mixed = input * constant
+            mixed xor (mixed ushr 16)
+        }
+        fun wide(start: Int) = intArrayOf(1, 0, 3, 2).fold(BigInteger.ZERO) { value, i ->
+            value.shiftLeft(32).add(BigInteger.valueOf(words[start + i].toLong() and 0xffffffffL))
+        }
+        val increment = wide(4).shiftLeft(1).or(BigInteger.ONE).and(mask128)
+        fun step(state: BigInteger) = state.multiply(multiplier).add(increment).and(mask128)
+        var state = step(increment.add(wide(0)))
+        repeat(45) { state = step(state) }
+        return LongArray(45) {
+            state = step(state)
+            val bits = state.toLong() xor state.shiftRight(64).toLong()
+            java.lang.Long.rotateRight(bits, state.shiftRight(122).toInt()) ushr 11
+        }
+    }
+}
+
+internal object LottoLaboratory2162 {
+    const val POLICY = "lotto-laboratory-2162-ridge52-reverse-6plus4-v1"
+    const val CASE = 2162
+    const val COMPRESSION = "DIRECT-6+4"
+    const val HISTORY_SIZE = 468
+    const val WINDOW = 52
+    private const val SCALE_WINDOW = 312
+    private const val FEATURES = 34
+    private const val GROUP = LottoLaboratoryPool.FINAL_SIZE
+    private const val POOL = 12_000
+    private val periods = intArrayOf(4, 8, 16, 32, 52, 104, 156)
+    private val pairPeriods = intArrayOf(24, 52, 104, 156)
+
+    // 이력은 최신순이다. offset의 정답은 offset보다 앞선 시점의 입력에 포함하지 않는다.
+    private fun centered(history: List<List<Int>>, offset: Int): Array<DoubleArray> {
+        val rows = Array(45) { DoubleArray(FEATURES) }
+        val lag = IntArray(45) { 157 }
+        val last = history[offset]
+        for (i in 0 until 156) {
+            val draw = history[offset + i]
+            for (n in draw) {
+                val row = rows[n - 1]
+                if (lag[n - 1] == 157) lag[n - 1] = i + 1
+                for (j in periods.indices) if (i < periods[j]) row[j]++
+            }
+            if (i == 0) continue
+            val overlap = draw.count(last::contains)
+            if (overlap == 0) continue
+            for (j in pairPeriods.indices) {
+                if (i >= pairPeriods[j]) continue
+                val col = periods.size + j * 4
+                for (n in history[offset + i - 1]) {
+                    rows[n - 1][col] += overlap.toDouble()
+                    rows[n - 1][col + 1] += (overlap * overlap).toDouble()
+                }
+                for (n in draw) {
+                    rows[n - 1][col + 2] += overlap.toDouble()
+                    if (overlap >= 2) rows[n - 1][col + 3]++
+                }
+            }
+        }
+        for ((n, row) in rows.withIndex()) {
+            val gap = lag[n]
+            row[23] = gap.toDouble()
+            row[24] = minOf(15, gap).toDouble()
+            row[25] = ln(gap.toDouble())
+            row[26] = kotlin.math.abs(gap - 7).toDouble()
+            if (gap == 1) row[27] = 1.0
+            if (gap == 2) row[28] = 1.0
+            if (gap in 4..9) row[29] = 1.0
+            if (gap > 14) row[30] = 1.0
+            if (gap > 26) row[31] = 1.0
+            if (n + 1 in last) row[32] = 1.0
+            if (n + 1 in history[offset + 1]) row[33] = 1.0
+        }
+        for (j in 0 until FEATURES) {
+            val average = rows.sumOf { it[j] } / rows.size
+            for (row in rows) row[j] -= average
+        }
+        return rows
+    }
+
+    // 312회로 척도를 맞춘 뒤 직전 52회만 회귀에 사용한다. 대각 가산으로 양의 정부호가 된다.
+    internal fun scores(history: List<List<Int>>): IntArray {
+        require(history.size >= HISTORY_SIZE && history.take(HISTORY_SIZE).all { r ->
+            r.size == 6 && r.distinct().size == 6 && r.all { it in 1..45 }
+        }) { "실험실 3은 직전 ${HISTORY_SIZE}회의 유효한 본번호가 필요합니다." }
+        val scale = DoubleArray(FEATURES)
+        val gram = Array(FEATURES) { DoubleArray(FEATURES) }
+        val rhs = DoubleArray(FEATURES)
+        for (offset in SCALE_WINDOW downTo 1) {
+            val rows = centered(history, offset)
+            for ((i, row) in rows.withIndex()) {
+                for (j in row.indices) scale[j] += row[j] * row[j]
+                if (offset > WINDOW) continue
+                val target = (if (i + 1 in history[offset - 1]) 1.0 else 0.0) - 6.0 / 45
+                for (j in row.indices) {
+                    rhs[j] += row[j] * target
+                    for (k in 0..j) gram[j][k] += row[j] * row[k]
+                }
+            }
+        }
+        for (j in scale.indices) scale[j] = maxOf(1e-7, sqrt(scale[j] / (SCALE_WINDOW * 45)))
+        for (j in scale.indices) {
+            rhs[j] /= scale[j]
+            for (k in 0..j) gram[j][k] /= scale[j] * scale[k]
+            gram[j][j] += 8.0 * WINDOW
+        }
+        for (j in gram.indices) {
+            for (k in 0..j) {
+                var v = gram[j][k]
+                for (p in 0 until k) v -= gram[j][p] * gram[k][p]
+                gram[j][k] = if (j == k) sqrt(v) else v / gram[k][k]
+            }
+            for (k in 0 until j) rhs[j] -= gram[j][k] * rhs[k]
+            rhs[j] /= gram[j][j]
+        }
+        for (j in rhs.indices.reversed()) {
+            for (k in j + 1 until FEATURES) rhs[j] -= gram[k][j] * rhs[k]
+            rhs[j] /= gram[j][j]
+        }
+        val current = centered(history, 0)
+        val raw = DoubleArray(45) { i -> rhs.indices.sumOf { j -> current[i][j] * rhs[j] / scale[j] } }
+        val mean = raw.average()
+        val sd = maxOf(1e-8, sqrt(raw.sumOf { (it - mean) * (it - mean) } / raw.size))
+        return IntArray(45) { round((raw[it] - mean) / sd * 1e6).toInt() }
+    }
+
+    private fun block(scores: IntArray, random: LottoLaboratoryPool.SplitMix64): LongArray {
+        val numbers = Array(45) { it }
+        fun shuffle(first: Int, last: Int) {
+            for (i in last downTo first + 1) {
+                val j = first + random.below(i - first + 1)
+                val temp = numbers[i]
+                numbers[i] = numbers[j]
+                numbers[j] = temp
+            }
+        }
+        shuffle(0, 44)
+        numbers.sortBy { scores[it] }
+        shuffle(0, 14)
+        shuffle(15, 44)
+        val games = LongArray(GROUP)
+        var index = 0
+        for (i in 0 until 6) for (j in 0 until i) {
+            val bit = 1L shl numbers[index++]
+            games[i] = games[i] or bit
+            games[j] = games[j] or bit
+        }
+        for (i in games.indices) while (games[i].countOneBits() < 6) {
+            games[i] = games[i] or (1L shl numbers[index++])
+        }
+        return games
+    }
+
+    fun generate(history: List<List<Int>>, seed: Long, target: Int): LottoLaboratoryPool.Result {
+        require(target > HISTORY_SIZE) { "${target}회 실험실 3의 분석 이력이 부족합니다." }
+        val values = scores(history)
+        val random = LottoLaboratoryPool.SplitMix64(seed xor 0x63acfb1437cd3177L)
+        val pool = LinkedHashSet<Long>(POOL)
+        var attempts = 0
+        while (pool.size < POOL) {
+            attempts += GROUP
+            check(attempts <= 20 * POOL) { "${target}회 실험실 3 후보 생성 실패. 시도 ${attempts}게임, 확보 ${pool.size}게임" }
+            val batch = block(values, random)
+            if (batch.none(pool::contains)) pool.addAll(batch.asList())
+        }
+        val masks = pool.toList()
+        val raw = LottoHedgePool.Result(masks, mapOf(
+            "policy" to POLICY, "case" to CASE, "seed" to seed.toString(), "targetRoundNo" to target,
+            "historyCount" to HISTORY_SIZE, "fitWindow" to WINDOW, "attempts" to attempts,
+            "random" to "SplitMix64", "blockSize" to GROUP,
+        ))
+        return LottoLaboratoryPool.Result(raw, masks, LottoLaboratoryPool.Variant.REVERSE_2162)
+    }
+
+    // 추천 이력과 충돌하면 계산된 6+4의 배치를 유지하도록 다음 묶음으로 이동한다.
+    fun select(masks: List<Long>, reserved: Set<Long>, count: Int): List<Int> {
+        require(masks.size == POOL && count > 0 && count % GROUP == 0)
+        val selected = ArrayList<Int>(count)
+        for (start in masks.indices step GROUP) {
+            val range = start until start + GROUP
+            if (range.any { masks[it] in reserved }) continue
+            selected.addAll(range)
+            if (selected.size == count) break
+        }
+        return selected
     }
 }

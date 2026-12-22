@@ -50,6 +50,7 @@ class AppContainer(context: Context) {
                 reminderRepository = ReminderRepository(applicationContext, database, databaseProtector, database.habitDao())
                 exchangeRepository = ExchangeRepository(database, databaseProtector, database.habitDao(), applicationContext)
                 _readiness.value = Result.success(Unit)
+                scope.launch(Dispatchers.IO) { habitRepository.pensionLaboratory.prepare() }
                 scope.launch(Dispatchers.IO) {
                     try { habitRepository.migrateCandidateHistory() }
                     catch (cancelled: CancellationException) { throw cancelled }

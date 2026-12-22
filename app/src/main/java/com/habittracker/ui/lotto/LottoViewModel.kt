@@ -38,7 +38,6 @@ import kotlinx.coroutines.withContext
 
 private const val balancedSource = "균형형"
 private const val dispersedSource = "분산형"
-private const val sourceChatGpt = "균형형"
 private const val physicalQrSource = "QR 등록"
 private const val physicalQrStatsSource = "QR 코드"
 private const val savedDrawHistoryLimit = 120
@@ -472,8 +471,9 @@ class LottoViewModel(
             isGenerating = generation.isGenerating,
             isHistoryLoading = feedback.isHistoryLoading,
             statusMessage = feedback.statusMessage,
-            chatGptResults = generation.results[sourceChatGpt].orEmpty(),
             laboratoryResults = generation.results[LottoLaboratoryPool.SOURCE_LABEL].orEmpty(),
+            secondLaboratoryResults = generation.results[LottoLaboratoryPool.SECOND_SOURCE_LABEL].orEmpty(),
+            thirdLaboratoryResults = generation.results[LottoLaboratoryPool.THIRD_SOURCE_LABEL].orEmpty(),
             savedDraws = history.savedDraws,
             allDraws = history.allDraws,
             savedTickets = history.savedTickets,
@@ -664,9 +664,9 @@ class LottoViewModel(
         }
     }
 
-    fun generateChatGpt() = showNextLottoPage(sourceChatGpt)
-
     fun generateLaboratory() = showNextLottoPage(LottoLaboratoryPool.SOURCE_LABEL)
+    fun generateSecondLaboratory() = showNextLottoPage(LottoLaboratoryPool.SECOND_SOURCE_LABEL)
+    fun generateThirdLaboratory() = showNextLottoPage(LottoLaboratoryPool.THIRD_SOURCE_LABEL)
 
     private fun showNextLottoPage(source: String) {
         if (isGenerating.value || _isSavingGenerated.value) return
@@ -676,10 +676,12 @@ class LottoViewModel(
             try {
                 val page = repository.nextLottoPortfolioPage(source)
                 generatedTickets.value = generatedTickets.value + (source to page.tickets)
-                val round = requireNotNull(page.tickets.first().generationSnapshot).targetRoundNo
+                val snapshot = requireNotNull(page.tickets.first().generationSnapshot)
+                val round = snapshot.targetRoundNo
                 val position = "${page.lastOrdinal - page.tickets.size + 1}~${page.lastOrdinal}번째"
-                statusMessage.value = "${round}회 $source · ${position} 추천" +
-                    (if (page.tickets.first().generationSnapshot?.middleGapNumbers == null) " · 이력 부족으로 가점 비교 보류" else "")
+                val label = if (source == LottoLaboratoryPool.SOURCE_LABEL) "실험실 1" else source
+                statusMessage.value = "${round}회 $label · ${position} 추천" +
+                    (if (snapshot.middleGapNumbers == null) " · 이력 부족으로 가점 비교 보류" else "")
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -723,11 +725,13 @@ class LottoViewModel(
                 repository.markLotterySyncSuccess(result)
                 refreshLatestRound()
                 roundInput.value = (result.latestOfficialRound + 1).toString()
-                statusMessage.value = if (result.savedCount > 0) {
+                statusMessage.value = (if (result.savedCount > 0) {
                     "공식 로또 당첨번호 ${result.savedCount}개 회차를 저장했습니다."
                 } else {
                     "${result.latestOfficialRound}회 공식 번호까지 확인했습니다."
-                }
+                }) + if (result.lottoPrizePendingRounds.isNotEmpty()) {
+                    " 당첨금 미확인: ${result.lottoPrizePendingRounds.joinToString(", ")}회 (자동 등록 대기)"
+                } else ""
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
@@ -895,10 +899,6 @@ private fun toWinningTypeStat(entity: LottoWinningStatEntity): LottoWinningTypeS
             "1등" to entity.rank1Count,
         ),
         evaluatedTicketCount = entity.evaluatedTicketCount,
-        stylePassCount = entity.stylePassCount,
-        averageStyleScore = if (entity.evaluatedTicketCount == 0) 0 else entity.styleScoreTotal / entity.evaluatedTicketCount,
-        averageAnalysisScore = if (entity.scoredTicketCount == 0) null else entity.analysisScoreTotal / entity.scoredTicketCount,
-        averageMatchCount = if (entity.evaluatedTicketCount == 0) 0.0 else entity.matchCountTotal.toDouble() / entity.evaluatedTicketCount,
     )
 
 data class LottoUiState(
@@ -912,8 +912,9 @@ data class LottoUiState(
     val isGenerating: Boolean = false,
     val isHistoryLoading: Boolean = false,
     val statusMessage: String? = null,
-    val chatGptResults: List<LottoGeneratedTicket> = emptyList(),
     val laboratoryResults: List<LottoGeneratedTicket> = emptyList(),
+    val secondLaboratoryResults: List<LottoGeneratedTicket> = emptyList(),
+    val thirdLaboratoryResults: List<LottoGeneratedTicket> = emptyList(),
     val savedDraws: List<LottoDrawEntity> = emptyList(),
     val allDraws: List<LottoDrawEntity> = emptyList(),
     val savedTickets: List<LottoTicketEntity> = emptyList(),
@@ -942,8 +943,4 @@ data class LottoWinningTypeStat(
     val generationVersion: String,
     val counts: Map<String, Int>,
     val evaluatedTicketCount: Int,
-    val stylePassCount: Int,
-    val averageStyleScore: Int,
-    val averageAnalysisScore: Double?,
-    val averageMatchCount: Double,
 )

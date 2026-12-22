@@ -69,6 +69,8 @@ data class LotteryOfficialSyncResult(
     val savedCount: Int,
     val latestOfficialRound: Int,
     val latestOfficialDrawDate: LocalDate,
+    val lottoPrizePendingRounds: List<Int> = emptyList(),
+    val pensionPrizeReviewRounds: List<Int> = emptyList(),
 )
 
 data class OfficialLottoDraw(
@@ -119,7 +121,9 @@ enum class PensionLotteryPrizeRank(val label: String) {
     FIFTH("5등"),
     SIXTH("6등"),
     SEVENTH("7등"),
-    BONUS("보너스"),
+    BONUS("보너스");
+
+    val isAnnuity: Boolean get() = this == FIRST || this == SECOND || this == BONUS
 }
 
 data class PensionLotteryPrizeHit(

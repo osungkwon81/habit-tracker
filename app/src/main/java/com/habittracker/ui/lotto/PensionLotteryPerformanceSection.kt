@@ -55,7 +55,7 @@ internal fun PensionLotterySettingPerformanceSection(performance: PensionLottery
         PerformanceRow("끝 3자리 이상", percent(recommended.suffix3Rate), percent(control.suffix3Rate))
         PerformanceRow("보너스 6자리", percent(recommended.bonusRate), percent(control.bonusRate))
         AppSupportText("끝자리 종류 수는 배치 ${performance.recommendationsPerBatch}개 번호의 평균 커버리지이며 당첨 확률 개선율이 아닙니다.")
-        if (performance.recommendationsPerBatch == 1) AppSupportText("개별 생성은 사용자가 유형·개수·재생성을 선택한 기록입니다. 기존 4개 배치 및 자동 개선 실험과 구분합니다.")
+        if (performance.recommendationsPerBatch == 1) AppSupportText("세트별로 저장한 추천과 재생성 기록입니다. 기존 4개 배치 및 자동 개선 실험과 구분합니다.")
         PerformanceRow("끝 1자리 종류", coverage(recommended.lastDigitCoverage, performance.recommendationsPerBatch), coverage(control.lastDigitCoverage, performance.recommendationsPerBatch))
         PerformanceRow("끝 2자리 종류", coverage(recommended.lastTwoDigitsCoverage, performance.recommendationsPerBatch), coverage(control.lastTwoDigitsCoverage, performance.recommendationsPerBatch))
         }
