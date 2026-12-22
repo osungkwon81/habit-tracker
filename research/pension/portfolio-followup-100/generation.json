@@ -1,0 +1,21 @@
+{
+  "official_url": "https://www.dhlottery.co.kr/pt720/selectPstPt720WnList.do",
+  "official_sha256": "d3a8a5bcf8d2c2d6bd1b4bd2714ce4df2c9d9bf1c7efdab848f3d0162aa947de",
+  "history_sha256": "a261103d5aa2a9a165ec1d0f72d1b9e102feb0773b0e815d1a09cc37de608d97",
+  "previous_frozen_sha256": "cd7852f9db88f73f4c8fa1c3bbd7ef57b4217344afddeb086234f0e309afd09f",
+  "frozen_sha256": "adbfff756c620df67dc1b23b8061901d69eb69fe619a66260696fa14c3460f64",
+  "evidence_sha256": {
+    "research/pension/portfolio-followup-100/PortfolioReplay.java": "09dc8a049efb43a9fb3c942baa52d0a13733a2f4ced847c005fb7e07e2975787",
+    "research/pension/filter-relaxation-100/GateRaw.java": "24b000ebbaaecd0f6fe758f5b2a14858155b889edbd8f7f0294acb05f8657180",
+    "research/pension/raw-to-final/StageReplay.java": "0ee83b5110dc2da4b7517acac71ccc645f2e36faeb4117745601ad76c0b60ddb",
+    "research/pension/raw-to-final/StageKernel.java": "549fc62ff3157573432c6456710b13d38193b29b3b10b0581a1e0bbb229a99ab",
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/portfolio-followup-100/plan.json": "c572f42fd451b7ded7176aeb2c5910266a781125150688125a1bb834312b01d4",
+    "research/pension/portfolio-followup-100/run.py": "a4e5cad0c7bf6e779ca15234f00121f8630055ed1b2944556edfd97d2264621f",
+    "app/src/main/java/com/habittracker/data/lotto/PensionLotterySeedData.kt": "48afe472b932d9ff0c6376d5f39c0fc683495ccd15f6889288fcf6f59f12e627",
+    "research/pension/157-343-signal-check/additional-draws.tsv": "1695c765d2f7438273fdc95086159f085b4455c50e9cae3ea713412b20c349fc",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "56d5bcf97089f5a3068fa340a4ad2302739249d704256e1eafba941f268bd6ee",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4"
+  },
+  "binary": "big endian: round u16, context u8, case u8, 1 or 2 pools (attempts u16 + counted 24-bit raw and short arrays), counted 24-bit picks"
+}

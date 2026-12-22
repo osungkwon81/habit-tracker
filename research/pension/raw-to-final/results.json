@@ -1,0 +1,2489 @@
+{
+  "segments": {
+    "phone": {
+      "methods": {
+        "baseline": {
+          "attempted": 28,
+          "completed": 28,
+          "failures": 0,
+          "rounds": 2,
+          "mean_distinct_suffixes": {
+            "raw": 197.21428571428572,
+            "short": 40.285714285714285,
+            "final": 1
+          },
+          "fair_probability_percent": {
+            "raw": 19.72142857142857,
+            "short": 4.0285714285714285,
+            "final": 0.1
+          },
+          "hits": {
+            "raw": 6,
+            "short": 1,
+            "final": 0
+          },
+          "hit_rounds": {
+            "raw": [
+              342,
+              343
+            ],
+            "short": [
+              343
+            ],
+            "final": []
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.20869565217391306,
+            "short": 0.021739130434782608,
+            "final": 0
+          },
+          "retention_short_given_raw": 0.16666666666666666,
+          "retention_final_given_short": 0.0,
+          "funnel": {
+            "absent_from_raw": 22,
+            "lost_at_short": 5,
+            "lost_at_final": 1,
+            "final_hit": 0
+          }
+        },
+        "distinct250": {
+          "attempted": 28,
+          "completed": 28,
+          "failures": 0,
+          "rounds": 2,
+          "mean_distinct_suffixes": {
+            "raw": 250,
+            "short": 50,
+            "final": 1
+          },
+          "fair_probability_percent": {
+            "raw": 25.0,
+            "short": 5.0,
+            "final": 0.1
+          },
+          "hits": {
+            "raw": 7,
+            "short": 1,
+            "final": 0
+          },
+          "hit_rounds": {
+            "raw": [
+              342,
+              343
+            ],
+            "short": [
+              343
+            ],
+            "final": []
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.30869565217391304,
+            "short": 0.021739130434782608,
+            "final": 0
+          },
+          "retention_short_given_raw": 0.14285714285714285,
+          "retention_final_given_short": 0.0,
+          "funnel": {
+            "absent_from_raw": 21,
+            "lost_at_short": 6,
+            "lost_at_final": 1,
+            "final_hit": 0
+          }
+        }
+      },
+      "paired": {
+        "paired": 28,
+        "incomplete_pairs": 0,
+        "raw": {
+          "changed_sets": 28,
+          "mean_distinct_gained": 52.785714285714285,
+          "mean_distinct_lost": 0,
+          "gain": 1,
+          "loss": 0,
+          "both": 6,
+          "neither": 21,
+          "gain_rounds": [
+            342
+          ],
+          "loss_rounds": []
+        },
+        "short": {
+          "changed_sets": 28,
+          "mean_distinct_gained": 10.214285714285714,
+          "mean_distinct_lost": 0.5,
+          "gain": 0,
+          "loss": 0,
+          "both": 1,
+          "neither": 27,
+          "gain_rounds": [],
+          "loss_rounds": []
+        },
+        "final": {
+          "changed_sets": 23,
+          "mean_distinct_gained": 0.8214285714285714,
+          "mean_distinct_lost": 0.8214285714285714,
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "neither": 28,
+          "gain_rounds": [],
+          "loss_rounds": []
+        },
+        "fate_of_new_raw": {
+          "raw": 1,
+          "short": 0,
+          "final": 0
+        },
+        "fate_of_shared_raw": {
+          "raw": 6,
+          "short": 1,
+          "final": 0
+        }
+      }
+    },
+    "historical": {
+      "methods": {
+        "baseline": {
+          "attempted": 370,
+          "completed": 370,
+          "failures": 0,
+          "rounds": 185,
+          "mean_distinct_suffixes": {
+            "raw": 200.96216216216217,
+            "short": 50,
+            "final": 1
+          },
+          "fair_probability_percent": {
+            "raw": 20.096216216216217,
+            "short": 5.0,
+            "final": 0.1
+          },
+          "hits": {
+            "raw": 74,
+            "short": 19,
+            "final": 0
+          },
+          "hit_rounds": {
+            "raw": [
+              157,
+              161,
+              162,
+              165,
+              167,
+              168,
+              171,
+              173,
+              174,
+              175,
+              182,
+              191,
+              201,
+              203,
+              212,
+              213,
+              214,
+              215,
+              221,
+              222,
+              224,
+              232,
+              236,
+              240,
+              242,
+              246,
+              250,
+              251,
+              253,
+              257,
+              260,
+              261,
+              262,
+              268,
+              273,
+              277,
+              279,
+              282,
+              284,
+              285,
+              286,
+              297,
+              298,
+              299,
+              302,
+              305,
+              309,
+              311,
+              315,
+              317,
+              318,
+              319,
+              321,
+              324,
+              325,
+              326,
+              327,
+              330,
+              335,
+              336,
+              337,
+              341
+            ],
+            "short": [
+              162,
+              171,
+              173,
+              191,
+              222,
+              224,
+              242,
+              251,
+              253,
+              260,
+              262,
+              285,
+              286,
+              297,
+              299,
+              305,
+              317,
+              327
+            ],
+            "final": []
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.2,
+            "short": 0.051351351351351354,
+            "final": 0
+          },
+          "retention_short_given_raw": 0.25675675675675674,
+          "retention_final_given_short": 0.0,
+          "funnel": {
+            "absent_from_raw": 296,
+            "lost_at_short": 55,
+            "lost_at_final": 19,
+            "final_hit": 0
+          }
+        },
+        "distinct250": {
+          "attempted": 370,
+          "completed": 370,
+          "failures": 0,
+          "rounds": 185,
+          "mean_distinct_suffixes": {
+            "raw": 250,
+            "short": 50,
+            "final": 1
+          },
+          "fair_probability_percent": {
+            "raw": 25.0,
+            "short": 5.0,
+            "final": 0.1
+          },
+          "hits": {
+            "raw": 97,
+            "short": 19,
+            "final": 0
+          },
+          "hit_rounds": {
+            "raw": [
+              157,
+              161,
+              162,
+              164,
+              165,
+              167,
+              168,
+              171,
+              173,
+              174,
+              175,
+              181,
+              182,
+              187,
+              191,
+              201,
+              203,
+              204,
+              206,
+              212,
+              213,
+              214,
+              215,
+              221,
+              222,
+              224,
+              232,
+              236,
+              240,
+              241,
+              242,
+              243,
+              245,
+              246,
+              250,
+              251,
+              253,
+              255,
+              257,
+              260,
+              261,
+              262,
+              266,
+              268,
+              272,
+              273,
+              277,
+              278,
+              279,
+              282,
+              283,
+              284,
+              285,
+              286,
+              297,
+              298,
+              299,
+              302,
+              303,
+              305,
+              306,
+              308,
+              309,
+              311,
+              315,
+              317,
+              318,
+              319,
+              321,
+              324,
+              325,
+              326,
+              327,
+              329,
+              330,
+              333,
+              335,
+              336,
+              337,
+              338,
+              341
+            ],
+            "short": [
+              162,
+              171,
+              173,
+              204,
+              222,
+              224,
+              242,
+              251,
+              253,
+              260,
+              262,
+              286,
+              297,
+              299,
+              305,
+              311,
+              317,
+              327
+            ],
+            "final": []
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.26216216216216215,
+            "short": 0.051351351351351354,
+            "final": 0
+          },
+          "retention_short_given_raw": 0.1958762886597938,
+          "retention_final_given_short": 0.0,
+          "funnel": {
+            "absent_from_raw": 273,
+            "lost_at_short": 78,
+            "lost_at_final": 19,
+            "final_hit": 0
+          }
+        }
+      },
+      "paired": {
+        "paired": 370,
+        "incomplete_pairs": 0,
+        "raw": {
+          "changed_sets": 370,
+          "mean_distinct_gained": 49.037837837837834,
+          "mean_distinct_lost": 0,
+          "gain": 23,
+          "loss": 0,
+          "both": 74,
+          "neither": 273,
+          "gain_rounds": [
+            164,
+            181,
+            187,
+            204,
+            206,
+            241,
+            243,
+            245,
+            255,
+            266,
+            272,
+            278,
+            283,
+            303,
+            306,
+            308,
+            311,
+            319,
+            329,
+            333,
+            338
+          ],
+          "loss_rounds": []
+        },
+        "short": {
+          "changed_sets": 369,
+          "mean_distinct_gained": 4.962162162162162,
+          "mean_distinct_lost": 4.962162162162162,
+          "gain": 2,
+          "loss": 2,
+          "both": 17,
+          "neither": 349,
+          "gain_rounds": [
+            204,
+            311
+          ],
+          "loss_rounds": [
+            191,
+            285
+          ]
+        },
+        "final": {
+          "changed_sets": 356,
+          "mean_distinct_gained": 0.9621621621621622,
+          "mean_distinct_lost": 0.9621621621621622,
+          "gain": 0,
+          "loss": 0,
+          "both": 0,
+          "neither": 370,
+          "gain_rounds": [],
+          "loss_rounds": []
+        },
+        "fate_of_new_raw": {
+          "raw": 23,
+          "short": 2,
+          "final": 0
+        },
+        "fate_of_shared_raw": {
+          "raw": 74,
+          "short": 17,
+          "final": 0
+        }
+      }
+    },
+    "pending": {
+      "methods": {
+        "baseline": {
+          "attempted": 2,
+          "completed": 2,
+          "failures": 0,
+          "rounds": 1,
+          "mean_distinct_suffixes": {
+            "raw": 203,
+            "short": 50,
+            "final": 1
+          },
+          "fair_probability_percent": {
+            "raw": 20.3,
+            "short": 5.0,
+            "final": 0.1
+          }
+        },
+        "distinct250": {
+          "attempted": 2,
+          "completed": 2,
+          "failures": 0,
+          "rounds": 1,
+          "mean_distinct_suffixes": {
+            "raw": 250,
+            "short": 50,
+            "final": 1
+          },
+          "fair_probability_percent": {
+            "raw": 25.0,
+            "short": 5.0,
+            "final": 0.1
+          }
+        }
+      },
+      "paired": {
+        "paired": 2,
+        "incomplete_pairs": 0,
+        "raw": {
+          "changed_sets": 2,
+          "mean_distinct_gained": 47,
+          "mean_distinct_lost": 0
+        },
+        "short": {
+          "changed_sets": 2,
+          "mean_distinct_gained": 6,
+          "mean_distinct_lost": 6
+        },
+        "final": {
+          "changed_sets": 2,
+          "mean_distinct_gained": 1,
+          "mean_distinct_lost": 1
+        }
+      }
+    }
+  },
+  "sequence": {
+    "5": {
+      "methods": {
+        "baseline": {
+          "attempted": 185,
+          "completed": 185,
+          "failures": 0,
+          "rounds": 185,
+          "mean_distinct_suffixes": {
+            "raw": 350.0054054054054,
+            "short": 96.38378378378378,
+            "final": 5
+          },
+          "fair_probability_percent": {
+            "raw": 35.00054054054054,
+            "short": 9.638378378378379,
+            "final": 0.5
+          },
+          "hits": {
+            "raw": 60,
+            "short": 24,
+            "final": 2
+          },
+          "hit_rounds": {
+            "raw": [
+              161,
+              162,
+              167,
+              168,
+              170,
+              175,
+              179,
+              182,
+              188,
+              191,
+              192,
+              195,
+              198,
+              201,
+              202,
+              203,
+              204,
+              213,
+              215,
+              221,
+              222,
+              224,
+              232,
+              236,
+              240,
+              241,
+              243,
+              251,
+              253,
+              257,
+              260,
+              261,
+              262,
+              268,
+              269,
+              272,
+              273,
+              277,
+              279,
+              284,
+              286,
+              290,
+              294,
+              297,
+              298,
+              299,
+              302,
+              305,
+              309,
+              315,
+              317,
+              318,
+              319,
+              321,
+              323,
+              324,
+              326,
+              327,
+              330,
+              335
+            ],
+            "short": [
+              161,
+              162,
+              191,
+              198,
+              202,
+              204,
+              213,
+              222,
+              224,
+              241,
+              251,
+              253,
+              260,
+              262,
+              279,
+              297,
+              299,
+              302,
+              305,
+              317,
+              323,
+              324,
+              326,
+              327
+            ],
+            "final": [
+              279,
+              305
+            ]
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.32432432432432434,
+            "short": 0.12972972972972974,
+            "final": 0.010810810810810811
+          },
+          "retention_short_given_raw": 0.4,
+          "retention_final_given_short": 0.08333333333333333,
+          "funnel": {
+            "absent_from_raw": 125,
+            "lost_at_short": 36,
+            "lost_at_final": 22,
+            "final_hit": 2
+          }
+        },
+        "distinct250": {
+          "attempted": 185,
+          "completed": 185,
+          "failures": 0,
+          "rounds": 185,
+          "mean_distinct_suffixes": {
+            "raw": 424.1081081081081,
+            "short": 96.08108108108108,
+            "final": 5
+          },
+          "fair_probability_percent": {
+            "raw": 42.410810810810815,
+            "short": 9.608108108108109,
+            "final": 0.5
+          },
+          "hits": {
+            "raw": 79,
+            "short": 18,
+            "final": 2
+          },
+          "hit_rounds": {
+            "raw": [
+              161,
+              162,
+              164,
+              167,
+              168,
+              169,
+              173,
+              175,
+              182,
+              185,
+              187,
+              191,
+              192,
+              201,
+              202,
+              203,
+              204,
+              206,
+              214,
+              215,
+              216,
+              221,
+              222,
+              224,
+              231,
+              232,
+              236,
+              239,
+              240,
+              241,
+              243,
+              245,
+              249,
+              250,
+              251,
+              253,
+              257,
+              261,
+              262,
+              266,
+              268,
+              269,
+              272,
+              273,
+              277,
+              278,
+              280,
+              282,
+              283,
+              284,
+              286,
+              287,
+              289,
+              294,
+              296,
+              297,
+              298,
+              299,
+              302,
+              303,
+              305,
+              306,
+              308,
+              309,
+              311,
+              315,
+              317,
+              318,
+              319,
+              321,
+              323,
+              324,
+              326,
+              327,
+              328,
+              330,
+              333,
+              335,
+              341
+            ],
+            "short": [
+              162,
+              191,
+              202,
+              222,
+              224,
+              239,
+              243,
+              251,
+              253,
+              262,
+              297,
+              299,
+              305,
+              311,
+              317,
+              323,
+              324,
+              327
+            ],
+            "final": [
+              243,
+              297
+            ]
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.42702702702702705,
+            "short": 0.0972972972972973,
+            "final": 0.010810810810810811
+          },
+          "retention_short_given_raw": 0.22784810126582278,
+          "retention_final_given_short": 0.1111111111111111,
+          "funnel": {
+            "absent_from_raw": 106,
+            "lost_at_short": 61,
+            "lost_at_final": 16,
+            "final_hit": 2
+          }
+        }
+      },
+      "paired": {
+        "paired": 185,
+        "incomplete_pairs": 0,
+        "raw": {
+          "changed_sets": 185,
+          "mean_distinct_gained": 144.2972972972973,
+          "mean_distinct_lost": 70.19459459459459,
+          "gain": 28,
+          "loss": 9,
+          "both": 51,
+          "neither": 97,
+          "gain_rounds": [
+            164,
+            169,
+            173,
+            185,
+            187,
+            206,
+            214,
+            216,
+            231,
+            239,
+            245,
+            249,
+            250,
+            266,
+            278,
+            280,
+            282,
+            283,
+            287,
+            289,
+            296,
+            303,
+            306,
+            308,
+            311,
+            328,
+            333,
+            341
+          ],
+          "loss_rounds": [
+            170,
+            179,
+            188,
+            195,
+            198,
+            213,
+            260,
+            279,
+            290
+          ]
+        },
+        "short": {
+          "changed_sets": 185,
+          "mean_distinct_gained": 37.62162162162162,
+          "mean_distinct_lost": 37.924324324324324,
+          "gain": 3,
+          "loss": 9,
+          "both": 15,
+          "neither": 158,
+          "gain_rounds": [
+            239,
+            243,
+            311
+          ],
+          "loss_rounds": [
+            161,
+            198,
+            204,
+            213,
+            241,
+            260,
+            279,
+            302,
+            326
+          ]
+        },
+        "final": {
+          "changed_sets": 185,
+          "mean_distinct_gained": 4.081081081081081,
+          "mean_distinct_lost": 4.081081081081081,
+          "gain": 2,
+          "loss": 2,
+          "both": 0,
+          "neither": 181,
+          "gain_rounds": [
+            243,
+            297
+          ],
+          "loss_rounds": [
+            279,
+            305
+          ]
+        },
+        "fate_of_new_raw": {
+          "raw": 28,
+          "short": 2,
+          "final": 0
+        },
+        "fate_of_shared_raw": {
+          "raw": 51,
+          "short": 16,
+          "final": 2
+        }
+      },
+      "by_source_type": {
+        "APPEARED": {
+          "methods": {
+            "baseline": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 193.78378378378378,
+                "short": 50,
+                "final": 3
+              },
+              "fair_probability_percent": {
+                "raw": 19.37837837837838,
+                "short": 5.0,
+                "final": 0.3
+              },
+              "hits": {
+                "raw": 38,
+                "short": 11,
+                "final": 0
+              },
+              "hit_rounds": {
+                "raw": [
+                  162,
+                  167,
+                  168,
+                  175,
+                  182,
+                  201,
+                  203,
+                  215,
+                  221,
+                  222,
+                  224,
+                  232,
+                  236,
+                  240,
+                  251,
+                  253,
+                  257,
+                  261,
+                  262,
+                  268,
+                  273,
+                  277,
+                  286,
+                  297,
+                  298,
+                  299,
+                  302,
+                  305,
+                  309,
+                  315,
+                  317,
+                  318,
+                  319,
+                  321,
+                  326,
+                  327,
+                  330,
+                  335
+                ],
+                "short": [
+                  162,
+                  222,
+                  224,
+                  251,
+                  253,
+                  262,
+                  297,
+                  299,
+                  305,
+                  317,
+                  327
+                ],
+                "final": []
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.20540540540540542,
+                "short": 0.05945945945945946,
+                "final": 0
+              },
+              "retention_short_given_raw": 0.2894736842105263,
+              "retention_final_given_short": 0.0,
+              "funnel": {
+                "absent_from_raw": 147,
+                "lost_at_short": 27,
+                "lost_at_final": 11,
+                "final_hit": 0
+              }
+            },
+            "distinct250": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 250,
+                "short": 50,
+                "final": 3
+              },
+              "fair_probability_percent": {
+                "raw": 25.0,
+                "short": 5.0,
+                "final": 0.3
+              },
+              "hits": {
+                "raw": 49,
+                "short": 12,
+                "final": 0
+              },
+              "hit_rounds": {
+                "raw": [
+                  162,
+                  164,
+                  167,
+                  168,
+                  175,
+                  182,
+                  187,
+                  201,
+                  203,
+                  215,
+                  221,
+                  222,
+                  224,
+                  232,
+                  236,
+                  240,
+                  245,
+                  251,
+                  253,
+                  257,
+                  261,
+                  262,
+                  266,
+                  268,
+                  273,
+                  277,
+                  278,
+                  283,
+                  286,
+                  297,
+                  298,
+                  299,
+                  302,
+                  303,
+                  305,
+                  306,
+                  308,
+                  309,
+                  311,
+                  315,
+                  317,
+                  318,
+                  319,
+                  321,
+                  326,
+                  327,
+                  330,
+                  333,
+                  335
+                ],
+                "short": [
+                  162,
+                  222,
+                  224,
+                  251,
+                  253,
+                  262,
+                  297,
+                  299,
+                  305,
+                  311,
+                  317,
+                  327
+                ],
+                "final": []
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.2648648648648649,
+                "short": 0.06486486486486487,
+                "final": 0
+              },
+              "retention_short_given_raw": 0.24489795918367346,
+              "retention_final_given_short": 0.0,
+              "funnel": {
+                "absent_from_raw": 136,
+                "lost_at_short": 37,
+                "lost_at_final": 12,
+                "final_hit": 0
+              }
+            }
+          },
+          "paired": {
+            "paired": 185,
+            "incomplete_pairs": 0,
+            "raw": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 56.21621621621622,
+              "mean_distinct_lost": 0,
+              "gain": 11,
+              "loss": 0,
+              "both": 38,
+              "neither": 136,
+              "gain_rounds": [
+                164,
+                187,
+                245,
+                266,
+                278,
+                283,
+                303,
+                306,
+                308,
+                311,
+                333
+              ],
+              "loss_rounds": []
+            },
+            "short": {
+              "changed_sets": 184,
+              "mean_distinct_gained": 5.589189189189189,
+              "mean_distinct_lost": 5.589189189189189,
+              "gain": 1,
+              "loss": 0,
+              "both": 11,
+              "neither": 173,
+              "gain_rounds": [
+                311
+              ],
+              "loss_rounds": []
+            },
+            "final": {
+              "changed_sets": 183,
+              "mean_distinct_gained": 2.2,
+              "mean_distinct_lost": 2.2,
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 185,
+              "gain_rounds": [],
+              "loss_rounds": []
+            },
+            "fate_of_new_raw": {
+              "raw": 11,
+              "short": 1,
+              "final": 0
+            },
+            "fate_of_shared_raw": {
+              "raw": 38,
+              "short": 11,
+              "final": 0
+            }
+          }
+        },
+        "COLD_MIX": {
+          "methods": {
+            "baseline": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 204.12972972972972,
+                "short": 50,
+                "final": 2
+              },
+              "fair_probability_percent": {
+                "raw": 20.412972972972973,
+                "short": 5.0,
+                "final": 0.2
+              },
+              "hits": {
+                "raw": 34,
+                "short": 16,
+                "final": 2
+              },
+              "hit_rounds": {
+                "raw": [
+                  161,
+                  170,
+                  179,
+                  188,
+                  191,
+                  192,
+                  195,
+                  198,
+                  202,
+                  203,
+                  204,
+                  213,
+                  215,
+                  240,
+                  241,
+                  243,
+                  260,
+                  269,
+                  272,
+                  277,
+                  279,
+                  284,
+                  290,
+                  294,
+                  297,
+                  298,
+                  302,
+                  305,
+                  317,
+                  323,
+                  324,
+                  326,
+                  327,
+                  330
+                ],
+                "short": [
+                  161,
+                  191,
+                  198,
+                  202,
+                  204,
+                  213,
+                  241,
+                  260,
+                  279,
+                  297,
+                  302,
+                  305,
+                  323,
+                  324,
+                  326,
+                  327
+                ],
+                "final": [
+                  279,
+                  305
+                ]
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.1837837837837838,
+                "short": 0.08648648648648649,
+                "final": 0.010810810810810811
+              },
+              "retention_short_given_raw": 0.47058823529411764,
+              "retention_final_given_short": 0.125,
+              "funnel": {
+                "absent_from_raw": 151,
+                "lost_at_short": 18,
+                "lost_at_final": 14,
+                "final_hit": 2
+              }
+            },
+            "distinct250": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 250,
+                "short": 50,
+                "final": 2
+              },
+              "fair_probability_percent": {
+                "raw": 25.0,
+                "short": 5.0,
+                "final": 0.2
+              },
+              "hits": {
+                "raw": 50,
+                "short": 9,
+                "final": 2
+              },
+              "hit_rounds": {
+                "raw": [
+                  161,
+                  162,
+                  168,
+                  169,
+                  173,
+                  175,
+                  185,
+                  191,
+                  192,
+                  201,
+                  202,
+                  203,
+                  204,
+                  206,
+                  214,
+                  215,
+                  216,
+                  224,
+                  231,
+                  239,
+                  241,
+                  243,
+                  249,
+                  250,
+                  251,
+                  261,
+                  262,
+                  266,
+                  268,
+                  269,
+                  272,
+                  280,
+                  282,
+                  284,
+                  286,
+                  287,
+                  289,
+                  294,
+                  296,
+                  297,
+                  302,
+                  305,
+                  308,
+                  321,
+                  323,
+                  324,
+                  328,
+                  330,
+                  333,
+                  341
+                ],
+                "short": [
+                  191,
+                  202,
+                  224,
+                  239,
+                  243,
+                  251,
+                  297,
+                  323,
+                  324
+                ],
+                "final": [
+                  243,
+                  297
+                ]
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.2702702702702703,
+                "short": 0.04864864864864865,
+                "final": 0.010810810810810811
+              },
+              "retention_short_given_raw": 0.18,
+              "retention_final_given_short": 0.2222222222222222,
+              "funnel": {
+                "absent_from_raw": 135,
+                "lost_at_short": 41,
+                "lost_at_final": 7,
+                "final_hit": 2
+              }
+            }
+          },
+          "paired": {
+            "paired": 185,
+            "incomplete_pairs": 0,
+            "raw": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 146.31351351351353,
+              "mean_distinct_lost": 100.44324324324324,
+              "gain": 31,
+              "loss": 15,
+              "both": 19,
+              "neither": 120,
+              "gain_rounds": [
+                162,
+                168,
+                169,
+                173,
+                175,
+                185,
+                201,
+                206,
+                214,
+                216,
+                224,
+                231,
+                239,
+                249,
+                250,
+                251,
+                261,
+                262,
+                266,
+                268,
+                280,
+                282,
+                286,
+                287,
+                289,
+                296,
+                308,
+                321,
+                328,
+                333,
+                341
+              ],
+              "loss_rounds": [
+                170,
+                179,
+                188,
+                195,
+                198,
+                213,
+                240,
+                260,
+                277,
+                279,
+                290,
+                298,
+                317,
+                326,
+                327
+              ]
+            },
+            "short": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 35.51891891891892,
+              "mean_distinct_lost": 35.51891891891892,
+              "gain": 4,
+              "loss": 11,
+              "both": 5,
+              "neither": 165,
+              "gain_rounds": [
+                224,
+                239,
+                243,
+                251
+              ],
+              "loss_rounds": [
+                161,
+                198,
+                204,
+                213,
+                241,
+                260,
+                279,
+                302,
+                305,
+                326,
+                327
+              ]
+            },
+            "final": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 1.8810810810810812,
+              "mean_distinct_lost": 1.8810810810810812,
+              "gain": 2,
+              "loss": 2,
+              "both": 0,
+              "neither": 181,
+              "gain_rounds": [
+                243,
+                297
+              ],
+              "loss_rounds": [
+                279,
+                305
+              ]
+            },
+            "fate_of_new_raw": {
+              "raw": 31,
+              "short": 3,
+              "final": 0
+            },
+            "fate_of_shared_raw": {
+              "raw": 19,
+              "short": 6,
+              "final": 2
+            }
+          }
+        }
+      }
+    },
+    "10": {
+      "methods": {
+        "baseline": {
+          "attempted": 185,
+          "completed": 185,
+          "failures": 0,
+          "rounds": 185,
+          "mean_distinct_suffixes": {
+            "raw": 350.0054054054054,
+            "short": 96.38378378378378,
+            "final": 10
+          },
+          "fair_probability_percent": {
+            "raw": 35.00054054054054,
+            "short": 9.638378378378379,
+            "final": 1.0
+          },
+          "hits": {
+            "raw": 60,
+            "short": 24,
+            "final": 2
+          },
+          "hit_rounds": {
+            "raw": [
+              161,
+              162,
+              167,
+              168,
+              170,
+              175,
+              179,
+              182,
+              188,
+              191,
+              192,
+              195,
+              198,
+              201,
+              202,
+              203,
+              204,
+              213,
+              215,
+              221,
+              222,
+              224,
+              232,
+              236,
+              240,
+              241,
+              243,
+              251,
+              253,
+              257,
+              260,
+              261,
+              262,
+              268,
+              269,
+              272,
+              273,
+              277,
+              279,
+              284,
+              286,
+              290,
+              294,
+              297,
+              298,
+              299,
+              302,
+              305,
+              309,
+              315,
+              317,
+              318,
+              319,
+              321,
+              323,
+              324,
+              326,
+              327,
+              330,
+              335
+            ],
+            "short": [
+              161,
+              162,
+              191,
+              198,
+              202,
+              204,
+              213,
+              222,
+              224,
+              241,
+              251,
+              253,
+              260,
+              262,
+              279,
+              297,
+              299,
+              302,
+              305,
+              317,
+              323,
+              324,
+              326,
+              327
+            ],
+            "final": [
+              279,
+              305
+            ]
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.32432432432432434,
+            "short": 0.12972972972972974,
+            "final": 0.010810810810810811
+          },
+          "retention_short_given_raw": 0.4,
+          "retention_final_given_short": 0.08333333333333333,
+          "funnel": {
+            "absent_from_raw": 125,
+            "lost_at_short": 36,
+            "lost_at_final": 22,
+            "final_hit": 2
+          }
+        },
+        "distinct250": {
+          "attempted": 185,
+          "completed": 185,
+          "failures": 0,
+          "rounds": 185,
+          "mean_distinct_suffixes": {
+            "raw": 424.1081081081081,
+            "short": 96.08108108108108,
+            "final": 10
+          },
+          "fair_probability_percent": {
+            "raw": 42.410810810810815,
+            "short": 9.608108108108109,
+            "final": 1.0
+          },
+          "hits": {
+            "raw": 79,
+            "short": 18,
+            "final": 3
+          },
+          "hit_rounds": {
+            "raw": [
+              161,
+              162,
+              164,
+              167,
+              168,
+              169,
+              173,
+              175,
+              182,
+              185,
+              187,
+              191,
+              192,
+              201,
+              202,
+              203,
+              204,
+              206,
+              214,
+              215,
+              216,
+              221,
+              222,
+              224,
+              231,
+              232,
+              236,
+              239,
+              240,
+              241,
+              243,
+              245,
+              249,
+              250,
+              251,
+              253,
+              257,
+              261,
+              262,
+              266,
+              268,
+              269,
+              272,
+              273,
+              277,
+              278,
+              280,
+              282,
+              283,
+              284,
+              286,
+              287,
+              289,
+              294,
+              296,
+              297,
+              298,
+              299,
+              302,
+              303,
+              305,
+              306,
+              308,
+              309,
+              311,
+              315,
+              317,
+              318,
+              319,
+              321,
+              323,
+              324,
+              326,
+              327,
+              328,
+              330,
+              333,
+              335,
+              341
+            ],
+            "short": [
+              162,
+              191,
+              202,
+              222,
+              224,
+              239,
+              243,
+              251,
+              253,
+              262,
+              297,
+              299,
+              305,
+              311,
+              317,
+              323,
+              324,
+              327
+            ],
+            "final": [
+              243,
+              251,
+              297
+            ]
+          },
+          "hit_fraction_equal_rounds": {
+            "raw": 0.42702702702702705,
+            "short": 0.0972972972972973,
+            "final": 0.016216216216216217
+          },
+          "retention_short_given_raw": 0.22784810126582278,
+          "retention_final_given_short": 0.16666666666666666,
+          "funnel": {
+            "absent_from_raw": 106,
+            "lost_at_short": 61,
+            "lost_at_final": 15,
+            "final_hit": 3
+          }
+        }
+      },
+      "paired": {
+        "paired": 185,
+        "incomplete_pairs": 0,
+        "raw": {
+          "changed_sets": 185,
+          "mean_distinct_gained": 144.2972972972973,
+          "mean_distinct_lost": 70.19459459459459,
+          "gain": 28,
+          "loss": 9,
+          "both": 51,
+          "neither": 97,
+          "gain_rounds": [
+            164,
+            169,
+            173,
+            185,
+            187,
+            206,
+            214,
+            216,
+            231,
+            239,
+            245,
+            249,
+            250,
+            266,
+            278,
+            280,
+            282,
+            283,
+            287,
+            289,
+            296,
+            303,
+            306,
+            308,
+            311,
+            328,
+            333,
+            341
+          ],
+          "loss_rounds": [
+            170,
+            179,
+            188,
+            195,
+            198,
+            213,
+            260,
+            279,
+            290
+          ]
+        },
+        "short": {
+          "changed_sets": 185,
+          "mean_distinct_gained": 37.62162162162162,
+          "mean_distinct_lost": 37.924324324324324,
+          "gain": 3,
+          "loss": 9,
+          "both": 15,
+          "neither": 158,
+          "gain_rounds": [
+            239,
+            243,
+            311
+          ],
+          "loss_rounds": [
+            161,
+            198,
+            204,
+            213,
+            241,
+            260,
+            279,
+            302,
+            326
+          ]
+        },
+        "final": {
+          "changed_sets": 185,
+          "mean_distinct_gained": 7.821621621621621,
+          "mean_distinct_lost": 7.821621621621621,
+          "gain": 3,
+          "loss": 2,
+          "both": 0,
+          "neither": 180,
+          "gain_rounds": [
+            243,
+            251,
+            297
+          ],
+          "loss_rounds": [
+            279,
+            305
+          ]
+        },
+        "fate_of_new_raw": {
+          "raw": 28,
+          "short": 2,
+          "final": 0
+        },
+        "fate_of_shared_raw": {
+          "raw": 51,
+          "short": 16,
+          "final": 3
+        }
+      },
+      "by_source_type": {
+        "APPEARED": {
+          "methods": {
+            "baseline": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 193.78378378378378,
+                "short": 50,
+                "final": 5
+              },
+              "fair_probability_percent": {
+                "raw": 19.37837837837838,
+                "short": 5.0,
+                "final": 0.5
+              },
+              "hits": {
+                "raw": 38,
+                "short": 11,
+                "final": 0
+              },
+              "hit_rounds": {
+                "raw": [
+                  162,
+                  167,
+                  168,
+                  175,
+                  182,
+                  201,
+                  203,
+                  215,
+                  221,
+                  222,
+                  224,
+                  232,
+                  236,
+                  240,
+                  251,
+                  253,
+                  257,
+                  261,
+                  262,
+                  268,
+                  273,
+                  277,
+                  286,
+                  297,
+                  298,
+                  299,
+                  302,
+                  305,
+                  309,
+                  315,
+                  317,
+                  318,
+                  319,
+                  321,
+                  326,
+                  327,
+                  330,
+                  335
+                ],
+                "short": [
+                  162,
+                  222,
+                  224,
+                  251,
+                  253,
+                  262,
+                  297,
+                  299,
+                  305,
+                  317,
+                  327
+                ],
+                "final": []
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.20540540540540542,
+                "short": 0.05945945945945946,
+                "final": 0
+              },
+              "retention_short_given_raw": 0.2894736842105263,
+              "retention_final_given_short": 0.0,
+              "funnel": {
+                "absent_from_raw": 147,
+                "lost_at_short": 27,
+                "lost_at_final": 11,
+                "final_hit": 0
+              }
+            },
+            "distinct250": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 250,
+                "short": 50,
+                "final": 5
+              },
+              "fair_probability_percent": {
+                "raw": 25.0,
+                "short": 5.0,
+                "final": 0.5
+              },
+              "hits": {
+                "raw": 49,
+                "short": 12,
+                "final": 0
+              },
+              "hit_rounds": {
+                "raw": [
+                  162,
+                  164,
+                  167,
+                  168,
+                  175,
+                  182,
+                  187,
+                  201,
+                  203,
+                  215,
+                  221,
+                  222,
+                  224,
+                  232,
+                  236,
+                  240,
+                  245,
+                  251,
+                  253,
+                  257,
+                  261,
+                  262,
+                  266,
+                  268,
+                  273,
+                  277,
+                  278,
+                  283,
+                  286,
+                  297,
+                  298,
+                  299,
+                  302,
+                  303,
+                  305,
+                  306,
+                  308,
+                  309,
+                  311,
+                  315,
+                  317,
+                  318,
+                  319,
+                  321,
+                  326,
+                  327,
+                  330,
+                  333,
+                  335
+                ],
+                "short": [
+                  162,
+                  222,
+                  224,
+                  251,
+                  253,
+                  262,
+                  297,
+                  299,
+                  305,
+                  311,
+                  317,
+                  327
+                ],
+                "final": []
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.2648648648648649,
+                "short": 0.06486486486486487,
+                "final": 0
+              },
+              "retention_short_given_raw": 0.24489795918367346,
+              "retention_final_given_short": 0.0,
+              "funnel": {
+                "absent_from_raw": 136,
+                "lost_at_short": 37,
+                "lost_at_final": 12,
+                "final_hit": 0
+              }
+            }
+          },
+          "paired": {
+            "paired": 185,
+            "incomplete_pairs": 0,
+            "raw": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 56.21621621621622,
+              "mean_distinct_lost": 0,
+              "gain": 11,
+              "loss": 0,
+              "both": 38,
+              "neither": 136,
+              "gain_rounds": [
+                164,
+                187,
+                245,
+                266,
+                278,
+                283,
+                303,
+                306,
+                308,
+                311,
+                333
+              ],
+              "loss_rounds": []
+            },
+            "short": {
+              "changed_sets": 184,
+              "mean_distinct_gained": 5.589189189189189,
+              "mean_distinct_lost": 5.589189189189189,
+              "gain": 1,
+              "loss": 0,
+              "both": 11,
+              "neither": 173,
+              "gain_rounds": [
+                311
+              ],
+              "loss_rounds": []
+            },
+            "final": {
+              "changed_sets": 184,
+              "mean_distinct_gained": 3.2972972972972974,
+              "mean_distinct_lost": 3.2972972972972974,
+              "gain": 0,
+              "loss": 0,
+              "both": 0,
+              "neither": 185,
+              "gain_rounds": [],
+              "loss_rounds": []
+            },
+            "fate_of_new_raw": {
+              "raw": 11,
+              "short": 1,
+              "final": 0
+            },
+            "fate_of_shared_raw": {
+              "raw": 38,
+              "short": 11,
+              "final": 0
+            }
+          }
+        },
+        "COLD_MIX": {
+          "methods": {
+            "baseline": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 204.12972972972972,
+                "short": 50,
+                "final": 5
+              },
+              "fair_probability_percent": {
+                "raw": 20.412972972972973,
+                "short": 5.0,
+                "final": 0.5
+              },
+              "hits": {
+                "raw": 34,
+                "short": 16,
+                "final": 2
+              },
+              "hit_rounds": {
+                "raw": [
+                  161,
+                  170,
+                  179,
+                  188,
+                  191,
+                  192,
+                  195,
+                  198,
+                  202,
+                  203,
+                  204,
+                  213,
+                  215,
+                  240,
+                  241,
+                  243,
+                  260,
+                  269,
+                  272,
+                  277,
+                  279,
+                  284,
+                  290,
+                  294,
+                  297,
+                  298,
+                  302,
+                  305,
+                  317,
+                  323,
+                  324,
+                  326,
+                  327,
+                  330
+                ],
+                "short": [
+                  161,
+                  191,
+                  198,
+                  202,
+                  204,
+                  213,
+                  241,
+                  260,
+                  279,
+                  297,
+                  302,
+                  305,
+                  323,
+                  324,
+                  326,
+                  327
+                ],
+                "final": [
+                  279,
+                  305
+                ]
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.1837837837837838,
+                "short": 0.08648648648648649,
+                "final": 0.010810810810810811
+              },
+              "retention_short_given_raw": 0.47058823529411764,
+              "retention_final_given_short": 0.125,
+              "funnel": {
+                "absent_from_raw": 151,
+                "lost_at_short": 18,
+                "lost_at_final": 14,
+                "final_hit": 2
+              }
+            },
+            "distinct250": {
+              "attempted": 185,
+              "completed": 185,
+              "failures": 0,
+              "rounds": 185,
+              "mean_distinct_suffixes": {
+                "raw": 250,
+                "short": 50,
+                "final": 5
+              },
+              "fair_probability_percent": {
+                "raw": 25.0,
+                "short": 5.0,
+                "final": 0.5
+              },
+              "hits": {
+                "raw": 50,
+                "short": 9,
+                "final": 3
+              },
+              "hit_rounds": {
+                "raw": [
+                  161,
+                  162,
+                  168,
+                  169,
+                  173,
+                  175,
+                  185,
+                  191,
+                  192,
+                  201,
+                  202,
+                  203,
+                  204,
+                  206,
+                  214,
+                  215,
+                  216,
+                  224,
+                  231,
+                  239,
+                  241,
+                  243,
+                  249,
+                  250,
+                  251,
+                  261,
+                  262,
+                  266,
+                  268,
+                  269,
+                  272,
+                  280,
+                  282,
+                  284,
+                  286,
+                  287,
+                  289,
+                  294,
+                  296,
+                  297,
+                  302,
+                  305,
+                  308,
+                  321,
+                  323,
+                  324,
+                  328,
+                  330,
+                  333,
+                  341
+                ],
+                "short": [
+                  191,
+                  202,
+                  224,
+                  239,
+                  243,
+                  251,
+                  297,
+                  323,
+                  324
+                ],
+                "final": [
+                  243,
+                  251,
+                  297
+                ]
+              },
+              "hit_fraction_equal_rounds": {
+                "raw": 0.2702702702702703,
+                "short": 0.04864864864864865,
+                "final": 0.016216216216216217
+              },
+              "retention_short_given_raw": 0.18,
+              "retention_final_given_short": 0.3333333333333333,
+              "funnel": {
+                "absent_from_raw": 135,
+                "lost_at_short": 41,
+                "lost_at_final": 6,
+                "final_hit": 3
+              }
+            }
+          },
+          "paired": {
+            "paired": 185,
+            "incomplete_pairs": 0,
+            "raw": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 146.31351351351353,
+              "mean_distinct_lost": 100.44324324324324,
+              "gain": 31,
+              "loss": 15,
+              "both": 19,
+              "neither": 120,
+              "gain_rounds": [
+                162,
+                168,
+                169,
+                173,
+                175,
+                185,
+                201,
+                206,
+                214,
+                216,
+                224,
+                231,
+                239,
+                249,
+                250,
+                251,
+                261,
+                262,
+                266,
+                268,
+                280,
+                282,
+                286,
+                287,
+                289,
+                296,
+                308,
+                321,
+                328,
+                333,
+                341
+              ],
+              "loss_rounds": [
+                170,
+                179,
+                188,
+                195,
+                198,
+                213,
+                240,
+                260,
+                277,
+                279,
+                290,
+                298,
+                317,
+                326,
+                327
+              ]
+            },
+            "short": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 35.51891891891892,
+              "mean_distinct_lost": 35.51891891891892,
+              "gain": 4,
+              "loss": 11,
+              "both": 5,
+              "neither": 165,
+              "gain_rounds": [
+                224,
+                239,
+                243,
+                251
+              ],
+              "loss_rounds": [
+                161,
+                198,
+                204,
+                213,
+                241,
+                260,
+                279,
+                302,
+                305,
+                326,
+                327
+              ]
+            },
+            "final": {
+              "changed_sets": 185,
+              "mean_distinct_gained": 4.556756756756757,
+              "mean_distinct_lost": 4.556756756756757,
+              "gain": 3,
+              "loss": 2,
+              "both": 0,
+              "neither": 180,
+              "gain_rounds": [
+                243,
+                251,
+                297
+              ],
+              "loss_rounds": [
+                279,
+                305
+              ]
+            },
+            "fate_of_new_raw": {
+              "raw": 31,
+              "short": 3,
+              "final": 1
+            },
+            "fate_of_shared_raw": {
+              "raw": 19,
+              "short": 6,
+              "final": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "verification": {
+    "raw_reference_baseline": 400,
+    "archived_phone_all_stages": 30,
+    "raw_reference_distinct250": 400,
+    "baseline_sequence_5": 185,
+    "baseline_sequence_10": 185
+  },
+  "phone_draws_sha256": "83f451488aae76382015e5cf7c1e8463b766a4361d47e88cdd5edb0e70d5c0f2",
+  "frozen_sha256": "6f6f5f0ff685d856a75d8b150763e2c51d625ed83bd2ff25207da00db33c3ccc",
+  "generated_sha256": "b5ed6d9c848b9d1f61aea00693cf76408d48b0991f8d562841f765e85bf9e699",
+  "input_sha256": "552b343d8df32d2cec2a77f83eda486e48f773c83a73d176543b54c519dc217e",
+  "java": "openjdk 21.0.10 2026-01-20",
+  "study_sha256": {
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/raw-to-final/StageKernel.java": "549fc62ff3157573432c6456710b13d38193b29b3b10b0581a1e0bbb229a99ab",
+    "research/pension/raw-to-final/StageReplay.java": "0ee83b5110dc2da4b7517acac71ccc645f2e36faeb4117745601ad76c0b60ddb",
+    "research/pension/raw-to-final/plan.json": "22b0df98dfa2596ac54708e6032b07ea3352ee0f4b7a465378779db790c2e6af",
+    "research/pension/raw-to-final/replay.py": "38895641c4e3d79590dbdbc476cbcf75b1822b7747418bfeb1cefbe05ac3ee33",
+    "research/pension/raw-pool-coverage/contexts.py": "5bff025d3c9c8861c7a21c07fce9e3060da1b4dd6c185d46177107e710abe8da",
+    "research/pension/phone-shortlist-study/load_archives.py": "5a2636c6b8d2803735667f89c1a0cf4de696af3905c93145cde972090b6f96cb",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModel.kt": "0170323246189a3dece99eced3fdabfbfec8ebcd0ece59cdfe781b62ea952072",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "935dd5b47416fd3da0a48fdbbe2bd46c9d14058a142718def5f5c31fd2b4edf6",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryViewModel.kt": "eb5370a92f11e88b7309b42c6e35c0e3798b7eefff983ef33f073d9990a0555f",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4",
+    "research/pension/raw-to-final/verify_stages.py": "ac23a3678f394728587ad31913d517e329877f829aa9bb2ad97c3fa9c3d7e435",
+    "research/pension/raw-to-final/score.py": "13a629f3649530a060ba15651405d349f17bef67e2929b4f5275bf6e25f83b28",
+    "research/pension/raw-pool-coverage/results.json": "7224fee603914834fd3025e8d4215c47d18d28001832341ad58618b1e576fc70",
+    "research/pension/157-343-signal-check/results.json": "fb773ad03269781cd709671816588e1206c14bf85bf7caa4a35a3fb9e656e902"
+  }
+}

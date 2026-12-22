@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "5": {
+      "attempted": 172,
+      "paired": 172,
+      "arms": {
+        "recent3": {
+          "failures_all_rounds": 0,
+          "mean_exact_probability_percent_paired": 5.0,
+          "observed_hits_paired": 12,
+          "fallbacks_all_rounds": 0
+        },
+        "all": {
+          "failures_all_rounds": 0,
+          "mean_exact_probability_percent_paired": 5.0,
+          "observed_hits_paired": 12,
+          "fallbacks_all_rounds": 0
+        },
+        "uniform": {
+          "failures_all_rounds": 0,
+          "mean_exact_probability_percent_paired": 4.930232558139535,
+          "observed_hits_paired": 8,
+          "fallbacks_all_rounds": 0
+        }
+      },
+      "more_suffixes": 0,
+      "fewer_suffixes": 0,
+      "all_only_hits": [],
+      "recent3_only_hits": []
+    },
+    "10": {
+      "attempted": 172,
+      "paired": 172,
+      "arms": {
+        "recent3": {
+          "failures_all_rounds": 0,
+          "mean_exact_probability_percent_paired": 10.0,
+          "observed_hits_paired": 18,
+          "fallbacks_all_rounds": 0
+        },
+        "all": {
+          "failures_all_rounds": 0,
+          "mean_exact_probability_percent_paired": 10.0,
+          "observed_hits_paired": 18,
+          "fallbacks_all_rounds": 0
+        },
+        "uniform": {
+          "failures_all_rounds": 0,
+          "mean_exact_probability_percent_paired": 9.511627906976743,
+          "observed_hits_paired": 17,
+          "fallbacks_all_rounds": 0
+        }
+      },
+      "more_suffixes": 0,
+      "fewer_suffixes": 0,
+      "all_only_hits": [],
+      "recent3_only_hits": []
+    }
+  },
+  "sha256": {
+    "research/pension/157-328-suffix-scope/plan.json": "2838ef5295fba7ac04699dccc7ab15adefcdf6f458ffc18a6e54cafbf0f695ed",
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/157-328-suffix-scope/replay.py": "68e8897c75b0aaa5b6a3dfd0da362da2860e33363ea4858ef981dea6262ca58f",
+    "app/src/main/java/com/habittracker/data/lotto/PensionLotterySeedData.kt": "48afe472b932d9ff0c6376d5f39c0fc683495ccd15f6889288fcf6f59f12e627",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModel.kt": "0170323246189a3dece99eced3fdabfbfec8ebcd0ece59cdfe781b62ea952072",
+    "app/src/main/java/com/habittracker/data/lotto/PensionShortlistComparison.kt": "de85f040172daf3a377238760697c0e6ac33eda83ab8b94088a6dd36fc54e71f",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "935dd5b47416fd3da0a48fdbbe2bd46c9d14058a142718def5f5c31fd2b4edf6",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/data/lotto/PensionShortlistComparison.class": "7bed455d1a53b12c09d79e46766591e5198c81916d5d1f83840ce81694548150"
+  },
+  "rounds_sha256": "b4614c90d4fcc38b5c6d90ea47344642d2601ef6e6a5c2234a78736acb98a2b1",
+  "java": "openjdk 21.0.10 2026-01-20"
+}

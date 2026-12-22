@@ -1,0 +1,1047 @@
+{
+  "fixed_at_seoul": "2026-12-01T22:12:22.626283+09:00",
+  "frozen_sha256": "0607a0f0e2974548d18901565c45c3a13f0ca64b51ac29152c95fb4775618163",
+  "experiment_sha256": {
+    "plan.json": "323b490552d21fb5281e994bf13f99b0c7eeb1c263b30a801023b5d2c3d20e6e",
+    "load_archives.py": "5a2636c6b8d2803735667f89c1a0cf4de696af3905c93145cde972090b6f96cb",
+    "policies.py": "c8c273413d0719857e35909c2be912c2eeffac4f5c3c9df7a73ecedf20958ac0",
+    "score_study.py": "f6932cfa71b4b013cbcb0ea2d79737890b5b6803ba7af374d1e45dcd0aa4507c",
+    "usage.py": "8259b9005e3a8b55379ed04a3127846c83628b7c400ff70d69474e13319eae18",
+    "replay.py": "5ba2e4ecdfe4de6cb7d9b1e7e75f246b704755e946a7ee23c4dc379f28542368"
+  },
+  "pension_extract_sha256": {
+    "draws.json": "83f451488aae76382015e5cf7c1e8463b766a4361d47e88cdd5edb0e70d5c0f2",
+    "recommendations.json": "227d3cbc5af1ef85c5dc41e9cae7a76944eb47e9b4b1cb93522e3d66dbf00f88",
+    "purchases.json": "3712adb6f7ff5d1fd38062eacb259ba172dfbbdc4f9453e255f9b8b0fa8a7f05"
+  },
+  "device": "SM-S928N",
+  "actual_user_pool_counts": {
+    "342": 5,
+    "343": 23,
+    "344": 2
+  },
+  "study": {
+    "resolved_rounds": [
+      342,
+      343
+    ],
+    "pending_rounds": [
+      344
+    ],
+    "rounds": {
+      "342": {
+        "baseline": {
+          "runs": 5,
+          "draws": 1,
+          "with_prior": 3,
+          "raw_present": 1,
+          "raw_hit_rounds": [
+            342
+          ],
+          "retained": 0,
+          "retained_rounds": [],
+          "retention_given_raw": 0.0,
+          "retention_given_raw_equal_draws": 0.0,
+          "final_evaluable": 5,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 0,
+          "changed_final_suffixes": 0,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 4,
+            "lost_at_shortlist": 1,
+            "lost_at_final": 0,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.4,
+          "mean_distinct3_equal_draws": 39.4,
+          "max_distinct3_mean": 39.8,
+          "max_distinct3_mean_equal_draws": 39.8,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 0,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.25,
+          "expected_distinct3_uniform_seats_mean": 39.568333333333335
+        },
+        "spread": {
+          "runs": 5,
+          "draws": 1,
+          "with_prior": 3,
+          "raw_present": 1,
+          "raw_hit_rounds": [
+            342
+          ],
+          "retained": 0,
+          "retained_rounds": [],
+          "retention_given_raw": 0.0,
+          "retention_given_raw_equal_draws": 0.0,
+          "final_evaluable": 5,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 2,
+          "changed_final_suffixes": 0,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 4,
+            "lost_at_shortlist": 1,
+            "lost_at_final": 0,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.8,
+          "mean_distinct3_equal_draws": 39.8,
+          "max_distinct3_mean": 39.8,
+          "max_distinct3_mean_equal_draws": 39.8,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 0,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.25,
+          "expected_distinct3_uniform_seats_mean": 39.568333333333335
+        },
+        "middle": {
+          "runs": 5,
+          "draws": 1,
+          "with_prior": 3,
+          "raw_present": 1,
+          "raw_hit_rounds": [
+            342
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            342
+          ],
+          "retention_given_raw": 1.0,
+          "retention_given_raw_equal_draws": 1.0,
+          "final_evaluable": 5,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 5,
+          "changed_final_suffixes": 3,
+          "short_gain": 1,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 4,
+            "lost_at_shortlist": 0,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.2,
+          "mean_distinct3_equal_draws": 39.2,
+          "max_distinct3_mean": 39.8,
+          "max_distinct3_mean_equal_draws": 39.8,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 0,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.25,
+          "expected_distinct3_uniform_seats_mean": 39.568333333333335
+        },
+        "consensus": {
+          "runs": 5,
+          "draws": 1,
+          "with_prior": 3,
+          "raw_present": 1,
+          "raw_hit_rounds": [
+            342
+          ],
+          "retained": 0,
+          "retained_rounds": [],
+          "retention_given_raw": 0.0,
+          "retention_given_raw_equal_draws": 0.0,
+          "final_evaluable": 5,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 3,
+          "changed_final_suffixes": 0,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 4,
+            "lost_at_shortlist": 1,
+            "lost_at_final": 0,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.2,
+          "mean_distinct3_equal_draws": 39.2,
+          "max_distinct3_mean": 39.8,
+          "max_distinct3_mean_equal_draws": 39.8,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 0,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.25,
+          "expected_distinct3_uniform_seats_mean": 39.568333333333335
+        },
+        "novel": {
+          "runs": 5,
+          "draws": 1,
+          "with_prior": 3,
+          "raw_present": 1,
+          "raw_hit_rounds": [
+            342
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            342
+          ],
+          "retention_given_raw": 1.0,
+          "retention_given_raw_equal_draws": 1.0,
+          "final_evaluable": 5,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 1,
+          "changed_final_suffixes": 0,
+          "short_gain": 1,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 4,
+            "lost_at_shortlist": 0,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.6,
+          "mean_distinct3_equal_draws": 39.6,
+          "max_distinct3_mean": 39.8,
+          "max_distinct3_mean_equal_draws": 39.8,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 0,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.25,
+          "expected_distinct3_uniform_seats_mean": 39.568333333333335
+        },
+        "half_swap": {
+          "runs": 5,
+          "draws": 1,
+          "with_prior": 3,
+          "raw_present": 1,
+          "raw_hit_rounds": [
+            342
+          ],
+          "retained": 0,
+          "retained_rounds": [],
+          "retention_given_raw": 0.0,
+          "retention_given_raw_equal_draws": 0.0,
+          "final_evaluable": 5,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 5,
+          "changed_final_suffixes": 3,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 4,
+            "lost_at_shortlist": 1,
+            "lost_at_final": 0,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.8,
+          "mean_distinct3_equal_draws": 39.8,
+          "max_distinct3_mean": 39.8,
+          "max_distinct3_mean_equal_draws": 39.8,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 0,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.25,
+          "expected_distinct3_uniform_seats_mean": 39.568333333333335
+        }
+      },
+      "343": {
+        "baseline": {
+          "runs": 23,
+          "draws": 1,
+          "with_prior": 21,
+          "raw_present": 5,
+          "raw_hit_rounds": [
+            343
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            343
+          ],
+          "retention_given_raw": 0.2,
+          "retention_given_raw_equal_draws": 0.2,
+          "final_evaluable": 23,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 0,
+          "changed_final_suffixes": 0,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 18,
+            "lost_at_shortlist": 4,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 40.47826086956522,
+          "mean_distinct3_equal_draws": 40.47826086956522,
+          "max_distinct3_mean": 41.08695652173913,
+          "max_distinct3_mean_equal_draws": 41.08695652173913,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 4,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.2857142857142857,
+          "expected_distinct3_uniform_seats_mean": 40.33498964803312
+        },
+        "spread": {
+          "runs": 23,
+          "draws": 1,
+          "with_prior": 21,
+          "raw_present": 5,
+          "raw_hit_rounds": [
+            343
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            343
+          ],
+          "retention_given_raw": 0.2,
+          "retention_given_raw_equal_draws": 0.2,
+          "final_evaluable": 23,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 11,
+          "changed_final_suffixes": 1,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 18,
+            "lost_at_shortlist": 4,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 41.08695652173913,
+          "mean_distinct3_equal_draws": 41.08695652173913,
+          "max_distinct3_mean": 41.08695652173913,
+          "max_distinct3_mean_equal_draws": 41.08695652173913,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 4,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.2857142857142857,
+          "expected_distinct3_uniform_seats_mean": 40.33498964803312
+        },
+        "middle": {
+          "runs": 23,
+          "draws": 1,
+          "with_prior": 21,
+          "raw_present": 5,
+          "raw_hit_rounds": [
+            343
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            343
+          ],
+          "retention_given_raw": 0.2,
+          "retention_given_raw_equal_draws": 0.2,
+          "final_evaluable": 23,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 23,
+          "changed_final_suffixes": 14,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 18,
+            "lost_at_shortlist": 4,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 40.30434782608695,
+          "mean_distinct3_equal_draws": 40.30434782608695,
+          "max_distinct3_mean": 41.08695652173913,
+          "max_distinct3_mean_equal_draws": 41.08695652173913,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 4,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.2857142857142857,
+          "expected_distinct3_uniform_seats_mean": 40.33498964803312
+        },
+        "consensus": {
+          "runs": 23,
+          "draws": 1,
+          "with_prior": 21,
+          "raw_present": 5,
+          "raw_hit_rounds": [
+            343
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            343
+          ],
+          "retention_given_raw": 0.2,
+          "retention_given_raw_equal_draws": 0.2,
+          "final_evaluable": 23,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 21,
+          "changed_final_suffixes": 10,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 18,
+            "lost_at_shortlist": 4,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 39.91304347826087,
+          "mean_distinct3_equal_draws": 39.91304347826087,
+          "max_distinct3_mean": 41.08695652173913,
+          "max_distinct3_mean_equal_draws": 41.08695652173913,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 4,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.2857142857142857,
+          "expected_distinct3_uniform_seats_mean": 40.33498964803312
+        },
+        "novel": {
+          "runs": 23,
+          "draws": 1,
+          "with_prior": 21,
+          "raw_present": 5,
+          "raw_hit_rounds": [
+            343
+          ],
+          "retained": 1,
+          "retained_rounds": [
+            343
+          ],
+          "retention_given_raw": 0.2,
+          "retention_given_raw_equal_draws": 0.2,
+          "final_evaluable": 23,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 17,
+          "changed_final_suffixes": 3,
+          "short_gain": 0,
+          "short_loss": 0,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 18,
+            "lost_at_shortlist": 4,
+            "lost_at_final": 1,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 40.26086956521739,
+          "mean_distinct3_equal_draws": 40.26086956521739,
+          "max_distinct3_mean": 41.08695652173913,
+          "max_distinct3_mean_equal_draws": 41.08695652173913,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 4,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.2857142857142857,
+          "expected_distinct3_uniform_seats_mean": 40.33498964803312
+        },
+        "half_swap": {
+          "runs": 23,
+          "draws": 1,
+          "with_prior": 21,
+          "raw_present": 5,
+          "raw_hit_rounds": [
+            343
+          ],
+          "retained": 0,
+          "retained_rounds": [],
+          "retention_given_raw": 0.0,
+          "retention_given_raw_equal_draws": 0.0,
+          "final_evaluable": 23,
+          "final_hits": 0,
+          "final_hit_rounds": [],
+          "changed_shortlist_sets": 23,
+          "changed_final_suffixes": 10,
+          "short_gain": 0,
+          "short_loss": 1,
+          "final_gain": 0,
+          "final_loss": 0,
+          "stages": {
+            "absent_from_raw": 18,
+            "lost_at_shortlist": 5,
+            "lost_at_final": 0,
+            "retained_final_unavailable": 0,
+            "final_hit": 0
+          },
+          "mean_distinct3": 40.391304347826086,
+          "mean_distinct3_equal_draws": 40.391304347826086,
+          "max_distinct3_mean": 41.08695652173913,
+          "max_distinct3_mean_equal_draws": 41.08695652173913,
+          "raw_hit_with_suffix2_seat": 1,
+          "raw_hit_without_suffix2_seat": 4,
+          "raw_hit_eligible_at_final_fixed_seat": 0,
+          "expected_retained_uniform_seats": 0.2857142857142857,
+          "expected_distinct3_uniform_seats_mean": 40.33498964803312
+        }
+      }
+    },
+    "summary": {
+      "baseline": {
+        "runs": 28,
+        "draws": 2,
+        "with_prior": 24,
+        "raw_present": 6,
+        "raw_hit_rounds": [
+          342,
+          343
+        ],
+        "retained": 1,
+        "retained_rounds": [
+          343
+        ],
+        "retention_given_raw": 0.16666666666666666,
+        "retention_given_raw_equal_draws": 0.1,
+        "final_evaluable": 28,
+        "final_hits": 0,
+        "final_hit_rounds": [],
+        "changed_shortlist_sets": 0,
+        "changed_final_suffixes": 0,
+        "short_gain": 0,
+        "short_loss": 0,
+        "final_gain": 0,
+        "final_loss": 0,
+        "stages": {
+          "absent_from_raw": 22,
+          "lost_at_shortlist": 5,
+          "lost_at_final": 1,
+          "retained_final_unavailable": 0,
+          "final_hit": 0
+        },
+        "mean_distinct3": 40.285714285714285,
+        "mean_distinct3_equal_draws": 39.93913043478261,
+        "max_distinct3_mean": 40.857142857142854,
+        "max_distinct3_mean_equal_draws": 40.44347826086957,
+        "raw_hit_with_suffix2_seat": 2,
+        "raw_hit_without_suffix2_seat": 4,
+        "raw_hit_eligible_at_final_fixed_seat": 0,
+        "expected_retained_uniform_seats": 0.5357142857142857,
+        "expected_distinct3_uniform_seats_mean": 40.198086734693874
+      },
+      "spread": {
+        "runs": 28,
+        "draws": 2,
+        "with_prior": 24,
+        "raw_present": 6,
+        "raw_hit_rounds": [
+          342,
+          343
+        ],
+        "retained": 1,
+        "retained_rounds": [
+          343
+        ],
+        "retention_given_raw": 0.16666666666666666,
+        "retention_given_raw_equal_draws": 0.1,
+        "final_evaluable": 28,
+        "final_hits": 0,
+        "final_hit_rounds": [],
+        "changed_shortlist_sets": 13,
+        "changed_final_suffixes": 1,
+        "short_gain": 0,
+        "short_loss": 0,
+        "final_gain": 0,
+        "final_loss": 0,
+        "stages": {
+          "absent_from_raw": 22,
+          "lost_at_shortlist": 5,
+          "lost_at_final": 1,
+          "retained_final_unavailable": 0,
+          "final_hit": 0
+        },
+        "mean_distinct3": 40.857142857142854,
+        "mean_distinct3_equal_draws": 40.44347826086957,
+        "max_distinct3_mean": 40.857142857142854,
+        "max_distinct3_mean_equal_draws": 40.44347826086957,
+        "raw_hit_with_suffix2_seat": 2,
+        "raw_hit_without_suffix2_seat": 4,
+        "raw_hit_eligible_at_final_fixed_seat": 0,
+        "expected_retained_uniform_seats": 0.5357142857142857,
+        "expected_distinct3_uniform_seats_mean": 40.198086734693874
+      },
+      "middle": {
+        "runs": 28,
+        "draws": 2,
+        "with_prior": 24,
+        "raw_present": 6,
+        "raw_hit_rounds": [
+          342,
+          343
+        ],
+        "retained": 2,
+        "retained_rounds": [
+          342,
+          343
+        ],
+        "retention_given_raw": 0.3333333333333333,
+        "retention_given_raw_equal_draws": 0.6,
+        "final_evaluable": 28,
+        "final_hits": 0,
+        "final_hit_rounds": [],
+        "changed_shortlist_sets": 28,
+        "changed_final_suffixes": 17,
+        "short_gain": 1,
+        "short_loss": 0,
+        "final_gain": 0,
+        "final_loss": 0,
+        "stages": {
+          "absent_from_raw": 22,
+          "lost_at_shortlist": 4,
+          "lost_at_final": 2,
+          "retained_final_unavailable": 0,
+          "final_hit": 0
+        },
+        "mean_distinct3": 40.107142857142854,
+        "mean_distinct3_equal_draws": 39.75217391304348,
+        "max_distinct3_mean": 40.857142857142854,
+        "max_distinct3_mean_equal_draws": 40.44347826086957,
+        "raw_hit_with_suffix2_seat": 2,
+        "raw_hit_without_suffix2_seat": 4,
+        "raw_hit_eligible_at_final_fixed_seat": 0,
+        "expected_retained_uniform_seats": 0.5357142857142857,
+        "expected_distinct3_uniform_seats_mean": 40.198086734693874
+      },
+      "consensus": {
+        "runs": 28,
+        "draws": 2,
+        "with_prior": 24,
+        "raw_present": 6,
+        "raw_hit_rounds": [
+          342,
+          343
+        ],
+        "retained": 1,
+        "retained_rounds": [
+          343
+        ],
+        "retention_given_raw": 0.16666666666666666,
+        "retention_given_raw_equal_draws": 0.1,
+        "final_evaluable": 28,
+        "final_hits": 0,
+        "final_hit_rounds": [],
+        "changed_shortlist_sets": 24,
+        "changed_final_suffixes": 10,
+        "short_gain": 0,
+        "short_loss": 0,
+        "final_gain": 0,
+        "final_loss": 0,
+        "stages": {
+          "absent_from_raw": 22,
+          "lost_at_shortlist": 5,
+          "lost_at_final": 1,
+          "retained_final_unavailable": 0,
+          "final_hit": 0
+        },
+        "mean_distinct3": 39.785714285714285,
+        "mean_distinct3_equal_draws": 39.55652173913043,
+        "max_distinct3_mean": 40.857142857142854,
+        "max_distinct3_mean_equal_draws": 40.44347826086957,
+        "raw_hit_with_suffix2_seat": 2,
+        "raw_hit_without_suffix2_seat": 4,
+        "raw_hit_eligible_at_final_fixed_seat": 0,
+        "expected_retained_uniform_seats": 0.5357142857142857,
+        "expected_distinct3_uniform_seats_mean": 40.198086734693874
+      },
+      "novel": {
+        "runs": 28,
+        "draws": 2,
+        "with_prior": 24,
+        "raw_present": 6,
+        "raw_hit_rounds": [
+          342,
+          343
+        ],
+        "retained": 2,
+        "retained_rounds": [
+          342,
+          343
+        ],
+        "retention_given_raw": 0.3333333333333333,
+        "retention_given_raw_equal_draws": 0.6,
+        "final_evaluable": 28,
+        "final_hits": 0,
+        "final_hit_rounds": [],
+        "changed_shortlist_sets": 18,
+        "changed_final_suffixes": 3,
+        "short_gain": 1,
+        "short_loss": 0,
+        "final_gain": 0,
+        "final_loss": 0,
+        "stages": {
+          "absent_from_raw": 22,
+          "lost_at_shortlist": 4,
+          "lost_at_final": 2,
+          "retained_final_unavailable": 0,
+          "final_hit": 0
+        },
+        "mean_distinct3": 40.142857142857146,
+        "mean_distinct3_equal_draws": 39.9304347826087,
+        "max_distinct3_mean": 40.857142857142854,
+        "max_distinct3_mean_equal_draws": 40.44347826086957,
+        "raw_hit_with_suffix2_seat": 2,
+        "raw_hit_without_suffix2_seat": 4,
+        "raw_hit_eligible_at_final_fixed_seat": 0,
+        "expected_retained_uniform_seats": 0.5357142857142857,
+        "expected_distinct3_uniform_seats_mean": 40.198086734693874
+      },
+      "half_swap": {
+        "runs": 28,
+        "draws": 2,
+        "with_prior": 24,
+        "raw_present": 6,
+        "raw_hit_rounds": [
+          342,
+          343
+        ],
+        "retained": 0,
+        "retained_rounds": [],
+        "retention_given_raw": 0.0,
+        "retention_given_raw_equal_draws": 0.0,
+        "final_evaluable": 28,
+        "final_hits": 0,
+        "final_hit_rounds": [],
+        "changed_shortlist_sets": 28,
+        "changed_final_suffixes": 13,
+        "short_gain": 0,
+        "short_loss": 1,
+        "final_gain": 0,
+        "final_loss": 0,
+        "stages": {
+          "absent_from_raw": 22,
+          "lost_at_shortlist": 6,
+          "lost_at_final": 0,
+          "retained_final_unavailable": 0,
+          "final_hit": 0
+        },
+        "mean_distinct3": 40.285714285714285,
+        "mean_distinct3_equal_draws": 40.09565217391304,
+        "max_distinct3_mean": 40.857142857142854,
+        "max_distinct3_mean_equal_draws": 40.44347826086957,
+        "raw_hit_with_suffix2_seat": 2,
+        "raw_hit_without_suffix2_seat": 4,
+        "raw_hit_eligible_at_final_fixed_seat": 0,
+        "expected_retained_uniform_seats": 0.5357142857142857,
+        "expected_distinct3_uniform_seats_mean": 40.198086734693874
+      }
+    }
+  },
+  "usage": {
+    "draw_history": {
+      "rounds": 343,
+      "first": 1,
+      "last": 343,
+      "contiguous_from_first": true
+    },
+    "saved_recommendations": {
+      "total_rows": 82,
+      "completed_pre_draw": {
+        "rows": 68,
+        "rounds": 10,
+        "hit_rows": 0,
+        "hit_rounds": [],
+        "by_round": {
+          "334": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "335": {
+            "rows": 8,
+            "hit_rows": 0
+          },
+          "336": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "337": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "338": {
+            "rows": 8,
+            "hit_rows": 0
+          },
+          "339": {
+            "rows": 12,
+            "hit_rows": 0
+          },
+          "340": {
+            "rows": 10,
+            "hit_rows": 0
+          },
+          "341": {
+            "rows": 6,
+            "hit_rows": 0
+          },
+          "342": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "343": {
+            "rows": 8,
+            "hit_rows": 0
+          }
+        }
+      },
+      "hidden_in_completed": 8,
+      "eligible_awaiting_result": 4,
+      "unknown_target": 8,
+      "excluded_by_evaluation_flag": 2,
+      "flagged_but_time_or_input_unverified": 0
+    },
+    "uniform_controls": {
+      "total_rows": 72,
+      "completed_pre_draw": {
+        "rows": 68,
+        "rounds": 10,
+        "hit_rows": 0,
+        "hit_rounds": [],
+        "by_round": {
+          "334": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "335": {
+            "rows": 8,
+            "hit_rows": 0
+          },
+          "336": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "337": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "338": {
+            "rows": 8,
+            "hit_rows": 0
+          },
+          "339": {
+            "rows": 12,
+            "hit_rows": 0
+          },
+          "340": {
+            "rows": 10,
+            "hit_rows": 0
+          },
+          "341": {
+            "rows": 6,
+            "hit_rows": 0
+          },
+          "342": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "343": {
+            "rows": 8,
+            "hit_rows": 0
+          }
+        }
+      },
+      "hidden_in_completed": 0,
+      "eligible_awaiting_result": 4,
+      "unknown_target": 0,
+      "excluded_by_evaluation_flag": 0,
+      "flagged_but_time_or_input_unverified": 0
+    },
+    "registered_purchases": {
+      "total_rows": 78,
+      "completed_with_number": {
+        "rows": 60,
+        "rounds": 14,
+        "hit_rows": 0,
+        "hit_rounds": [],
+        "by_round": {
+          "330": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "331": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "332": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "333": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "334": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "335": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "336": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "337": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "338": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "339": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "340": {
+            "rows": 6,
+            "hit_rows": 0
+          },
+          "341": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "342": {
+            "rows": 4,
+            "hit_rows": 0
+          },
+          "343": {
+            "rows": 6,
+            "hit_rows": 0
+          }
+        }
+      },
+      "by_app_registration_time": {
+        "pre_draw": {
+          "rows": 60,
+          "rounds": 14,
+          "hit_rows": 0,
+          "hit_rounds": [],
+          "by_round": {
+            "330": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "331": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "332": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "333": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "334": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "335": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "336": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "337": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "338": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "339": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "340": {
+              "rows": 6,
+              "hit_rows": 0
+            },
+            "341": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "342": {
+              "rows": 4,
+              "hit_rows": 0
+            },
+            "343": {
+              "rows": 6,
+              "hit_rows": 0
+            }
+          }
+        },
+        "post_draw": {
+          "rows": 0,
+          "rounds": 0,
+          "hit_rows": 0,
+          "hit_rounds": [],
+          "by_round": {}
+        },
+        "time_unknown": {
+          "rows": 0,
+          "rounds": 0,
+          "hit_rows": 0,
+          "hit_rounds": [],
+          "by_round": {}
+        }
+      },
+      "pending_with_number": 4,
+      "missing_six_digit_number": 14,
+      "known_number_unknown_target": 0,
+      "source_id_matches_round_and_number": 40,
+      "source_id_mismatches": 0
+    },
+    "archive_selection_overlap": {
+      "selected_runs": 28,
+      "runs_matching_saved_round_number": 12,
+      "runs_matching_saved_round_type_number": 12,
+      "runs_with_available_archive_input_hash": 28,
+      "runs_matching_saved_round_type_number_hash": 12,
+      "runs_matching_pre_draw_saved_round_type_number_hash": 12,
+      "runs_matching_purchase_round_number": 10,
+      "runs_with_purchase_linked_to_matching_saved_id": 10,
+      "distinct_selected_round_number": 28,
+      "distinct_overlapping_saved_ids": 12,
+      "distinct_overlapping_purchase_ids": 10,
+      "distinct_overlapping_purchase_ids_with_matching_source_id": 10
+    }
+  },
+  "previous_extension_comparison": {
+    "rounds": 15,
+    "source_sha256": "1695c765d2f7438273fdc95086159f085b4455c50e9cae3ea713412b20c349fc",
+    "different_rounds": []
+  }
+}

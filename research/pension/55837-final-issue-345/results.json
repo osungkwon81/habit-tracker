@@ -1,0 +1,5420 @@
+{
+  "contexts": 567,
+  "variants": 48,
+  "results": {
+    "55837": {
+      "cases": [
+        {
+          "id": 0,
+          "method": "baseline",
+          "weight": "기준 발급",
+          "window": "기준 발급",
+          "slots": [],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 7,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 6,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 20,
+            "seventh": 232,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 5,
+            "seventh": 92,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 2,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 23,
+            "seventh": 229,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 5,
+            "seventh": 92,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 26,
+            "seventh": 226,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 5,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 3,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 5,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 6,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 4,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 4,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 5,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 4,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 9,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 10,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 31,
+            "seventh": 221,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 5,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 3,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 13,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 14,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 31,
+            "seventh": 221,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 4,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 4,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 5,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 3,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 17,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 24,
+            "seventh": 228,
+            "fifth": 2,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 25,
+            "seventh": 227,
+            "fifth": 4,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 4,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 4,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 3,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 26,
+            "seventh": 226,
+            "fifth": 4,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 6,
+            "seventh": 91,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 4,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 4,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 17,
+            "seventh": 235,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 4,
+            "seventh": 93,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 26,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 19,
+            "seventh": 233,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 4,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 24,
+            "seventh": 228,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 4,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 28,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 26,
+            "seventh": 226,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 3,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 29,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 34,
+            "seventh": 218,
+            "fifth": 7,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 4,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 30,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 35,
+            "seventh": 217,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 16,
+            "seventh": 81,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ],
+          "paired": {
+            "sixth": {
+              "delta": 0.003527336860670194,
+              "interval95": [
+                -0.007054673721340388,
+                0.014109347442680775
+              ]
+            },
+            "regular": {
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": 31,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 6,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 4,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 33,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 34,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 16,
+            "seventh": 81,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 3,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 3,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 37,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 7,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 4,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 38,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 8,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 8,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 40,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 6,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 5,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 41,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 3,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 42,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 43,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 31,
+            "seventh": 221,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 44,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 6,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 4,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 45,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 25,
+            "seventh": 227,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 6,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 5,
+            "seventh": 92,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 46,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 25,
+            "seventh": 227,
+            "fifth": 6,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 6,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 5,
+            "seventh": 92,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 47,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 5,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 5,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 26,
+            "seventh": 226,
+            "fifth": 8,
+            "exact": 1
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 7,
+            "exact": 1
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "raw": 246,
+              "short": 22,
+              "issue": 4
+            }
+          ]
+        }
+      ],
+      "qualified": [
+        30
+      ],
+      "improved": [
+        30,
+        29
+      ],
+      "best6": 30,
+      "jackpot_stage": [
+        1,
+        1
+      ]
+    },
+    "원본만": {
+      "cases": [
+        {
+          "id": 0,
+          "method": "baseline",
+          "weight": "기준 발급",
+          "window": "기준 발급",
+          "slots": [],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 35,
+            "seventh": 217,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 1,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 2,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 26,
+            "seventh": 226,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 3,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 4,
+          "method": "uniform",
+          "weight": "후보 균등",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 5,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 37,
+            "seventh": 215,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 19,
+            "seventh": 78,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 2,
+            "seventh": 4,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 6,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 37,
+            "seventh": 215,
+            "fifth": 1,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 18,
+            "seventh": 79,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 2,
+            "seventh": 4,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 7,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 35,
+            "seventh": 217,
+            "fifth": 1,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 16,
+            "seventh": 81,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 8,
+          "method": "soft78",
+          "weight": "최근 78회 빈도 약화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 37,
+            "seventh": 215,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 2,
+            "seventh": 4,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 9,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 26,
+            "seventh": 226,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 10,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 11,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 31,
+            "seventh": 221,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 12,
+          "method": "strong78",
+          "weight": "최근 78회 빈도 강화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 13,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 2,
+            "seventh": 4,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 14,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 2,
+            "seventh": 4,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 15,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 31,
+            "seventh": 221,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 16,
+          "method": "long156",
+          "weight": "최근 156회 빈도",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 34,
+            "seventh": 218,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 2,
+            "seventh": 4,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 17,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 23,
+            "seventh": 229,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 18,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 27,
+            "seventh": 225,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 19,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 20,
+          "method": "recent26",
+          "weight": "최근 26회 빈도",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 21,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 31,
+            "seventh": 221,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 22,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 23,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 24,
+          "method": "trend",
+          "weight": "최근 26회와 이전 52회 차이",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 34,
+            "seventh": 218,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 25,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 21,
+            "seventh": 231,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 26,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 23,
+            "seventh": 229,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 2,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 27,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 28,
+          "method": "rare",
+          "weight": "최근 78회 저빈도",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 7,
+            "seventh": 90,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 29,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 36,
+            "seventh": 216,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 30,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 35,
+            "seventh": 217,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 31,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 32,
+          "method": "tens",
+          "weight": "발급한 십의 자리와 겹치면 약화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 37,
+            "seventh": 215,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 33,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 5,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 34,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 35,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 8,
+            "seventh": 89,
+            "fifth": 2,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 36,
+          "method": "unique",
+          "weight": "끝 두 자리 종류 균등",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 38,
+            "seventh": 214,
+            "fifth": 4,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 16,
+            "seventh": 81,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": [],
+          "paired": {
+            "sixth": {
+              "delta": 0.005291005291005291,
+              "interval95": [
+                -0.012345679012345677,
+                0.02292768959435626
+              ]
+            },
+            "regular": {
+              "delta": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "id": 37,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 23,
+            "seventh": 229,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 38,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 39,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 40,
+          "method": "mix",
+          "weight": "최근 26회와 156회 혼합",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 28,
+            "seventh": 224,
+            "fifth": 2,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 0,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 0,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 41,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 42,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 34,
+            "seventh": 218,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 43,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 33,
+            "seventh": 219,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 44,
+          "method": "less_repeated",
+          "weight": "압축에서 반복된 끝 두 자리 약화",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 32,
+            "seventh": 220,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 10,
+            "seventh": 87,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 0,
+            "seventh": 6,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 45,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "모든 발급",
+          "slots": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 1,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 46,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "첫 3세트",
+          "slots": [
+            1,
+            2,
+            3
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 30,
+            "seventh": 222,
+            "fifth": 1,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 15,
+            "seventh": 82,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 11,
+            "seventh": 86,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 47,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "첫 2세트",
+          "slots": [
+            1,
+            2
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 29,
+            "seventh": 223,
+            "fifth": 1,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 13,
+            "seventh": 84,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 9,
+            "seventh": 88,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        },
+        {
+          "id": 48,
+          "method": "remaining",
+          "weight": "다음 유형에서 발급 가능한 후보 수 우대",
+          "window": "마지막 2세트",
+          "slots": [
+            3,
+            4
+          ],
+          "all": {
+            "complete": 567,
+            "regular": 252,
+            "sixth": 36,
+            "seventh": 216,
+            "fifth": 3,
+            "exact": 0
+          },
+          "late": {
+            "complete": 198,
+            "regular": 97,
+            "sixth": 14,
+            "seventh": 83,
+            "fifth": 1,
+            "exact": 0
+          },
+          "seed1": {
+            "complete": 189,
+            "regular": 97,
+            "sixth": 12,
+            "seventh": 85,
+            "fifth": 1,
+            "exact": 0
+          },
+          "new": {
+            "complete": 12,
+            "regular": 6,
+            "sixth": 1,
+            "seventh": 5,
+            "fifth": 0,
+            "exact": 0
+          },
+          "345": {
+            "complete": 3,
+            "regular": 1,
+            "sixth": 0,
+            "seventh": 1,
+            "fifth": 0,
+            "exact": 0
+          },
+          "trace": []
+        }
+      ],
+      "qualified": [],
+      "improved": [
+        36,
+        8,
+        32,
+        5,
+        6,
+        29,
+        48
+      ],
+      "best6": 36,
+      "jackpot_stage": [
+        2,
+        0
+      ]
+    }
+  },
+  "frozen_sha256": "624a5c3a2d001db274187e2516dcc06feb615b6f581e0f4bcc70962650abdb3a",
+  "plan_sha256": "125f53fd04882133c54318a9491dfd2d125305dab014ce634d97115481ab7d0a",
+  "issued_sha256": "d620f4396cdbfdbbcf66455353b659310227a8a77f9935bb8e7d36484ccdf7c8",
+  "scorer_sha256": "1c49d41ec619539f62c909b12bf6c59790c203d0f3e2435632eb211f6c1b94dd"
+}

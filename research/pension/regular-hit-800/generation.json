@@ -1,0 +1,18 @@
+{
+  "frozen_sha256": "e40829b4310d0c7e154e1cd5b8296737a3e79fc3d81f9e9cef1a3ca66a981d9c",
+  "official_sha256": "d3a8a5bcf8d2c2d6bd1b4bd2714ce4df2c9d9bf1c7efdab848f3d0162aa947de",
+  "history_sha256": "a261103d5aa2a9a165ec1d0f72d1b9e102feb0773b0e815d1a09cc37de608d97",
+  "comparison800_sha256": "4fcfc2c30fd0d65b8ca259f1d22d6974fdbffd750c0d60d482ad3d0c6d8a7a2c",
+  "app_and_uniform_sha256": "cd7852f9db88f73f4c8fa1c3bbd7ef57b4217344afddeb086234f0e309afd09f",
+  "sources_sha256": {
+    "regular-hit-800/TailReplay.java": "a9d17801aa008b505bbaa72126a6d03a374b299ffb79b278d47fcf8f2d2b6bae",
+    "staged-coverage-800/StagedReplay.java": "ff3005ed1284df8b18502db04f6182bd59d2199859a1938ddc21e82582ba665e",
+    "first-five-400/FirstFiveReplay.java": "bcae9562db9d388db212ba193a4667477725ff787e2fad17693fc7ec42e4c771",
+    "portfolio-grid-200/GridReplay.java": "5900f7e746091cbf379db9b614d5b5dff9c164aacedf7d4928e7cab6aeb1c6cc",
+    "regular-hit-800/plan.json": "cac6134d5a45813bb3a1a391bc9a0a93a741b60b2b8068a44f09631c3e3743e8",
+    "regular-hit-800/replay.py": "82734aa1ead287f0c2e9977917879e6150fd45a5dde916cd2f7b67cf7f89f017",
+    "staged-coverage-800/results.json": "4356dacd90335517e6bfea99733d477109af4e610321b5637ef0401304ee00d4",
+    "filter-relaxation-100/generation.json": "2ec82e53d412d2d59c40ded6eaf06c8aace62ff5f86d18c55d9071d6a4f8af2b"
+  },
+  "format": "BE: round u16, context u8, raw count u16 and raw pools (opposite i32, attempts u16, counted 24-bit values), short count u16 and pools (raw index and counted 24-bit values), 800 rows (raw+short u16 pairs, counted 24-bit issued numbers); 65535 is absent"
+}

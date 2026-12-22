@@ -1,0 +1,505 @@
+{
+  "segments": {
+    "replay": {
+      "first": 157,
+      "last": 328,
+      "draws": 172,
+      "uniform_suffix_probability": 0.001,
+      "forecasts": {
+        "position": {
+          "total_log_lr": -4.436239032094588,
+          "mean_log_lr": -0.025792087395898767,
+          "geo_probability_ratio": 0.9745376872150653,
+          "e_value": 0.011840386196689541,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 1,
+          "unconstrained_top5_hit_rounds": [
+            160
+          ],
+          "mean_app5_probability_mass": 0.006160539317596401
+        },
+        "recent": {
+          "total_log_lr": -4.622538566500192,
+          "mean_log_lr": -0.026875224223838326,
+          "geo_probability_ratio": 0.9734827010061766,
+          "e_value": 0.00982781580361069,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 1,
+          "unconstrained_top5_hit_rounds": [
+            228
+          ],
+          "mean_app5_probability_mass": 0.005652496531553894
+        },
+        "adjacent": {
+          "total_log_lr": 1.212689180314763,
+          "mean_log_lr": 0.00705051849020211,
+          "geo_probability_ratio": 1.0070754319121225,
+          "e_value": 3.3625149140212085,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 1,
+          "unconstrained_top5_hit_rounds": [
+            180
+          ],
+          "mean_app5_probability_mass": 0.0059201868327092
+        },
+        "shape": {
+          "total_log_lr": -1.3999388614874528,
+          "mean_log_lr": -0.008139179427252632,
+          "geo_probability_ratio": 0.9918938540111735,
+          "e_value": 0.2466120409740695,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 0,
+          "unconstrained_top5_hit_rounds": [],
+          "mean_app5_probability_mass": 0.005133164383772435
+        },
+        "step": {
+          "total_log_lr": -6.26548224615566,
+          "mean_log_lr": -0.03642722236137012,
+          "geo_probability_ratio": 0.9642282655990981,
+          "e_value": 0.0019007965455657993,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 3,
+          "unconstrained_top5_hit_rounds": [
+            173,
+            187,
+            273
+          ],
+          "mean_app5_probability_mass": 0.005784352980093296
+        }
+      },
+      "arms": {
+        "baseline": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              279,
+              305
+            ],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              279,
+              305
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "all_tens": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 3,
+            "hit_rounds": [
+              222,
+              269,
+              305
+            ],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 4,
+            "hit_rounds": [
+              222,
+              239,
+              269,
+              305
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "uniform": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.004994186046511628
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              192
+            ],
+            "mean_fair_probability": 0.009953488372093023
+          }
+        },
+        "position": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              262
+            ],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              262,
+              323
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "recent": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 5,
+            "hit_rounds": [
+              161,
+              198,
+              279,
+              297,
+              302
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "adjacent": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              279,
+              302
+            ],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 4,
+            "hit_rounds": [
+              161,
+              279,
+              302,
+              324
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "shape": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              279,
+              305
+            ],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              279,
+              305
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "step": {
+          "5": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              262,
+              279
+            ],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 172,
+            "completed": 172,
+            "failures": 0,
+            "hits": 2,
+            "hit_rounds": [
+              262,
+              279
+            ],
+            "mean_fair_probability": 0.01
+          }
+        }
+      }
+    },
+    "extension": {
+      "first": 329,
+      "last": 343,
+      "draws": 15,
+      "uniform_suffix_probability": 0.001,
+      "forecasts": {
+        "position": {
+          "total_log_lr": -1.0743479504788362,
+          "mean_log_lr": -0.07162319669858909,
+          "geo_probability_ratio": 0.930881588991837,
+          "e_value": 0.3415203709092249,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 0,
+          "unconstrained_top5_hit_rounds": [],
+          "mean_app5_probability_mass": 0.006259623312975045
+        },
+        "recent": {
+          "total_log_lr": -0.4463028597239111,
+          "mean_log_lr": -0.029753523981594074,
+          "geo_probability_ratio": 0.9706847545796096,
+          "e_value": 0.6399899155383365,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 0,
+          "unconstrained_top5_hit_rounds": [],
+          "mean_app5_probability_mass": 0.0058064352479545505
+        },
+        "adjacent": {
+          "total_log_lr": -0.811836159761125,
+          "mean_log_lr": -0.054122410650741665,
+          "geo_probability_ratio": 0.9473161378191536,
+          "e_value": 0.4440419851991831,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 0,
+          "unconstrained_top5_hit_rounds": [],
+          "mean_app5_probability_mass": 0.006103079583203211
+        },
+        "shape": {
+          "total_log_lr": 0.10313550673976866,
+          "mean_log_lr": 0.006875700449317911,
+          "geo_probability_ratio": 1.0068993923459872,
+          "e_value": 1.1086416273104744,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 0,
+          "unconstrained_top5_hit_rounds": [],
+          "mean_app5_probability_mass": 0.005157471314484793
+        },
+        "step": {
+          "total_log_lr": 0.7200021204163211,
+          "mean_log_lr": 0.04800014136108807,
+          "geo_probability_ratio": 1.0491708036363865,
+          "e_value": 2.054437566902217,
+          "e_at_least_100": false,
+          "unconstrained_top5_hits": 0,
+          "unconstrained_top5_hit_rounds": [],
+          "mean_app5_probability_mass": 0.005818856999459027
+        }
+      },
+      "arms": {
+        "baseline": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              343
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "all_tens": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "uniform": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.004933333333333333
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.009933333333333332
+          }
+        },
+        "position": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              343
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "recent": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              343
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "adjacent": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              343
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "shape": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              343
+            ],
+            "mean_fair_probability": 0.01
+          }
+        },
+        "step": {
+          "5": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 0,
+            "hit_rounds": [],
+            "mean_fair_probability": 0.005
+          },
+          "10": {
+            "attempted": 15,
+            "completed": 15,
+            "failures": 0,
+            "hits": 1,
+            "hit_rounds": [
+              343
+            ],
+            "mean_fair_probability": 0.01
+          }
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "research/pension/157-343-signal-check/plan.json": "408215f2b70b6b7ef30de144cf66bec9047b2f4b55d9081522f1b924e7c3c7f9",
+    "research/pension/157-343-signal-check/models.py": "789fc26531686a39e28fdeecbb3f6c5f7afcd9e976e999a2db084a8b73a02581",
+    "research/pension/157-343-signal-check/score.py": "a2503e82ddeccab6cac055705cac9b78ba562f1e6f1209c71d0b3a6e8c2c8dcd",
+    "research/pension/157-343-signal-check/replay.py": "c84747c2ce5960062b5b56e74dff34a7189044d2b7906dc686547b155548f58d",
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/157-328-fifth-followup/DiverseMethods.java": "a61504d7244bd5fa0c1e00797d106005ef98943171efc8ea31f9017193e9f321",
+    "research/pension/157-343-signal-check/SignalReplay.java": "3a241cfbc9a95ec6e26c614660cca97c206720358e5178d7b08abd0f2ab88f2d",
+    "app/src/main/java/com/habittracker/data/lotto/PensionLotterySeedData.kt": "48afe472b932d9ff0c6376d5f39c0fc683495ccd15f6889288fcf6f59f12e627",
+    "research/pension/157-328-fifth-prize/selections.tsv": "3c969776e97e4344c643c2253584daf14093c00baf8196ecf505ce79d3398884",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModel.kt": "0170323246189a3dece99eced3fdabfbfec8ebcd0ece59cdfe781b62ea952072",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "935dd5b47416fd3da0a48fdbbe2bd46c9d14058a142718def5f5c31fd2b4edf6",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/data/lotto/PensionShortlistComparison.class": "7bed455d1a53b12c09d79e46766591e5198c81916d5d1f83840ce81694548150",
+    "research/pension/157-343-signal-check/additional-draws.tsv": "1695c765d2f7438273fdc95086159f085b4455c50e9cae3ea713412b20c349fc",
+    "research/pension/157-343-signal-check/additional-draws-source.json": "e44d3a089338cc184329c893b0c7cf14de9c155166f65305bb780f218281a599"
+  },
+  "output_sha256": {
+    "probabilities.gz": "6c3e5f73872754b1add894c11db7ff1e58550c8f80595ff43d1c12b13ace37a8",
+    "selections.tsv": "8d0a8b91d6189a14878ade37fa65a7ffdbd761e6b166214df7d088ac8f91979d",
+    "scores.tsv": "abd855bf56967e21b351d926ab46dccadac430ce10abca26621f692d9c721ae0"
+  },
+  "java": "openjdk 21.0.10 2026-01-20"
+}

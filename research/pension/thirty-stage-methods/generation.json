@@ -1,0 +1,33 @@
+{
+  "frozen_sha256": "7c8a46749e8b7f48230c52605d222f3b3f8431307c9164d61d8f2a84c9ba133f",
+  "inputs_sha256": "552b343d8df32d2cec2a77f83eda486e48f773c83a73d176543b54c519dc217e",
+  "draws_sha256": "83f451488aae76382015e5cf7c1e8463b766a4361d47e88cdd5edb0e70d5c0f2",
+  "study_sha256": {
+    "research/pension/thirty-stage-methods/plan.json": "88d1ea008e2c71ddbcc96e1a2ff4df46974b3d2b51b2fd12ee08494d45aae181",
+    "research/pension/thirty-stage-methods/replay.py": "181c34bb5fab4e08bac7fb492f400479faf2da92e0e4d9bec805ae85918daa41",
+    "research/pension/thirty-stage-methods/ThirtyKernel.java": "edc41d56719ad2137f0d8c17ebff0fccd450e6067467b0826eb07865d8bd13c0",
+    "research/pension/thirty-stage-methods/ThirtyPick.java": "882447689dc71c13e97245f06d914c189a60480cf8d1d0c56592a2fba5097907",
+    "research/pension/thirty-stage-methods/ThirtyRaw.java": "7c8d5e1d864b35ec133250f8a0f5dcabe9630cab9e2cf4a88c6385d6edd61887",
+    "research/pension/thirty-stage-methods/ThirtyReplay.java": "595192a3176c5922ae86df30cd13a13ecc4982cdddf380294515106a3b5a8fd5",
+    "research/pension/thirty-stage-methods/ThirtyShort.java": "b48c4d5122dc902d668c718df8fde061ef6945eae09ad4c19a8741729351a118",
+    "research/pension/twenty-stage-methods/generation.json": "264a31506febd42752c47bff06ea6b978beea710859bfe29621af02766f0d623",
+    "research/pension/twenty-stage-methods/WidePolicies.java": "5b0df7108711fb51200d89e53666df1a252b49f8d9f550f6869ac6d7515f338d",
+    "research/pension/raw-to-final/results.json": "c0efe613d9b020e507bdd9d3f1c3b2e2fbdbc5acd2b4bf9b03d3ec9002c4b3f9",
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/raw-to-final/StageKernel.java": "549fc62ff3157573432c6456710b13d38193b29b3b10b0581a1e0bbb229a99ab",
+    "research/pension/raw-to-final/StageReplay.java": "0ee83b5110dc2da4b7517acac71ccc645f2e36faeb4117745601ad76c0b60ddb",
+    "research/pension/raw-to-final/plan.json": "22b0df98dfa2596ac54708e6032b07ea3352ee0f4b7a465378779db790c2e6af",
+    "research/pension/raw-to-final/replay.py": "38895641c4e3d79590dbdbc476cbcf75b1822b7747418bfeb1cefbe05ac3ee33",
+    "research/pension/raw-pool-coverage/contexts.py": "5bff025d3c9c8861c7a21c07fce9e3060da1b4dd6c185d46177107e710abe8da",
+    "research/pension/phone-shortlist-study/load_archives.py": "5a2636c6b8d2803735667f89c1a0cf4de696af3905c93145cde972090b6f96cb",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModel.kt": "0170323246189a3dece99eced3fdabfbfec8ebcd0ece59cdfe781b62ea952072",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "935dd5b47416fd3da0a48fdbbe2bd46c9d14058a142718def5f5c31fd2b4edf6",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryViewModel.kt": "eb5370a92f11e88b7309b42c6e35c0e3798b7eefff983ef33f073d9990a0555f",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4",
+    "research/pension/raw-to-final/verify_stages.py": "ac23a3678f394728587ad31913d517e329877f829aa9bb2ad97c3fa9c3d7e435",
+    "research/pension/raw-to-final/score.py": "13a629f3649530a060ba15651405d349f17bef67e2929b4f5275bf6e25f83b28",
+    "research/pension/raw-pool-coverage/results.json": "7224fee603914834fd3025e8d4215c47d18d28001832341ad58618b1e576fc70",
+    "research/pension/157-343-signal-check/results.json": "fb773ad03269781cd709671816588e1206c14bf85bf7caa4a35a3fb9e656e902"
+  },
+  "java": "openjdk 21.0.10 2026-01-20"
+}

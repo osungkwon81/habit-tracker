@@ -1,0 +1,542 @@
+{
+  "elapsed": 565.0153776669995,
+  "tested": 77725,
+  "distinct": 57485,
+  "qualified": 4802,
+  "baseline": [
+    {
+      "contexts": 567,
+      "scores": {
+        "multi": 16,
+        "seventh": 223,
+        "sixth": 34,
+        "first": 1,
+        "any": 241,
+        "pairs": 111
+      }
+    },
+    {
+      "contexts": 1134,
+      "scores": {
+        "multi": 27,
+        "seventh": 406,
+        "sixth": 45,
+        "first": 0,
+        "any": 424,
+        "pairs": 237
+      }
+    },
+    {
+      "contexts": 567,
+      "scores": {
+        "multi": 15,
+        "seventh": 208,
+        "sixth": 24,
+        "first": 0,
+        "any": 217,
+        "pairs": 106
+      }
+    }
+  ],
+  "original": [
+    {
+      "contexts": 567,
+      "scores": {
+        "multi": 0,
+        "seventh": 219,
+        "sixth": 33,
+        "first": 1,
+        "any": 252,
+        "pairs": 0
+      }
+    },
+    {
+      "contexts": 1134,
+      "scores": {
+        "multi": 0,
+        "seventh": 409,
+        "sixth": 42,
+        "first": 0,
+        "any": 451,
+        "pairs": 0
+      }
+    },
+    {
+      "contexts": 567,
+      "scores": {
+        "multi": 0,
+        "seventh": 191,
+        "sixth": 25,
+        "first": 0,
+        "any": 216,
+        "pairs": 0
+      }
+    }
+  ],
+  "rule_modes": [
+    "쌍 만들기",
+    "쌍 옮기기",
+    "쌍 해제",
+    "끝자리 그대로",
+    "쌍 선택과 번호 교체"
+  ],
+  "features": [
+    "끝 두 자리 장기 빈도",
+    "최근 26회 흐름",
+    "최근 빈도 차이",
+    "끝 한 자리 장기 분포",
+    "끝 한 자리 출현 간격",
+    "십의 자리 분산",
+    "끝 두 자리 저빈도",
+    "최근 78회",
+    "혼합 기간과 앞자리 분산",
+    "끝 세 자리 장기 빈도",
+    "짝의 두 번호 합산",
+    "후보 균등"
+  ],
+  "masks": [
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "hashes": {
+    "plan.json": "a90eb630b6570bd7f6b098990c292e6e9dca3b7270d5c48bedfa72f2fe6728ed",
+    "review.py": "90a36695ad7f3c34946d8a51c8b4855db463fb45211a6498c720401f8f382f08"
+  },
+  "archive_sha256": "77f58f0a85143804227a7859c996912418c2b42495fe7b7c17abed8e7f70c15c",
+  "chosen": {
+    "복수 당첨 상위": {
+      "rule": [
+        0,
+        0,
+        3,
+        -15,
+        100,
+        2
+      ],
+      "panels": [
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 76,
+            "seventh": 227,
+            "sixth": 36,
+            "first": 1,
+            "any": 187,
+            "pairs": 564
+          },
+          "today": {
+            "multi": 1,
+            "seventh": 2,
+            "sixth": 0,
+            "first": 0,
+            "any": 1,
+            "pairs": 3
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "position": 4,
+              "raw": 246,
+              "short": 22
+            }
+          ]
+        },
+        {
+          "contexts": 1134,
+          "scores": {
+            "multi": 119,
+            "seventh": 416,
+            "sixth": 47,
+            "first": 0,
+            "any": 344,
+            "pairs": 1129
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 1,
+            "sixth": 0,
+            "first": 0,
+            "any": 1,
+            "pairs": 6
+          },
+          "trace": []
+        },
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 75,
+            "seventh": 228,
+            "sixth": 24,
+            "first": 0,
+            "any": 177,
+            "pairs": 564
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 1,
+            "sixth": 1,
+            "first": 0,
+            "any": 2,
+            "pairs": 3
+          },
+          "trace": []
+        }
+      ],
+      "fingerprint": "6315d7d9187d68fa8b70fb469cf7f5901551b6af811ab90031c362e0cef517ac"
+    },
+    "쌍 선택과 번호 교체": {
+      "rule": [
+        4,
+        0,
+        9,
+        0,
+        100,
+        8
+      ],
+      "panels": [
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 64,
+            "seventh": 220,
+            "sixth": 36,
+            "first": 1,
+            "any": 192,
+            "pairs": 422
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 1,
+            "sixth": 0,
+            "first": 0,
+            "any": 1,
+            "pairs": 2
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "position": 4,
+              "raw": 246,
+              "short": 22
+            }
+          ]
+        },
+        {
+          "contexts": 1134,
+          "scores": {
+            "multi": 106,
+            "seventh": 432,
+            "sixth": 50,
+            "first": 0,
+            "any": 376,
+            "pairs": 837
+          },
+          "today": {
+            "multi": 1,
+            "seventh": 3,
+            "sixth": 0,
+            "first": 0,
+            "any": 2,
+            "pairs": 3
+          },
+          "trace": []
+        },
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 62,
+            "seventh": 230,
+            "sixth": 29,
+            "first": 0,
+            "any": 197,
+            "pairs": 389
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 1,
+            "first": 0,
+            "any": 3,
+            "pairs": 1
+          },
+          "trace": []
+        }
+      ],
+      "fingerprint": "cec6135b76393a5ef7bc547c10c352d0081feb5b2fffe1b329ad0f8edbc9a308"
+    },
+    "6등 이상": {
+      "rule": [
+        0,
+        6,
+        8,
+        -8,
+        85,
+        12
+      ],
+      "panels": [
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 74,
+            "seventh": 240,
+            "sixth": 40,
+            "first": 1,
+            "any": 206,
+            "pairs": 496
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 1,
+            "sixth": 0,
+            "first": 0,
+            "any": 1,
+            "pairs": 2
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "position": 4,
+              "raw": 246,
+              "short": 22
+            }
+          ]
+        },
+        {
+          "contexts": 1134,
+          "scores": {
+            "multi": 99,
+            "seventh": 398,
+            "sixth": 50,
+            "first": 0,
+            "any": 349,
+            "pairs": 1015
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 0,
+            "first": 0,
+            "any": 2,
+            "pairs": 4
+          },
+          "trace": []
+        },
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 48,
+            "seventh": 198,
+            "sixth": 29,
+            "first": 0,
+            "any": 179,
+            "pairs": 496
+          },
+          "today": {
+            "multi": 2,
+            "seventh": 4,
+            "sixth": 1,
+            "first": 0,
+            "any": 3,
+            "pairs": 3
+          },
+          "trace": []
+        }
+      ],
+      "fingerprint": "4c4ed6ff07edaec85a0108f84ea35aa940bff4c4138fa3535983fdc8d4488d45"
+    },
+    "당첨 분포": {
+      "rule": [
+        1,
+        4,
+        9,
+        -25,
+        100,
+        12
+      ],
+      "panels": [
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 19,
+            "seventh": 227,
+            "sixth": 35,
+            "first": 1,
+            "any": 243,
+            "pairs": 111
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 0,
+            "first": 0,
+            "any": 2,
+            "pairs": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "position": 4,
+              "raw": 246,
+              "short": 22
+            }
+          ]
+        },
+        {
+          "contexts": 1134,
+          "scores": {
+            "multi": 33,
+            "seventh": 412,
+            "sixth": 46,
+            "first": 0,
+            "any": 425,
+            "pairs": 237
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 3,
+            "sixth": 0,
+            "first": 0,
+            "any": 3,
+            "pairs": 1
+          },
+          "trace": []
+        },
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 15,
+            "seventh": 217,
+            "sixth": 24,
+            "first": 0,
+            "any": 226,
+            "pairs": 106
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 1,
+            "first": 0,
+            "any": 3,
+            "pairs": 1
+          },
+          "trace": []
+        }
+      ],
+      "fingerprint": "27a2301efda32a23f33c7d1e86189f4a679e3ab962df6d254b85cc820514f5ad"
+    },
+    "쌍 옮기기": {
+      "rule": [
+        1,
+        4,
+        3,
+        0,
+        100,
+        2
+      ],
+      "panels": [
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 21,
+            "seventh": 226,
+            "sixth": 34,
+            "first": 1,
+            "any": 239,
+            "pairs": 111
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 0,
+            "first": 0,
+            "any": 2,
+            "pairs": 0
+          },
+          "trace": [
+            {
+              "round": 309,
+              "seed": 2,
+              "number": "867549",
+              "position": 4,
+              "raw": 246,
+              "short": 22
+            }
+          ]
+        },
+        {
+          "contexts": 1134,
+          "scores": {
+            "multi": 35,
+            "seventh": 414,
+            "sixth": 45,
+            "first": 0,
+            "any": 424,
+            "pairs": 237
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 0,
+            "first": 0,
+            "any": 2,
+            "pairs": 1
+          },
+          "trace": []
+        },
+        {
+          "contexts": 567,
+          "scores": {
+            "multi": 16,
+            "seventh": 210,
+            "sixth": 24,
+            "first": 0,
+            "any": 218,
+            "pairs": 106
+          },
+          "today": {
+            "multi": 0,
+            "seventh": 2,
+            "sixth": 1,
+            "first": 0,
+            "any": 3,
+            "pairs": 1
+          },
+          "trace": []
+        }
+      ],
+      "fingerprint": "8c6049e22879e5beb9a90077df5b5a3d1afaadcc2f81881342ed645b8629a508"
+    }
+  }
+}

@@ -1,0 +1,719 @@
+{
+  "attempted_rounds": 172,
+  "groups": {
+    "baseline": [
+      "transition",
+      "pair_lift",
+      "batch_spread",
+      "shuffle_hundreds",
+      "cold_first"
+    ],
+    "all_tens": [
+      "tens_missing_weight",
+      "tens_seen_weight",
+      "tens_last_weight",
+      "fifth_middle",
+      "fifth_spread"
+    ]
+  },
+  "counts": {
+    "5": {
+      "arms": {
+        "baseline": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 0.5
+        },
+        "all_tens": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 3,
+          "hit_rounds": [
+            222,
+            269,
+            305
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "fair_mean_probability_percent": 0.5
+        },
+        "uniform": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "fair_mean_probability_percent": 0.4994186046511628
+        },
+        "transition": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 3,
+          "hit_rounds": [
+            279,
+            302,
+            305
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "fair_mean_probability_percent": 0.5
+        },
+        "pair_lift": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            279
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 0.5
+        },
+        "batch_spread": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 0.5
+        },
+        "shuffle_hundreds": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            279
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 0.5
+        },
+        "cold_first": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "fair_mean_probability_percent": 0.5
+        },
+        "tens_missing_weight": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            305
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 0.5
+        },
+        "tens_seen_weight": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            305
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 0.5
+        },
+        "tens_last_weight": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "fair_mean_probability_percent": 0.5
+        },
+        "fifth_middle": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            269,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 0.5
+        },
+        "fifth_spread": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            269,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 0.5
+        }
+      },
+      "vs_reference": {
+        "transition": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 3.494186046511628,
+          "mean_new_candidate_suffixes": 3.494186046511628,
+          "both_hit_rounds": [
+            279,
+            305
+          ],
+          "reference_only_hit_rounds": [],
+          "candidate_only_hit_rounds": [
+            302
+          ],
+          "neither_count": 169,
+          "observed_delta_hits": 1,
+          "observed_delta_percentage_points": 0.5813953488372093,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "pair_lift": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 169,
+          "changed_six_digit_sets": 169,
+          "mean_replaced_reference_suffixes": 3.5406976744186047,
+          "mean_new_candidate_suffixes": 3.5406976744186047,
+          "both_hit_rounds": [
+            279
+          ],
+          "reference_only_hit_rounds": [
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "batch_spread": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 135,
+          "changed_six_digit_sets": 135,
+          "mean_replaced_reference_suffixes": 1.377906976744186,
+          "mean_new_candidate_suffixes": 1.377906976744186,
+          "both_hit_rounds": [
+            279,
+            305
+          ],
+          "reference_only_hit_rounds": [],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": 0,
+          "observed_delta_percentage_points": 0.0,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "shuffle_hundreds": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 169,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 2.5755813953488373,
+          "mean_new_candidate_suffixes": 2.5755813953488373,
+          "both_hit_rounds": [
+            279
+          ],
+          "reference_only_hit_rounds": [
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "cold_first": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 4.965116279069767,
+          "mean_new_candidate_suffixes": 4.965116279069767,
+          "both_hit_rounds": [],
+          "reference_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187,
+          "exploratory_exact_mcnemar_two_sided_p": 0.5,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "tens_missing_weight": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 154,
+          "changed_six_digit_sets": 154,
+          "mean_replaced_reference_suffixes": 4.145348837209302,
+          "mean_new_candidate_suffixes": 4.145348837209302,
+          "both_hit_rounds": [
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222,
+            269
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 169,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187,
+          "exploratory_exact_mcnemar_two_sided_p": 0.5,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "tens_seen_weight": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 154,
+          "changed_six_digit_sets": 154,
+          "mean_replaced_reference_suffixes": 4.0523255813953485,
+          "mean_new_candidate_suffixes": 4.0523255813953485,
+          "both_hit_rounds": [
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222,
+            269
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 169,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187,
+          "exploratory_exact_mcnemar_two_sided_p": 0.5,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "tens_last_weight": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 4.72093023255814,
+          "mean_new_candidate_suffixes": 4.72093023255814,
+          "both_hit_rounds": [],
+          "reference_only_hit_rounds": [
+            222,
+            269,
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 169,
+          "observed_delta_hits": -3,
+          "observed_delta_percentage_points": -1.744186046511628,
+          "exploratory_exact_mcnemar_two_sided_p": 0.25,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "fifth_middle": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 57,
+          "changed_six_digit_sets": 57,
+          "mean_replaced_reference_suffixes": 0.3313953488372093,
+          "mean_new_candidate_suffixes": 0.3313953488372093,
+          "both_hit_rounds": [
+            269,
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 169,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_ten_p": 1.0
+        },
+        "fifth_spread": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 73,
+          "changed_six_digit_sets": 73,
+          "mean_replaced_reference_suffixes": 0.42441860465116277,
+          "mean_new_candidate_suffixes": 0.42441860465116277,
+          "both_hit_rounds": [
+            269,
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 169,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_ten_p": 1.0
+        }
+      }
+    },
+    "10": {
+      "arms": {
+        "baseline": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 1.0
+        },
+        "all_tens": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 4,
+          "hit_rounds": [
+            222,
+            239,
+            269,
+            305
+          ],
+          "observed_rate_percent": 2.3255813953488373,
+          "fair_mean_probability_percent": 1.0
+        },
+        "uniform": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            192
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 0.9953488372093023
+        },
+        "transition": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 4,
+          "hit_rounds": [
+            279,
+            302,
+            305,
+            324
+          ],
+          "observed_rate_percent": 2.3255813953488373,
+          "fair_mean_probability_percent": 1.0
+        },
+        "pair_lift": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            279
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 1.0
+        },
+        "batch_spread": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 1.0
+        },
+        "shuffle_hundreds": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            279
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 1.0
+        },
+        "cold_first": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "fair_mean_probability_percent": 1.0
+        },
+        "tens_missing_weight": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 1,
+          "hit_rounds": [
+            305
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "fair_mean_probability_percent": 1.0
+        },
+        "tens_seen_weight": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            191,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "fair_mean_probability_percent": 1.0
+        },
+        "tens_last_weight": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "fair_mean_probability_percent": 1.0
+        },
+        "fifth_middle": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 3,
+          "hit_rounds": [
+            239,
+            269,
+            305
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "fair_mean_probability_percent": 1.0
+        },
+        "fifth_spread": {
+          "completed": 172,
+          "failures": 0,
+          "observed_hits": 3,
+          "hit_rounds": [
+            239,
+            269,
+            305
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "fair_mean_probability_percent": 1.0
+        }
+      },
+      "vs_reference": {
+        "transition": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 7.191860465116279,
+          "mean_new_candidate_suffixes": 7.191860465116279,
+          "both_hit_rounds": [
+            279,
+            305
+          ],
+          "reference_only_hit_rounds": [],
+          "candidate_only_hit_rounds": [
+            302,
+            324
+          ],
+          "neither_count": 168,
+          "observed_delta_hits": 2,
+          "observed_delta_percentage_points": 1.1627906976744187
+        },
+        "pair_lift": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 7.1976744186046515,
+          "mean_new_candidate_suffixes": 7.1976744186046515,
+          "both_hit_rounds": [
+            279
+          ],
+          "reference_only_hit_rounds": [
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093
+        },
+        "batch_spread": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 3.761627906976744,
+          "mean_new_candidate_suffixes": 3.761627906976744,
+          "both_hit_rounds": [
+            279,
+            305
+          ],
+          "reference_only_hit_rounds": [],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": 0,
+          "observed_delta_percentage_points": 0.0
+        },
+        "shuffle_hundreds": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 5.191860465116279,
+          "mean_new_candidate_suffixes": 5.191860465116279,
+          "both_hit_rounds": [
+            279
+          ],
+          "reference_only_hit_rounds": [
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093
+        },
+        "cold_first": {
+          "reference": "baseline",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 9.819767441860465,
+          "mean_new_candidate_suffixes": 9.819767441860465,
+          "both_hit_rounds": [],
+          "reference_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187
+        },
+        "tens_missing_weight": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 154,
+          "changed_six_digit_sets": 154,
+          "mean_replaced_reference_suffixes": 8.145348837209303,
+          "mean_new_candidate_suffixes": 8.145348837209303,
+          "both_hit_rounds": [
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222,
+            239,
+            269
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 168,
+          "observed_delta_hits": -3,
+          "observed_delta_percentage_points": -1.744186046511628
+        },
+        "tens_seen_weight": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 154,
+          "changed_six_digit_sets": 154,
+          "mean_replaced_reference_suffixes": 7.976744186046512,
+          "mean_new_candidate_suffixes": 7.976744186046512,
+          "both_hit_rounds": [
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222,
+            239,
+            269
+          ],
+          "candidate_only_hit_rounds": [
+            191
+          ],
+          "neither_count": 167,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187
+        },
+        "tens_last_weight": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "changed_six_digit_sets": 172,
+          "mean_replaced_reference_suffixes": 9.232558139534884,
+          "mean_new_candidate_suffixes": 9.232558139534884,
+          "both_hit_rounds": [],
+          "reference_only_hit_rounds": [
+            222,
+            239,
+            269,
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 168,
+          "observed_delta_hits": -4,
+          "observed_delta_percentage_points": -2.3255813953488373
+        },
+        "fifth_middle": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 57,
+          "changed_six_digit_sets": 57,
+          "mean_replaced_reference_suffixes": 0.3430232558139535,
+          "mean_new_candidate_suffixes": 0.3430232558139535,
+          "both_hit_rounds": [
+            239,
+            269,
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 168,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093
+        },
+        "fifth_spread": {
+          "reference": "all_tens",
+          "paired": 172,
+          "changed_three_digit_suffix_sets": 73,
+          "changed_six_digit_sets": 73,
+          "mean_replaced_reference_suffixes": 0.4476744186046512,
+          "mean_new_candidate_suffixes": 0.4476744186046512,
+          "both_hit_rounds": [
+            239,
+            269,
+            305
+          ],
+          "reference_only_hit_rounds": [
+            222
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 168,
+          "observed_delta_hits": -1,
+          "observed_delta_percentage_points": -0.5813953488372093
+        }
+      }
+    }
+  },
+  "input_sha256": {
+    "research/pension/157-328-fifth-followup/plan.json": "6c6501ade12207d5ca79ca0aee4df18ed1d5a19506124db4437a3717e2e0c238",
+    "research/pension/157-328-fifth-followup/analysis.py": "bf2cd2a93528e765a21ceb6326a564a8a04dfbccfb08a4efbb0c754fd7ce72c8",
+    "research/pension/157-328-fifth-followup/replay.py": "33804d8880d9586c25229cb73d0243f366496a07c57748e84d6c584b5415ac8d",
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/157-328-fifth-followup/DiverseMethods.java": "a61504d7244bd5fa0c1e00797d106005ef98943171efc8ea31f9017193e9f321",
+    "research/pension/157-328-fifth-followup/FollowupReplay.java": "132ce7342194a57d711541930d25c3f55721f5227d899286a5282bbd6aad54d9",
+    "research/pension/157-328-fifth-prize/selections.tsv": "3c969776e97e4344c643c2253584daf14093c00baf8196ecf505ce79d3398884",
+    "research/pension/157-328-fifth-prize/results.json": "dedb89cd238ec5dff03b7d813c0fc5fb3e8fe779cf32938f67b37ec7177d1cda",
+    "app/src/main/java/com/habittracker/data/lotto/PensionLotterySeedData.kt": "48afe472b932d9ff0c6376d5f39c0fc683495ccd15f6889288fcf6f59f12e627",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModel.kt": "0170323246189a3dece99eced3fdabfbfec8ebcd0ece59cdfe781b62ea952072",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryViewModel.kt": "eb5370a92f11e88b7309b42c6e35c0e3798b7eefff983ef33f073d9990a0555f",
+    "app/src/main/java/com/habittracker/data/lotto/PensionShortlistComparison.kt": "de85f040172daf3a377238760697c0e6ac33eda83ab8b94088a6dd36fc54e71f",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "935dd5b47416fd3da0a48fdbbe2bd46c9d14058a142718def5f5c31fd2b4edf6",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/data/lotto/PensionShortlistComparison.class": "7bed455d1a53b12c09d79e46766591e5198c81916d5d1f83840ce81694548150"
+  },
+  "output_sha256": {
+    "selections.tsv": "726df1117ea690067dbd6e868f62b0b003899fbec1302dae705b3663cf4241d1"
+  },
+  "java": "openjdk 21.0.10 2026-01-20"
+}

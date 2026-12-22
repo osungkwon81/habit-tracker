@@ -1,0 +1,20 @@
+{
+  "rounds": [
+    157,
+    345
+  ],
+  "contexts": 567,
+  "cases": 4,
+  "frozen_sha256": "624a5c3a2d001db274187e2516dcc06feb615b6f581e0f4bcc70962650abdb3a",
+  "java_sha256": "57e1c1d9abc503f27f85b6a870a5bf8eca556319446e69eba6bc2529add029b8",
+  "history_sha256": "f90e90deada800422683b48f0ed8438b9e4edb76736454834a6cfaff66717c73",
+  "inputs": {
+    "55837-raw-short-345/replay.py": "b2f4d79cfe80947ffbb9b65f0b0e95c9b5723466cedcee632c8a5fa3e3a27ada",
+    "55837-raw-short-345/plan.json": "7a3b19f90f26c550d50d28045a51a3f35e110163ad44199ee6d17047ebaae176",
+    "55837-raw-short-345/ReplayStages.inc": "ce8470d91bf4fc633a2c3a723789ea202ee96f6b347f80ddb57f771459ff8e50",
+    "four-set-128000/generation.json": "42f233614b68e3495eeef6cae1dba75b1fca63dcec2dd7f468185fc5d2cf509e",
+    "four-set-128000/results.json": "bf979f9fa4a0ce19c3950947ed9de6e9302c9dac58f84cce5217e5253554d49a",
+    "regular-hit-1000/official-draws.json": "e2b110f69dbfe55641e9949a059aacbec859ba3b69ad7fa3cd1a5dabec0bee03"
+  },
+  "reference_case": 55837
+}

@@ -1,0 +1,773 @@
+{
+  "attempted_rounds": 172,
+  "counts": {
+    "5": {
+      "arms": {
+        "baseline": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.5,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "descriptive_wilson95_percent": [
+            0.31946050893252553,
+            4.139930850354409
+          ]
+        },
+        "all_tens": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.5,
+          "observed_hits": 3,
+          "hit_rounds": [
+            222,
+            269,
+            305
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "descriptive_wilson95_percent": [
+            0.5949242317427093,
+            5.001855325647952
+          ]
+        },
+        "all_hundreds": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.5,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "descriptive_wilson95_percent": [
+            0,
+            2.18461496307948
+          ]
+        },
+        "all_tens_hundreds": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.5,
+          "observed_hits": 2,
+          "hit_rounds": [
+            166,
+            327
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "descriptive_wilson95_percent": [
+            0.31946050893252553,
+            4.139930850354409
+          ]
+        },
+        "recent_high": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.5,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "descriptive_wilson95_percent": [
+            0.31946050893252553,
+            4.139930850354409
+          ]
+        },
+        "recent_low": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.5,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "descriptive_wilson95_percent": [
+            0,
+            2.18461496307948
+          ]
+        },
+        "uniform": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.49941860465116283,
+          "observed_hits": 0,
+          "hit_rounds": [],
+          "observed_rate_percent": 0.0,
+          "descriptive_wilson95_percent": [
+            0,
+            2.18461496307948
+          ]
+        }
+      },
+      "vs_baseline": {
+        "all_tens": {
+          "paired": 172,
+          "changed_six_digit_sets": 154,
+          "changed_three_digit_suffix_sets": 154,
+          "mean_shared_suffixes": 0.8081395348837209,
+          "both_hit_rounds": [
+            305
+          ],
+          "baseline_only_hit_rounds": [
+            279
+          ],
+          "candidate_only_hit_rounds": [
+            222,
+            269
+          ],
+          "neither_count": 168,
+          "observed_delta_hits": 1,
+          "observed_delta_percentage_points": 0.5813953488372093,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_five_p": 1.0
+        },
+        "all_hundreds": {
+          "paired": 172,
+          "changed_six_digit_sets": 165,
+          "changed_three_digit_suffix_sets": 165,
+          "mean_shared_suffixes": 0.5232558139534884,
+          "both_hit_rounds": [],
+          "baseline_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187,
+          "exploratory_exact_mcnemar_two_sided_p": 0.5,
+          "exploratory_bonferroni_five_p": 1.0
+        },
+        "all_tens_hundreds": {
+          "paired": 172,
+          "changed_six_digit_sets": 171,
+          "changed_three_digit_suffix_sets": 171,
+          "mean_shared_suffixes": 0.3546511627906977,
+          "both_hit_rounds": [],
+          "baseline_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [
+            166,
+            327
+          ],
+          "neither_count": 168,
+          "observed_delta_hits": 0,
+          "observed_delta_percentage_points": 0.0,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_five_p": 1.0
+        },
+        "recent_high": {
+          "paired": 172,
+          "changed_six_digit_sets": 171,
+          "changed_three_digit_suffix_sets": 171,
+          "mean_shared_suffixes": 1.6744186046511629,
+          "both_hit_rounds": [
+            279,
+            305
+          ],
+          "baseline_only_hit_rounds": [],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": 0,
+          "observed_delta_percentage_points": 0.0,
+          "exploratory_exact_mcnemar_two_sided_p": 1.0,
+          "exploratory_bonferroni_five_p": 1.0
+        },
+        "recent_low": {
+          "paired": 172,
+          "changed_six_digit_sets": 166,
+          "changed_three_digit_suffix_sets": 166,
+          "mean_shared_suffixes": 1.9825581395348837,
+          "both_hit_rounds": [],
+          "baseline_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [],
+          "neither_count": 170,
+          "observed_delta_hits": -2,
+          "observed_delta_percentage_points": -1.1627906976744187,
+          "exploratory_exact_mcnemar_two_sided_p": 0.5,
+          "exploratory_bonferroni_five_p": 1.0
+        }
+      }
+    },
+    "10": {
+      "arms": {
+        "baseline": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 1.0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            279,
+            305
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "descriptive_wilson95_percent": [
+            0.31946050893252553,
+            4.139930850354409
+          ]
+        },
+        "all_tens": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 1.0,
+          "observed_hits": 4,
+          "hit_rounds": [
+            222,
+            239,
+            269,
+            305
+          ],
+          "observed_rate_percent": 2.3255813953488373,
+          "descriptive_wilson95_percent": [
+            0.908003526439749,
+            5.82616422905464
+          ]
+        },
+        "all_hundreds": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 1.0,
+          "observed_hits": 2,
+          "hit_rounds": [
+            191,
+            321
+          ],
+          "observed_rate_percent": 1.1627906976744187,
+          "descriptive_wilson95_percent": [
+            0.31946050893252553,
+            4.139930850354409
+          ]
+        },
+        "all_tens_hundreds": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 1.0,
+          "observed_hits": 3,
+          "hit_rounds": [
+            166,
+            262,
+            327
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "descriptive_wilson95_percent": [
+            0.5949242317427093,
+            5.001855325647952
+          ]
+        },
+        "recent_high": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 1.0,
+          "observed_hits": 4,
+          "hit_rounds": [
+            161,
+            198,
+            279,
+            305
+          ],
+          "observed_rate_percent": 2.3255813953488373,
+          "descriptive_wilson95_percent": [
+            0.908003526439749,
+            5.82616422905464
+          ]
+        },
+        "recent_low": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 1.0,
+          "observed_hits": 3,
+          "hit_rounds": [
+            253,
+            279,
+            302
+          ],
+          "observed_rate_percent": 1.744186046511628,
+          "descriptive_wilson95_percent": [
+            0.5949242317427093,
+            5.001855325647952
+          ]
+        },
+        "uniform": {
+          "completed": 172,
+          "failures": 0,
+          "fair_mean_probability_percent": 0.9953488372093022,
+          "observed_hits": 1,
+          "hit_rounds": [
+            192
+          ],
+          "observed_rate_percent": 0.5813953488372093,
+          "descriptive_wilson95_percent": [
+            0.10270438601417495,
+            3.219298775169032
+          ]
+        }
+      },
+      "vs_baseline": {
+        "all_tens": {
+          "paired": 172,
+          "changed_six_digit_sets": 154,
+          "changed_three_digit_suffix_sets": 154,
+          "mean_shared_suffixes": 1.8430232558139534,
+          "both_hit_rounds": [
+            305
+          ],
+          "baseline_only_hit_rounds": [
+            279
+          ],
+          "candidate_only_hit_rounds": [
+            222,
+            239,
+            269
+          ],
+          "neither_count": 167,
+          "observed_delta_hits": 2,
+          "observed_delta_percentage_points": 1.1627906976744187
+        },
+        "all_hundreds": {
+          "paired": 172,
+          "changed_six_digit_sets": 165,
+          "changed_three_digit_suffix_sets": 165,
+          "mean_shared_suffixes": 1.2383720930232558,
+          "both_hit_rounds": [],
+          "baseline_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [
+            191,
+            321
+          ],
+          "neither_count": 168,
+          "observed_delta_hits": 0,
+          "observed_delta_percentage_points": 0.0
+        },
+        "all_tens_hundreds": {
+          "paired": 172,
+          "changed_six_digit_sets": 171,
+          "changed_three_digit_suffix_sets": 171,
+          "mean_shared_suffixes": 0.9767441860465116,
+          "both_hit_rounds": [],
+          "baseline_only_hit_rounds": [
+            279,
+            305
+          ],
+          "candidate_only_hit_rounds": [
+            166,
+            262,
+            327
+          ],
+          "neither_count": 167,
+          "observed_delta_hits": 1,
+          "observed_delta_percentage_points": 0.5813953488372093
+        },
+        "recent_high": {
+          "paired": 172,
+          "changed_six_digit_sets": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "mean_shared_suffixes": 3.1627906976744184,
+          "both_hit_rounds": [
+            279,
+            305
+          ],
+          "baseline_only_hit_rounds": [],
+          "candidate_only_hit_rounds": [
+            161,
+            198
+          ],
+          "neither_count": 168,
+          "observed_delta_hits": 2,
+          "observed_delta_percentage_points": 1.1627906976744187
+        },
+        "recent_low": {
+          "paired": 172,
+          "changed_six_digit_sets": 172,
+          "changed_three_digit_suffix_sets": 172,
+          "mean_shared_suffixes": 3.6627906976744184,
+          "both_hit_rounds": [
+            279
+          ],
+          "baseline_only_hit_rounds": [
+            305
+          ],
+          "candidate_only_hit_rounds": [
+            253,
+            302
+          ],
+          "neither_count": 168,
+          "observed_delta_hits": 1,
+          "observed_delta_percentage_points": 0.5813953488372093
+        }
+      }
+    }
+  },
+  "appeared_stages": {
+    "baseline": {
+      "completed": 172,
+      "failures": 0,
+      "mean_raw_unique_suffixes": 194.37209302325581,
+      "mean_short_unique_suffixes": 50.0,
+      "raw_hits": 36,
+      "short_hits": 11,
+      "raw_hit_rounds": [
+        162,
+        167,
+        168,
+        175,
+        182,
+        201,
+        203,
+        215,
+        221,
+        222,
+        224,
+        232,
+        236,
+        240,
+        251,
+        253,
+        257,
+        261,
+        262,
+        268,
+        273,
+        277,
+        286,
+        297,
+        298,
+        299,
+        302,
+        305,
+        309,
+        315,
+        317,
+        318,
+        319,
+        321,
+        326,
+        327
+      ],
+      "short_hit_rounds": [
+        162,
+        222,
+        224,
+        251,
+        253,
+        262,
+        297,
+        299,
+        305,
+        317,
+        327
+      ]
+    },
+    "all_tens": {
+      "completed": 172,
+      "failures": 0,
+      "mean_raw_unique_suffixes": 201.13953488372093,
+      "mean_short_unique_suffixes": 50.0,
+      "raw_hits": 37,
+      "short_hits": 10,
+      "raw_hit_rounds": [
+        162,
+        165,
+        167,
+        175,
+        179,
+        187,
+        194,
+        203,
+        221,
+        222,
+        224,
+        230,
+        234,
+        236,
+        243,
+        245,
+        251,
+        253,
+        255,
+        256,
+        257,
+        261,
+        262,
+        266,
+        268,
+        269,
+        270,
+        277,
+        286,
+        297,
+        299,
+        302,
+        305,
+        310,
+        317,
+        322,
+        324
+      ],
+      "short_hit_rounds": [
+        187,
+        222,
+        224,
+        251,
+        262,
+        268,
+        269,
+        299,
+        305,
+        317
+      ]
+    },
+    "all_hundreds": {
+      "completed": 172,
+      "failures": 0,
+      "mean_raw_unique_suffixes": 205.5639534883721,
+      "mean_short_unique_suffixes": 50.0,
+      "raw_hits": 36,
+      "short_hits": 3,
+      "raw_hit_rounds": [
+        164,
+        166,
+        167,
+        169,
+        170,
+        188,
+        194,
+        199,
+        202,
+        203,
+        206,
+        214,
+        236,
+        239,
+        240,
+        244,
+        246,
+        251,
+        262,
+        268,
+        270,
+        272,
+        273,
+        274,
+        286,
+        297,
+        298,
+        301,
+        302,
+        311,
+        313,
+        317,
+        318,
+        320,
+        321,
+        328
+      ],
+      "short_hit_rounds": [
+        206,
+        239,
+        273
+      ]
+    },
+    "all_tens_hundreds": {
+      "completed": 172,
+      "failures": 0,
+      "mean_raw_unique_suffixes": 211.34883720930233,
+      "mean_short_unique_suffixes": 50.0,
+      "raw_hits": 34,
+      "short_hits": 7,
+      "raw_hit_rounds": [
+        162,
+        166,
+        167,
+        186,
+        188,
+        192,
+        202,
+        203,
+        210,
+        212,
+        214,
+        217,
+        221,
+        232,
+        238,
+        246,
+        260,
+        262,
+        269,
+        270,
+        274,
+        275,
+        277,
+        284,
+        292,
+        301,
+        302,
+        311,
+        317,
+        320,
+        322,
+        324,
+        326,
+        327
+      ],
+      "short_hit_rounds": [
+        162,
+        167,
+        202,
+        262,
+        284,
+        320,
+        327
+      ]
+    },
+    "recent_high": {
+      "completed": 172,
+      "failures": 0,
+      "mean_raw_unique_suffixes": 194.37209302325581,
+      "mean_short_unique_suffixes": 50.0,
+      "raw_hits": 36,
+      "short_hits": 11,
+      "raw_hit_rounds": [
+        162,
+        167,
+        168,
+        175,
+        182,
+        201,
+        203,
+        215,
+        221,
+        222,
+        224,
+        232,
+        236,
+        240,
+        251,
+        253,
+        257,
+        261,
+        262,
+        268,
+        273,
+        277,
+        286,
+        297,
+        298,
+        299,
+        302,
+        305,
+        309,
+        315,
+        317,
+        318,
+        319,
+        321,
+        326,
+        327
+      ],
+      "short_hit_rounds": [
+        162,
+        222,
+        224,
+        251,
+        253,
+        262,
+        297,
+        299,
+        305,
+        317,
+        327
+      ]
+    },
+    "recent_low": {
+      "completed": 172,
+      "failures": 0,
+      "mean_raw_unique_suffixes": 194.37209302325581,
+      "mean_short_unique_suffixes": 50.0,
+      "raw_hits": 36,
+      "short_hits": 11,
+      "raw_hit_rounds": [
+        162,
+        167,
+        168,
+        175,
+        182,
+        201,
+        203,
+        215,
+        221,
+        222,
+        224,
+        232,
+        236,
+        240,
+        251,
+        253,
+        257,
+        261,
+        262,
+        268,
+        273,
+        277,
+        286,
+        297,
+        298,
+        299,
+        302,
+        305,
+        309,
+        315,
+        317,
+        318,
+        319,
+        321,
+        326,
+        327
+      ],
+      "short_hit_rounds": [
+        162,
+        222,
+        224,
+        251,
+        253,
+        262,
+        297,
+        299,
+        305,
+        317,
+        327
+      ]
+    }
+  },
+  "input_sha256": {
+    "research/pension/157-328-fifth-prize/plan.json": "1f18333f441f5f3a2e52502ceaa070baa61b3a99c9e6c19afc6d810303c5d586",
+    "research/pension/157-328-fifth-prize/analyze.py": "08fd30a6435f06587822fe2227c5aa10448805f75208bbae861ee38cda5461b4",
+    "research/pension/157-328-fifth-prize/replay.py": "5a0c51c0cb6ad4c884c1a10c58371d9642930bdb5f0ae909b86c4189ba042290",
+    "app/src/main/java/com/habittracker/data/lotto/PensionLotterySeedData.kt": "48afe472b932d9ff0c6376d5f39c0fc683495ccd15f6889288fcf6f59f12e627",
+    "research/pension/157-328-suffix-scope/rounds.tsv": "b4614c90d4fcc38b5c6d90ea47344642d2601ef6e6a5c2234a78736acb98a2b1",
+    "research/pension/157-328-suffix-scope/SuffixReplay.java": "e6651097833d11d7a2f4a4cd8cdb026d51b271992b0dc9762fe5808c8efac316",
+    "research/pension/157-328-fifth-prize/SuffixThreeReplay.java": "841d85ad9ec39d1a06cb2c4d2bd0bb5cd29c510fe84f4c4855916a53126f252e",
+    "research/pension/157-328-fifth-prize/SuffixRankAlternatives.java": "dd55ecd4f5084ca08c439914453dd4fdec0500a874ce66417cadc56eaafdc9ed",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModel.kt": "0170323246189a3dece99eced3fdabfbfec8ebcd0ece59cdfe781b62ea952072",
+    "app/src/main/java/com/habittracker/ui/lotto/PensionLotteryViewModel.kt": "eb5370a92f11e88b7309b42c6e35c0e3798b7eefff983ef33f073d9990a0555f",
+    "app/src/main/java/com/habittracker/data/lotto/PensionShortlistComparison.kt": "de85f040172daf3a377238760697c0e6ac33eda83ab8b94088a6dd36fc54e71f",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryGeneratorViewModelKt.class": "935dd5b47416fd3da0a48fdbbe2bd46c9d14058a142718def5f5c31fd2b4edf6",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/ui/lotto/PensionLotteryViewModelKt.class": "27e90165a9f500e20c25c1b5aa796514009b4605918960dd89086a148b8339d4",
+    "app/build/tmp/kotlin-classes/debug/com/habittracker/data/lotto/PensionShortlistComparison.class": "7bed455d1a53b12c09d79e46766591e5198c81916d5d1f83840ce81694548150"
+  },
+  "output_sha256": {
+    "selections.tsv": "3c969776e97e4344c643c2253584daf14093c00baf8196ecf505ce79d3398884",
+    "appeared-stages.tsv.gz": "3e7984b9a7632c3fb9a6cefff0d6866847b16707fbda058fa273b66877fc1a2b"
+  },
+  "java": "openjdk 21.0.10 2026-01-20"
+}

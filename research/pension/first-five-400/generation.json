@@ -1,0 +1,16 @@
+{
+  "frozen_sha256": "3221f63a42e3771c5ffbeb458e59aa9e7a9f2e530b78dff35d1183df549647fa",
+  "official_sha256": "d3a8a5bcf8d2c2d6bd1b4bd2714ce4df2c9d9bf1c7efdab848f3d0162aa947de",
+  "history_sha256": "a261103d5aa2a9a165ec1d0f72d1b9e102feb0773b0e815d1a09cc37de608d97",
+  "source_sha256": {
+    "first-five-400/FirstFiveReplay.java": "bcae9562db9d388db212ba193a4667477725ff787e2fad17693fc7ec42e4c771",
+    "portfolio-grid-200/GridReplay.java": "5900f7e746091cbf379db9b614d5b5dff9c164aacedf7d4928e7cab6aeb1c6cc",
+    "first-five-400/replay.py": "cf2a207fc8bd0da8718ebbb29f99ad0058b5d84f23faa7432d5e8fef3fb0c019",
+    "first-five-400/plan.json": "1860feb9f5b1bb316ed2b4696712296df49ed361a2dc7aec513dde3dfe33edc6",
+    "portfolio-grid-200/results.json": "4501c2a371ae3eb9c83a109e2e89fac27b3fc29953c0bce5c2b4e22a004e8223",
+    "portfolio-followup-100/results.json": "32343a03c8e30db47a8a6e031387b0b745bf76645eb3927801bdffdd95f1e057"
+  },
+  "prior200_sha256": "4a1f4d020e2320d55fa41a3c07a030497e51aa6e767b135ce3a620107cd6cfcf",
+  "prior100_sha256": "adbfff756c620df67dc1b23b8061901d69eb69fe619a66260696fa14c3460f64",
+  "format": "big endian: round u16, context u8, case u16, attempts u16 + counted 24-bit raw & short arrays per pool, counted 24-bit picks"
+}
