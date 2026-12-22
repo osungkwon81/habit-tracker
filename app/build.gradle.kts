@@ -124,6 +124,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.google.material)
     implementation(libs.google.code.scanner)
+    implementation(libs.google.mlkit.image.labeling)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.markwon.core)

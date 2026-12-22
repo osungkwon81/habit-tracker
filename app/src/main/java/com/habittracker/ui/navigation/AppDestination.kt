@@ -12,6 +12,7 @@ enum class AppDestination(
     DIARY_NEW("diary/new", "일기 작성"),
     MEMO("memo", "메모"),
     MEMO_NEW("memo/new", "메모 작성"),
+    CAMERA("camera", "카메라"),
     STATS("stats", "통계"),
     SETTINGS("settings", "앱 관리"),
     STOCK("stock", "주식"),
@@ -118,6 +119,7 @@ enum class AppDestination(
             "lotto" -> com.habittracker.R.drawable.ic_category_lotto
             "memo" -> com.habittracker.R.drawable.ic_category_memo
             "diary" -> com.habittracker.R.drawable.ic_category_diary
+            "camera" -> com.habittracker.R.drawable.ic_category_camera
             "plant" -> com.habittracker.R.drawable.ic_category_repeat
             "exchange" -> com.habittracker.R.drawable.ic_category_exchange
             "reminder", "notification-assistant", "google-balance" -> com.habittracker.R.drawable.ic_category_reminder

@@ -34,6 +34,7 @@ import com.habittracker.ui.components.AppHeroCard
 import com.habittracker.ui.components.AppTopBar
 import com.habittracker.ui.components.AppNavigationBar
 import com.habittracker.ui.components.AppScaffold
+import com.habittracker.ui.camera.CameraScreen
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -269,6 +270,9 @@ private fun HabitTrackerApp(
                         }
                     }
                 }
+            }
+            composable(AppDestination.CAMERA.route) {
+                CameraScreen()
             }
             composable(AppDestination.HOME.route) {
                 val viewModel: HomeViewModel = viewModel(factory = viewModelFactory)
