@@ -307,13 +307,14 @@ class HabitRepository(
                         .put("compressionCase", LottoLaboratory2162.COMPRESSION)
                         .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
                     getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_2162_REVERSE_6_PLUS_4")
-                } else if (laboratory == LottoLaboratoryPool.Variant.R5) {
+                } else if (laboratory?.r5Compression != null) {
                     put("candidateSampling", JSONObject().put("method", laboratory.policy)
                         .put("case", "R5").put("templateSha256", LottoLaboratoryR5.TEMPLATE_SHA256)
                         .put("historyWindow", LottoLaboratoryR5.HISTORY_SIZE)
-                        .put("compressionCase", LottoLaboratoryR5.COMPRESSION)
+                        .put("compressionCase", laboratory.r5Compression)
                         .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
-                    getJSONObject("baseFilter").put("statisticalPatterns", "LABORATORY_R5_F52_6A")
+                    getJSONObject("baseFilter").put("statisticalPatterns", if (laboratory == LottoLaboratoryPool.Variant.Q01241)
+                        "LABORATORY_R5_M02682_Q01241" else "LABORATORY_R5_F52_6A")
                 } else if (laboratory != null) {
                     put("candidateSampling", JSONObject().put("method", laboratory.policy)
                         .put("case", LottoLaboratoryPool.RAW_CASE).put("historyWindow", 312)
@@ -350,12 +351,12 @@ class HabitRepository(
             habitDao.getLottoTicketsByRoundIncludingHidden(snapshot.targetRoundNo)
                 .filter { normalizeWinningSource(it.sourceLabel) in generatedLottoSources }
                 .map { LottoBatchCoverage.mask(it.numbers()) }.toSet()
-        }) { reserved ->
+        }) { reserved, companions ->
             val started = lotteryEvaluationNow()
             val seed = kotlin.random.Random.nextLong()
             val stages = mutableListOf<Map<String, Any?>>()
             val tickets = withContext(Dispatchers.Default) {
-                LottoNumberGenerator.generateRoundPortfolio(snapshot, balanced, seed, reserved) { stages += it }
+                LottoNumberGenerator.generateRoundPortfolio(snapshot, balanced, seed, reserved, companions) { stages += it }
             }
             recordUserCandidates(LotteryProduct.LOTTO_645, snapshot.historyThroughRound, snapshot.inputDataHash, snapshot.configJson,
                 source, seed, started, stages, snapshot.history.size, LottoRoundPortfolio.freeze(snapshot, source, tickets))

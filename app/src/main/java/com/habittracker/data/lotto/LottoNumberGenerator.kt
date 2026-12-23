@@ -211,7 +211,7 @@ object LottoNumberGenerator {
         middleGapNumbers, recordStages, null)
 
     internal fun generateRoundPortfolio(snapshot: LottoGenerationSnapshot, balanced: Boolean, seed: Long,
-        reserved: Set<Long>, record: (Map<String, Any?>) -> Unit): List<LottoGeneratedTicket> {
+        reserved: Set<Long>, companions: List<Long> = emptyList(), record: (Map<String, Any?>) -> Unit): List<LottoGeneratedTicket> {
         val count = LottoBatchCoverage.PORTFOLIO_SIZE
         val config = org.json.JSONObject(snapshot.configJson)
         val poolPolicy = config.optString("frequencyPoolStudy")
@@ -219,7 +219,7 @@ object LottoNumberGenerator {
         val i09 = if (balanced && method == LottoBalancedI09.POLICY)
             LottoBalancedI09.generate(snapshot.history, seed) else null
         val laboratory = LottoLaboratoryPool.Variant.forPolicy(method)
-            ?.let { LottoLaboratoryPool.generate(snapshot.history, seed, it, snapshot.targetRoundNo) }
+            ?.let { LottoLaboratoryPool.generate(snapshot.history, seed, it, snapshot.targetRoundNo, companions) }
         val hedgePool = laboratory?.raw ?: if (poolPolicy == LottoHedgePool.POLICY)
             LottoHedgePool.generate(snapshot.history, seed) else null
         return if (balanced) generateBalancedWithPrior(snapshot.history, count, LottoGenerationMode.PRECISE, seed,
@@ -736,7 +736,7 @@ object LottoNumberGenerator {
                 gameCount, requireNotNull(portfolioReserved)).map(eligible::get)
         }
         val compression = laboratory?.let {
-            LottoLaboratoryPool.compress(it.order, generationSeed, requireNotNull(portfolioReserved), it.variant)
+            LottoLaboratoryPool.compress(it.order, generationSeed, requireNotNull(portfolioReserved), it.variant, it.q01241)
         }
         val (previous, coverage, selected) = when {
             i09 != null -> BatchSelection(emptyList(), null, LottoBalancedI09.compress(
@@ -835,8 +835,12 @@ object LottoNumberGenerator {
                     val steps = buildMap<String, Any> {
                         if (laboratory?.variant == LottoLaboratoryPool.Variant.REVERSE_2162) {
                             put("case", LottoLaboratory2162.COMPRESSION)
-                        } else if (laboratory?.variant == LottoLaboratoryPool.Variant.R5) {
-                            put("case", LottoLaboratoryR5.COMPRESSION)
+                        } else if (laboratory?.variant?.r5Compression != null) {
+                            put("case", requireNotNull(laboratory.variant.r5Compression))
+                            if (laboratory.variant == LottoLaboratoryPool.Variant.Q01241) {
+                                put("r5", it.initial.map(byMask::getValue))
+                                put("m02682", it.middle.map(byMask::getValue))
+                            }
                         } else {
                             put("case", LottoLaboratoryPool.COMPRESSION_CASE)
                             put("initial", it.initial.map(byMask::getValue))
@@ -868,8 +872,8 @@ object LottoNumberGenerator {
                 comment = when {
                     i09 != null -> LottoBalancedI09.LABEL
                     laboratory?.variant == LottoLaboratoryPool.Variant.REVERSE_2162 -> LottoLaboratoryPool.THIRD_SOURCE_LABEL
-                    laboratory?.variant == LottoLaboratoryPool.Variant.R5 && index < LottoLaboratoryPool.FINAL_SIZE ->
-                        "실험실 2 · R5-${LottoLaboratoryR5.COMPRESSION}"
+                    laboratory?.variant?.r5Compression != null && index < LottoLaboratoryPool.FINAL_SIZE ->
+                        "실험실 2 · R5-${laboratory.variant.r5Compression}"
                     else -> commentBuilder(candidate.numbers, candidate.score)
                 },
                 score = candidate.score.toAnalysisScore(),

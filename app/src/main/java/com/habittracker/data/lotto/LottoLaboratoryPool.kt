@@ -1,6 +1,7 @@
 package com.habittracker.data.lotto
 
 import java.math.BigInteger
+import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.round
 import kotlin.math.sqrt
@@ -32,13 +33,20 @@ internal object LottoLaboratoryPool {
     enum class Variant(val source: String, val policy: String, val parent: Int? = null, val retained: Int = 0) {
         ORIGINAL(SOURCE_LABEL, POLICY, PRIMARY_PARENT, RETAINED_SIZE),
         R5(SECOND_SOURCE_LABEL, LottoLaboratoryR5.POLICY),
+        Q01241(SECOND_SOURCE_LABEL, LottoLaboratoryR5.Q_POLICY),
         REVERSE_2162(THIRD_SOURCE_LABEL, LottoLaboratory2162.POLICY),
         C5(SECOND_SOURCE_LABEL, "lotto-laboratory-case10-overlap50-c5-compression95998-v1", RAW_CASE, 6_000);
+
+        val r5Compression: String? get() = when (this) {
+            R5 -> LottoLaboratoryR5.COMPRESSION
+            Q01241 -> LottoLaboratoryR5.Q_COMPRESSION
+            else -> null
+        }
 
         companion object {
             fun forSource(source: String?) = when (source) {
                 SOURCE_LABEL -> ORIGINAL
-                SECOND_SOURCE_LABEL -> R5
+                SECOND_SOURCE_LABEL -> Q01241
                 THIRD_SOURCE_LABEL -> REVERSE_2162
                 else -> null
             }
@@ -53,13 +61,15 @@ internal object LottoLaboratoryPool {
 
     fun isPolicy(policy: String?) = sourceForPolicy(policy) != null
 
-    data class Result(val raw: LottoHedgePool.Result, val order: List<Long>, val variant: Variant)
+    data class Result(val raw: LottoHedgePool.Result, val order: List<Long>, val variant: Variant,
+        val q01241: LottoLaboratoryR5.Q01241? = null)
     data class Compression(val initial: List<Long>, val middle: List<Long>, val final: List<Long>)
 
     fun generate(history: List<List<Int>>, seed: Long): Result = generate(history, seed, Variant.ORIGINAL)
 
-    fun generate(history: List<List<Int>>, seed: Long, variant: Variant, targetRoundNo: Int = history.size + 1): Result {
-        if (variant == Variant.R5) return LottoLaboratoryR5.generate(history, seed, targetRoundNo)
+    fun generate(history: List<List<Int>>, seed: Long, variant: Variant, targetRoundNo: Int = history.size + 1,
+        companions: List<Long> = emptyList()): Result {
+        if (variant.r5Compression != null) return LottoLaboratoryR5.generate(history, seed, targetRoundNo, variant, companions)
         if (variant == Variant.REVERSE_2162) return LottoLaboratory2162.generate(history, seed, targetRoundNo)
         require(history.size >= 312) { "실험실은 이전 로또 당첨번호 312회가 필요합니다." }
         require(history.take(312).all { row -> row.size == 6 && row.distinct().size == 6 && row.all { it in 1..45 } }) {
@@ -174,7 +184,9 @@ internal object LottoLaboratoryPool {
     fun compress(order: List<Long>, seed: Long, reserved: Set<Long>): Compression =
         compress(order, seed, reserved, Variant.ORIGINAL)
 
-    fun compress(order: List<Long>, seed: Long, reserved: Set<Long>, variant: Variant): Compression {
+    fun compress(order: List<Long>, seed: Long, reserved: Set<Long>, variant: Variant,
+        q01241: LottoLaboratoryR5.Q01241? = null): Compression {
+        if (variant == Variant.Q01241) return requireNotNull(q01241).compress(order, reserved)
         if (variant == Variant.R5) return Compression(emptyList(), emptyList(), LottoLaboratoryR5.select(order, reserved))
         if (variant == Variant.REVERSE_2162) {
             val indices = LottoLaboratory2162.select(order, reserved, FINAL_SIZE)
@@ -678,6 +690,8 @@ internal object LottoLaboratoryPool {
 internal object LottoLaboratoryR5 {
     const val POLICY = "lotto-laboratory-r5-f52-6a-v1"
     const val COMPRESSION = "F52-6A"
+    const val Q_POLICY = "lotto-laboratory-r5-f52-6a-m02682-q01241-v1"
+    const val Q_COMPRESSION = "Q01241"
     const val HISTORY_SIZE = 104
     const val TEMPLATE_SHA256 = "4cf8df7307405b7c792be5d83bd18457699caecc3ed101b16c59b067eb6bf556"
     private const val WINDOW = 52
@@ -804,7 +818,9 @@ internal object LottoLaboratoryR5 {
         return scores.indices.sortedByDescending { scores[it] }
     }
 
-    fun generate(history: List<List<Int>>, seed: Long, targetRoundNo: Int): LottoLaboratoryPool.Result {
+    fun generate(history: List<List<Int>>, seed: Long, targetRoundNo: Int,
+        variant: LottoLaboratoryPool.Variant = LottoLaboratoryPool.Variant.R5,
+        companions: List<Long> = emptyList()): LottoLaboratoryPool.Result {
         require(history.size >= HISTORY_SIZE && targetRoundNo > HISTORY_SIZE) {
             "${targetRoundNo}회 실험실 2는 직전 ${HISTORY_SIZE}회 당첨번호가 필요합니다."
         }
@@ -820,13 +836,15 @@ internal object LottoLaboratoryR5 {
         }
         val ranks = priority(history, targetRoundNo)
         val order = ranks.flatMap { buckets[it] }
+        val q01241 = if (variant == LottoLaboratoryPool.Variant.Q01241)
+            Q01241(current.high, current.middle, ranks, companions) else null
         val raw = LottoHedgePool.Result(masks, mapOf(
-            "policy" to POLICY, "case" to "R5", "seed" to seed.toString(), "targetRoundNo" to targetRoundNo,
+            "policy" to variant.policy, "case" to "R5", "seed" to seed.toString(), "targetRoundNo" to targetRoundNo,
             "historyCount" to HISTORY_SIZE, "attempts" to masks.size, "templateSha256" to TEMPLATE_SHA256,
             "random" to "SplitMix64", "tieBreaker" to "PCG64", "compositionOrder" to ranks,
             "high" to current.high, "middle" to current.middle,
-        ))
-        return LottoLaboratoryPool.Result(raw, order, LottoLaboratoryPool.Variant.R5)
+        ) + if (q01241 == null) emptyMap() else mapOf("companionMasks" to companions))
+        return LottoLaboratoryPool.Result(raw, order, variant, q01241)
     }
 
     fun select(order: List<Long>, reserved: Set<Long>): List<Long> {
@@ -838,6 +856,124 @@ internal object LottoLaboratoryR5 {
             if (selected.size == LottoLaboratoryPool.FINAL_SIZE) return selected
         }
         error("실험실 2 R5-$COMPRESSION 선발 후보가 부족합니다. 선정 수=${selected.size}")
+    }
+
+    class Q01241(private val high: Long, private val middle: Long, order: List<Int>,
+        private val companions: List<Long>) {
+        private val rank = IntArray(order.size).apply { order.forEachIndexed { i, group -> this[group] = i } }
+
+        private class Game(val mask: Long, val index: Int, val donor: Boolean, val h: Int, val m: Int,
+            val priority: Int, val layout: Int, val external: Int) {
+            val mPrice = layout * 90 + priority * 20 + index * 20 / 1000 + external * 35 / 100
+        }
+
+        private fun game(mask: Long, index: Int, donor: Boolean): Game {
+            val h = (mask and high).countOneBits()
+            val m = (mask and middle).countOneBits()
+            var odd = 0
+            var near = 0
+            var last = -100
+            var rest = mask
+            while (rest != 0L) {
+                val n = rest.countTrailingZeroBits() + 1
+                odd += n and 1
+                if (n - last <= 2) near++
+                last = n
+                rest = rest and (rest - 1)
+            }
+            val external = companions.sumOf { LottoBatchCoverage.overlapCost((mask and it).countOneBits()) }
+            return Game(mask, index, donor, h, m, rank[cell(h, m)], 3 * abs(odd - 4) - near, external)
+        }
+
+        private fun m02682(order: List<Long>, r5: List<Long>, reserved: Set<Long>): List<Long> {
+            // M의 유지 후보는 원본 위치 비용 없이 비교한다. 동점이면 R5 순서를 유지한다.
+            val selected = r5.sortedBy { game(it, 0, false).mPrice }.take(3).toMutableList()
+            val prices = IntArray(order.size) { i ->
+                val mask = order[i]
+                if (mask in reserved || mask in r5) Int.MAX_VALUE else game(mask, i, false).mPrice
+            }
+            while (selected.size < LottoLaboratoryPool.FINAL_SIZE) {
+                var best = Int.MAX_VALUE
+                var winner = 0L
+                for (i in order.indices) {
+                    var cost = prices[i]
+                    if (cost >= best) continue
+                    val mask = order[i]
+                    for (existing in selected) {
+                        val shared = (mask and existing).countOneBits()
+                        if (shared > 1) {
+                            cost = Int.MAX_VALUE
+                            break
+                        }
+                        cost += shared * 4_000
+                    }
+                    if (cost < best) {
+                        best = cost
+                        winner = mask
+                    }
+                }
+                check(winner != 0L) { "실험실 2 M02682 보완 후보가 부족합니다. 선정 수=${selected.size}" }
+                selected.add(winner)
+            }
+            return selected
+        }
+
+        private fun gain(old: Game, next: Game, slot: Int, overlapReduction: Int): Int {
+            val difference = abs(old.h - next.h) + abs(old.m - next.m) + abs(old.h + old.m - next.h - next.m)
+            val shared = (old.mask and next.mask).countOneBits()
+            val donorChange = (if (next.donor) 1 else 0) - (if (old.donor) 1 else 0)
+            val positionCost = if (next.donor) next.index * 12 else next.index / 3
+            return overlapReduction * 7_000 + (old.external - next.external) +
+                (old.layout - next.layout) * 250 + (old.priority - next.priority) * 4_000 +
+                donorChange * 250 + shared * 150 - difference * 25 - positionCost +
+                (if (slot < LottoRoundPortfolio.GAMES_PER_SET) 5_000 else 0)
+        }
+
+        fun compress(order: List<Long>, reserved: Set<Long>): LottoLaboratoryPool.Compression {
+            val r5 = select(order, reserved)
+            val m = m02682(order, r5, reserved)
+            val original = r5.map { game(it, 0, it in m) }
+            val options = buildList {
+                m.forEachIndexed { i, mask -> if (mask !in r5) add(game(mask, i, true)) }
+                order.take(192).forEachIndexed { i, mask ->
+                    if (mask !in r5 && mask !in m && mask !in reserved) add(game(mask, i, false))
+                }
+            }
+            val games = r5.toMutableList()
+            // 실험과 같은 순서로 후보와 교체 위치를 순회하고 동점이면 먼저 찾은 쪽을 쓴다.
+            for (step in 1..3) {
+                val overlaps = IntArray(games.size) { i -> games.count { (games[i] and it) != 0L } - 1 }
+                var best = 4_999
+                var slot = -1
+                var replacement = 0L
+                for (next in options) {
+                    for (k in games.indices) {
+                        if (games[k] != r5[k]) continue
+                        var reuse = 0
+                        var compatible = true
+                        for (j in games.indices) {
+                            if (j == k) continue
+                            val shared = (next.mask and games[j]).countOneBits()
+                            if (shared > 1) {
+                                compatible = false
+                                break
+                            }
+                            reuse += shared
+                        }
+                        if (!compatible) continue
+                        val value = gain(original[k], next, k, overlaps[k] - reuse)
+                        if (value > best) {
+                            best = value
+                            slot = k
+                            replacement = next.mask
+                        }
+                    }
+                }
+                if (slot < 0) break
+                games[slot] = replacement
+            }
+            return LottoLaboratoryPool.Compression(r5, m, games)
+        }
     }
 
     // 실험에서 동률을 풀 때 쓴 NumPy SeedSequence와 PCG64의 두 번째 45개 값만 재현한다.

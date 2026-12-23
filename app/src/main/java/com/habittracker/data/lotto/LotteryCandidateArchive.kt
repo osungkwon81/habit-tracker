@@ -598,7 +598,7 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                                         (masks[i] and masks[j]).countOneBits() == (if (i < 6) 1 else 0)
                                     } }
                             }) { "${target}회 $source 2162번 원본과 추천 묶음이 일치하지 않습니다." }
-                    } else if (laboratory == LottoLaboratoryPool.Variant.R5) {
+                    } else if (laboratory?.r5Compression != null) {
                         val generation = LottoDesignRecordJson.objectValue(stage.getValue("rawPoolGeneration"))
                         val sampling = config.getJSONObject("candidateSampling")
                         val compression = LottoDesignRecordJson.objectValue(stage.getValue("laboratoryCompression"))
@@ -606,6 +606,18 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                         val reserved = LottoDesignRecordJson.list(stage.getValue("reservedIndices")).map(LottoDesignRecordJson::integer).toSet()
                         val selected = LottoDesignRecordJson.list(stage.getValue("selected")).map(LottoDesignRecordJson::integer)
                         val first = games.take(LottoLaboratoryPool.FINAL_SIZE).map(LottoBatchCoverage::mask)
+                        if (laboratory == LottoLaboratoryPool.Variant.Q01241) {
+                            fun indices(key: String) = LottoDesignRecordJson.list(compression.getValue(key)).map(LottoDesignRecordJson::integer)
+                            val r5 = indices("r5")
+                            val m = indices("m02682")
+                            require(listOf(r5, m).all { ids ->
+                                ids.size == LottoLaboratoryPool.FINAL_SIZE && ids.distinct().size == ids.size &&
+                                    ids.all { it in pool.indices && it !in reserved }
+                            } && m.count(r5::contains) == 3 && final.size == r5.size &&
+                                r5.indices.count { r5[it] == final[it] } >= 7) {
+                                "${target}회 $source Q01241의 R5 유지 및 M02682 보완 기록이 일치하지 않습니다."
+                            }
+                        }
                         require(stage["strategy"] == "DIVERSIFIED" && generation["policy"] == laboratory.policy &&
                             generation["seed"] == seed.toString() && generation["case"] == "R5" && sampling.getString("case") == "R5" &&
                             LottoDesignRecordJson.integer(generation.getValue("targetRoundNo")) == target &&
@@ -613,12 +625,12 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                             sampling.getInt("historyWindow") == LottoLaboratoryR5.HISTORY_SIZE &&
                             sampling.getString("templateSha256") == LottoLaboratoryR5.TEMPLATE_SHA256 &&
                             generation["templateSha256"] == LottoLaboratoryR5.TEMPLATE_SHA256 &&
-                            sampling.getString("compressionCase") == LottoLaboratoryR5.COMPRESSION &&
-                            compression["case"] == LottoLaboratoryR5.COMPRESSION && sampling.getInt("finalSize") == first.size &&
+                            sampling.getString("compressionCase") == laboratory.r5Compression &&
+                            compression["case"] == laboratory.r5Compression && sampling.getInt("finalSize") == first.size &&
                             pool.toSet().size == pool.size && selected.distinct().size == games.size && selected.none(reserved::contains) &&
                             final == selected.take(LottoLaboratoryPool.FINAL_SIZE) &&
                             first.indices.all { i -> (0 until i).all { j -> (first[i] and first[j]).countOneBits() <= 1 } }) {
-                            "${target}회 $source R5-${LottoLaboratoryR5.COMPRESSION} 원본 또는 최종 10게임이 생성 기록과 일치하지 않습니다."
+                            "${target}회 $source R5-${laboratory.r5Compression} 원본 또는 최종 10게임이 생성 기록과 일치하지 않습니다."
                         }
                     } else if (laboratory != null) {
                         val generation = LottoDesignRecordJson.objectValue(stage.getValue("rawPoolGeneration"))
@@ -1236,7 +1248,7 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
     suspend fun accessLottoPortfolio(snapshot: LottoGenerationSnapshot, source: String, otherSources: Set<String>,
         issuePage: Boolean,
         inputIsCurrent: suspend () -> Boolean, savedMasks: suspend () -> Set<Long>,
-        create: suspend (Set<Long>) -> Unit): LottoPortfolioPage? = withContext(Dispatchers.IO) {
+        create: suspend (Set<Long>, List<Long>) -> Unit): LottoPortfolioPage? = withContext(Dispatchers.IO) {
         LotteryAutoImprovement.withRecordLock {
             val round = snapshot.targetRoundNo
             val policy = samplingPolicy(source, snapshot.configJson)
@@ -1257,7 +1269,18 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             val bodyFile = portfolioFile(id, "json")
             val proofFile = portfolioFile(id, "committed")
             if (!bodyFile.exists() && !proofFile.exists()) {
-                create(reservedForOtherSources())
+                if (policy == LottoLaboratoryR5.Q_POLICY) {
+                    // 중복 방지는 전체 기록에 적용하고 보완 점수에는 같은 회차의 첫 10게임씩만 쓴다.
+                    val byId = otherIds.associateWith(::reservedMasks)
+                    val companions = listOf(LottoLaboratoryPool.Variant.ORIGINAL, LottoLaboratoryPool.Variant.REVERSE_2162)
+                        .flatMap { variant ->
+                            val key = portfolioId(round, variant.source, snapshot.inputDataHash, variant.policy)
+                            byId[key].orEmpty().take(LottoLaboratoryPool.FINAL_SIZE)
+                        }
+                    create(byId.values.flatten().toSet() + savedMasks(), companions)
+                } else {
+                    create(reservedForOtherSources(), emptyList())
+                }
             }
             require(bodyFile.isFile) { "${round}회 $source 후보 원본이 누락되었습니다." }
             require(inputIsCurrent()) { "대상 회차 또는 당첨 이력이 바뀌었습니다. 다시 눌러 주세요." }
