@@ -52,6 +52,7 @@ import com.habittracker.ui.components.AppFloatingActionButton
 import com.habittracker.ui.components.AppIconButton
 import com.habittracker.ui.components.AppListItem
 import com.habittracker.ui.components.AppMarkdownEditor
+import com.habittracker.ui.components.AppMarkdownText
 import com.habittracker.ui.components.LocalAppNavigationGuard
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSearchBar
@@ -121,10 +122,10 @@ fun MemoScreen(viewModel: MemoViewModel, startNew: Boolean = false) {
         )
     }
 
-    if (uiState.screenMode == MemoScreenMode.EDITOR) {
-        MemoEditorScreen(viewModel = viewModel, uiState = uiState)
-    } else {
-        MemoListScreen(
+    when (uiState.screenMode) {
+        MemoScreenMode.DETAIL -> MemoDetailScreen(viewModel = viewModel, uiState = uiState)
+        MemoScreenMode.EDITOR -> MemoEditorScreen(viewModel = viewModel, uiState = uiState)
+        MemoScreenMode.LIST -> MemoListScreen(
             uiState = uiState,
             onSearchQueryChange = viewModel::updateSearchQuery,
             onNewMemo = viewModel::startNewMemo,
@@ -231,6 +232,34 @@ private fun MemoListScreen(
                     }
                 }
                 MemoListCard(memoNote = memoNote, onClick = { onOpenMemo(memoNote) }, onTogglePinned = { onTogglePinned(memoNote) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun MemoDetailScreen(viewModel: MemoViewModel, uiState: MemoUiState) {
+    BackHandler(onBack = viewModel::showList)
+
+    AppScreen(bottomBar = {
+        AppButtonRow(
+            primaryText = "수정",
+            onPrimaryClick = viewModel::editCurrentMemo,
+            secondaryText = "목록",
+            onSecondaryClick = viewModel::showList,
+        )
+    }) {
+        item {
+            AppHeroCard(
+                title = uiState.title.ifBlank { "제목 없음" },
+                description = if (uiState.isLocked) "잠금 메모" else null,
+            )
+        }
+        item {
+            if (uiState.content.isBlank()) {
+                AppSupportText("내용 없음")
+            } else {
+                AppMarkdownText(uiState.content)
             }
         }
     }

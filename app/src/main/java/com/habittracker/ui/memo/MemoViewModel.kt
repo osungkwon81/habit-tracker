@@ -20,9 +20,10 @@ import kotlinx.coroutines.launch
 private const val memoPageSize = 10
 private const val memoSearchDebounceMillis = 300L
 
-/** 목록과 편집 화면에서 허용하는 상태만 표현한다. */
+/** 저장된 메모 조회와 편집을 구분한다. */
 enum class MemoScreenMode {
     LIST,
+    DETAIL,
     EDITOR,
 }
 
@@ -166,16 +167,21 @@ class MemoViewModel(
 
     fun openMemo(memoNote: MemoNoteEntity) {
         if (memoNote.isLocked) return
-        openMemoEditor(memoNote)
+        openMemoDetail(memoNote)
     }
 
-    private fun openMemoEditor(memoNote: MemoNoteEntity) {
+    private fun openMemoDetail(memoNote: MemoNoteEntity) {
         initialEditor = MemoEditorState(memoNote.id, memoNote.title, memoNote.content, memoNote.isLocked)
         selectedMemoId.value = memoNote.id
         title.value = memoNote.title
         content.value = memoNote.content
         isLocked.value = memoNote.isLocked
         statusMessage.value = null
+        screenMode.value = MemoScreenMode.DETAIL
+    }
+
+    fun editCurrentMemo() {
+        if (screenMode.value != MemoScreenMode.DETAIL || selectedMemoId.value == null) return
         screenMode.value = MemoScreenMode.EDITOR
     }
 
@@ -186,7 +192,7 @@ class MemoViewModel(
                 if (memoNote == null || !memoNote.isLocked) {
                     statusMessage.value = "잠금 메모 $memoId 를 찾을 수 없습니다."
                 } else {
-                    openMemoEditor(memoNote)
+                    openMemoDetail(memoNote)
                     statusMessage.value = "지문으로 잠금 메모를 열었습니다."
                 }
             } catch (cancelled: CancellationException) {
