@@ -241,8 +241,8 @@ object LottoNumberGenerator {
         val order = LottoDesignRecordJson.list(stage.getValue("order")).map(LottoDesignRecordJson::integer)
         val picks = mutableListOf<Int>()
         val i09 = stage["rankingBasis"] == LottoBalancedI09.POLICY
-        val direct2162 = org.json.JSONObject(snapshot.configJson).optJSONObject("candidateSampling")
-            ?.optString("method") == LottoLaboratory2162.POLICY
+        val method = org.json.JSONObject(snapshot.configJson).optJSONObject("candidateSampling")?.optString("method")
+        val direct2162 = LottoLaboratoryPool.Variant.forPolicy(method)?.is2162 == true
         if (direct2162) {
             picks += LottoLaboratory2162.select(masks, unavailable, LottoBatchCoverage.PORTFOLIO_SIZE)
         } else if (i09) {
@@ -741,7 +741,7 @@ object LottoNumberGenerator {
         val (previous, coverage, selected) = when {
             i09 != null -> BatchSelection(emptyList(), null, LottoBalancedI09.compress(
                 i09.masks, i09.ranked, generationSeed, requireNotNull(portfolioReserved)).map(allScored::get))
-            laboratory?.variant == LottoLaboratoryPool.Variant.REVERSE_2162 -> {
+            laboratory?.variant?.is2162 == true -> {
                 val indices = LottoLaboratory2162.select(laboratory.order, requireNotNull(portfolioReserved), gameCount)
                 require(indices.size == gameCount) { "실험실 3의 중복 없는 추천 묶음이 부족합니다." }
                 BatchSelection(emptyList(), null, indices.map(allScored::get))
@@ -833,7 +833,7 @@ object LottoNumberGenerator {
                 (compression?.let {
                     val byMask = pool.mapIndexed { index, numbers -> LottoBatchCoverage.mask(numbers) to index }.toMap()
                     val steps = buildMap<String, Any> {
-                        if (laboratory?.variant == LottoLaboratoryPool.Variant.REVERSE_2162) {
+                        if (laboratory?.variant?.is2162 == true) {
                             put("case", LottoLaboratory2162.COMPRESSION)
                         } else if (laboratory?.variant?.r5Compression != null) {
                             put("case", requireNotNull(laboratory.variant.r5Compression))
@@ -871,7 +871,7 @@ object LottoNumberGenerator {
                 numbers = candidate.numbers,
                 comment = when {
                     i09 != null -> LottoBalancedI09.LABEL
-                    laboratory?.variant == LottoLaboratoryPool.Variant.REVERSE_2162 -> LottoLaboratoryPool.THIRD_SOURCE_LABEL
+                    laboratory?.variant?.is2162 == true -> LottoLaboratoryPool.THIRD_SOURCE_LABEL
                     laboratory?.variant?.r5Compression != null && index < LottoLaboratoryPool.FINAL_SIZE ->
                         "실험실 2 · R5-${laboratory.variant.r5Compression}"
                     else -> commentBuilder(candidate.numbers, candidate.score)

@@ -35,6 +35,7 @@ internal object LottoLaboratoryPool {
         R5(SECOND_SOURCE_LABEL, LottoLaboratoryR5.POLICY),
         Q01241(SECOND_SOURCE_LABEL, LottoLaboratoryR5.Q_POLICY),
         REVERSE_2162(THIRD_SOURCE_LABEL, LottoLaboratory2162.POLICY),
+        REVERSE_2162_NO_RUN4(THIRD_SOURCE_LABEL, LottoLaboratory2162.NO_RUN4_POLICY),
         C5(SECOND_SOURCE_LABEL, "lotto-laboratory-case10-overlap50-c5-compression95998-v1", RAW_CASE, 6_000);
 
         val r5Compression: String? get() = when (this) {
@@ -43,11 +44,13 @@ internal object LottoLaboratoryPool {
             else -> null
         }
 
+        val is2162: Boolean get() = this == REVERSE_2162 || this == REVERSE_2162_NO_RUN4
+
         companion object {
             fun forSource(source: String?) = when (source) {
                 SOURCE_LABEL -> ORIGINAL
                 SECOND_SOURCE_LABEL -> Q01241
-                THIRD_SOURCE_LABEL -> REVERSE_2162
+                THIRD_SOURCE_LABEL -> REVERSE_2162_NO_RUN4
                 else -> null
             }
             fun forPolicy(policy: String?) = entries.find { it.policy == policy }
@@ -70,7 +73,7 @@ internal object LottoLaboratoryPool {
     fun generate(history: List<List<Int>>, seed: Long, variant: Variant, targetRoundNo: Int = history.size + 1,
         companions: List<Long> = emptyList()): Result {
         if (variant.r5Compression != null) return LottoLaboratoryR5.generate(history, seed, targetRoundNo, variant, companions)
-        if (variant == Variant.REVERSE_2162) return LottoLaboratory2162.generate(history, seed, targetRoundNo)
+        if (variant.is2162) return LottoLaboratory2162.generate(history, seed, targetRoundNo, variant)
         require(history.size >= 312) { "실험실은 이전 로또 당첨번호 312회가 필요합니다." }
         require(history.take(312).all { row -> row.size == 6 && row.distinct().size == 6 && row.all { it in 1..45 } }) {
             "실험실의 당첨번호 이력에 잘못된 번호가 있습니다."
@@ -188,7 +191,7 @@ internal object LottoLaboratoryPool {
         q01241: LottoLaboratoryR5.Q01241? = null): Compression {
         if (variant == Variant.Q01241) return requireNotNull(q01241).compress(order, reserved)
         if (variant == Variant.R5) return Compression(emptyList(), emptyList(), LottoLaboratoryR5.select(order, reserved))
-        if (variant == Variant.REVERSE_2162) {
+        if (variant.is2162) {
             val indices = LottoLaboratory2162.select(order, reserved, FINAL_SIZE)
             check(indices.size == FINAL_SIZE) { "실험실 3의 10게임 묶음을 확보할 수 없습니다." }
             return Compression(emptyList(), emptyList(), indices.map(order::get))
@@ -1021,6 +1024,7 @@ internal object LottoLaboratoryR5 {
 
 internal object LottoLaboratory2162 {
     const val POLICY = "lotto-laboratory-2162-ridge52-reverse-6plus4-v1"
+    const val NO_RUN4_POLICY = "lotto-laboratory-2162-ridge52-reverse-6plus4-no-run4-v1"
     const val CASE = 2162
     const val COMPRESSION = "DIRECT-6+4"
     const val HISTORY_SIZE = 468
@@ -1127,7 +1131,68 @@ internal object LottoLaboratory2162 {
         return IntArray(45) { round((raw[it] - mean) / sd * 1e6).toInt() }
     }
 
-    private fun block(scores: IntArray, random: LottoLaboratoryPool.SplitMix64): LongArray {
+    fun hasFourConsecutive(mask: Long): Boolean =
+        (mask and (mask ushr 1) and (mask ushr 2) and (mask ushr 3)) != 0L
+
+    private fun swapNumbers(game: Long, pair: Long): Long =
+        if ((game and pair).countOneBits() == 1) game xor pair else game
+
+    private fun removeFourConsecutive(games: LongArray, rankedNumbers: Array<Int>): Boolean {
+        // 같은 횟수로 등장하는 번호끼리 바꿔야 6+4 배치와 게임 간 겹침이 유지된다.
+        var seen = 0L
+        var repeated = 0L
+        for (game in games) {
+            repeated = repeated or (seen and game)
+            seen = seen or game
+        }
+        while (true) {
+            val invalid = BooleanArray(games.size) { hasFourConsecutive(games[it]) }
+            val target = invalid.indexOfFirst { it }
+            if (target < 0) return true
+            val targetGame = games[target]
+            var bestPair = 0L
+            var bestValidChanged = Int.MAX_VALUE
+            var bestChanged = Int.MAX_VALUE
+            var bestDistance = Int.MAX_VALUE
+            for ((fromRank, from) in rankedNumbers.withIndex()) {
+                val fromBit = 1L shl from
+                if ((targetGame and fromBit) == 0L) continue
+                swaps@ for ((toRank, to) in rankedNumbers.withIndex()) {
+                    val toBit = 1L shl to
+                    if ((targetGame and toBit) != 0L) continue
+                    val pair = fromBit or toBit
+                    if ((repeated and pair).countOneBits() == 1 || hasFourConsecutive(targetGame xor pair)) continue
+
+                    var validChanged = 0
+                    var changed = 0
+                    for (i in games.indices) {
+                        val replacement = swapNumbers(games[i], pair)
+                        if (replacement == games[i]) continue
+                        changed++
+                        if (!invalid[i]) {
+                            if (hasFourConsecutive(replacement)) continue@swaps
+                            validChanged++
+                        }
+                    }
+                    val distance = abs(fromRank - toRank)
+                    // 동점이면 원래 점수 순위에서 먼저 만난 교환을 유지한다.
+                    if (validChanged < bestValidChanged ||
+                        (validChanged == bestValidChanged && changed < bestChanged) ||
+                        (validChanged == bestValidChanged && changed == bestChanged && distance < bestDistance)
+                    ) {
+                        bestPair = pair
+                        bestValidChanged = validChanged
+                        bestChanged = changed
+                        bestDistance = distance
+                    }
+                }
+            }
+            if (bestPair == 0L) return false
+            for (i in games.indices) games[i] = swapNumbers(games[i], bestPair)
+        }
+    }
+
+    private fun block(scores: IntArray, random: LottoLaboratoryPool.SplitMix64, excludeRuns: Boolean): LongArray? {
         val numbers = Array(45) { it }
         fun shuffle(first: Int, last: Int) {
             for (i in last downTo first + 1) {
@@ -1139,6 +1204,7 @@ internal object LottoLaboratory2162 {
         }
         shuffle(0, 44)
         numbers.sortBy { scores[it] }
+        val rankedNumbers = if (excludeRuns) numbers.copyOf() else null
         shuffle(0, 14)
         shuffle(15, 44)
         val games = LongArray(GROUP)
@@ -1151,28 +1217,32 @@ internal object LottoLaboratory2162 {
         for (i in games.indices) while (games[i].countOneBits() < 6) {
             games[i] = games[i] or (1L shl numbers[index++])
         }
+        if (rankedNumbers != null && games.any(::hasFourConsecutive) &&
+            !removeFourConsecutive(games, rankedNumbers)) return null
         return games
     }
 
-    fun generate(history: List<List<Int>>, seed: Long, target: Int): LottoLaboratoryPool.Result {
+    fun generate(history: List<List<Int>>, seed: Long, target: Int,
+        variant: LottoLaboratoryPool.Variant): LottoLaboratoryPool.Result {
         require(target > HISTORY_SIZE) { "${target}회 실험실 3의 분석 이력이 부족합니다." }
         val values = scores(history)
         val random = LottoLaboratoryPool.SplitMix64(seed xor 0x63acfb1437cd3177L)
         val pool = LinkedHashSet<Long>(POOL)
+        val excludeRuns = variant == LottoLaboratoryPool.Variant.REVERSE_2162_NO_RUN4
         var attempts = 0
         while (pool.size < POOL) {
             attempts += GROUP
             check(attempts <= 20 * POOL) { "${target}회 실험실 3 후보 생성 실패. 시도 ${attempts}게임, 확보 ${pool.size}게임" }
-            val batch = block(values, random)
+            val batch = block(values, random, excludeRuns) ?: continue
             if (batch.none(pool::contains)) pool.addAll(batch.asList())
         }
         val masks = pool.toList()
         val raw = LottoHedgePool.Result(masks, mapOf(
-            "policy" to POLICY, "case" to CASE, "seed" to seed.toString(), "targetRoundNo" to target,
+            "policy" to variant.policy, "case" to CASE, "seed" to seed.toString(), "targetRoundNo" to target,
             "historyCount" to HISTORY_SIZE, "fitWindow" to WINDOW, "attempts" to attempts,
             "random" to "SplitMix64", "blockSize" to GROUP,
         ))
-        return LottoLaboratoryPool.Result(raw, masks, LottoLaboratoryPool.Variant.REVERSE_2162)
+        return LottoLaboratoryPool.Result(raw, masks, variant)
     }
 
     // 추천 이력과 충돌하면 계산된 6+4의 배치를 유지하도록 다음 묶음으로 이동한다.

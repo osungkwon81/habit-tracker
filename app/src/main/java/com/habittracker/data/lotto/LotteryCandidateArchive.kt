@@ -568,7 +568,7 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                             "${target}회 균형형 I09-03 후보와 추천 묶음이 일치하지 않습니다."
                         }
                     }
-                    if (laboratory == LottoLaboratoryPool.Variant.REVERSE_2162) {
+                    if (laboratory?.is2162 == true) {
                         val sampling = config.getJSONObject("candidateSampling")
                         val generation = LottoDesignRecordJson.objectValue(stage.getValue("rawPoolGeneration"))
                         val compression = LottoDesignRecordJson.objectValue(stage.getValue("laboratoryCompression"))
@@ -594,6 +594,8 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                             games.chunked(size).all { block ->
                                 val masks = block.map(LottoBatchCoverage::mask)
                                 masks.size == size && masks.reduce(Long::or).countOneBits() == 45 &&
+                                    (laboratory != LottoLaboratoryPool.Variant.REVERSE_2162_NO_RUN4 ||
+                                        masks.none(LottoLaboratory2162::hasFourConsecutive)) &&
                                     masks.indices.all { i -> (0 until i).all { j ->
                                         (masks[i] and masks[j]).countOneBits() == (if (i < 6) 1 else 0)
                                     } }
@@ -1272,11 +1274,13 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                 if (policy == LottoLaboratoryR5.Q_POLICY) {
                     // 중복 방지는 전체 기록에 적용하고 보완 점수에는 같은 회차의 첫 10게임씩만 쓴다.
                     val byId = otherIds.associateWith(::reservedMasks)
-                    val companions = listOf(LottoLaboratoryPool.Variant.ORIGINAL, LottoLaboratoryPool.Variant.REVERSE_2162)
-                        .flatMap { variant ->
-                            val key = portfolioId(round, variant.source, snapshot.inputDataHash, variant.policy)
-                            byId[key].orEmpty().take(LottoLaboratoryPool.FINAL_SIZE)
-                        }
+                    fun firstGames(variant: LottoLaboratoryPool.Variant): List<Long> {
+                        val key = portfolioId(round, variant.source, snapshot.inputDataHash, variant.policy)
+                        return byId[key].orEmpty().take(LottoLaboratoryPool.FINAL_SIZE)
+                    }
+                    val companions = firstGames(LottoLaboratoryPool.Variant.ORIGINAL) +
+                        firstGames(LottoLaboratoryPool.Variant.REVERSE_2162_NO_RUN4)
+                            .ifEmpty { firstGames(LottoLaboratoryPool.Variant.REVERSE_2162) }
                     create(byId.values.flatten().toSet() + savedMasks(), companions)
                 } else {
                     create(reservedForOtherSources(), emptyList())

@@ -299,7 +299,7 @@ class HabitRepository(
                     remove("middleGapNumbers")
                     put("candidateSampling", LottoBalancedI09.settings())
                     getJSONObject("baseFilter").put("statisticalPatterns", "G6_PACKET_SCORE")
-                } else if (laboratory == LottoLaboratoryPool.Variant.REVERSE_2162) {
+                } else if (laboratory?.is2162 == true) {
                     put("candidateSampling", JSONObject().put("method", laboratory.policy)
                         .put("case", LottoLaboratory2162.CASE)
                         .put("historyWindow", LottoLaboratory2162.HISTORY_SIZE)
