@@ -118,6 +118,7 @@ import com.habittracker.ui.stock.StockAutomationScreen
 import com.habittracker.ui.stock.StockBrokerMenu
 import com.habittracker.ui.stock.StockReviewScreen
 import com.habittracker.ui.stock.NamuhViewModel
+import com.habittracker.ui.stock.PublicIpHistoryScreen
 import com.habittracker.data.stock.StockBroker
 import com.habittracker.ui.stock.StockJournalScreen
 import com.habittracker.ui.stock.StockPortfolioScreen
@@ -388,7 +389,14 @@ private fun HabitTrackerApp(
                 StockJournalScreen(viewModel(factory = viewModelFactory), viewModel<NamuhViewModel>(factory = viewModelFactory))
             }
             composable(AppDestination.STOCK_NAMUH_SETTINGS.route) {
-                StockSettingsScreen(viewModel(factory = viewModelFactory), viewModel<NamuhViewModel>(factory = viewModelFactory))
+                StockSettingsScreen(
+                    viewModel = viewModel(factory = viewModelFactory),
+                    namuh = viewModel<NamuhViewModel>(factory = viewModelFactory),
+                    onOpenPublicIpHistory = { navController.navigate(AppDestination.STOCK_NAMUH_IP_HISTORY.route) },
+                )
+            }
+            composable(AppDestination.STOCK_NAMUH_IP_HISTORY.route) {
+                PublicIpHistoryScreen(viewModel(factory = viewModelFactory))
             }
             composable(AppDestination.STOCK_JOURNAL.route) {
                 val viewModel: StockViewModel = viewModel(factory = viewModelFactory)

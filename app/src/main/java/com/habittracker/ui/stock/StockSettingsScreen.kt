@@ -14,6 +14,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.data.stock.StockBroker
 import com.habittracker.ui.components.AppActionNotice
+import com.habittracker.ui.components.AppNavigationRow
 import com.habittracker.ui.components.AppPrimaryButton
 import com.habittracker.ui.components.AppScreen
 import com.habittracker.ui.components.AppSecondaryButton
@@ -25,7 +26,11 @@ import com.habittracker.ui.components.AppSupportText
 import com.habittracker.ui.components.AppTextField
 
 @Composable
-internal fun StockSettingsScreen(viewModel: StockViewModel, namuh: NamuhViewModel? = null) {
+internal fun StockSettingsScreen(
+    viewModel: StockViewModel,
+    namuh: NamuhViewModel? = null,
+    onOpenPublicIpHistory: (() -> Unit)? = null,
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val broker = if (namuh == null) StockBroker.KIS else StockBroker.NAMUH
     if (namuh != null) {
@@ -37,6 +42,9 @@ internal fun StockSettingsScreen(viewModel: StockViewModel, namuh: NamuhViewMode
     AppScreen {
         item {
             StockPageHeader(broker, "계좌·안전 설정", "자동 주문과 안전 설정은 두 증권사에 함께 적용됩니다.")
+        }
+        if (namuh != null && onOpenPublicIpHistory != null) {
+            item { AppNavigationRow(title = "공인 IP 변경 이력", onClick = onOpenPublicIpHistory) }
         }
         if (namuh != null) item { NamuhAccountForm(namuh) }
         else item {

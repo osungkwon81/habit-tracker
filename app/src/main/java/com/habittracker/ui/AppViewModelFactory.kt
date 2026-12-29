@@ -20,6 +20,7 @@ import com.habittracker.ui.plant.PlantViewModel
 import com.habittracker.ui.reminder.ReminderViewModel
 import com.habittracker.ui.stats.MonthlyStatsViewModel
 import com.habittracker.ui.stock.StockViewModel
+import com.habittracker.ui.stock.PublicIpHistoryViewModel
 import com.habittracker.ui.exchange.ExchangeViewModel
 
 /**
@@ -30,6 +31,10 @@ class AppViewModelFactory : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
         val application = extras[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as? HabitTrackerApplication
             ?: error("HabitTrackerApplication을 CreationExtras에서 찾을 수 없습니다.")
+        if (modelClass == PublicIpHistoryViewModel::class.java) {
+            @Suppress("UNCHECKED_CAST")
+            return PublicIpHistoryViewModel(application.appContainer.publicIpHistory) as T
+        }
         val repository = application.appContainer.habitRepository
 
         // Factory API가 제네릭 T를 요구하므로, 실제 타입을 확인한 분기 안에서만 제한적으로 캐스팅한다.

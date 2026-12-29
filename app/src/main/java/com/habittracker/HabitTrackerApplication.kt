@@ -15,6 +15,7 @@ class HabitTrackerApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         appContainer = AppContainer(this)
+        appContainer.publicIpHistory.start()
         // 정확한 알람 권한 없이 발표 후 여유 시간에 실행하고, 재부팅 후에도 WorkManager가 일정을 복구한다.
         LotteryDrawSyncScheduler.scheduleAll(this)
     }

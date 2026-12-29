@@ -263,6 +263,8 @@ fun AppTableRow(
     modifier: Modifier = Modifier,
     header: Boolean = false,
     firstColumnColor: Color? = null,
+    columnWeights: List<Float> = emptyList(),
+    supportingValues: List<String> = emptyList(),
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     Column(modifier.fillMaxWidth()) {
@@ -270,14 +272,32 @@ fun AppTableRow(
             Modifier.fillMaxWidth().then(if (header) Modifier.background(MaterialTheme.colorScheme.surfaceVariant) else Modifier)
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = if (supportingValues.isEmpty()) Alignment.CenterVertically else Alignment.Top,
         ) {
             values.forEachIndexed { index, value ->
-                Text(value, modifier = Modifier.weight(1f),
-                    style = if (header) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
-                    color = (if (index == 0) firstColumnColor else null)
-                        ?: if (header) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                    textAlign = if (index == 0) androidx.compose.ui.text.style.TextAlign.Start else androidx.compose.ui.text.style.TextAlign.End)
+                val alignment = if (index == 0) androidx.compose.ui.text.style.TextAlign.Start else androidx.compose.ui.text.style.TextAlign.End
+                Column(
+                    modifier = Modifier.weight(columnWeights.getOrNull(index) ?: 1f),
+                    verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs),
+                ) {
+                    Text(
+                        text = value,
+                        modifier = Modifier.fillMaxWidth(),
+                        style = if (header) MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
+                        color = (if (index == 0) firstColumnColor else null)
+                            ?: if (header) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                        textAlign = alignment,
+                    )
+                    supportingValues.getOrNull(index)?.let { supportingValue ->
+                        Text(
+                            text = supportingValue,
+                            modifier = Modifier.fillMaxWidth(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = alignment,
+                        )
+                    }
+                }
             }
             if (trailingContent != null) Box(Modifier.width(88.dp), contentAlignment = Alignment.CenterEnd) { trailingContent() }
         }

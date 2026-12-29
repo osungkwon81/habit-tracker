@@ -28,6 +28,7 @@ enum class AppDestination(
     STOCK_NAMUH_JOURNAL("stock/namuh/journal", "매매일지"),
     STOCK_SETTINGS("stock/settings", "계좌·안전 설정"),
     STOCK_NAMUH_SETTINGS("stock/namuh/settings", "계좌·안전 설정"),
+    STOCK_NAMUH_IP_HISTORY("stock/namuh/settings/ip-history", "공인 IP 변경 이력"),
     CARD("card", "카드"),
     CARD_CHARTS("card/charts", "카드 그래프"),
     ADMIN("admin", "기록 관리"),
@@ -84,6 +85,7 @@ enum class AppDestination(
             STOCK_KIS, STOCK_NAMUH, STOCK_REVIEW, STOCK_NAMUH_REVIEW,
             STOCK_PORTFOLIO, STOCK_AUTOMATION, STOCK_JOURNAL, STOCK_SETTINGS,
             STOCK_NAMUH_PORTFOLIO, STOCK_NAMUH_AUTOMATION, STOCK_NAMUH_JOURNAL, STOCK_NAMUH_SETTINGS -> STOCK
+            STOCK_NAMUH_IP_HISTORY -> STOCK_NAMUH_SETTINGS
             CARD_CHARTS -> CARD
             LOTTO_645, PENSION_LOTTO -> LOTTO
             LOTTO_GENERATOR, LOTTO_SAVED, LOTTO_QR, LOTTO_PURCHASE, LOTTO_WINNING,

@@ -8,6 +8,7 @@ import com.habittracker.data.local.HabitTrackerDatabaseProtector
 import com.habittracker.data.repository.HabitRepository
 import com.habittracker.data.notification.NotificationAssistantRepository
 import com.habittracker.data.reminder.ReminderRepository
+import com.habittracker.data.stock.ip.PublicIpHistory
 import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -25,6 +26,7 @@ class AppContainer(context: Context) {
     // Activity Context를 오래 보관하면 메모리 누수가 생길 수 있어 Application Context로 정규화한다.
     private val applicationContext = context.applicationContext
     val exchangeCollectionSettings = ExchangeCollectionSettings(applicationContext)
+    internal val publicIpHistory = PublicIpHistory(applicationContext)
     private val databaseProtector = HabitTrackerDatabaseProtector(applicationContext)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _readiness = MutableStateFlow<Result<Unit>?>(null)
