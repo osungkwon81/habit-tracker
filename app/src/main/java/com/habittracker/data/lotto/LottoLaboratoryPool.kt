@@ -34,22 +34,26 @@ internal object LottoLaboratoryPool {
         ORIGINAL(SOURCE_LABEL, POLICY, PRIMARY_PARENT, RETAINED_SIZE),
         R5(SECOND_SOURCE_LABEL, LottoLaboratoryR5.POLICY),
         Q01241(SECOND_SOURCE_LABEL, LottoLaboratoryR5.Q_POLICY),
+        Q01241_NO_RUN4(SECOND_SOURCE_LABEL, LottoLaboratoryR5.Q_NO_RUN4_POLICY),
         REVERSE_2162(THIRD_SOURCE_LABEL, LottoLaboratory2162.POLICY),
         REVERSE_2162_NO_RUN4(THIRD_SOURCE_LABEL, LottoLaboratory2162.NO_RUN4_POLICY),
         C5(SECOND_SOURCE_LABEL, "lotto-laboratory-case10-overlap50-c5-compression95998-v1", RAW_CASE, 6_000);
 
         val r5Compression: String? get() = when (this) {
             R5 -> LottoLaboratoryR5.COMPRESSION
-            Q01241 -> LottoLaboratoryR5.Q_COMPRESSION
+            Q01241, Q01241_NO_RUN4 -> LottoLaboratoryR5.Q_COMPRESSION
             else -> null
         }
 
+        val isQ01241: Boolean get() = this == Q01241 || this == Q01241_NO_RUN4
         val is2162: Boolean get() = this == REVERSE_2162 || this == REVERSE_2162_NO_RUN4
+
+        fun excludesQ4Game(mask: Long): Boolean = this == Q01241_NO_RUN4 && LottoLaboratory2162.hasFourConsecutive(mask)
 
         companion object {
             fun forSource(source: String?) = when (source) {
                 SOURCE_LABEL -> ORIGINAL
-                SECOND_SOURCE_LABEL -> Q01241
+                SECOND_SOURCE_LABEL -> Q01241_NO_RUN4
                 THIRD_SOURCE_LABEL -> REVERSE_2162_NO_RUN4
                 else -> null
             }
@@ -189,7 +193,12 @@ internal object LottoLaboratoryPool {
 
     fun compress(order: List<Long>, seed: Long, reserved: Set<Long>, variant: Variant,
         q01241: LottoLaboratoryR5.Q01241? = null): Compression {
-        if (variant == Variant.Q01241) return requireNotNull(q01241).compress(order, reserved)
+        if (variant.isQ01241) {
+            // 원래 순위와 상위 192개 경계를 유지한 채 R5·M02682·최종 교체에서 같은 게임을 제외한다.
+            val excluded = if (variant == Variant.Q01241_NO_RUN4)
+                order.filterTo(reserved.toMutableSet(), variant::excludesQ4Game) else reserved
+            return requireNotNull(q01241).compress(order, excluded)
+        }
         if (variant == Variant.R5) return Compression(emptyList(), emptyList(), LottoLaboratoryR5.select(order, reserved))
         if (variant.is2162) {
             val indices = LottoLaboratory2162.select(order, reserved, FINAL_SIZE)
@@ -694,6 +703,7 @@ internal object LottoLaboratoryR5 {
     const val POLICY = "lotto-laboratory-r5-f52-6a-v1"
     const val COMPRESSION = "F52-6A"
     const val Q_POLICY = "lotto-laboratory-r5-f52-6a-m02682-q01241-v1"
+    const val Q_NO_RUN4_POLICY = "lotto-laboratory-r5-f52-6a-m02682-q01241-no-run4-v1"
     const val Q_COMPRESSION = "Q01241"
     const val HISTORY_SIZE = 104
     const val TEMPLATE_SHA256 = "4cf8df7307405b7c792be5d83bd18457699caecc3ed101b16c59b067eb6bf556"
@@ -839,7 +849,7 @@ internal object LottoLaboratoryR5 {
         }
         val ranks = priority(history, targetRoundNo)
         val order = ranks.flatMap { buckets[it] }
-        val q01241 = if (variant == LottoLaboratoryPool.Variant.Q01241)
+        val q01241 = if (variant.isQ01241)
             Q01241(current.high, current.middle, ranks, companions) else null
         val raw = LottoHedgePool.Result(masks, mapOf(
             "policy" to variant.policy, "case" to "R5", "seed" to seed.toString(), "targetRoundNo" to targetRoundNo,

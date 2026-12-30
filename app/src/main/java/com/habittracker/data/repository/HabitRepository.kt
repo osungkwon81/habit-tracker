@@ -313,7 +313,7 @@ class HabitRepository(
                         .put("historyWindow", LottoLaboratoryR5.HISTORY_SIZE)
                         .put("compressionCase", laboratory.r5Compression)
                         .put("finalSize", LottoLaboratoryPool.FINAL_SIZE))
-                    getJSONObject("baseFilter").put("statisticalPatterns", if (laboratory == LottoLaboratoryPool.Variant.Q01241)
+                    getJSONObject("baseFilter").put("statisticalPatterns", if (laboratory.isQ01241)
                         "LABORATORY_R5_M02682_Q01241" else "LABORATORY_R5_F52_6A")
                 } else if (laboratory != null) {
                     put("candidateSampling", JSONObject().put("method", laboratory.policy)

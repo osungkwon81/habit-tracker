@@ -242,7 +242,8 @@ object LottoNumberGenerator {
         val picks = mutableListOf<Int>()
         val i09 = stage["rankingBasis"] == LottoBalancedI09.POLICY
         val method = org.json.JSONObject(snapshot.configJson).optJSONObject("candidateSampling")?.optString("method")
-        val direct2162 = LottoLaboratoryPool.Variant.forPolicy(method)?.is2162 == true
+        val variant = LottoLaboratoryPool.Variant.forPolicy(method)
+        val direct2162 = variant?.is2162 == true
         if (direct2162) {
             picks += LottoLaboratory2162.select(masks, unavailable, LottoBatchCoverage.PORTFOLIO_SIZE)
         } else if (i09) {
@@ -251,7 +252,7 @@ object LottoNumberGenerator {
         } else {
             val bands = if (strategy == CoverageStrategy.BALANCED) order.chunked(mode.finalistPoolSize) else listOf(order)
             for (band in bands) {
-                val eligible = band.filter { masks[it] !in unavailable }
+                val eligible = band.filter { masks[it] !in unavailable && variant?.excludesQ4Game(masks[it]) != true }
                 val count = minOf(eligible.size, LottoBatchCoverage.PORTFOLIO_SIZE - picks.size)
                 if (count == 0) continue
                 val previous = prior + picks.map(masks::get)
@@ -749,7 +750,10 @@ object LottoNumberGenerator {
             compression != null -> {
                 val rankedByMask = ordered.associateBy { LottoBatchCoverage.mask(it.numbers) }
                 val first = compression.final.map(rankedByMask::getValue)
-                val other = ordered.filterNot { LottoBatchCoverage.mask(it.numbers) in compression.final }
+                val other = ordered.filterNot {
+                    val mask = LottoBatchCoverage.mask(it.numbers)
+                    mask in compression.final || laboratory?.variant?.excludesQ4Game(mask) == true
+                }
                 val rest = LottoBatchCoverage.selectByOverlap(other.map { LottoBatchCoverage.mask(it.numbers) },
                     gameCount - first.size, requireNotNull(portfolioReserved), compression.final).map(other::get)
                 BatchSelection(emptyList(), null, first + rest)
@@ -837,7 +841,7 @@ object LottoNumberGenerator {
                             put("case", LottoLaboratory2162.COMPRESSION)
                         } else if (laboratory?.variant?.r5Compression != null) {
                             put("case", requireNotNull(laboratory.variant.r5Compression))
-                            if (laboratory.variant == LottoLaboratoryPool.Variant.Q01241) {
+                            if (laboratory.variant.isQ01241) {
                                 put("r5", it.initial.map(byMask::getValue))
                                 put("m02682", it.middle.map(byMask::getValue))
                             }

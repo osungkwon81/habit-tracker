@@ -608,10 +608,17 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
                         val reserved = LottoDesignRecordJson.list(stage.getValue("reservedIndices")).map(LottoDesignRecordJson::integer).toSet()
                         val selected = LottoDesignRecordJson.list(stage.getValue("selected")).map(LottoDesignRecordJson::integer)
                         val first = games.take(LottoLaboratoryPool.FINAL_SIZE).map(LottoBatchCoverage::mask)
-                        if (laboratory == LottoLaboratoryPool.Variant.Q01241) {
+                        if (laboratory.isQ01241) {
                             fun indices(key: String) = LottoDesignRecordJson.list(compression.getValue(key)).map(LottoDesignRecordJson::integer)
                             val r5 = indices("r5")
                             val m = indices("m02682")
+                            if (laboratory == LottoLaboratoryPool.Variant.Q01241_NO_RUN4) {
+                                require(games.none { laboratory.excludesQ4Game(LottoBatchCoverage.mask(it)) } &&
+                                    (r5 + m).all { index ->
+                                        index in pool.indices && !laboratory.excludesQ4Game(LottoBatchCoverage.mask(
+                                            LottoDesignRecordJson.string(pool[index]).split(',').map(String::toInt)))
+                                    }) { "${target}회 $source Q01241 선발 기록에 4연속 이상 번호가 포함됐습니다." }
+                            }
                             require(listOf(r5, m).all { ids ->
                                 ids.size == LottoLaboratoryPool.FINAL_SIZE && ids.distinct().size == ids.size &&
                                     ids.all { it in pool.indices && it !in reserved }
@@ -1271,7 +1278,7 @@ internal class LotteryCandidateArchive(context: Context, private val now: () -> 
             val bodyFile = portfolioFile(id, "json")
             val proofFile = portfolioFile(id, "committed")
             if (!bodyFile.exists() && !proofFile.exists()) {
-                if (policy == LottoLaboratoryR5.Q_POLICY) {
+                if (LottoLaboratoryPool.Variant.forPolicy(policy)?.isQ01241 == true) {
                     // 중복 방지는 전체 기록에 적용하고 보완 점수에는 같은 회차의 첫 10게임씩만 쓴다.
                     val byId = otherIds.associateWith(::reservedMasks)
                     fun firstGames(variant: LottoLaboratoryPool.Variant): List<Long> {
