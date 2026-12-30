@@ -387,6 +387,8 @@ internal class CameraSetup private constructor(
         val darkPortrait = (preset.prioritizesFace || faceDetected) &&
             (lowLight || sceneLight?.hasBacklitFace == true)
         val extraExposureEv = when {
+            // 풍경 보정의 밝기 구간을 벗어난 하늘까지 노출이 올라가지 않게 한다.
+            tone?.foregroundCeiling != null -> 0.0
             sceneLight != null && sceneLight.needsHdr && sceneLight.brightLights &&
                 (sceneToneApplied || lowLight || sceneLight.hasBacklitFace) ->
                 adjustExposure(builder, minOf(preset.exposureEv, if (sceneToneApplied) -2.0 / 3.0 else -1.0 / 3.0))

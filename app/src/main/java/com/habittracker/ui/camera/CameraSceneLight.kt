@@ -32,6 +32,8 @@ internal class CameraSceneLight(
     val rainFrames: Int,
     private val greenCast: Float,
     private val motionSamples: ByteArray,
+    private val sampleColumns: Int,
+    private val sampleRows: Int,
     private val motion: FrameMotion?,
 ) {
     private val samples = lumaHistogram.sum()
@@ -158,13 +160,17 @@ internal class CameraSceneLight(
             return CameraTone(shadows, highlightCompression = shoulder)
         }
 
+        val direction = jpegOrientation / 90
+        if (!preset.prioritizesFace && faceLuma == null && !highContrast) {
+            landscapeForegroundTone(direction)?.let { return it }
+        }
+
         // 밝은 하늘이 화면 중앙까지 차지해도 그 아래 피사체의 밝기를 반영한다.
         val middle = (lumaHistogram.percentile(samples, 35) + median) / 2f
         val dimness = ((142f - middle) / 52f).coerceIn(0f, 1f)
         val faceLimit = faceLuma?.let { ((155f - it) / 60f).coerceIn(0f, 1f) } ?: 1f
         val midtones = 0.028f * dimness * faceLimit
 
-        val direction = jpegOrientation / 90
         val sky = skyHistograms[direction]
         val blueShare = blueSky[direction].toFloat() / samples
         val blueContrast = if (faceLuma == null && !preset.prioritizesFace) {
@@ -182,6 +188,50 @@ internal class CameraSceneLight(
         val center = (((low + high) / 2f - 16f) / 219f).coerceIn(0.70f, 0.88f)
         return if (coverage * detail > blueContrast) CameraTone(shadows, midtones, coverage * detail, center, highlightCompression = shoulder)
         else skyTone
+    }
+
+    private fun landscapeForegroundTone(direction: Int): CameraTone? {
+        val opposite = (direction + 2) % 4
+        val skyCount = maxOf(blueSky[direction], skyHistograms[direction].sum())
+        val oppositeCount = maxOf(blueSky[opposite], skyHistograms[opposite].sum())
+        if (skyCount < samples * 0.12f || skyCount <= oppositeCount * 1.5f) return null
+
+        val upper = IntArray(256)
+        val foreground = IntArray(256)
+        val height = if (direction % 2 == 0) sampleRows else sampleColumns
+        var upperCount = 0
+        var foregroundCount = 0
+        for (row in 0 until sampleRows) {
+            for (column in 0 until sampleColumns) {
+                val y = when (direction) {
+                    0 -> row
+                    1 -> column
+                    2 -> sampleRows - 1 - row
+                    else -> sampleColumns - 1 - column
+                }
+                val value = motionSamples[row * sampleColumns + column].toInt() and 255
+                if (y < height / 3) {
+                    upper[value]++
+                    upperCount++
+                } else if (y >= height / 2) {
+                    foreground[value]++
+                    foregroundCount++
+                }
+            }
+        }
+        if (upperCount == 0 || foregroundCount == 0) return null
+        val skyLower = upper.percentile(upperCount, 25)
+        val groundMiddle = foreground.percentile(foregroundCount, 50)
+        if (skyLower - groundMiddle < 28) return null
+
+        // 파란 하늘의 R 채널도 영향을 덜 받도록 하늘 밝기보다 여유 있게 보정 상한을 잡는다.
+        val ceiling = ((skyLower - 16f - 28f) / 219f).coerceAtMost(0.56f)
+        if (ceiling < 0.42f || (groundMiddle - 16f) / 219f >= ceiling - 0.05f) return null
+        val midtones = 0.075f * ((132f - groundMiddle) / 52f).coerceIn(0f, 1f)
+        if (midtones < 0.015f) return null
+        val groundShadow = foreground.percentile(foregroundCount, 10)
+        val shadows = 0.038f * ((94f - groundShadow) / 70f).coerceIn(0f, 1f)
+        return CameraTone(shadows, midtones, foregroundCeiling = ceiling)
     }
 
     private fun shadowLift(preset: CameraPreset): Float {
@@ -499,6 +549,8 @@ internal fun measureSceneLight(
         rainFrames = rainFrames,
         greenCast = greenCast,
         motionSamples = motion,
+        sampleColumns = columns,
+        sampleRows = rows,
         motion = movement,
     )
 }
@@ -557,6 +609,7 @@ internal data class CameraTone(
     val cloudCenter: Float = 0f,
     val greenCorrection: Float = 0f,
     val highlightCompression: Float = 0f,
+    val foregroundCeiling: Float? = null,
 ) {
     val hasAdjustment: Boolean
         get() = shadows >= 0.015f || midtones >= 0.012f || cloudContrast >= 0.25f ||
@@ -576,7 +629,11 @@ internal data class CameraTone(
         val tint = if (color == TonemapCurve.CHANNEL_GREEN) -0.4f else 0.6f
         val balance = greenCorrection * tint * 4f * output * (1f - output)
         val shoulder = ((output - 0.65f) / 0.35f).coerceIn(0f, 1f)
-        return (output + maxOf(shadowLift, midLift) + contrast + balance -
+        val foregroundWeight = foregroundCeiling?.let { ceiling ->
+            val t = ((ceiling - output) / 0.14f).coerceIn(0f, 1f)
+            t * t * (3f - 2f * t)
+        } ?: 1f
+        return (output + maxOf(shadowLift, midLift) * foregroundWeight + contrast + balance -
             highlightCompression * shoulder * shoulder).coerceIn(0f, 1f)
     }
 }
