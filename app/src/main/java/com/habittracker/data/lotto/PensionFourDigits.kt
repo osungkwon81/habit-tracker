@@ -7,7 +7,10 @@ import kotlin.math.exp
 import kotlin.math.min
 
 // 78073164 → 90621369 → 156236598 → 180723005. 인덱스 0은 추첨 직전 회차다.
-internal class PensionFourDigits(draws: List<PensionLotteryDrawEntity>) {
+internal class PensionFourDigits(
+    draws: List<PensionLotteryDrawEntity>,
+    private val includePreviousUnit: Boolean = false,
+) {
     private val round = draws.first().roundNo + 1
     private val recent = draws.take(32 + 24 + 52).mapIndexed { index, draw ->
         require(draw.roundNo == round - 1 - index && draw.winningNumber.length == 6 &&
@@ -101,11 +104,11 @@ internal class PensionFourDigits(draws: List<PensionLotteryDrawEntity>) {
                 gaps[n] += ((older.aMasks[n] shr units[i]) and 1) - ((older.bMasks[n] shr units[i]) and 1)
             }
         }
-        var mask = ref.aMasks[9]
+        var mask = if (includePreviousUnit) 1023 else ref.aMasks[9]
         for (n in 8 downTo 4) {
             val front = if (n >= 7) 0 else 1
             val weight = ((if (n >= 7) 28 else 10) + gaps[n]).coerceIn(0, 32)
-            mask = maskAfter(mask) { x ->
+            while (Integer.bitCount(mask) > n) mask = maskAfter(mask) { x ->
                 val a = 1024 + (3 * ref.a[front][x] + ref.a[1 - front][x]) / 4
                 val bonus = if ((ref.bMasks[4] shr x) and 1 == 1) 2048 else 0
                 val b = (1024 + ref.b[if (n >= 6) 0 else 1][x] + bonus) / 2
@@ -127,10 +130,15 @@ internal class PensionFourDigits(draws: List<PensionLotteryDrawEntity>) {
         return normalized(raw, reverse = true)
     }
 
+    private fun shortlist(first: IntArray, count: Int, keys: IntArray) =
+        (0..9).sortedByDescending { first[it] * 16 + keys[it] }.take(count)
+
+    fun initialTensMask(unit: Int): Int =
+        shortlist(tensFrequency, 3, tie(78073164000L, round, unit)).sumOf { 1 shl it }
+
     private fun reduce(first: IntArray, count: Int, second: IntArray, seed: Long, suffix: Int): Int {
         val keys = tie(seed, round, suffix)
-        return (0..9).sortedByDescending { first[it] * 16 + keys[it] }
-            .take(count).maxBy { second[it] * 16 + keys[it] }
+        return shortlist(first, count, keys).maxBy { second[it] * 16 + keys[it] }
     }
 
     private val tensFrequency by lazy { weighted(32, 5) { it[4].digitToInt() } }
@@ -163,14 +171,16 @@ internal class PensionFourDigits(draws: List<PensionLotteryDrawEntity>) {
         normalized(raw)
     }
 
-    fun suffix(slot: Int): String {
+    fun suffix(slot: Int): String = suffix(slot, 3, 4, 6)
+
+    fun suffix(slot: Int, tensCount: Int, hundredsCount: Int, thousandsCount: Int): String {
         require(slot in 1..4)
         val last = endsAt(0)[slot - 1]
-        val tens = reduce(tensFrequency, 3, missed, 78073164000L, last)
+        val tens = reduce(tensFrequency, tensCount, missed, 78073164000L, last)
         val two = tens * 10 + last
         val relative = weighted(24, 3) { (10 + it[3].digitToInt() + tens - it[4].digitToInt()) % 10 }
-        val three = reduce(relative, 4, hundredsHistory, 90621369000L, two) * 100 + two
-        val four = reduce(thousandsFrequency, 6, change, 156236598000L, three) * 1000 + three
+        val three = reduce(relative, hundredsCount, hundredsHistory, 90621369000L, two) * 100 + two
+        val four = reduce(thousandsFrequency, thousandsCount, change, 156236598000L, three) * 1000 + three
         return four.toString().padStart(4, '0')
     }
 }

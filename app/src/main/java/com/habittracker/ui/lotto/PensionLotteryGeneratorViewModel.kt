@@ -97,7 +97,7 @@ class PensionLotteryGeneratorViewModel(
 
     private fun directAnalysis(saved: List<PensionLotteryDrawEntity>): PensionLotteryGeneratorAnalysis? {
         val analysis = buildGeneratorAnalysis(saved, softLastDigit = true) ?: return null
-        return analysis.copy(generationSnapshot = analysis.generationSnapshot.forFourDigits(PensionPairMethod.CASE_18487575))
+        return analysis.copy(generationSnapshot = analysis.generationSnapshot.forFourDigits(PensionPairMethod.CASE_6170005370782))
     }
 
     internal fun refreshExperiments() = experimentOperation { reloadExperiments() }
@@ -281,6 +281,8 @@ class PensionLotteryGeneratorViewModel(
                                 active.lastOrNull { it.firstFourSlot == 2 }?.winningNumber ?: requireNotNull(first)
                             } else null
                             val pair = when (method) {
+                                PensionPairMethod.CASE_6170005370782 ->
+                                    generator.pair(start, previous, excluded, useCase6170005370782 = true)
                                 PensionPairMethod.CASE_18487575 -> generator.pair(start, previous, excluded)
                                 PensionPairMethod.LEGACY -> {
                                     val suffixes = PensionFourDigits(savedDraws)
@@ -401,7 +403,7 @@ class PensionLotteryGeneratorViewModel(
                             require(target.generationSnapshot?.inputDataHash == snapshot.inputDataHash) { GENERATION_INPUT_CHANGED_MESSAGE }
                             target.winningNumber.takeLast(4)
                         } else null
-                        if (method == PensionPairMethod.CASE_18487575) {
+                        if (method == PensionPairMethod.CASE_18487575 || method == PensionPairMethod.CASE_6170005370782) {
                             PensionCase18487575(savedDraws).replacement(requireNotNull(slot), target.winningNumber, fixed, excluded + shown)
                         } else {
                             val sampler = Pension3019875Sampler(savedDraws, seed, excluded + shown) { context.ensureActive() }
@@ -2303,10 +2305,12 @@ internal const val PENSION_CASE3019875_SOURCE = "3019875번 · 유사 구간"
 internal const val PENSION_CASE3019875_REPLACEMENT = "3019875번 · 개별 재생성"
 internal const val PENSION_FOUR_DIGITS_PIPELINE = "pension-78073164-90621369-156236598-180723005-pairs-v1"
 internal const val PENSION_CASE18487575_PIPELINE = "pension-18487575-pairs-v1"
+internal const val PENSION_CASE6170005370782_PIPELINE = "pension-6170005370782-pairs-v1"
 
 internal enum class PensionPairMethod(val number: String, val pipeline: String) {
     LEGACY("180723005", PENSION_FOUR_DIGITS_PIPELINE),
-    CASE_18487575("18487575", PENSION_CASE18487575_PIPELINE);
+    CASE_18487575("18487575", PENSION_CASE18487575_PIPELINE),
+    CASE_6170005370782("6170005370782", PENSION_CASE6170005370782_PIPELINE);
 
     val sources = listOf("${number}번 · 1~2세트", "${number}번 · 3~4세트")
     val replacementSource = "${number}번 · 개별 재생성"
@@ -2378,8 +2382,10 @@ internal fun PensionLotteryGenerationSnapshot.forFourDigits(
         if (replacement) put("replacementPolicy", "keep-last-four-v1")
         else put("firstFourSelectionPolicy", method.pipeline)
         put("roundPool", LotteryCandidateArchive.PENSION_ROUND_POOL)
-        if (method == PensionPairMethod.CASE_18487575) {
-            put("proposalPolicy", "a_18296151_1165500_7769126_149329_18487575")
+        if (method == PensionPairMethod.CASE_18487575 || method == PensionPairMethod.CASE_6170005370782) {
+            val basePolicy = "a_18296151_1165500_7769126_149329_18487575"
+            put("proposalPolicy", if (method == PensionPairMethod.CASE_6170005370782 && !replacement)
+                "${basePolicy}_6170005370782" else basePolicy)
             put("prefixRepair", "keep_suffix4_step37")
         } else put("proposalPolicy", "nearest_20_prefix_45_percent")
         put("batchLastDigitPolicy", "distinct_ascending_two_at_a_time")

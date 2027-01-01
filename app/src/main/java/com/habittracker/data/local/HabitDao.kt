@@ -65,6 +65,8 @@ data class PensionNumberDrawRow(
     val roundNo: Int, val number: String?, val winningNumber: String?, val bonusNumber: String?, val hiddenOnly: Boolean,
 )
 
+data class PensionPurchaseNumberRow(val roundNo: Int, val number: String)
+
 /**
  * Room이 구현체를 자동 생성하는 데이터 접근 인터페이스다.
  * `Flow` 반환 조회는 테이블이 바뀌면 새 결과를 방출하고, `suspend` 함수는 코루틴에서 실행한다.
@@ -334,6 +336,11 @@ interface HabitDao {
     @Query("""SELECT DISTINCT pension_number FROM lotto_purchase
         WHERE lotto_type = '연금' AND round_no = :roundNo AND pension_number IS NOT NULL""")
     fun observePurchasedPensionNumbers(roundNo: Int): Flow<List<String>>
+
+    @Query("""SELECT round_no AS roundNo, pension_number AS number FROM lotto_purchase
+        WHERE lotto_type = '연금' AND round_no IS NOT NULL AND pension_number IS NOT NULL
+        ORDER BY id""")
+    fun observeNumberedPensionPurchases(): Flow<List<PensionPurchaseNumberRow>>
 
     @Query("""SELECT target_round_no AS round_no FROM pension_lottery_generated_number
         WHERE target_round_no < :before AND is_control = 0 AND is_hidden = 0 AND generation_id NOT LIKE 'backup:%'

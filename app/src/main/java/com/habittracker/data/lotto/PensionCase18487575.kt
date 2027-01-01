@@ -17,6 +17,26 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
     }
     private val past = history.toHashSet()
     private val four by lazy { generate() }
+    private val adjustedFour by lazy {
+        // 과거 적중 기록은 조정 전 18487575번의 네 세트로 계산한다.
+        adjustForPurchase { offset -> PensionCase18487575(draws.subList(offset, draws.size)).generate() }
+    }
+
+    private fun adjustForPurchase(priorSets: (Int) -> IntArray) =
+        PensionCase6170005370782(round, history).adjust(
+            base = four,
+            priorSets = priorSets,
+            allowed = { slot, number -> fits(number, four.getOrNull(slot - 1), four.getOrNull(slot + 1)) },
+        )
+
+    // 939의 과거 E 발급도 동일한 원본을 참조한다.
+    fun laboratoryBaseline(lookback: Int = 32): Array<IntArray> {
+        val cases = mutableMapOf(0 to this)
+        fun at(offset: Int) = cases.getOrPut(offset) { PensionCase18487575(draws.subList(offset, draws.size)) }
+        return Array(min(lookback, round - 18) + 1) { offset ->
+            at(offset).adjustForPurchase { age -> at(offset + age).four }
+        }
+    }
     private val Int.unit get() = this % 10
     private val Int.ten get() = this / 10 % 10
     private val Int.hundred get() = this / 100 % 10
@@ -56,12 +76,13 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
         return IntArray(4) { requireNotNull(fixed[it]) }
     }
 
-    fun pair(start: Int, previous: String?, excluded: Set<String>): List<String> {
+    fun pair(start: Int, previous: String?, excluded: Set<String>, useCase6170005370782: Boolean = false): List<String> {
         require(start == 1 || start == 3)
+        val numbers = if (useCase6170005370782) adjustedFour else four
         val blocked = excluded.mapTo(hashSetOf()) { it.toInt() }
         var left = if (start == 3) requireNotNull(previous).toInt() else null
         return (start - 1..start).map { i ->
-            val value = available(four[i], left, null, blocked)
+            val value = available(numbers[i], left, null, blocked)
             left = value
             value.toString().padStart(6, '0')
         }
@@ -83,6 +104,57 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
         val front = adjustFirst(placement, priority)
         val back = adjustLast(front, priority)
         return adjustSuffix(back, priority)
+    }
+
+    private enum class Adjustment {
+        STANDARD, FREE_FRONT, FREE_BACK, FREE_SAME, FREE_ORDER,
+        FRONT_LOW, FRONT_HIGH, BACK_LOW, BACK_HIGH, SUFFIX_LOW, SUFFIX_HIGH, KEEP_UNIT, KEEP_TEN;
+
+        fun scale(cost: Int, low: Adjustment, high: Adjustment) = when (this) {
+            low -> cost / 2
+            high -> cost * 3 / 2
+            else -> cost
+        }
+    }
+
+    class LaboratorySignals(val initialTens: IntArray, val support: IntArray)
+
+    // 8630005461497번은 원본의 십의 자리 후보와 실험 당시 31개 중간 결과의 끝 두 자리 빈도를 쓴다.
+    fun laboratorySignals(): LaboratorySignals {
+        val endings = PensionFourDigits(draws)
+        val initialTens = IntArray(10)
+        val support = IntArray(100)
+        fun count(row: IntArray) = row.forEach { support[it % 100]++ }
+        fun raw(digits: PensionFourDigits = endings, tens: Int = 3, hundreds: Int = 4, thousands: Int = 6) =
+            IntArray(4) { complete(digits.suffix(it + 1, tens, hundreds, thousands).toInt()) }
+
+        val base = raw()
+        base.forEach { initialTens[it.unit] = endings.initialTensMask(it.unit) }
+        val priority = prioritize(base)
+        val placement = place(base, priority)
+        val front = adjustFirst(placement, priority)
+        val back = adjustLast(front, priority)
+        listOf(base, priority, placement, front, back, four).forEach(::count)
+
+        fun finish(row: IntArray, order: IntArray = prioritize(row), placed: IntArray = place(row, order)) {
+            count(adjustSuffix(adjustLast(adjustFirst(placed, order), order), order))
+        }
+        finish(base, base)
+        finish(base, priority, if (legal(base)) base else repair(base))
+        count(adjustSuffix(adjustLast(placement, priority), priority))
+        count(adjustSuffix(front, priority))
+        count(back)
+
+        for (width in intArrayOf(1, 2, 4, 5, 10)) finish(raw(tens = width))
+        finish(raw(PensionFourDigits(draws, includePreviousUnit = true)))
+        finish(raw(hundreds = 10))
+        finish(raw(thousands = 10))
+        for (variant in Adjustment.entries) {
+            if (variant == Adjustment.STANDARD) continue
+            val first = adjustFirst(placement, priority, variant)
+            count(adjustSuffix(adjustLast(first, priority, variant), priority, variant))
+        }
+        return LaboratorySignals(initialTens, support)
     }
 
     private fun keys(seed: Long, inverse: Boolean): IntArray {
@@ -276,11 +348,11 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
     private fun legal(row: IntArray) = row.indices.all { i -> fits(row[i], row.getOrNull(i - 1), null) }
 
     // 7769126번. 우선순위 상위 두 끝자리는 보호한다.
-    private fun adjustFirst(base: IntArray, priority: IntArray): IntArray {
+    private fun adjustFirst(base: IntArray, priority: IntArray, variant: Adjustment = Adjustment.STANDARD): IntArray {
         val result = base.copyOf()
         for (slot in 0..1) {
             val x = base[slot]
-            if (priority.priorityOf(x) < 2) continue
+            if (variant != Adjustment.FREE_FRONT && priority.priorityOf(x) < 2) continue
             val raw = Array(5) { DoubleArray(10) }
             val n63 = min(63, history.size)
             for (i in 0 until min(180, history.size)) {
@@ -301,7 +373,8 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
             }
             val scores = IntArray(10)
             intArrayOf(-4, 7, 1, -6, 7).forEachIndexed { i, weight -> scores.addFeature(raw[i], weight) }
-            val choice = choose(scores, x.ten, 50 * (17 + 2 * slot))
+            val cost = variant.scale(50 * (17 + 2 * slot), Adjustment.FRONT_LOW, Adjustment.FRONT_HIGH)
+            val choice = choose(scores, x.ten, cost)
             result[slot] += (choice.digit - x.ten) * 10
         }
         if (legal(result)) return result
@@ -362,11 +435,12 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
         return scores
     }
 
-    private fun adjustLast(base: IntArray, priority: IntArray): IntArray {
+    private fun adjustLast(base: IntArray, priority: IntArray, variant: Adjustment = Adjustment.STANDARD): IntArray {
         val choices = (2..3).map { slot ->
             val x = base[slot]
-            val protection = if (priority.priorityOf(x) < 2) 10 else 0
-            choose(similarScores(x), x.ten, 40 * (9 + protection - 2 * (slot - 2)))
+            val protection = if (variant != Adjustment.FREE_BACK && priority.priorityOf(x) < 2) 10 else 0
+            val cost = variant.scale(40 * (9 + protection - 2 * (slot - 2)), Adjustment.BACK_LOW, Adjustment.BACK_HIGH)
+            choose(similarScores(x), x.ten, cost)
         }
         val pick = if (choices[0].margin >= choices[1].margin) 0 else 1
         val slot = pick + 2
@@ -412,20 +486,22 @@ internal class PensionCase18487575(private val draws: List<PensionLotteryDrawEnt
     }
 
     // 18487575번은 네 번째 번호만 교체 대상으로 삼고 뒤 두 번호를 다시 정렬한다.
-    private fun adjustSuffix(base: IntArray, priority: IntArray): IntArray {
+    private fun adjustSuffix(base: IntArray, priority: IntArray, variant: Adjustment = Adjustment.STANDARD): IntArray {
         val scores = suffixScores()
         val old = base[3] % 100
         val rank = priority.priorityOf(old)
-        val protection = if (rank < 2) 5 else 0
-        val same = if (rank < 4 && old == priority[rank] % 100) 7 else 0
-        val cost = 40 * (7 + protection + same)
+        val protection = if (variant != Adjustment.FREE_ORDER && rank < 2) 5 else 0
+        val same = if (variant != Adjustment.FREE_SAME && rank < 4 && old == priority[rank] % 100) 7 else 0
+        val cost = variant.scale(40 * (7 + protection + same), Adjustment.SUFFIX_LOW, Adjustment.SUFFIX_HIGH)
         var best = 0
         var chosen = old
         for (unit in base[1].unit + 1..9) {
             if (unit == base[2].unit) continue
+            if (variant == Adjustment.KEEP_UNIT && unit != old.unit) continue
+            if (variant == Adjustment.KEEP_TEN && unit == old.unit) continue
             for (ten in 0..9) {
                 val y = ten * 10 + unit
-                if (y == old) continue
+                if (y == old || (variant == Adjustment.KEEP_TEN && ten != old.ten)) continue
                 val value = scores[y] - scores[old] - cost + (if (unit != old.unit) 40 else 0)
                 if (value > best) {
                     best = value

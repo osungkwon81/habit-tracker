@@ -36,25 +36,28 @@ class PensionExperimentFlowTest {
     private val target get() = draws(61).first()
 
     @Test fun laboratoryReplaysFrozenNumbersAndKeepsEachMethodSeparate() {
-        val history = PensionLotterySeedData.draws.sortedByDescending { it.roundNo }
-        // 9시간 실험 발급표. 앞자리 0과 네 세트의 발급 순서도 대조한다.
+        val history = pensionHistoryThrough345()
+        // 939와 T04의 시드 순번 0 발급표. 앞자리 0, 재정렬, 동점과 기존 1등을 대조한다.
         val examples = listOf(
-            Triple(18, "786300 519303 106744 716309", "272217 262217 272216 262216"),
-            Triple(19, "919701 099394 834187 889309", "859219 859819 859216 879219"),
-            Triple(44, "205532 845525 205566 654618", "668827 668828 668817 668818"),
-            Triple(283, "653503 763507 653508 763519", "533650 533659 533850 533859"),
-            Triple(285, "683730 232682 092656 479309", "027024 027025 027824 020024"),
-            Triple(304, "281920 234931 584934 274949", "233982 233984 283982 233582"),
+            Triple(18, "786300 519323 106744 716309", "786300 519303 106744 716359"),
+            Triple(19, "909701 099394 429395 889819", "919701 099394 429395 889359"),
+            Triple(150, "365343 957324 355335 227327", "365363 957324 355385 227327"),
+            Triple(283, "653503 763577 653508 763519", "653583 763527 653508 763519"),
+            Triple(284, "172356 012387 172358 012309", "172356 012327 172358 012309"),
+            Triple(304, "281920 234931 584934 274949", "281920 234931 584964 274949"),
+            Triple(328, "409021 329022 599013 329018", "709021 329022 599053 329044"),
+            Triple(337, "842812 852636 512887 142898", "842892 852636 512887 142818"),
+            Triple(346, "599840 219836 189877 229829", "219836 189817 599848 229829"),
         )
         for ((round, one, two) in examples) {
             val prior = history.filter { it.roundNo < round }
             val numbers = PensionLaboratoryNumbers(prior).generate()
-            assertEquals("${round}회 실험 1", one.split(' '), numbers.getValue(PensionLabMethod.PORTFOLIO))
-            assertEquals("${round}회 실험 2", two.split(' '), numbers.getValue(PensionLabMethod.RANK))
+            assertEquals("${round}회 실험 1", one.split(' '), numbers.getValue(PensionLabMethod.MOVEMENT))
+            assertEquals("${round}회 실험 2", two.split(' '), numbers.getValue(PensionLabMethod.UNUSED_TEN))
             val random = numbers.getValue(PensionLabMethod.UNIFORM)
             assertEquals(4, random.distinct().size)
             assertTrue(random.all { it.matches(Regex("[0-9]{6}")) })
-            assertEquals(numbers, PensionLaboratoryNumbers(prior).generate())
+            if (round == 19) assertEquals(numbers, PensionLaboratoryNumbers(prior).generate())
         }
     }
 
@@ -72,9 +75,11 @@ class PensionExperimentFlowTest {
             val lab = PensionLaboratory(fixture.context, database, { backups++ }) { clock }
             assertNull(lab.prepare())
             val pending = lab.observe().first()
-            assertEquals(0, pending.count)
+            assertEquals(0, pending.comparisons.single().count)
             val frozen = pending.rounds.single()
             assertEquals(19, frozen.round)
+            assertEquals(PensionLabVersion.CURRENT, frozen.version)
+            assertEquals(setOf("9390000818969", "T04", "uniform"), frozen.sets.keys.map { it.id }.toSet())
             assertEquals(12, frozen.sets.values.sumOf { it.size })
             assertTrue(frozen.sets.values.flatten().all { it.positions == null && it.rank == null })
             clock = clock.plusHours(1)
@@ -82,16 +87,16 @@ class PensionExperimentFlowTest {
             assertEquals(frozen, lab.observe().first().rounds.single())
             assertEquals(1, backups)
             clock = lotteryEvaluationDeadline(LotteryProduct.PENSION_720, 20)
-            dao.upsertPensionLotteryDraw(history.getValue(19).copy(bonusNumber = "859819"))
+            dao.upsertPensionLotteryDraw(history.getValue(19).copy(winningNumber = "919701", bonusNumber = "099394"))
             val report = lab.observe().first()
             assertEquals(19, report.rounds.single().round)
-            assertEquals(1, report.count)
-            val totals = report.totals.getValue(PensionLabMethod.RANK)
+            assertEquals(1, report.comparisons.single().count)
+            val totals = report.comparisons.single().totals.getValue(PensionLabMethod.UNUSED_TEN)
             assertEquals(1, totals.winningRounds)
             assertEquals(1, totals.byRank[PensionLotteryPrizeRank.FIRST])
             assertEquals(1, totals.byRank[PensionLotteryPrizeRank.BONUS])
             assertFalse(totals.byRank.containsKey(PensionLotteryPrizeRank.SECOND))
-            assertEquals(3, totals.exactFive)
+            assertEquals(0, totals.exactFive)
             assertTrue(dao.getPensionLotteryPurchasesByRound(19).isEmpty())
             assertTrue(dao.observePensionLotteryGeneratedNumbers().first().isEmpty())
             dao.upsertPensionLotteryDraw(history.getValue(20))
@@ -102,14 +107,65 @@ class PensionExperimentFlowTest {
         }
     }
 
-    @Test fun case18487575MatchesBothPairsOfTheFrozenExperiment() {
-        // H4의 입력에는 회차와 여섯 자리만 쓰므로 보충한 테스트 행의 조는 임의의 값이다.
+    @Test fun laboratoryKeepsFrozenLegacyRoundAndSeparatesNewTotals() = runBlocking {
+        val fixture = PensionRecordFixture()
+        val database = androidx.room.Room.inMemoryDatabaseBuilder(
+            fixture.context, com.habittracker.data.local.HabitTrackerDatabase::class.java,
+        ).build()
+        try {
+            val dao = database.habitDao()
+            val history = PensionLotterySeedData.draws.associateBy { it.roundNo }
+            for (r in 1..18) dao.upsertPensionLotteryDraw(history.getValue(r))
+            var clock = lotteryEvaluationDeadline(LotteryProduct.PENSION_720, 19).minusDays(1)
+            val lab = PensionLaboratory(fixture.context, database, {}) { clock }
+            val original = mapOf(
+                "version" to 1, "round" to 19, "through" to 18, "fixedAt" to clock.toString(),
+                "inputHash" to pensionGenerationInputHash(dao.getAllPensionLotteryDraws()),
+                "settings" to mapOf("implementation" to "pension-laboratory-v1"),
+                "numbers" to mapOf(
+                    "310138435241" to listOf("919701", "099394", "834187", "889309"),
+                    "820004447280" to listOf("859219", "859819", "859216", "879219"),
+                    "uniform" to listOf("000001", "000002", "000003", "000004"),
+                ),
+            )
+            val file = File(fixture.root, "lottery-candidates/pension-laboratory/19.json")
+            check(file.parentFile!!.mkdirs())
+            fixture.write(file, original + ("recordHash" to LottoDesignRecordJson.hash(original)))
+            val bytes = file.readBytes()
+            assertEquals(PensionLabVersion.PREVIOUS, lab.observe().first().rounds.single().version)
+            assertArrayEquals(bytes, file.readBytes())
+            clock = lotteryEvaluationDeadline(LotteryProduct.PENSION_720, 20).minusDays(1)
+            dao.upsertPensionLotteryDraw(history.getValue(19).copy(bonusNumber = "859819"))
+            assertNull(lab.prepare())
+            clock = lotteryEvaluationDeadline(LotteryProduct.PENSION_720, 21)
+            dao.upsertPensionLotteryDraw(history.getValue(20))
+            val groups = lab.observe().first().comparisons.associateBy { it.version }
+            val legacy = groups.getValue(PensionLabVersion.PREVIOUS)
+            val current = groups.getValue(PensionLabVersion.CURRENT)
+            assertEquals(1, legacy.count)
+            assertEquals(1, current.count)
+            assertEquals(3, legacy.totals.getValue(PensionLabMethod.RANK).exactFive)
+            assertEquals(4, current.totals.getValue(PensionLabMethod.MOVEMENT).setCount)
+            assertFalse(current.totals.containsKey(PensionLabMethod.RANK))
+            assertArrayEquals(bytes, file.readBytes())
+        } finally {
+            database.close()
+        }
+    }
+
+    private fun pensionHistoryThrough345(): List<PensionLotteryDrawEntity> {
+        // 두 방식 모두 회차와 여섯 자리만 쓰므로 보충한 테스트 행의 조는 임의의 값이다.
         val supplement = listOf(
             "642752", "125905", "439582", "698740", "008973", "956029", "259311", "791034",
             "668912", "354154", "136515", "194892", "194929", "051131", "574169", "980317",
+            "408182",
         ).mapIndexed { i, n -> PensionLotteryDrawEntity(329 + i, 1, n) }
-        val history = (PensionLotterySeedData.draws.filter { it.roundNo <= 328 } + supplement)
+        return (PensionLotterySeedData.draws.filter { it.roundNo <= 328 } + supplement)
             .sortedByDescending { it.roundNo }
+    }
+
+    @Test fun case18487575MatchesBothPairsOfTheFrozenExperiment() {
+        val history = pensionHistoryThrough345()
         val digest = java.security.MessageDigest.getInstance("SHA-256")
         for (round in 2..345) {
             val prior = history.filter { it.roundNo < round }
@@ -126,6 +182,59 @@ class PensionExperimentFlowTest {
         // research/pension/pair-18296151-345/issued-H4.dat
         assertEquals("286946349043d6e56d9f8b11c0da0dcb1cb2f30e28ad1241b6e34cc111e642ba",
             digest.digest().joinToString("") { "%02x".format(it) })
+    }
+
+    @Test fun case6170005370782ReplaysTheFrozenSelectionAndOnlyAdjustsOneTen() {
+        val history = pensionHistoryThrough345()
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        val examples = mapOf(
+            32 to "835392 595345 268376 898339",
+            54 to "675354 071375 091336 461377",
+            283 to "653503 763527 653508 763519",
+            284 to "172356 012357 172358 012309",
+            302 to "979920 639927 009988 639929",
+            346 to "219836 189877 599848 229829",
+        )
+        var changed = 0
+        for (round in 18..346) {
+            val prior = history.filter { it.roundNo < round }
+            val generator = PensionCase18487575(prior)
+            fun issue(adjust: Boolean): List<String> {
+                val first = generator.pair(1, null, emptySet(), useCase6170005370782 = adjust)
+                return first + generator.pair(3, first.last(), first.toSet(), useCase6170005370782 = adjust)
+            }
+            val original = issue(false)
+            val issued = issue(true)
+            examples[round]?.let { assertEquals(it, issued.joinToString(" ")) }
+            if (round <= 282) digest.update(issued.joinToString("").toByteArray())
+            if (original != issued) changed++
+            assertTrue(issued.indices.count { issued[it] != original[it] } <= 1)
+            issued.forEachIndexed { i, number ->
+                assertEquals(original[i].removeRange(4, 5), number.removeRange(4, 5))
+            }
+            assertTrue(prior.none { it.winningNumber in issued })
+            assertTrue(issued.zipWithNext().all { (a, b) ->
+                a.last() < b.last() && a.indices.count { a[it] != b[it] } >= 3
+            })
+        }
+        // 실험에서 283회 이후를 열기 전 고정한 18~282회 네 세트의 순서 포함 해시.
+        assertEquals("37ac2f711c84826ebeabd4e4a88173a4b786633e7fbdba75490d88625a280a10",
+            digest.digest().joinToString("") { "%02x".format(it) })
+        assertEquals(68, changed)
+    }
+
+    @Test fun case6170005370782SoldOutKeepsTheAdjustedSuffixAndOriginalReplacementRule() {
+        val prior = pensionHistoryThrough345().filter { it.roundNo < 283 }
+        val generator = PensionCase18487575(prior)
+        val first = generator.pair(1, null, emptySet(), useCase6170005370782 = true)
+        val last = generator.pair(3, first.last(), first.toSet(), useCase6170005370782 = true)
+        val fixed = mapOf(1 to first[0], 3 to last[0], 4 to last[1])
+        val blocked = (first + last).toSet()
+        assertEquals("763527", first[1])
+        val replaced = generator.replacement(2, first[1], fixed, blocked)
+        assertEquals("133527", replaced)
+        assertEquals(first[1].takeLast(4), replaced.takeLast(4))
+        assertNotEquals(replaced, generator.replacement(2, replaced, fixed, blocked + replaced))
     }
 
     @Test fun case18487575KeepsTheSuffixAndBothNeighborsOnReplacement() {

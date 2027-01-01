@@ -65,6 +65,7 @@ import com.habittracker.ui.lotto.usesCase3019875
 import com.habittracker.ui.lotto.PENSION_FOUR_DIGITS_PIPELINE
 import com.habittracker.ui.lotto.PENSION_CASE18487575_PIPELINE
 import com.habittracker.ui.lotto.pairMethod
+import com.habittracker.ui.lotto.PENSION_CASE6170005370782_PIPELINE
 import com.habittracker.data.lotto.LottoGenerationSnapshot
 import com.habittracker.data.lotto.LottoControlComparison
 import com.habittracker.data.lotto.LottoNumberGenerator
@@ -947,7 +948,7 @@ class HabitRepository(
                     com.habittracker.ui.lotto.PENSION_PRIZE_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE36_PIPELINE,
                     com.habittracker.ui.lotto.PENSION_CASE557_PIPELINE, com.habittracker.ui.lotto.PENSION_CASE55837_PIPELINE,
                     com.habittracker.ui.lotto.PENSION_CASE3019875_PIPELINE, PENSION_FOUR_DIGITS_PIPELINE,
-                    PENSION_CASE18487575_PIPELINE)) {
+                    PENSION_CASE18487575_PIPELINE, PENSION_CASE6170005370782_PIPELINE)) {
                 val suffix = recommendations.single().winningNumber.takeLast(2)
                 require(habitDao.getRecentPensionRecommendations(targetRound, replacesRecommendationId).none { it.endsWith(suffix) }) {
                     "${targetRound}회차 묶음에 같은 끝 두 자리가 있습니다. 번호를 다시 생성해 주세요."

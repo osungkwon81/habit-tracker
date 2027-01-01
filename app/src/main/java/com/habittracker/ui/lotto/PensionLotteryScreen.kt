@@ -60,10 +60,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.habittracker.data.local.entity.PensionLotteryDrawEntity
 import com.habittracker.data.local.model.LottoPeriodStatRow
-import com.habittracker.data.lotto.PensionLabMethod
-import com.habittracker.data.lotto.PensionLabReport
+import com.habittracker.data.lotto.PensionLabComparison
 import com.habittracker.data.lotto.PensionLabRound
+import com.habittracker.data.lotto.PensionLabVersion
 import com.habittracker.data.lotto.PensionLabSet
+import com.habittracker.data.lotto.PensionLabTotals
 import com.habittracker.data.lotto.PensionLotteryPrizeRank
 import com.habittracker.ui.digitsOnly
 import com.habittracker.ui.components.AppActionNotice
@@ -137,13 +138,15 @@ fun PensionLotteryScreen(
                     item { AppLoadingCard("실험 기록 불러오는 중") }
                 } else {
                     laboratory.issue?.let { item { AppStatusText(it) } }
-                    if (laboratory.count > 0) item { PensionLaboratorySummary(laboratory) }
-                    val latestResult = laboratory.rounds.firstOrNull { it.draw != null }
-                    items(laboratory.rounds, key = { "lab-${it.round}" }) { row ->
-                        if (row.round == latestResult?.round) {
-                            AppTableRow(listOf("회차", "구입") + PensionLabMethod.entries.map { it.label }, header = true)
+                    laboratory.comparisons.forEach { comparison ->
+                        if (comparison.count > 0) item { PensionLaboratorySummary(comparison) }
+                        val latestResult = comparison.rounds.firstOrNull { it.draw != null }
+                        items(comparison.rounds, key = { "lab-${it.round}" }) { row ->
+                            if (row.round == latestResult?.round) {
+                                AppTableRow(listOf("회차", "실제 구매") + row.version.visible.map { it.label }, header = true)
+                            }
+                            PensionLaboratoryRound(row, showMethods = comparison.count == 0)
                         }
-                        PensionLaboratoryRound(row, showMethods = laboratory.count == 0)
                     }
                 }
             }
@@ -351,44 +354,42 @@ private fun PensionLotteryTabSelector(
 }
 
 @Composable
-private fun PensionLaboratorySummary(report: PensionLabReport) {
+private fun PensionLaboratorySummary(report: PensionLabComparison) {
+    val columns = listOf(report.purchases) + report.version.visible.map { report.totals.getValue(it) }
+    val title = if (report.version == PensionLabVersion.CURRENT) "누적" else "이전 실험 ${report.version.number}차"
     AppSectionCard {
-        Text("누적 ${report.count}회 · 각 ${report.count * 4}세트", style = MaterialTheme.typography.titleMedium)
-        PensionLabTable("구분", showMethods = true) {
-            PensionLabCountRow("당첨 회차") { "${report.totals.getValue(it).winningRounds}회" }
+        Text("$title ${report.count}회", style = MaterialTheme.typography.titleMedium)
+        PensionLabTable("구분", report.version, showMethods = true) {
+            PensionLabCountRow("세트 수", columns) { it.setCount.toString() }
+            PensionLabCountRow("당첨/전체", columns) { "${it.winningRounds}/${it.roundCount}" }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             PensionLotteryPrizeRank.entries.filter { it != PensionLotteryPrizeRank.SECOND }.forEach { rank ->
-                PensionLabCountRow(rank.label) { method ->
-                    (report.totals.getValue(method).byRank[rank] ?: 0).toString()
-                }
+                PensionLabCountRow(rank.label, columns) { (it.byRank[rank] ?: 0).toString() }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            PensionLabCountRow("5자리 일치") { report.totals.getValue(it).exactFive.toString() }
-            PensionLabCountRow("4자리 일치") { report.totals.getValue(it).exactFour.toString() }
+            PensionLabCountRow("5자리 일치", columns) { it.exactFive.toString() }
+            PensionLabCountRow("4자리 일치", columns) { it.exactFour.toString() }
         }
         if (report.bonusPending > 0) AppSupportText("보너스 미확인 ${report.bonusPending}회")
     }
 }
 
 @Composable
-private fun PensionLabTable(first: String, showMethods: Boolean, content: @Composable () -> Unit) {
-    val minimum = (310 * LocalDensity.current.fontScale).dp
+private fun PensionLabTable(first: String, version: PensionLabVersion, showMethods: Boolean, content: @Composable () -> Unit) {
+    val minimum = (320 * LocalDensity.current.fontScale).dp
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val tableWidth = maxOf(maxWidth, minimum)
         Row(Modifier.horizontalScroll(rememberScrollState())) {
             Column(Modifier.width(tableWidth), verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(first, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-                    PensionLabMethod.entries.forEach { method ->
+                    Text("실제 구매", modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    version.visible.forEach { method ->
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(method.label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                             if (showMethods) {
-                                val name = when (method) {
-                                    PensionLabMethod.PORTFOLIO -> "기존 보완"
-                                    PensionLabMethod.RANK -> "자리별"
-                                    PensionLabMethod.UNIFORM -> "균등"
-                                }
-                                Text(name, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(method.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -401,12 +402,12 @@ private fun PensionLabTable(first: String, showMethods: Boolean, content: @Compo
 }
 
 @Composable
-private fun PensionLabCountRow(label: String, value: (PensionLabMethod) -> String) {
+private fun PensionLabCountRow(label: String, columns: List<PensionLabTotals>, value: (PensionLabTotals) -> String) {
     Row(Modifier.fillMaxWidth()) {
         Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        PensionLabMethod.entries.forEach { method ->
-            val text = value(method)
-            val empty = text == "0" || text == "0회"
+        columns.forEach { totals ->
+            val text = if (totals.roundCount == 0) "—" else value(totals)
+            val empty = text == "—" || text == "0" || text.startsWith("0/")
             Text(text, modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (empty) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
@@ -430,38 +431,43 @@ private fun PensionLaboratoryRound(row: PensionLabRound, showMethods: Boolean) {
         .sizeIn(minHeight = 48.dp)
     if (draw == null) {
         Row(toggle, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text("${row.round}회 · 결과 대기", style = MaterialTheme.typography.titleMedium)
+            val label = if (row.version != PensionLabVersion.CURRENT) "이전 실험 · 결과 대기" else "결과 대기"
+            Text("${row.round}회 · $label", style = MaterialTheme.typography.titleMedium)
             Text("번호 $arrow", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
     } else {
         val purchase = if (row.purchases.isEmpty()) "미기록" else pensionLabRanks(row.purchases)
         AppTableRow(
-            values = listOf("${row.round} $arrow", purchase) + PensionLabMethod.entries.map { pensionLabRanks(row.sets.getValue(it)) },
+            values = listOf("${row.round} $arrow", purchase) + row.version.visible.map { pensionLabRanks(row.sets.getValue(it)) },
             modifier = toggle,
         )
     }
     if (!expanded) return
     AppSectionCard {
         if (draw != null) {
-            val purchased = if (row.purchases.isEmpty()) "" else " · 구입 ${row.purchases.size}세트"
-            AppSupportText("${draw.groupNo}조 ${draw.winningNumber} · 보너스 ${draw.bonusNumber ?: "미확인"}$purchased")
+            AppSupportText("${draw.groupNo}조 ${draw.winningNumber} · 보너스 ${draw.bonusNumber ?: "미확인"}")
         }
         val match = SpanStyle(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-        PensionLabTable("세트", showMethods) {
-            repeat(4) { index ->
+        val columns = listOf(row.purchases) + row.version.visible.map { row.sets.getValue(it) }
+        PensionLabTable("세트", row.version, showMethods) {
+            repeat(columns.maxOf { it.size }) { index ->
                 Row(Modifier.fillMaxWidth().padding(vertical = AppSpacing.xs)) {
                     Text("${index + 1}세트", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    PensionLabMethod.entries.forEach { method ->
-                        val set = row.sets.getValue(method)[index]
+                    columns.forEach { sets ->
+                        val set = sets.getOrNull(index)
                         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(buildAnnotatedString {
-                                set.number.forEachIndexed { p, digit ->
-                                    if (draw != null && draw.winningNumber[p] == digit) {
-                                        withStyle(match) { append(digit) }
-                                    } else append(digit)
-                                }
-                            }, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium)
-                            if (draw != null) PensionLabSetResult(set)
+                            if (set == null) {
+                                Text("—", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            } else {
+                                Text(buildAnnotatedString {
+                                    set.number.forEachIndexed { p, digit ->
+                                        if (draw != null && draw.winningNumber[p] == digit) {
+                                            withStyle(match) { append(digit) }
+                                        } else append(digit)
+                                    }
+                                }, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyLarge)
+                                if (draw != null) PensionLabSetResult(set)
+                            }
                         }
                     }
                 }

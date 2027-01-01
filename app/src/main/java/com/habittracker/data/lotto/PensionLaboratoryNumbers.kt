@@ -4,45 +4,96 @@ import com.habittracker.data.local.entity.PensionLotteryDrawEntity
 import java.util.SplittableRandom
 import kotlin.math.abs
 import kotlin.math.min
-import kotlin.math.roundToInt
 
-internal enum class PensionLabMethod(val id: String, val label: String) {
-    PORTFOLIO("310138435241", "실험 1"),
-    RANK("820004447280", "실험 2"),
-    UNIFORM("uniform", "무작위"),
+internal enum class PensionLabMethod(val id: String, val label: String, val description: String) {
+    MOVEMENT("9390000818969", "실험 1", "자리 이동"),
+    UNUSED_TEN("T04", "실험 2", "미사용 십의 자리"),
+    TENS("8630005461497", "실험 1", "십의 자리"),
+    EXCLUSION("8700002304117", "실험 2", "조건부 제외"),
+    UNIFORM("uniform", "무작위", "균등"),
+    PORTFOLIO("310138435241", "실험 1", "기존 보완"),
+    RANK("820004447280", "실험 2", "자리별"),
 }
 
-// 실험 원본과 같이 회차는 1부터, 여섯 자리는 왼쪽부터 0..5로 센다.
+internal enum class PensionLabVersion(val number: Int, first: PensionLabMethod, second: PensionLabMethod) {
+    PREVIOUS(1, PensionLabMethod.PORTFOLIO, PensionLabMethod.RANK),
+    SECOND(2, PensionLabMethod.TENS, PensionLabMethod.EXCLUSION),
+    CURRENT(3, PensionLabMethod.MOVEMENT, PensionLabMethod.UNUSED_TEN);
+
+    val visible = listOf(first, second)
+    val methods = visible + PensionLabMethod.UNIFORM
+}
+
 internal class PensionLaboratoryNumbers(private val draws: List<PensionLotteryDrawEntity>) {
     private val round = draws.size + 1
-    private val history = Array(round) { IntArray(6) }
+    private val history = IntArray(draws.size) { i ->
+        val draw = draws[i]
+        require(draw.roundNo == round - 1 - i && draw.winningNumber.length == 6 &&
+            draw.winningNumber.all { it in '0'..'9' })
+        draw.winningNumber.toInt()
+    }
+    private val past = history.toHashSet()
+    private val uniformSeed = mix(2026122099L + 1000003L * round)
 
     init {
         require(round >= 18)
-        draws.forEachIndexed { index, draw ->
-            require(draw.roundNo == round - 1 - index && draw.winningNumber.all { it in '0'..'9' })
-            history[draw.roundNo] = IntArray(6) { draw.winningNumber[it].digitToInt() }
-        }
     }
 
-    val uniformSeed = mix(2026122099L + 1000003L * round)
+    // 2026-12-26 고정 설정에서 실제로 사용한 계수만 보존한다. 두 방법 모두 같은 네 세트에서 시작한다.
+    private class Rule(
+        val method: PensionLabMethod,
+        val windows: List<Int>,
+        val weights: List<Int>,
+        val accuracy: List<Int>,
+        val recent: List<Int>,
+        val bias: List<Int>,
+        val repeatedTen: Int,
+        val spread: Int,
+        val seed: Long,
+        val tieWeight: Int,
+        val margin: Int,
+        val threshold: Int,
+    ) {
+        val tensOnly = method == PensionLabMethod.TENS
+        fun settings() = mapOf(
+            "windows" to windows, "weights" to weights, "accuracy" to accuracy, "recent" to recent,
+            "bias" to bias, "repeatedTen" to repeatedTen, "spread" to spread, "seed" to seed.toString(),
+            "tieWeight" to tieWeight, "margin" to margin, "threshold" to threshold,
+        )
+    }
+
+    private val tens = Rule(
+        PensionLabMethod.TENS, windows = listOf(52, 156, 12, 32, 90), weights = listOf(-4, -3, 6, -2, 3),
+        accuracy = listOf(6, -4, -7, -15, -6), recent = listOf(32, -24, 12, -8, -20),
+        bias = listOf(-23, -194, 17, -191), repeatedTen = 169, spread = -3,
+        seed = 202612270649L, tieWeight = 2, margin = 106, threshold = 290,
+    )
+    private val exclusion = Rule(
+        PensionLabMethod.EXCLUSION, windows = listOf(12, 32, 281, 12, 281), weights = listOf(-7, 10, 8, -3, -7),
+        accuracy = listOf(16, 5, 13, 4, 1), recent = listOf(6, 15, 2, 8, -18),
+        bias = listOf(-70, -191, 111, 13), repeatedTen = 34, spread = 16,
+        seed = 202612303974L, tieWeight = 1, margin = 163, threshold = 2060,
+    )
 
     fun settings() = mapOf(
-        "implementation" to "pension-laboratory-v1",
-        "reference" to "pension-18487575-pairs-v1",
-        "310138435241" to listOf(parentSettings, portfolioSettings).map { it.toList() },
-        "820004447280" to listOf(rankSettings, intervalSettings, voteSettings, frequencySettings, relationSettings).map { it.toList() },
+        "implementation" to "pension-laboratory-v3",
+        PensionLabMethod.MOVEMENT.id to "9150016410469+9390000818969",
+        PensionLabMethod.UNUSED_TEN.id to mapOf("window" to 64, "seed" to tieSeed.toString()),
+        "reference" to "pension-6170005370782-pairs-v1",
+        tens.method.id to tens.settings(),
+        exclusion.method.id to exclusion.settings(),
         "uniform" to "SplittableRandom-no-replacement",
         "seed" to uniformSeed.toString(),
     )
 
     fun generate(): Map<PensionLabMethod, List<String>> {
+        val baseline = PensionCase18487575(draws).laboratoryBaseline(128)
         val random = SplittableRandom(uniformSeed)
         val control = linkedSetOf<String>()
         while (control.size < 4) control += random.nextInt(1_000_000).toString().padStart(6, '0')
         return mapOf(
-            PensionLabMethod.PORTFOLIO to portfolio(),
-            PensionLabMethod.RANK to rankedFour(),
+            PensionLabMethod.MOVEMENT to movement(baseline).map { it.toString().padStart(6, '0') },
+            PensionLabMethod.UNUSED_TEN to unusedTen(baseline.first()).map { it.toString().padStart(6, '0') },
             PensionLabMethod.UNIFORM to control.toList(),
         )
     }
@@ -54,366 +105,564 @@ internal class PensionLaboratoryNumbers(private val draws: List<PensionLotteryDr
         return x xor (x ushr 31)
     }
 
-    private fun mod(value: Int) = Math.floorMod(value, 10)
     private fun distance(a: Int, b: Int) = abs(a - b).let { min(it, 10 - it) }
-    private fun IntArray.number() = joinToString("")
-    private fun IntArray.same(other: IntArray) = indices.count { this[it] == other[it] }
 
-    // 310138435241. 18487575의 첫 네 번호를 발급 기록이나 품절 교체 없이 계산한다.
-    private fun portfolio(): List<String> {
-        val generator = PensionCase18487575(draws)
-        val first = generator.pair(1, null, emptySet())
-        val base = (first + generator.pair(3, first.last(), first.toSet())).map { number ->
-            IntArray(6) { number[it].digitToInt() }
-        }
-        val past = draws.mapTo(hashSetOf()) { it.winningNumber }
-        val alternatives = parentNumbers(base, past).filter { x -> base.none { it.contentEquals(x) } }
-        val pool = base + alternatives.take(2)
-        check(pool.size == 6) { "${round}회 실험 1 대체 후보가 두 세트에 미달합니다." }
-        val g = portfolioSettings
-        val transition = Array(6) { feature310(it, 60) }
-        val scores = pool.mapIndexed { index, x ->
-            val info = IntArray(20)
-            info[0] = if (index < 4) 1 else 0
-            info[3] = x.same(history[round - 2])
-            info[6] = x.indices.sumOf { p -> (0 until p).count { x[it] == x[p] } }
-            info[15] = x.indices.sumOf { transition[it][x[it]] } / 50
-            info[18] = x.indices.count { x[it] == history[round - 1][(it + 1) % 6] }
-            info[19] = x.count { it % 2 == 1 }
-            var score = g[index] % 81 - 40
-            for (k in 0..5) score += info[g[6 + k] % 20] * (g[12 + k] % 15 - 7)
-            if (index >= 4) score += g[19] % 151 - 75
-            score
-        }
-        var best = Int.MIN_VALUE
-        var selected: List<IntArray>? = null
-        for (mask in 0 until (1 shl pool.size)) {
-            if (mask.countOneBits() != 4) continue
-            val indices = pool.indices.filter { mask and (1 shl it) != 0 }
-            val batch = indices.map { pool[it] }.sortedBy { it[5] }
-            if (batch.zipWithNext().any { (a, b) -> a[5] >= b[5] || a.same(b) > 3 }) continue
-            val overlap = (0..5).sumOf { p -> 4 - batch.map { it[p] }.distinct().size }
-            val score = indices.sumOf { scores[it] } - overlap * (g[18] % 21 - 7)
-            if (score > best) {
-                selected = batch
-                best = score
-            }
-        }
-        return checkNotNull(selected) { "${round}회 실험 1의 유효한 네 세트가 없습니다." }.map { it.number() }
-    }
-
-    // 100005859455의 고정 설정. 기존 네 세트 중 두 세트를 유지한 뒤 나머지 자리를 채운다.
-    private fun parentNumbers(base: List<IntArray>, past: Set<String>): List<IntArray> {
-        val g = parentSettings
-        val order = IntArray(4) { it }
-        var shuffle = g[0] % 24
-        for (i in 3 downTo 1) {
-            val j = shuffle % (i + 1)
-            order[i] = order[j].also { order[j] = order[i] }
-            shuffle /= i + 1
-        }
-        val numbers = List(4) { IntArray(6) }
-        val taken = Array(6) { BooleanArray(10) }
-        val features = Array(6) { p -> Array(2) { feature310(p, g[6 + p * 4 + it] % 96) } }
-        order.forEachIndexed { index, slot ->
-            val x = numbers[slot]
-            for (p in 5 downTo 0) {
-                val original = base[slot][p]
-                val offset = 6 + p * 4
-                val y = g[offset + 3] % 15 - 7
-                val w = (g[offset + 2] % 15 - 7).let { if (it == 0 && y == 0) 1 else it }
-                val seed = mix(g[33] + round * 100003L + slot * 613L + p * 23L)
-                x[p] = if (index < 1 + g[4] % 3) original else (0..9).maxBy { d ->
-                    if (p == 5 && taken[p][d]) return@maxBy Int.MIN_VALUE
-                    var score = w * features[p][0][d] + y * features[p][1][d]
-                    if (taken[p][d]) score -= 150 + g[32] % 900
-                    if (base.any { it[p] == d }) score -= g[30] % 360
-                    if (d == original) score += g[31] % 500
-                    if (p < 5 && d == x[p + 1]) score += g[34] % 221 - 110
-                    score * 32 + ((seed ushr (6 * d)).toInt() and 31)
-                }
-                taken[p][x[p]] = true
-            }
-        }
-        val sorted = numbers.sortedBy { it[5] }
-        sorted.forEachIndexed { index, x ->
-            val start = 10 * x[0] + x[1]
-            val left = sorted.getOrNull(index - 1)
-            check((0..99).any { step ->
-                val front = (start + 37 * step) % 100
-                x[0] = front / 10
-                x[1] = front % 10
-                x.number() !in past && (left == null || x.same(left) <= 3)
-            }) { "${round}회 실험 1 후보의 앞 두 자리를 배치할 수 없습니다." }
-        }
-        return sorted
-    }
-
-    private fun feature310(p: Int, feature: Int): IntArray {
-        val n = min(round - 1, widths310[feature % 8])
-        val raw = DoubleArray(10)
-        val prev = history[round - 1][p]
-        val adj = (p + 1) % 6
-        val other = (p + 3) % 6
-        for (age in 1..n) {
-            val i = round - age
-            val d = history[i][p]
-            val t = (n - age + 1).toDouble() / n
-            val old = history[i - 1][p]
-            when (feature / 8) {
-                0 -> raw[d] += 1.0
-                1 -> raw[d] += t * t * t
-                2 -> if (raw[d] == 0.0) raw[d] = (n + 1 - age).toDouble()
-                3 -> raw[d] += if (age <= n / 3) 2.0 else -1.0
-                4 -> raw[mod(d + 5)] += t
-                5 -> if (i > 1 && old == prev) raw[d] += 1 + t
-                6 -> if (i > 1) raw[mod(prev + d - old)] += t
-                7 -> if (i > 1 && history[i - 1][adj] == history[round - 1][adj]) raw[d] += 1 + t
-                8 -> if (i > 1) raw[mod(d + history[round - 1][other] - history[i - 1][other])] += t
-                9 -> if (i > 1) {
-                    val cost = 1 + (0..5).sumOf { j ->
-                        distance(history[i - 1][j], history[round - 1][j]) * (if (j == p) 2 else 1)
-                    }
-                    raw[d] += 10.0 / (cost * cost)
-                }
-                10 -> if (i > 2 && mod(old - history[i - 2][p]) == mod(prev - history[round - 2][p])) {
-                    raw[mod(prev + d - old)] += 1 + t
-                }
-                11 -> if (i > 2) {
-                    val cost = 1 + 2 * distance(old, prev) + distance(history[i - 2][p], history[round - 2][p])
-                    raw[d] += t / (cost * cost)
-                }
-            }
-        }
-        val low = raw.min()
-        val span = raw.max() - low
-        return IntArray(10) { if (span < 1e-10) 0 else (100 * (raw[it] - low) / span).roundToInt() }
-    }
-
-    // 820004447280은 12단계 0번 변형이다. 선택된 원본은 출현 간격(0)과 세 방식의 투표(2)다.
-    private fun rankedFour(): List<String> {
-        val g = rankSettings
-        val spans = intArrayOf(10, 20, 40, 156)
-        val counts = Array(6) { IntArray(10) }
-        for (r in maxOf(18, round - spans.last()) until round) {
-            val original = originalRanks(r)
-            for (p in 0..5) {
-                if (r >= round - spans[g[6 + p] % 4]) counts[p][original[p].indexOf(history[r][p])]++
-            }
-        }
-        val original = originalRanks(round)
-        val digits = Array(6) { p ->
-            val scores = IntArray(10)
-            original[p].forEachIndexed { k, d ->
-                scores[d] = (9 - k) * (g[12 + p] % 20) + counts[p][k] * (g[18 + p] % 100)
-            }
-            rank(scores, g, round, p, g[31] % 5)
-        }
-
-        // 자리별 상위 두 숫자로 만든 64개를 인접 자리 동시 출현과 앞서 뽑은 세트와의 차이로 선발한다.
-        val candidates = Array(64) { mask -> IntArray(6) { p -> digits[p][(mask shr p) and 1] } }
-        val scores = IntArray(64) { mask ->
-            val x = candidates[mask]
-            var score = (mix(seed(g, round, 7) + mask).toULong() % 17UL).toInt()
-            for (p in 0..5) {
-                if (mask and (1 shl p) != 0) score += g[35 + p] % 121 - 78
-                if (p == 0) continue
-                if (x[p - 1] == x[p]) score += g[44] % 61 - 30
-                score += (g[41] % 15 - 7) * together(round, p - 1, p, x[p - 1], x[p])
-            }
-            score
-        }
-        return List(4) {
-            val winner = scores.indices.maxBy { scores[it] }
-            scores[winner] = -100_000_000
-            for (i in scores.indices) scores[i] += (g[45] % 35 - 6) * (i xor winner).countOneBits()
-            candidates[winner].number()
-        }
-    }
-
-    private fun seed(g: IntArray, r: Int, p: Int) = mix(g[47] + r * 1000003L + p * 613L)
-
-    private fun rank(scores: IntArray, g: IntArray, r: Int, p: Int, fluctuation: Int): IntArray {
-        val bits = seed(g, r, p)
-        val values = IntArray(10) { d ->
-            val noise = ((bits ushr (6 * d)).toInt() and 63) - 32
-            (scores[d] + fluctuation * noise) * 64 + noise
-        }
-        return values.indices.sortedByDescending { values[it] }.toIntArray()
-    }
-
-    private fun originalRanks(r: Int): Array<IntArray> {
-        val related = relationRanks(r)
-        return Array(6) { p ->
-            val interval = intervalRanks(r, p)
-            if (rankSettings[p] % 5 == 0) interval else {
-                val g = voteSettings
-                val scores = IntArray(10)
-                listOf(interval, frequencyRanks(r, p), related[p]).forEachIndexed { j, order ->
-                    val weight = 1 + g[j * 6 + p] % 13
-                    order.forEachIndexed { k, d -> scores[d] += weight * (100 / (1 + k)) }
-                }
-                rank(scores, g, r, p, g[29] % 4)
-            }
-        }
-    }
-
-    private fun intervalRanks(r: Int, p: Int): IntArray {
-        val g = intervalSettings
-        val feature = feature820(r, p, g[18 + p] % 48)
-        val scores = IntArray(10) { d ->
-            var age = 1
-            while (age < r && history[r - age][p] != d) age++
-            var last = -1
-            var sum = 0
-            var close = 0
-            var repeated = 0
-            var seen = 0
-            for (i in r - 1 downTo maxOf(1, r - 156)) {
-                if (history[i][p] != d) continue
-                if (last != -1) {
-                    val gap = last - i
-                    sum += gap
-                    if (abs(gap - age) <= 1) close++
-                    if (gap == 1) repeated++
-                }
-                last = i
-                seen++
-            }
-            val gaps = maxOf(0, seen - 1)
-            val nearby = 100 * (close + 1) / (gaps + 3)
-            val extra = when (g[p] % 4) {
-                0 -> min(age, 45) * 2
-                1 -> 100 - 4 * min(25, abs(age - (sum + 20) / (gaps + 2)))
-                2 -> nearby
-                else -> (repeated + 1) * 100 / (seen + 2) + (if (age == 1) 40 else 0)
-            }
-            nearby * (g[6 + p] % 15 - 7) + extra * (g[12 + p] % 11 - 5) + feature[d] * (g[24 + p] % 9 - 4)
-        }
-        return rank(scores, g, r, p, g[30] % 9)
-    }
-
-    private fun frequencyRanks(r: Int, p: Int): IntArray {
-        val g = frequencySettings
-        val a = feature820(r, p, 18 + g[p] % 6)
-        val b = feature820(r, p, g[6 + p] % 24)
-        val y = g[18 + p] % 15 - 7
-        val x = (g[12 + p] % 15 - 7).let { if (it == 0 && y == 0) 1 else it }
-        val scores = IntArray(10) { d ->
-            x * a[d] + y * b[d] + (if (d == history[r - 1][p]) g[24 + p] % 241 - 120 else 0)
-        }
-        return rank(scores, g, r, p, g[30] % 8)
-    }
-
-    private fun relationRanks(r: Int): Array<IntArray> {
-        val g = relationSettings
-        val order = Array(6) { IntArray(10) }
-        val start = g[0] % 6
-        val step = if (g[1] % 2 == 1) 1 else 5
-        for (i in 0..5) {
-            val p = (start + i * step) % 6
-            val k = (p + step * 5) % 6
-            val q = if (i == 0) p else (start + (g[p + 2] % i) * step) % 6
-            val feature = feature820(r, p, g[8 + p] % 72)
-            val scores = IntArray(10) { d ->
-                var score = feature[d] * (g[p + 14] % 9 - 4)
-                if (i > 0) {
-                    val delta = mod(history[r - 1][p] - history[r - 1][q])
-                    val similarity = 5 - distance(mod(d - order[q][0]), delta)
-                    score += (g[20 + p] % 17 - 8) * similarity * 15
-                    score += together(r, k, p, order[k][0], d) * (g[27] % 41 - 20)
-                    score += together(r, q, p, order[q][0], d) * (g[28] % 41 - 20)
-                }
-                score
-            }
-            order[p] = rank(scores, g, r, p, g[29] % 12)
-        }
-        return order
-    }
-
-    private fun together(r: Int, p: Int, q: Int, u: Int, v: Int): Int {
+    private fun matches(a: Int, b: Int): Int {
+        var x = a
+        var y = b
         var count = 0
-        for (i in maxOf(1, r - 80) until r) {
-            if (history[i][p] == u && history[i][q] == v) count += if (i > r - 16) 2 else 1
+        repeat(6) {
+            if (x % 10 == y % 10) count++
+            x /= 10
+            y /= 10
         }
         return count
     }
 
-    private fun feature820(r: Int, p: Int, feature: Int): IntArray {
-        val n = min(r - 1, widths820[feature % 6])
-        val raw = IntArray(10)
-        val prev = history[r - 1]
-        val adj = (p + 1) % 6
-        for (age in 1..n) {
-            val i = r - age
-            val x = history[i][p]
-            val k = n - age + 1
-            val old = history[i - 1]
-            when (feature / 6) {
-                0 -> raw[x]++
-                1 -> raw[x] += k
-                2 -> raw[x] += k * k
-                3 -> raw[x] += if (age <= maxOf(1, n / 3)) 2 else -1
-                4 -> if (i > 1 && old[p] == prev[p]) raw[x] += k
-                5 -> if (i > 1) raw[mod(prev[p] + x - old[p])] += k
-                6 -> if (i > 1 && prev[adj] == old[adj]) raw[x] += k
-                7 -> if (i > 1 && old[p] == x) raw[x] += k
-                8 -> if (i > 1) {
-                    val cost = 1 + (0..5).sumOf { distance(prev[it], old[it]) }
-                    raw[x] += 1024 / (cost * cost)
+    // 00~99를 모두 계산한 뒤 각 지표를 0~100으로 환산한다. 후보 제외는 이 단계 이후에 한다.
+    private fun scores(rule: Rule): IntArray {
+        val raw = Array(5) { IntArray(100) }
+        val sizes = rule.windows.map { min(it, history.size) }
+        val ten = IntArray(10)
+        val unit = IntArray(10)
+        val last = history.first() % 100
+        for (i in 0 until sizes.max()) {
+            val z = history[i] % 100
+            if (i < sizes[0]) {
+                raw[0][z]++
+                ten[z / 10]++
+                unit[z % 10]++
+            }
+            if (i < sizes[4]) {
+                if (!rule.tensOnly) raw[4][z]++ else if (raw[4][z] == 0) raw[4][z] = i + 1
+            }
+            val previous = history.getOrNull(i + 1) ?: continue
+            val p = previous % 100
+            val sameUnit = p % 10 == last % 10
+            val sameTen = p / 10 == last / 10
+            if (i < sizes[1]) {
+                val cost = 1 + distance(p / 10, last / 10) + distance(p % 10, last % 10)
+                raw[1][z] += (sizes[1] - i) * 100 / (cost * cost)
+            }
+            if (i < sizes[2]) {
+                val hit = if (rule.tensOnly) p % 10 == last / 10 || p / 10 == last % 10 else sameUnit
+                if (hit) raw[2][z] += sizes[2] - i
+            }
+            if (i < sizes[3]) {
+                val factor = if (rule.tensOnly) {
+                    1 + (if (sameUnit) 4 else 0) + (if (sameTen) 4 else 0)
+                } else {
+                    1 shl matches(history.first(), previous)
                 }
-                9 -> raw[x] += (0..5).count { it != p && x == history[i][it] }
-                10 -> for (q in 0..5) if (p != q) raw[history[i][q]] += k
-                11 -> for (q in 0..5) if (p != q) raw[mod(x + prev[q] - history[i][q])] += k
+                raw[3][z] += (sizes[3] - i) * factor
             }
         }
-        val low = raw.min()
-        val span = raw.max() - low
-        return IntArray(10) { if (span == 0) 0 else (raw[it] - low) * 100 / span }
+        for (z in 0..99) {
+            raw[0][z] = raw[0][z] * sizes[0] - ten[z / 10] * unit[z % 10]
+            if (rule.tensOnly && raw[4][z] == 0) raw[4][z] = sizes[4] + 1
+        }
+        val result = IntArray(100)
+        raw.forEachIndexed { i, row ->
+            val low = row.min()
+            val span = (row.max() - low).coerceAtLeast(1)
+            for (z in result.indices) result[z] += rule.weights[i] * ((row[z] - low) * 100 / span)
+        }
+        for (z in result.indices) {
+            val key = mix(rule.seed + round * 1000003L + z * 1091L)
+            result[z] += (key.toULong() % 101uL).toInt() * rule.tieWeight
+        }
+        return result
     }
 
-    private companion object {
-        val widths310 = intArrayOf(8, 14, 24, 36, 52, 78, 120, 252)
-        val parentSettings = intArrayOf(
-            11459,54601,23699,416,60139,38473,1895,36183,28937,56080,37360,32398,
-            27895,18567,26121,4408,58809,37175,42850,60202,3656,39661,44689,56301,
-            54385,22158,17334,46517,19706,45351,8233,23419,36897,30176,1888,51037,
-        )
-        val portfolioSettings = intArrayOf(
-            4395,6138,23661,16290,34931,53978,30159,42026,24623,24435,28600,20578,
-            54368,54651,61332,54918,10561,58820,9158,7454,10431,33934,17955,7753,
-            9365,15296,17828,57239,22928,1249,3362,23632,9872,55752,34904,43556,
-        )
-        val widths820 = intArrayOf(5, 10, 20, 40, 96, 264)
-        val rankSettings = intArrayOf(
-            8580,59950,32087,58712,49910,13757,29698,29781,39743,17339,61667,37175,
-            22864,11218,56769,55688,51042,16245,63602,37900,27112,54732,3602,40211,
-            47500,29454,16057,3780,18101,36111,61591,28545,16603,702,12838,51665,
-            24170,49623,49304,44275,11351,65028,52331,25146,29582,52220,13402,4301,
-        )
-        val intervalSettings = intArrayOf(
-            40001,49511,961,46079,22078,20750,64229,48953,12668,1554,13044,41861,
-            60839,54483,23982,10050,60790,51966,49469,24762,43507,37556,19183,63496,
-            39189,45880,34714,32822,4563,16159,3654,2283,27068,64336,28783,56361,
-            15479,23148,62226,13287,29867,21046,29294,43006,12593,27161,26305,59703,
-        )
-        val voteSettings = intArrayOf(
-            16102,39740,42271,63607,4924,44898,19035,9048,53547,29042,34789,52444,
-            3110,51649,8935,64235,48581,17381,23324,15118,58288,26576,31521,42713,
-            16471,8217,3929,44456,42271,10955,6884,62894,5228,64039,43324,37591,
-            14855,65151,42404,15212,14136,20475,3306,47590,36691,62722,64286,22759,
-        )
-        val frequencySettings = intArrayOf(
-            32943,3463,55569,42431,57762,52877,24721,3904,2857,57039,37933,27286,
-            65157,23440,60858,32312,33375,54337,56023,31638,30706,40280,13441,21831,
-            21297,32422,26994,31874,17221,8165,37967,11569,57059,29754,58994,29870,
-            36507,42771,44131,9075,44382,13297,2111,32011,46004,19220,3004,41243,
-        )
-        val relationSettings = intArrayOf(
-            63061,426,45344,42305,49368,63092,22804,38299,59789,64400,63845,14115,
-            18754,47135,51760,48531,21026,45666,27963,35346,7745,47821,33849,2408,
-            45926,11062,41747,4222,36575,60824,25318,14678,55754,26542,32973,61935,
-            48518,58787,37078,32276,1101,48200,24364,3634,28320,49455,48011,2047,
-        )
+    private fun penalty(rule: Rule, suffix: Int, excluded: Int): Int {
+        if (rule.tensOnly) return 0
+        return (if (suffix / 10 == excluded / 10) 1292 else 0) +
+            (if (suffix % 10 == excluded % 10) 1007 else 0) + (if (suffix == excluded) 646 else 0)
+    }
+
+    // 기준 발급표의 각 세트를 같은 위치의 과거 발급 결과와 비교한다.
+    private fun slotScore(rule: Rule, baseline: Array<IntArray>, slot: Int, excluded: Int): Int {
+        val current = baseline[0][slot] % 100
+        val n = min(rule.accuracy[0], baseline.lastIndex)
+        val recent = min(rule.recent[0], baseline.lastIndex)
+        var quality = 0
+        var context = 0
+        for (age in 1..maxOf(n, recent)) {
+            val number = baseline[age][slot]
+            val actual = history[age - 1]
+            val old = number % 100
+            val unitHit = old % 10 == actual % 10
+            val pairHit = old == actual % 100
+            val tenHit = old / 10 == actual / 10 % 10
+            if (age <= n) {
+                if (unitHit) quality += rule.accuracy[1]
+                if (pairHit) quality += rule.accuracy[2]
+                if (tenHit) quality += rule.accuracy[3]
+                quality += rule.accuracy[4] * matches(number, actual)
+            }
+            if (age <= recent) {
+                if (unitHit && !pairHit) context += rule.recent[1]
+                if (pairHit) context += rule.recent[2]
+                if (unitHit && old % 10 == current % 10) context += rule.recent[3]
+                if (tenHit && old / 10 == current / 10) context += rule.recent[4]
+            }
+        }
+        val repeats = baseline[0].count { it / 10 % 10 == current / 10 } - 1
+        return quality * 135 / (n + 5) + rule.bias[slot] + repeats * rule.repeatedTen +
+            context * 160 / (recent + 6) + penalty(rule, current, excluded) * 2 / 3
+    }
+
+    private fun select(
+        rule: Rule,
+        baseline: Array<IntArray>,
+        signals: PensionCase18487575.LaboratorySignals,
+        excluded: Int,
+    ): Selection {
+        val base = baseline.first()
+        val scores = scores(rule)
+        fun shortlisted(z: Int) = signals.initialTens[z % 10] and (1 shl (z / 10)) != 0
+        fun score(slot: Int, z: Int): Int {
+            var value = scores[z] - penalty(rule, z, excluded)
+            for (k in base.indices) {
+                if (slot == k) continue
+                val other = base[k] % 100
+                if (z / 10 == other / 10) value -= 8
+                value += min(5, distance(z / 10, other / 10) + distance(z % 10, other % 10)) * rule.spread
+            }
+            if (rule.tensOnly) {
+                if (shortlisted(z)) value -= 228
+                value -= signals.support[z] * 25
+            }
+            return value
+        }
+
+        val ranked = Array(4) { mutableListOf<Pair<Int, Int>>() }
+        var result = base
+        var bestGain = Int.MIN_VALUE
+        for (slot in base.indices) {
+            val old = base[slot] % 100
+            var best = Int.MIN_VALUE
+            var runner = Int.MIN_VALUE
+            var selected: IntArray? = null
+            for (z in 0..99) {
+                if (z == old) continue
+                if (rule.tensOnly) {
+                    if (z % 10 != old % 10 || shortlisted(z)) continue
+                } else if (z % 10 == excluded % 10 || z / 10 == excluded / 10) continue
+                val number = base[slot] - old + z
+                if (number in past) continue
+                val row = base.copyOf()
+                row[slot] = number
+                // 끝자리가 바뀌면 순서도 달라지므로 새 이웃끼리 다시 비교한다.
+                val ordered = row.sortedBy { it % 10 }.toIntArray()
+                if ((1..3).any { ordered[it - 1] % 10 >= ordered[it] % 10 ||
+                        matches(ordered[it - 1], ordered[it]) > 3 }) continue
+                val candidate = score(slot, z)
+                if (rule.tensOnly) ranked[slot].add(z to (candidate - score(slot, old)))
+                if (candidate > best) {
+                    runner = best
+                    best = candidate
+                    selected = ordered
+                } else if (candidate > runner) runner = candidate
+            }
+            if (selected == null || runner == Int.MIN_VALUE) continue
+            val gap = best - runner
+            if (gap < rule.margin) continue
+            val gain = best - score(slot, old) + slotScore(rule, baseline, slot, excluded) + gap
+            if (gain >= rule.threshold && gain > bestGain) {
+                bestGain = gain
+                result = selected
+            }
+        }
+        return Selection(result, ranked.map { row -> row.sortedByDescending { it.second } }, ::score)
+    }
+
+    private val tieSeed = 20270101150000L * 10000 + round * 10L
+
+    // 실험에서 쓴 Python Random(seed).random()의 첫 100개를 53비트 정수로 비교한다.
+    private fun pairTies(): LongArray {
+        val state = IntArray(624)
+        state[0] = 19650218
+        fun shift(x: Int) = x xor (x ushr 30)
+        for (i in 1..623) state[i] = 1812433253 * shift(state[i - 1]) + i
+        var i = 1
+        fun advance() {
+            if (++i == 624) {
+                state[0] = state[623]
+                i = 1
+            }
+        }
+        repeat(624) {
+            val j = it % 2
+            state[i] = (state[i] xor (shift(state[i - 1]) * 1664525)) + (tieSeed ushr (32 * j)).toInt() + j
+            advance()
+        }
+        repeat(623) {
+            state[i] = (state[i] xor (shift(state[i - 1]) * 1566083941)) - i
+            advance()
+        }
+        state[0] = Int.MIN_VALUE
+        fun word(index: Int): Int {
+            val bits = (state[index] and Int.MIN_VALUE) or (state[index + 1] and Int.MAX_VALUE)
+            var x = state[index + 397] xor (bits ushr 1)
+            if (bits and 1 != 0) x = x xor 0x9908b0dfL.toInt()
+            x = x xor (x ushr 11)
+            x = x xor ((x shl 7) and 0x9d2c5680L.toInt())
+            x = x xor ((x shl 15) and 0xefc60000L.toInt())
+            return x xor (x ushr 18)
+        }
+        return LongArray(100) { (word(2 * it) ushr 5).toLong() * 67108864 + (word(2 * it + 1) ushr 6) }
+    }
+
+    private fun legal(row: IntArray) = row.none { it in past } &&
+        (1..3).all { row[it - 1] % 10 < row[it] % 10 && matches(row[it - 1], row[it]) <= 3 }
+
+    private fun replace(row: IntArray, slot: Int, value: Int): IntArray =
+        row.copyOf().also { it[slot] = value }.sortedBy { it % 10 }.toIntArray()
+
+    private fun unusedTen(base: IntArray): IntArray {
+        val n = min(history.size, 64)
+        val units = IntArray(10)
+        val tensCount = IntArray(10)
+        val pairs = IntArray(100)
+        repeat(n) {
+            val z = history[it] % 100
+            units[z % 10]++
+            tensCount[z / 10]++
+            pairs[z]++
+        }
+        val ties = pairTies()
+        val order = compareBy<Int> {
+            val z = it % 100
+            val u = units[z % 10]
+            (u + 1) * (pairs[z] * (n + 10) + 10 * (tensCount[z / 10] + 1)) / (u + 10.0)
+        }.thenBy { ties[it % 100] }
+        val used = base.map { it / 10 % 10 }
+        for (slot in base.indices.sortedWith { a, b -> order.compare(base[a], base[b]) }) {
+            val x = base[slot]
+            val best = (0..9).filterNot { it in used }.map { x / 100 * 100 + it * 10 + x % 10 }
+                .filter { legal(replace(base, slot, it)) }.maxWithOrNull(order)
+            if (best != null) return replace(base, slot, best)
+        }
+        return base
+    }
+
+    private class Selection(
+        val row: IntArray,
+        val ranked: List<List<Pair<Int, Int>>>,
+        val score: (Int, Int) -> Int,
+    )
+
+    private fun scaled(values: IntArray): IntArray {
+        val low = values.min()
+        val span = (values.max() - low).coerceAtLeast(1)
+        return IntArray(values.size) { (values[it] - low) * 100 / span }
+    }
+
+    private fun movement(rows: Array<IntArray>): IntArray {
+        val contexts = mutableMapOf<Int, PensionLaboratoryNumbers>()
+        val choices = mutableMapOf<Int, Pair<Selection, Selection>>()
+        fun context(age: Int) = contexts.getOrPut(age) {
+            if (age == 0) this else PensionLaboratoryNumbers(draws.subList(age, draws.size))
+        }
+        fun prior(age: Int) = rows.copyOfRange(age, min(rows.size, age + 33))
+        fun options(age: Int) = choices.getOrPut(age) {
+            val c = context(age)
+            val signals = PensionCase18487575(c.draws).laboratorySignals()
+            val excluded = PensionCase6170005370782(c.round, c.history).laboratoryExclusion()
+            val b = prior(age)
+            c.select(tens, b, signals, excluded) to c.select(exclusion, b, signals, excluded)
+        }
+        // E에서 두 실험이 같은 세트를 선택하거나 합친 번호가 충돌할 때만 추세로 결정한다.
+        fun preferFirst(age: Int): Boolean {
+            var total = 0
+            for (i in 1..min(64, round - age - 18)) {
+                val (a, b) = options(age + i)
+                val y = history[age + i - 1]
+                fun points(row: IntArray) = if (row.any { it % 100 == y % 100 }) 1 else 0
+                total += (points(a.row) - points(b.row)) * when {
+                    i <= 16 -> 14
+                    i <= 32 -> 13
+                    else -> 5
+                }
+            }
+            return total >= 0
+        }
+        fun reference(age: Int): IntArray {
+            val base = rows[age]
+            val (a, b) = options(age)
+            val i = base.indexOfFirst { it !in a.row }
+            val j = base.indexOfFirst { it !in b.row }
+            if (i < 0 && j < 0) return context(age).weakReplacement(prior(age), a, b)
+            if (i < 0) return b.row
+            if (j < 0) return a.row
+            if (i != j) {
+                val merged = replace(a.row, a.row.indexOf(base[j]), b.row.first { it !in base })
+                if (context(age).legal(merged)) return merged
+            }
+            return if (preferFirst(age)) a.row else b.row
+        }
+        val references = Array(min(32, round - 18) + 1) { reference(it) }
+        return adjustMovement(references)
+    }
+
+    // E(9150016410469)에서 두 기준 모두 교체하지 않은 경우의 후보 선택.
+    private fun weakReplacement(rows: Array<IntArray>, first: Selection, second: Selection): IntArray {
+        val base = rows.first()
+        val support = PensionCase18487575(draws).laboratorySignals().support
+        val last = history.first()
+        val frequency = IntArray(100)
+        val recent = IntArray(100)
+        val near = IntArray(100)
+        val afterUnit = IntArray(100)
+        val restored = IntArray(100)
+        val hundreds = IntArray(10)
+        val n = min(history.size, 90)
+        for (i in 0 until min(156, history.size)) {
+            val z = history[i] % 100
+            if (i < 16) recent[z] += if (i < 4) 3 else -1
+            if (i < n) frequency[z]++
+            val prev = history.getOrNull(i + 1) ?: continue
+            if (prev % 10 == last % 10) afterUnit[z] += min(history.size, 156) - i
+            if (i < n) {
+                val dist = 1 + distance(prev % 10, last % 10) + distance(prev / 10 % 10, last / 10 % 10)
+                near[z] += (n - i) * 100 / (dist * dist)
+            }
+            if (i < 52) {
+                val d = (history[i] / 100 + last / 100 % 10 - prev / 100 % 10 + 10) % 10
+                hundreds[d] += min(history.size, 52) - i
+            }
+            if (i < 16 && i < rows.lastIndex) for (j in base.indices) {
+                val old = rows[i + 1][j] % 100
+                if (old % 10 != z % 10) continue
+                val cur = base[j] % 100
+                restored[(cur / 10 + z / 10 - old / 10 + 10) % 10 * 10 + cur % 10] += 16 - i
+                restored[z / 10 * 10 + cur % 10] += 16 - i
+            }
+        }
+        val correlation = IntArray(100) { z ->
+            frequency[z] * n - (0..9).sumOf { frequency[it * 10 + z % 10] } *
+                (0..9).sumOf { frequency[z / 10 * 10 + it] }
+        }
+        val common = scaled(afterUnit)
+        val trend = scaled(recent)
+        val corr = scaled(correlation)
+        val bias = intArrayOf(-344, -68, -380, 105)
+        val risks = IntArray(4) { j ->
+            val z = base[j] % 100
+            var pastScore = 0
+            for (i in 1..rows.lastIndex) {
+                val x = rows[i][j]
+                val y = history[i - 1]
+                pastScore += matches(x, y)
+                if (x % 10 == y % 10) pastScore++
+                if (x % 100 == y % 100) pastScore += 7
+                if (x % 1000 == y % 1000) pastScore += 10
+            }
+            slotScore(tens, rows, j, 0) * 3 / 6 + pastScore * 3 + bias[j] + support[z] * 2 -
+                (-3 * common[z] + trend[z] + 5 * corr[z]) / 2
+        }
+        val slot = risks.indices.maxBy { risks[it] }
+        val x = base[slot]
+        val old = x % 100
+        val h = x / 100 % 10
+        val prefix = scaled(hundreds)
+        val recover = scaled(restored)
+        val proximity = scaled(near)
+        fun signal(z: Int) = -3 * common[z] + recover[z] + 5 * proximity[z]
+        fun noise(z: Int) = (mix(20261226080021L + round * 1000003L + 26980L * 197 + z * 1091L)
+            .toULong() % 101uL).toInt() - 50
+        fun third(z: Int): IntArray {
+            val raw = IntArray(10)
+            for (i in 0 until n) {
+                val y = history[i]
+                val b = y / 100 % 10
+                val t = y / 10 % 10
+                val weight = 90 - i
+                val same = y % 10 == z % 10
+                raw[b] += weight * (1 + (if (same) 3 else 0) + (if (t == z / 10) 2 else 0) +
+                    (if (y % 100 == z) 11 else 0))
+                raw[(b + z / 10 - t + 10) % 10] += weight * (if (same) 5 else 1)
+                val prev = history.getOrNull(i + 1) ?: continue
+                raw[(b + last / 100 % 10 - prev / 100 % 10 + 10) % 10] += weight * (if (h == b) 2 else 1)
+            }
+            val scores = scaled(raw)
+            return IntArray(10) { d ->
+                -10 * scores[d] + 9 * prefix[d] - 109 * base.indices.count { it != slot && base[it] / 100 % 10 == d } +
+                    (if (d == h) 152 else 0) + 3 * noise(d * 100 + z)
+            }
+        }
+        val previous = third(old)[h]
+        var best = -100000000
+        var runner = best
+        var chosen = base
+        for ((index, option) in first.ranked[slot].take(7).withIndex()) {
+            val (z, delta) = option
+            val powers = third(z)
+            val digit = powers.indices.maxBy { powers[it] }
+            val row = replace(base, slot, x / 1000 * 1000 + digit * 100 + z)
+            if (!legal(row)) continue
+            val other = second.score(slot, z) - second.score(slot, old)
+            val value = signal(z) - signal(old) + delta * -4 / 8 + other * -3 / 10 +
+                noise(z) * 9 - index * 29 - 405 + (powers[digit] - previous) * 5 / 8
+            if (value > best) {
+                runner = best
+                best = value
+                chosen = row
+            } else runner = maxOf(runner, value)
+        }
+        return if (best - runner >= 43 && best + risks[slot] >= -149) chosen else base
+    }
+
+    private val place = intArrayOf(1, 10, 100, 1000, 10000, 100000)
+    private fun digit(value: Int, p: Int) = value / place[p] % 10
+
+    // 939가 사용하는 이동량 지표와 16회 대체 점수만 계산한다. p=0은 일의 자리다.
+    private fun movementScores(p: Int, window: Int, kind: Int): IntArray {
+        val raw = IntArray(10)
+        val n = min(window, history.size)
+        val last = digit(history[0], p)
+        val step = (last - digit(history[1], p) + 10) % 10
+        for (i in 0 until min(n, history.lastIndex)) {
+            val d = digit(history[i], p)
+            val prev = digit(history[i + 1], p)
+            val move = (last + d - prev + 10) % 10
+            val w = n - i
+            when (kind) {
+                0 -> raw[move] -= w
+                1 -> raw[move] -= w * w
+                2 -> {
+                    val dist = 1 + distance(last, prev)
+                    raw[d] -= 100 * w / (dist * dist)
+                }
+                3 -> raw[(last - d + prev + 10) % 10] -= w
+                4 -> raw[move] -= w * (if (prev == last) 5 else 1)
+                5 -> if (i + 2 < history.size) {
+                    val before = (prev - digit(history[i + 2], p) + 10) % 10
+                    raw[move] -= 100 * w / (1 + distance(before, step))
+                }
+            }
+        }
+        return scaled(raw)
+    }
+
+    private fun qualitySignal(p: Int, first: Boolean): IntArray {
+        val family = if (first) p else (4 + 2 * p) % 7
+        if (family == 4) return movementScores(p, 16, if (first) 4 else 5)
+        val raw = IntArray(10)
+        val left = (p + 1) % 6
+        val right = (p + 5) % 6
+        val last = digit(history[0], p)
+        val age = IntArray(10)
+        val far = IntArray(10)
+        val squares = IntArray(10)
+        val count = IntArray(10)
+        for (i in 0..15) {
+            val w = 16 - i
+            val d = digit(history[i], p)
+            val prev = history[i + 1]
+            val b = digit(prev, p)
+            val l = distance(digit(prev, left), digit(history[0], left))
+            val r = distance(digit(prev, right), digit(history[0], right))
+            when (family) {
+                0 -> if ((if (first) l else r) == 0) raw[d] -= w
+                1 -> raw[d] += if (first) (if ((i + 1) % 3 == 0) 3 else 1) * w else (if (i < 8) 2 else 1)
+                2 -> raw[d] -= w * w
+                3 -> {
+                    if (age[d] == 0) age[d] = i + 1
+                    if (far[d] != 0) {
+                        val gap = i + 1 - far[d]
+                        raw[d] -= 100 / (1 + abs(age[d] - 2 * gap))
+                        squares[d] += gap * gap
+                        count[d]++
+                    }
+                    far[d] = i + 1
+                }
+                5 -> if (first) {
+                    raw[d] -= w * (1 + (if (l == 0) 3 else 0) + (if (r == 0) 3 else 0)) *
+                        (if (b == last) 3 else 1)
+                } else raw[(d + last - b + 10) % 10] -= 100 * w / (1 + l + r)
+                6 -> if (i + 3 < history.size) {
+                    raw[d] -= 100 * w / (1 + distance(last, b) +
+                        distance(digit(history[1], p), digit(history[i + 2], p)) +
+                        distance(digit(history[2], p), digit(history[i + 3], p)))
+                }
+            }
+        }
+        if (family == 0) raw[last] += 256
+        if (family == 3 && !first) for (d in 0..9) {
+            raw[d] = abs(squares[d] - age[d] * age[d] * count[d]) * 10 / maxOf(1, count[d])
+        }
+        return scaled(raw)
+    }
+
+    private fun adjustMovement(rows: Array<IntArray>): IntArray {
+        val base = rows.first()
+        val n = min(64, history.size)
+        val pairs = IntArray(100)
+        val units = IntArray(10)
+        val tensCount = IntArray(10)
+        repeat(n) {
+            val z = history[it] % 100
+            pairs[z]++
+            units[z % 10]++
+            tensCount[z / 10]++
+        }
+        val correlation = scaled(IntArray(100) { pairs[it] * n - units[it % 10] * tensCount[it / 10] })
+        val bias = intArrayOf(-29, -174, -29, 123)
+        val risks = IntArray(4) { j ->
+            var cost = 0
+            for (i in 1..rows.lastIndex) {
+                val x = rows[i][j]
+                val y = history[i - 1]
+                if (x % 10 == y % 10) cost -= 9
+                if (x % 100 == y % 100) cost -= 17
+                if (x / 10 % 10 == y / 10 % 10) cost += 31
+                cost -= 8 * matches(x, y)
+            }
+            cost * 32 / (rows.lastIndex + 5) + bias[j]
+        }
+        val windows = intArrayOf(156, 8, 281, 156, 16, 156)
+        val longWindows = intArrayOf(64, 281, 156, 64, 8, 64)
+        val tie = Array(6) { p -> IntArray(10) { d ->
+            (mix(202612260000L + 63120 + round * 100003L + 1099L * p + 19L * d).toULong() % 101uL).toInt()
+        } }
+        val cuts = Array(6) { p ->
+            val a = movementScores(p, windows[p], (2 + p) % 6)
+            val b = movementScores(p, windows[p], (4 + p) % 6)
+            val c = movementScores(p, longWindows[p], (1 + p) % 6)
+            scaled(IntArray(10) { -2 * a[it] - 3 * b[it] - 7 * c[it] })
+        }
+        val other = Array(6) { p ->
+            val a = qualitySignal(p, true)
+            val b = qualitySignal(p, false)
+            IntArray(10) { -4 * (a[it] + b[it] + cuts[p][it]) + tie[p][it] * 2 }
+        }
+        var result = base
+        var bestGain = 0
+        for (j in base.indices) for (p in 0..5) {
+            val x = base[j]
+            val old = digit(x, p)
+            val order = (0..9).sortedByDescending { cuts[p][it] * 128 + tie[p][it] }
+            if (old != order[0]) continue
+            val next = order[1]
+            if ((cuts[p][old] - cuts[p][next]) * 128 + tie[p][old] - tie[p][next] < 7 * 128) continue
+            fun value(d: Int): Int {
+                val z = x + (d - old) * place[p]
+                return other[p][d] - (if (p <= 1) 8 * correlation[z % 100] else 0) -
+                    (if (d == old) 2375 - 480 else 0)
+            }
+            val allowed = (0..9).filter { it != old && legal(replace(base, j, x + (it - old) * place[p])) }
+                .sortedByDescending { value(it) }
+            val pick = allowed.firstOrNull() ?: continue
+            val gap = if (allowed.size > 1) value(pick) - value(allowed[1]) else 0
+            val repeats = base.count { digit(it, p) == old } - 1
+            val gain = value(pick) - value(old) + risks[j] - repeats * 36 + gap + (if (p == 1) 614 else 0)
+            if (gain >= 2362 && gain > bestGain) {
+                bestGain = gain
+                result = replace(base, j, x + (pick - old) * place[p])
+            }
+        }
+        return result
     }
 }
